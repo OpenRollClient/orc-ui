@@ -98,8 +98,9 @@
     if(['UIWindowContent','UIWindowHeader','UIWindowFooter'].includes(item.name))markup='<ui-window class="embedded">'+markup+'</ui-window>'
     if(item.name==='UIQuickMenu')markup='<ui-shell-rail style="position:relative;display:block;width:20rem;height:22rem">'+markup+'</ui-shell-rail>'
     if(item.name==='UIVeil')markup='<div style="isolation:isolate;position:relative;padding:2rem">Expedition journal'+markup+'</div>'
+    if(item.name==='UITreeNode')markup='<ui-tree style="height:8rem;width:100%">'+markup+'</ui-tree>'
     const init=item.name==='UIWindow'?'let open=$state(true)\n':item.card?'let props=$state('+JSON.stringify(props).replaceAll('<','\\u003c')+')\nconst entity=$derived(defineCard({...'+JSON.stringify(item.card)+',view:props}))\n':item.extra.includes('props.')?'let props=$state('+JSON.stringify(props).replaceAll('<','\\u003c')+')\n':''
-    return '<script>\n import { '+names.join(', ')+" } from '@openrollclient/ui'\n import {configureOrcAssets} from '@openrollclient/ui/orc'\n import '@openrollclient/ui/orc.css'\n import '@openrollclient/ui/skins.css'\n configureOrcAssets()\n import '@openrollclient/ui/theme.css'\n import '@openrollclient/ui/window.css'\n import {onMount} from 'svelte'\n onMount(()=>{document.documentElement.dataset.theme='"+theme+"';document.documentElement.dataset.uiPalette='"+skin+"'})\n"+init+"<"+'/script>\n'+markup
+    return '<script>\n import { '+names.join(', ')+" } from '@openrollclient/ui'\n import {configureOrcAssets} from '@openrollclient/ui/orc'\n import '@openrollclient/ui/orc.css'\n import '@openrollclient/ui/skins.css'\n configureOrcAssets()\n import '@openrollclient/ui/theme.css'\n import '@openrollclient/ui/window.css'\n import {onMount} from 'svelte'\n onMount(()=>{document.documentElement.dataset.theme='"+theme+"';document.documentElement.dataset.uiPalette='"+skin+"'})\n"+(item.name==='UITreeNode'?"import '@openrollclient/ui/UIBranchTree.svelte'\n":"")+init+"<"+'/script>\n'+markup
   }
   $effect(()=>{document.documentElement.dataset.theme=theme;document.documentElement.dataset.uiPalette=skin})
   async function copy(text, key) {

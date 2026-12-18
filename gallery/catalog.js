@@ -960,7 +960,7 @@ export const catalog=[
       "selected": false,
       "disabled": false
     },
-    "body": "Journal",
+    "body": "",
     "extra": ""
   },
   {
@@ -1200,7 +1200,7 @@ export const catalog=[
         "slug": "scout",
         "parents": [],
         "label": "Scout",
-        "icon": -1,
+        "icon": 1,
         "state": 2,
         "badge": "1",
         "badgeTone": -1,

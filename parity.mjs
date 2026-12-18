@@ -37,6 +37,18 @@ for(const rarity of [1024,2048,4096,8192,16384,32768])for(const obscured of [0,1
 for(const layout of [0,1])add('UIField',{label:'Name',hint:'Character name',layout})
 for(const appearance of [0,1])for(const rotate of [0,90,180,270])add('Icon',{name:1,appearance,rotate,label:'Search',size:48})
 for(const holder of [0,1,2,3,4])add('UIIconHolder',{name:1,holder,size:64,label:'Search'})
+const instruments=new Set(['UIRadialInput'])
+for(const entry of catalog.filter(c=>instruments.has(c.name))){
+  fixtures.push(entry)
+  if(entry.name==='UIRadialInput')add(entry.name,{...entry.props,editable:'base',readOnly:false})
+}
+for(const entry of catalog.filter(c=>['UIListItem','UITabButton','UIItemTabButton','UITreeNode'].includes(c.name))){
+  fixtures.push(entry)
+  add(entry.name,{...entry.props,selected:entry.name==='UIListItem'?true:entry.props.selected?0:1})
+}
+const heights=fixtures.map(c=>instruments.has(c.name)?432:c.name==='UITreeNode'?288:144)
+const offsets=[0]
+for(const height of heights)offsets.push(offsets.at(-1)+height)
 const tags=fixtures.map((c,i)=>{
 const {name,body,props}=c
 const extra=name==='UIInput'?'':c.extra
@@ -45,9 +57,13 @@ for(const tag of [name,...Array.from(slot.matchAll(/<([A-Z]\w*)/g),m=>m[1])])see
 let text='<'+name+' {...'+JSON.stringify(props)+'} '+extra+'>'+slot+'</'+name+'>'
 if(name==='UIVeil')text='<span>Expedition journal</span>'+text
 if(name.startsWith('UIWindow'))text='<ui-window class="embedded">'+text+'</ui-window>'
-return '<section data-case="'+i+'">'+text+'</section>'
+if(instruments.has(name)||extra.includes('props.')){
+  text='{#each ['+JSON.stringify(props)+'] as props}<div class="instrument"><'+name+' {...props} '+extra+' /></div>{/each}'
+}
+if(name==='UITreeNode')text='<ui-tree style="height:8rem;width:100%">'+text+'</ui-tree>'
+return '<section style="height:'+heights[i]+'px" data-case="'+i+'">'+text+'</section>'
 })
-const css='section[data-case]{display:grid;place-items:center;position:relative;isolation:isolate;overflow:hidden;transform:translateZ(0);height:144px;width:100%;background:var(--color-surface);padding:16px;container-type:inline-size}section[data-case]>ui-window{position:relative;width:100%;height:auto}body{margin:0}*{caret-color:transparent!important}'
+const css='.instrument{width:min(100%,320px)}section[data-case]{display:grid;place-items:center;position:relative;isolation:isolate;overflow:hidden;transform:translateZ(0);height:144px;width:100%;background:var(--color-surface);padding:16px;container-type:inline-size}section[data-case]>ui-window{position:relative;width:100%;height:auto}body{margin:0}*{caret-color:transparent!important}'
 const evidence=[]
 const browser=await chromium.launch(process.platform==='win32'?{channel:'chrome'}:{})
 try{
@@ -60,8 +76,9 @@ for(const base of [true,false]){
  if(base)assert.ok(existsSync(join(root,prefix,path)),path)
  return 'import '+name+' from "'+(base?'#'+prefix+path:'@openrollclient/ui/'+name+'.svelte')+'"'
  }).join('\n')
+ const treeStyle=base?'#lib/orc/components/ui/tree/tree.css':'../node_modules/@openrollclient/ui/lib/tree/tree.css'
  const windowStyle=base?'#lib/orc/components/ui/window/window.css':'@openrollclient/ui/window.css'
- writeFileSync(join(dir,'App.svelte'),'<script>\n'+imports+'\nimport "'+windowStyle+'"\n</script>\n'+tags.join('\n'))
+ writeFileSync(join(dir,'App.svelte'),'<script>\n'+imports+'\nimport "'+treeStyle+'"\nimport "'+windowStyle+'"\n</script>\n'+tags.join('\n'))
  writeFileSync(join(dir,'index.html'),'<html data-theme="orc-dark"><body><div id="app"></div><script type="module" src="./main.js"></script></body></html>')
  writeFileSync(join(dir,'main.js'),(base?'':"import {configureOrcAssets} from '@openrollclient/ui/orc';configureOrcAssets();")+"import '@openrollclient/ui/orc.css';"+"import {mount} from 'svelte';import '@openrollclient/ui/theme.css';import App from './App.svelte';mount(App,{target:document.querySelector('#app')})")
  cpSync('gallery/public/orc.png',join(dir,'orc.png'))
@@ -118,7 +135,7 @@ for(const base of [true,false]){
  await page.evaluate(()=>new Promise(done=>requestAnimationFrame(()=>requestAnimationFrame(()=>done()))))
  // Capture the viewport in strips so lazy artwork stays painted during capture.
  const stripHeight=144*15
- const combined=new PNG({width,height:144*fixtures.length})
+ const combined=new PNG({width,height:offsets.at(-1)})
  await page.setViewportSize({width,height:stripHeight})
  for(let top=0;top<combined.height;top+=stripHeight){
    const offset=await page.evaluate(y=>{window.scrollTo(0,y);return window.scrollY},top)
@@ -137,14 +154,14 @@ for(const base of [true,false]){
  if(base)continue
  const ref=PNG.sync.read(readFileSync(join(output,'game-'+suffix))),actual=PNG.sync.read(image)
  assert.equal(ref.height,actual.height)
- assert.equal(ref.height,144*fixtures.length)
+ assert.equal(ref.height,offsets.at(-1))
  for(let i=0;i<fixtures.length;i++){
- const begin=width*144*4*i,end=begin+width*144*4
+ const begin=width*offsets[i]*4,end=width*offsets[i+1]*4
  const a=actual.data.subarray(begin,end),b=ref.data.subarray(begin,end)
  assert.ok(b.some((value,j)=>value!==b[j%4]), fixtures[i].name+' is blank')
  let changed=0
  for(let j=0;j<b.length;j+=4)if(a.readUInt32LE(j)!==b.readUInt32LE(j))changed++
- evidence.push({name:fixtures[i].name,props:fixtures[i].props,width,palette,changed,game:sha(b),package:sha(a)})
+ evidence.push({height:heights[i],name:fixtures[i].name,props:fixtures[i].props,width,palette,changed,game:sha(b),package:sha(a)})
  }
  }
  console.log(label,fixtures.length,'cases x 6')

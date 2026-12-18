@@ -38,10 +38,13 @@ for(const palette of ['orc-dark','crimson','lagoon'])for(const width of [360,880
   for(const side of ['game','package']){
     const png=PNG.sync.read(readFileSync(join(dir,side+'-'+palette+'-'+width+'.png')))
     assert.equal(png.width,width)
-    assert.equal(png.height,144*rows.length)
-    const bytes=144*width*4
-    rows.forEach((row,index)=>{
-      const pixels=png.data.subarray(index*bytes,(index+1)*bytes)
+    let offset=0
+    assert.equal(png.height,rows.reduce((sum,row)=>sum+row.height,0))
+    rows.forEach(row=>{
+      assert.ok([144,288,432].includes(row.height))
+      const end=offset+row.height*width*4
+      const pixels=png.data.subarray(offset,end)
+      offset=end
       const hash=createHash('sha256').update(pixels).digest('hex')
       assert.equal(hash,row[side],side+' screenshot mismatch for '+row.name)
     })

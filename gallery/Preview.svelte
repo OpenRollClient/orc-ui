@@ -100,7 +100,7 @@ const entity=$derived(item.card?defineCard({...item.card,view:props}):null)
 {#if item.name==='UIQuickMenu'}<ui-shell-rail><UIQuickMenu {...props} onDismiss={()=>props.open=false}><ui-nav-group><UIList semantic><li class="quick-menu-collection"><UIListItem label="My characters" onClick={()=>props.title="My characters"}>{#snippet icon()}<Icon name={3} label="My characters" />{/snippet}</UIListItem></li><li class="quick-menu-collection"><UIListItem label="My campaigns" onClick={()=>props.title="My campaigns"}>{#snippet icon()}<Icon name={153} label="My campaigns" />{/snippet}</UIListItem></li><li class="quick-menu-collection"><UIListItem label="My scenarios" onClick={()=>props.title="My scenarios"}>{#snippet icon()}<Icon name={75} label="My scenarios" />{/snippet}</UIListItem></li></UIList></ui-nav-group></UIQuickMenu></ui-shell-rail>{/if}
 {#if item.name==='UIItemShelf'}<UIItemShelf {...props} onDismiss={()=>props.open=false}><UIButton>Journal</UIButton></UIItemShelf>{/if}
 {#if item.name==='UIStepper'}<UIStepper {...props}  bind:value={props.value}></UIStepper>{/if}
-{#if item.name==='UIListItem'}<UIListItem {...props} >{caption}</UIListItem>{/if}
+{#if item.name==='UIListItem'}<UIListItem {...props} />{/if}
 {#if item.name==='UITabButton'}<UITabButton {...props} onSelect={(id)=>props.selected=id}></UITabButton>{/if}
 {#if item.name==='UIItemTabButton'}<UIItemTabButton {...props} onSelect={(id)=>props.selected=id}></UIItemTabButton>{/if}
 {#if item.name==='ORCardFooter'}<ORCardFooter {...props} ></ORCardFooter>{/if}
@@ -115,7 +115,7 @@ const entity=$derived(item.card?defineCard({...item.card,view:props}):null)
 {#if item.name==='UITintWheel'}<UITintWheel {...props} onchange={(hue,strength)=>props.point={hue,strength,color:"hsl("+hue*360+" "+strength*100+"% 50%)"}}></UITintWheel>{/if}
 {#if item.name==='UIColorRail'}<UIColorRail {...props} onselect={i=>props.selected=i} onchange={(i,v)=>props.points[i].value=v}></UIColorRail>{/if}
 {#if item.name==='UIBranchTree'}<UIBranchTree {...props} >{caption}</UIBranchTree>{/if}
-{#if item.name==='UITreeNode'}<UITreeNode {...props} onPick={()=>props.selected=1-props.selected}></UITreeNode>{/if}
+{#if item.name==='UITreeNode'}<ui-tree style="height:8rem;width:100%"><UITreeNode {...props} onPick={()=>props.selected=1-props.selected}/></ui-tree>{/if}
 {#if item.name==='Logo'}<Logo {...props} ></Logo>{/if}
 {#if item.name==='ORCardBrand'}<ORCardBrand {...props} ></ORCardBrand>{/if}
 {#if item.name==='ORCard'}<ORCard {entity} variant={props.variant} />{/if}
