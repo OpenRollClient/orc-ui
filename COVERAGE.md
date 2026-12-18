@@ -4,7 +4,7 @@ Source paths are relative to the game UI directory. Pixel checks cover isolated 
 
 | Source | Export | Gallery | Matched samples | Game import |
 |---|---|---|---:|---|
-| BackgroundSlideshow.svelte | BackgroundSlideshow | #BackgroundSlideshow | 0 | — |
+| BackgroundSlideshow.svelte | BackgroundSlideshow | #BackgroundSlideshow | 24 | — |
 | badge/UIBadge.svelte | UIBadge | #UIBadge | 360 | — |
 | badge/UILockBadge.svelte | UILockBadge | #UILockBadge | 6 | — |
 | BlurUpImage.svelte | BlurUpImage | #BlurUpImage | 66 | — |
@@ -163,7 +163,7 @@ Source paths are relative to the game UI directory. Pixel checks cover isolated 
 | ../orc/turn-order/ORCTurnOrder.svelte | ORCTurnOrder | #ORCTurnOrder | 6 | — |
 | ../orc/vitals/ORCVitals.svelte | ORCVitals | #ORCVitals | 6 | — |
 
-The local release candidate includes 48 Labs routes and 157 preview examples. The 3D card world uses sample presentation data. Pixel checks compare 438 isolated cases across three palettes and two viewport widths. They cover 113 directly rendered exports. The two renders use the same skin assets. The complete game, remaining studies and actual consumer imports still require verification.
+The local release candidate includes 48 Labs routes and 157 preview examples. The 3D card world uses sample presentation data. Pixel checks compare 442 isolated cases across three palettes and two viewport widths. They cover 114 directly rendered exports. The two renders use the same skin assets. The complete game, remaining studies and actual consumer imports still require verification.
 
 ## Recheck the evidence
 
