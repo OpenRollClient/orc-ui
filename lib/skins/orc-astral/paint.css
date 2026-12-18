@@ -1,0 +1,54 @@
+/* ASTRAL. Glass and starlight: deep indigo space, frosted panes edged with a
+   hair of light, tube-lit bars. The logo violet IS the light source. */
+html[data-theme='orc-astral'] {
+  --orc-font-display: 'Marcellus SC', 'Modesto Condensed', serif;
+  --orc-font-ui: 'Josefin Sans', 'Outfit', sans-serif;
+  --orc-font-lore: 'Marcellus SC', 'Modesto Text', serif;
+  --orc-font-arcane: 'Noto Sans Runic', sans-serif;
+  --orc-font-mark: 'Marcellus SC', 'Modesto', serif;
+  --orc-font-poster: 'Marcellus SC', 'Modesto Poster', serif;
+  --orc-font-code: ui-monospace, monospace;
+
+  --orc-void: #05030f;
+  --orc-surface: #0f0b24;
+  --orc-surface-raised: #1a1440;
+  --orc-stroke: #4a3f8a;
+  --orc-veil: rgb(5 3 15 / 0.7);
+
+  --orc-ink: #f1f0f6;
+  --orc-ink-muted: #c3bfdc;
+  --orc-ink-faint: #a8a2cb;
+
+  --orc-action: #7538d4;
+  --orc-action-hover: #6335b2;
+  --orc-action-ink: #f1f0f6;
+  --orc-action-text: #c9b3ff;
+
+  --orc-arcane: #8b5cf6;
+  --orc-arcane-hover: #a78bfa;
+  --orc-arcane-ink: #0c091c;
+
+  --orc-danger: #b3261e;
+  --orc-danger-hover: #8f1f18;
+  --orc-danger-ink: #fbeae7;
+
+  --orc-focus-ring: #c9b3ff;
+
+  --f-light: #bfa4ff;
+  --f-light-hi: #efe6ff;
+  --f-cyan: #8fd8ff;
+  --f-title: #f4efff;
+  --f-on-world: #e6dcff;
+
+  --orc-zinc-50: #f8f7fb;
+  --orc-zinc-100: #f1f0f6;
+  --orc-zinc-200: #dfdce8;
+  --orc-zinc-300: #cbc6d8;
+  --orc-zinc-400: #b6b1c6;
+  --orc-zinc-500: #928aa5;
+  --orc-zinc-600: #6f667e;
+  --orc-zinc-700: #504761;
+  --orc-zinc-800: #302b40;
+  --orc-zinc-900: #201d32;
+  --orc-zinc-950: #100e1a;
+}

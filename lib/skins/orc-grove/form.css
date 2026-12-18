@@ -1,0 +1,67 @@
+/* GROVE: the minimal form. Variables for the shared air layer
+   (forms/base.css) and the few things that are this theme's alone. */
+
+html[data-theme='orc-grove'] {
+  --cs: 26px;
+  --frame: url('../forms/frames/grove.svg');
+  --line: #8fb06a;
+  --line-soft: rgb(143 176 106 / 40%);
+  --line-faint: rgb(143 176 106 / 15%);
+  --accent: #a9c97f;
+  --title: #eef3d8;
+  --on-world: #e7edcf;
+  --veil: color-mix(in srgb, var(--color-surface) 70%, transparent);
+  --chevron: url('data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%229%22 height=%226%22 viewBox=%220 0 9 6%22%3E%3Cpath d=%22M0 0H9L4.5 6Z%22 fill=%22%238fb06a%22/%3E%3C/svg%3E');
+  --scene-grade: radial-gradient(120% 100% at 50% 40%, rgb(232 210 122 / 7%), transparent 55%), radial-gradient(130% 110% at 50% 46%, transparent 50%, rgb(4 10 6 / 58%) 100%);
+  --scene-blend: normal;
+  --r: 3px;
+  --r-ctl: 50% 12% 50% 12%;
+  --r-bar: 999px;
+  --r-portrait: 50% 8% 50% 8%;
+  --frame-in: frame-in-grove;
+
+  & .shell-root-vignette::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background:
+      radial-gradient(circle at 12% 70%, rgb(232 210 122 / 85%) 0 1.2px, transparent 3.4px), radial-gradient(circle at 34% 30%, rgb(232 210 122 / 75%) 0 1.2px, transparent 3.4px),
+      radial-gradient(circle at 58% 82%, rgb(207 227 166 / 75%) 0 1.2px, transparent 3.4px), radial-gradient(circle at 82% 24%, rgb(232 210 122 / 80%) 0 1.2px, transparent 3.4px);
+    animation: grove-drift 14s ease-in-out infinite alternate;
+  }
+
+  & ui-window {
+    --r: 24px 3px 24px 3px;
+  }
+
+  & ui-tab-button > a::after,
+  & ui-tab-button > button::after {
+    height: 3px;
+    border-radius: 0 100% 0 100%;
+  }
+}
+
+@keyframes frame-in-grove {
+  from {
+    clip-path: inset(100% -24px -24px -24px);
+    opacity: 0;
+  }
+
+  to {
+    clip-path: inset(-24px);
+    opacity: 1;
+  }
+}
+
+@keyframes grove-drift {
+  from {
+    transform: translate(-1.2%, 1.5%);
+    opacity: 0.6;
+  }
+
+  to {
+    transform: translate(1.6%, -1.4%);
+    opacity: 1;
+  }
+}

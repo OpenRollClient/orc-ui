@@ -1,0 +1,56 @@
+/* CASEBOOK. The campaign journal: aged paper pages in a leather binding, brown
+   ink, brass corner guards. The logo violet is the wax and the ribbon. */
+html[data-theme='orc-book'] {
+  --orc-font-display: 'IM Fell English SC', 'Modesto Condensed', serif;
+  --orc-font-ui: 'Spectral', 'Outfit', serif;
+  --orc-font-lore: 'IM Fell English', 'Modesto Text', serif;
+  --orc-font-arcane: 'Noto Sans Runic', sans-serif;
+  --orc-font-mark: 'IM Fell English SC', 'Modesto', serif;
+  --orc-font-poster: 'IM Fell English SC', 'Modesto Poster', serif;
+  --orc-font-code: ui-monospace, monospace;
+
+  --orc-void: #120b07;
+  --orc-surface: #1b130d;
+  --orc-surface-raised: #271c14;
+  --orc-stroke: #8a6a3a;
+  --orc-veil: rgb(27 16 11 / 0.72);
+
+  --orc-ink: #f0e4c9;
+  --orc-ink-muted: #cbbb9b;
+  --orc-ink-faint: #ab9d80;
+
+  --orc-action: #7538d4;
+  --orc-action-hover: #6335b2;
+  --orc-action-ink: #f1f0f6;
+  --orc-action-text: #cdb4ff;
+
+  --orc-arcane: #8b5cf6;
+  --orc-arcane-hover: #a78bfa;
+  --orc-arcane-ink: #0c091c;
+
+  --orc-danger: #b42318;
+  --orc-danger-hover: #8f1f18;
+  --orc-danger-ink: #fbeae7;
+
+  --orc-focus-ring: #cdb4ff;
+
+  --f-leather: #3b2216;
+  --f-leather-hi: #6b4430;
+  --f-brass: #b8893c;
+  --f-brass-hi: #e6c06e;
+  --f-ink: #2a1f15;
+  --f-on-world: #efe2c2;
+  --f-wax: #7538d4;
+
+  --orc-zinc-50: #2a1f15;
+  --orc-zinc-100: #3a2d20;
+  --orc-zinc-200: #54432d;
+  --orc-zinc-300: #6a5841;
+  --orc-zinc-400: #7a5a38;
+  --orc-zinc-500: #a58a5c;
+  --orc-zinc-600: #c2aa7c;
+  --orc-zinc-700: #d9c7a0;
+  --orc-zinc-800: #e6d8b8;
+  --orc-zinc-900: #eadfc4;
+  --orc-zinc-950: #f4ebd4;
+}

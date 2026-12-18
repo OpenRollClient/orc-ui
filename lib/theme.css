@@ -8,6 +8,7 @@
 @import './themes/actions.css';
 @import './themes/container.css';
 @import './themes/windows.css';
+@import './themes/quick-menu.css';
 @import './themes/crimson.css';
 @import './themes/lagoon.css';
 @layer base {

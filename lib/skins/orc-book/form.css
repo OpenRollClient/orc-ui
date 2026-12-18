@@ -1,0 +1,40 @@
+/* BOOK: the minimal form. Variables for the shared air layer
+   (forms/base.css) and the few things that are this theme's alone. */
+
+html[data-theme='orc-book'] {
+  --frame: url('../forms/frames/book.svg');
+  --line: #c9a45c;
+  --line-soft: rgb(201 164 92 / 40%);
+  --line-faint: rgb(201 164 92 / 15%);
+  --accent: #d9b66e;
+  --title: #f3e8cc;
+  --on-world: #efe2c2;
+  --veil: color-mix(in srgb, var(--color-surface) 78%, transparent);
+  --chevron: url('data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%229%22 height=%226%22 viewBox=%220 0 9 6%22%3E%3Cpath d=%22M0 0H9L4.5 6Z%22 fill=%22%23c9a45c%22/%3E%3C/svg%3E');
+  --scene-grade: radial-gradient(130% 110% at 50% 44%, transparent 42%, rgb(30 14 4 / 58%) 100%), rgb(255 170 80 / 7%);
+  --scene-blend: normal;
+  --r: 1px;
+  --r-ctl: 1px;
+  --r-portrait: 2px;
+  --frame-in: frame-in-book;
+  --title-size: 1.15rem;
+
+  & ui-window > ui-window-header > h2 {
+    font-variant: small-caps;
+    text-transform: none;
+    letter-spacing: 0.1em;
+    text-indent: 0.1em;
+  }
+}
+
+@keyframes frame-in-book {
+  from {
+    clip-path: inset(-24px 100% -24px -24px);
+    opacity: 0.4;
+  }
+
+  to {
+    clip-path: inset(-24px);
+    opacity: 1;
+  }
+}

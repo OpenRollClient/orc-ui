@@ -1,0 +1,35 @@
+@layer base {
+  :root {
+    --cursor-art-hand: url('https://static.openrollclient.com/cursors/knight_hand_32.png');
+    --cursor-art-pointer: url('https://static.openrollclient.com/cursors/knight_pointer_32.png');
+    --cursor-art-click: url('https://static.openrollclient.com/cursors/knight_pointer_click_32.png');
+    --cursor-default: var(--cursor-art-hand) 10 10, auto !important;
+    --cursor-pointer: var(--cursor-art-pointer) 10 2, pointer !important;
+    --cursor-pointer-active: var(--cursor-art-click) 10 2, pointer !important;
+    --cursor-col-resize: url('https://static.openrollclient.com/cursors/knight_resize_32.png') 10 2, col-resize !important;
+    --cursor-row-resize: url('https://static.openrollclient.com/cursors/knight_resize_32.png') 10 2, row-resize !important;
+    --cursor-help: url('https://static.openrollclient.com/cursors/knight_help_32.png') 10 10, help !important;
+    cursor: var(--cursor-default);
+  }
+}
+
+@layer utilities {
+  .microlabel {
+    font-size: 10px;
+    line-height: 1.4;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  /* No backdrop-filter: 2+ chips per card across ~400-item grids. A blur
+     behind an already-opaque veil is invisible and forces a compositor pass. */
+  .chip {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    border-radius: calc(infinity * 1px);
+    border: 1px solid var(--color-stroke);
+    background-color: var(--color-veil);
+  }
+}

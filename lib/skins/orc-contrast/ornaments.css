@@ -1,0 +1,29 @@
+/* The orc-contrast ornament contract: the Gilt vocabulary, redrawn in its own metal. */
+html[data-theme='orc-contrast'] {
+  --ui-frame-line: color-mix(in srgb, var(--orc-metal) 80%, var(--orc-metal-lo));
+  --ui-frame-line-soft: color-mix(in srgb, var(--orc-metal) 34%, transparent);
+  --ui-plate-bg:
+    radial-gradient(120% 90% at 50% -10%, color-mix(in srgb, var(--orc-metal) 8%, transparent), transparent 62%), linear-gradient(180deg, color-mix(in srgb, white 3.5%, transparent), transparent 24%),
+    var(--color-surface);
+  --ui-plate-shadow:
+    0 0 0 1px rgb(255 255 255 / 38%), inset 0 1px 0 color-mix(in srgb, var(--orc-metal-hi) 24%, transparent), inset 0 0 0 1px rgb(0 0 0 / 55%), inset 0 0 3.2rem rgb(0 0 0 / 38%),
+    0 0.9rem 2.4rem rgb(0 0 0 / 55%), 0 0.15rem 0.5rem rgb(0 0 0 / 45%);
+  --ui-plate-veil: color-mix(in srgb, var(--color-void) 88%, transparent);
+  --ui-floating-shadow: 0 0.5rem 1.4rem rgb(0 0 0 / 50%), 0 0.1rem 0.3rem rgb(0 0 0 / 40%);
+  --ui-weave: url('../orc-gilt/assets/contrast/grain.svg');
+  --ui-corner-size: 2.3rem;
+  --ui-corners:
+    url('../orc-gilt/assets/contrast/corner-tl.svg') left top / var(--ui-corner-size) var(--ui-corner-size) no-repeat,
+    url('../orc-gilt/assets/contrast/corner-tr.svg') right top / var(--ui-corner-size) var(--ui-corner-size) no-repeat,
+    url('../orc-gilt/assets/contrast/corner-bl.svg') left bottom / var(--ui-corner-size) var(--ui-corner-size) no-repeat,
+    url('../orc-gilt/assets/contrast/corner-br.svg') right bottom / var(--ui-corner-size) var(--ui-corner-size) no-repeat;
+  --ui-rule: url('../orc-gilt/assets/contrast/divider.svg');
+  --ui-rule-left: url('../orc-gilt/assets/contrast/rule-left.svg');
+  --ui-rim: 0 0 0 1px rgb(0 0 0 / 70%);
+  --ui-etch: 0 1px 0 rgb(0 0 0 / 70%);
+  --ui-well-bg: #05030c;
+  --ui-well-shade: rgb(0 0 0 / 38%);
+  --metal-edge-mix: 62%;
+  --ui-title-gradient: linear-gradient(180deg, #ffffff, #ffffff);
+  --ui-title-filter: drop-shadow(0 2px 0 rgb(0 0 0 / 80%));
+}

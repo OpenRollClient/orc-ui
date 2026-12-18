@@ -1,0 +1,350 @@
+{
+  "device": "keyboard",
+  "containers": {
+    "frames": {
+      "keyboard-square": {
+        "frame": {
+          "x": 0,
+          "y": 0,
+          "w": 512,
+          "h": 512
+        }
+      }
+    },
+    "meta": {
+      "image": "containers.png",
+      "size": {
+        "w": 512,
+        "h": 512
+      }
+    }
+  },
+  "glyphs": {
+    "frames": {
+      "arrow-down": {
+        "frame": {
+          "x": 0,
+          "y": 0,
+          "w": 256,
+          "h": 256
+        }
+      },
+      "arrow-left": {
+        "frame": {
+          "x": 256,
+          "y": 0,
+          "w": 256,
+          "h": 256
+        }
+      },
+      "arrow-right": {
+        "frame": {
+          "x": 512,
+          "y": 0,
+          "w": 256,
+          "h": 256
+        }
+      },
+      "arrow-up": {
+        "frame": {
+          "x": 768,
+          "y": 0,
+          "w": 256,
+          "h": 256
+        }
+      },
+      "key-backspace": {
+        "frame": {
+          "x": 1024,
+          "y": 0,
+          "w": 256,
+          "h": 256
+        }
+      },
+      "key-enter": {
+        "frame": {
+          "x": 0,
+          "y": 256,
+          "w": 256,
+          "h": 256
+        }
+      },
+      "key-shift": {
+        "frame": {
+          "x": 256,
+          "y": 256,
+          "w": 256,
+          "h": 256
+        }
+      },
+      "key-tab": {
+        "frame": {
+          "x": 512,
+          "y": 256,
+          "w": 256,
+          "h": 256
+        }
+      },
+      "text-a": {
+        "frame": {
+          "x": 768,
+          "y": 256,
+          "w": 256,
+          "h": 256
+        }
+      },
+      "text-alt": {
+        "frame": {
+          "x": 1024,
+          "y": 256,
+          "w": 256,
+          "h": 256
+        }
+      },
+      "text-ctrl": {
+        "frame": {
+          "x": 0,
+          "y": 512,
+          "w": 256,
+          "h": 256
+        }
+      },
+      "text-d": {
+        "frame": {
+          "x": 256,
+          "y": 512,
+          "w": 256,
+          "h": 256
+        }
+      },
+      "text-del": {
+        "frame": {
+          "x": 512,
+          "y": 512,
+          "w": 256,
+          "h": 256
+        }
+      },
+      "text-e": {
+        "frame": {
+          "x": 768,
+          "y": 512,
+          "w": 256,
+          "h": 256
+        }
+      },
+      "text-esc": {
+        "frame": {
+          "x": 1024,
+          "y": 512,
+          "w": 256,
+          "h": 256
+        }
+      },
+      "text-f": {
+        "frame": {
+          "x": 0,
+          "y": 768,
+          "w": 256,
+          "h": 256
+        }
+      },
+      "text-q": {
+        "frame": {
+          "x": 256,
+          "y": 768,
+          "w": 256,
+          "h": 256
+        }
+      },
+      "text-r": {
+        "frame": {
+          "x": 512,
+          "y": 768,
+          "w": 256,
+          "h": 256
+        }
+      },
+      "text-s": {
+        "frame": {
+          "x": 768,
+          "y": 768,
+          "w": 256,
+          "h": 256
+        }
+      },
+      "text-space": {
+        "frame": {
+          "x": 1024,
+          "y": 768,
+          "w": 256,
+          "h": 256
+        }
+      },
+      "text-w": {
+        "frame": {
+          "x": 0,
+          "y": 1024,
+          "w": 256,
+          "h": 256
+        }
+      }
+    },
+    "meta": {
+      "image": "glyphs.png",
+      "size": {
+        "w": 2048,
+        "h": 2048
+      }
+    }
+  },
+  "inputs": [
+    {
+      "id": "e",
+      "container": "keyboard-square",
+      "glyph": "text-e",
+      "glyphRect": [0.19, 0.18, 0.62, 0.62],
+      "tint": "#F1F0F6"
+    },
+    {
+      "id": "esc",
+      "container": "keyboard-square",
+      "glyph": "text-esc",
+      "glyphRect": [0.19, 0.18, 0.62, 0.62],
+      "tint": "#F1F0F6"
+    },
+    {
+      "id": "arrow-left",
+      "container": "keyboard-square",
+      "glyph": "arrow-left",
+      "glyphRect": [0.19, 0.18, 0.62, 0.62],
+      "tint": "#F1F0F6"
+    },
+    {
+      "id": "arrow-right",
+      "container": "keyboard-square",
+      "glyph": "arrow-right",
+      "glyphRect": [0.19, 0.18, 0.62, 0.62],
+      "tint": "#F1F0F6"
+    },
+    {
+      "id": "backspace",
+      "container": "keyboard-square",
+      "glyph": "key-backspace",
+      "glyphRect": [0.19, 0.18, 0.62, 0.62],
+      "tint": "#F1F0F6"
+    },
+    {
+      "id": "tab",
+      "container": "keyboard-square",
+      "glyph": "key-tab",
+      "glyphRect": [0.19, 0.18, 0.62, 0.62],
+      "tint": "#F1F0F6"
+    },
+    {
+      "id": "w",
+      "container": "keyboard-square",
+      "glyph": "text-w",
+      "glyphRect": [0.19, 0.18, 0.62, 0.62],
+      "tint": "#F1F0F6"
+    },
+    {
+      "id": "a",
+      "container": "keyboard-square",
+      "glyph": "text-a",
+      "glyphRect": [0.19, 0.18, 0.62, 0.62],
+      "tint": "#F1F0F6"
+    },
+    {
+      "id": "s",
+      "container": "keyboard-square",
+      "glyph": "text-s",
+      "glyphRect": [0.19, 0.18, 0.62, 0.62],
+      "tint": "#F1F0F6"
+    },
+    {
+      "id": "d",
+      "container": "keyboard-square",
+      "glyph": "text-d",
+      "glyphRect": [0.19, 0.18, 0.62, 0.62],
+      "tint": "#F1F0F6"
+    },
+    {
+      "id": "q",
+      "container": "keyboard-square",
+      "glyph": "text-q",
+      "glyphRect": [0.19, 0.18, 0.62, 0.62],
+      "tint": "#F1F0F6"
+    },
+    {
+      "id": "r",
+      "container": "keyboard-square",
+      "glyph": "text-r",
+      "glyphRect": [0.19, 0.18, 0.62, 0.62],
+      "tint": "#F1F0F6"
+    },
+    {
+      "id": "f",
+      "container": "keyboard-square",
+      "glyph": "text-f",
+      "glyphRect": [0.19, 0.18, 0.62, 0.62],
+      "tint": "#F1F0F6"
+    },
+    {
+      "id": "enter",
+      "container": "keyboard-square",
+      "glyph": "key-enter",
+      "glyphRect": [0.19, 0.18, 0.62, 0.62],
+      "tint": "#F1F0F6"
+    },
+    {
+      "id": "space",
+      "container": "keyboard-square",
+      "glyph": "text-space",
+      "glyphRect": [0.19, 0.18, 0.62, 0.62],
+      "tint": "#F1F0F6"
+    },
+    {
+      "id": "shift",
+      "container": "keyboard-square",
+      "glyph": "key-shift",
+      "glyphRect": [0.19, 0.18, 0.62, 0.62],
+      "tint": "#F1F0F6"
+    },
+    {
+      "id": "ctrl",
+      "container": "keyboard-square",
+      "glyph": "text-ctrl",
+      "glyphRect": [0.19, 0.18, 0.62, 0.62],
+      "tint": "#F1F0F6"
+    },
+    {
+      "id": "alt",
+      "container": "keyboard-square",
+      "glyph": "text-alt",
+      "glyphRect": [0.19, 0.18, 0.62, 0.62],
+      "tint": "#F1F0F6"
+    },
+    {
+      "id": "arrow-up",
+      "container": "keyboard-square",
+      "glyph": "arrow-up",
+      "glyphRect": [0.19, 0.18, 0.62, 0.62],
+      "tint": "#F1F0F6"
+    },
+    {
+      "id": "arrow-down",
+      "container": "keyboard-square",
+      "glyph": "arrow-down",
+      "glyphRect": [0.19, 0.18, 0.62, 0.62],
+      "tint": "#F1F0F6"
+    },
+    {
+      "id": "delete",
+      "container": "keyboard-square",
+      "glyph": "text-del",
+      "glyphRect": [0.19, 0.18, 0.62, 0.62],
+      "tint": "#F1F0F6"
+    }
+  ]
+}

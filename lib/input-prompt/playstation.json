@@ -1,0 +1,465 @@
+{
+  "device": "playstation",
+  "containers": {
+    "frames": {
+      "controller-grip": {
+        "frame": {
+          "x": 0,
+          "y": 0,
+          "w": 512,
+          "h": 512
+        }
+      },
+      "controller-round": {
+        "frame": {
+          "x": 512,
+          "y": 0,
+          "w": 512,
+          "h": 512
+        }
+      },
+      "controller-shoulder": {
+        "frame": {
+          "x": 1024,
+          "y": 0,
+          "w": 512,
+          "h": 512
+        }
+      },
+      "controller-touchpad-wide": {
+        "frame": {
+          "x": 0,
+          "y": 512,
+          "w": 512,
+          "h": 512
+        }
+      },
+      "controller-trigger-left": {
+        "frame": {
+          "x": 512,
+          "y": 512,
+          "w": 512,
+          "h": 512
+        }
+      },
+      "controller-trigger-right": {
+        "frame": {
+          "x": 1024,
+          "y": 512,
+          "w": 512,
+          "h": 512
+        }
+      }
+    },
+    "meta": {
+      "image": "containers.png",
+      "size": {
+        "w": 2048,
+        "h": 1024
+      }
+    }
+  },
+  "glyphs": {
+    "frames": {
+      "brand-playstation": {
+        "frame": {
+          "x": 0,
+          "y": 0,
+          "w": 256,
+          "h": 256
+        }
+      },
+      "contact": {
+        "frame": {
+          "x": 256,
+          "y": 0,
+          "w": 256,
+          "h": 256
+        }
+      },
+      "contact-click": {
+        "frame": {
+          "x": 512,
+          "y": 0,
+          "w": 256,
+          "h": 256
+        }
+      },
+      "dpad-all": {
+        "frame": {
+          "x": 768,
+          "y": 0,
+          "w": 256,
+          "h": 256
+        }
+      },
+      "dpad-down": {
+        "frame": {
+          "x": 1024,
+          "y": 0,
+          "w": 256,
+          "h": 256
+        }
+      },
+      "dpad-left": {
+        "frame": {
+          "x": 1280,
+          "y": 0,
+          "w": 256,
+          "h": 256
+        }
+      },
+      "dpad-right": {
+        "frame": {
+          "x": 0,
+          "y": 256,
+          "w": 256,
+          "h": 256
+        }
+      },
+      "dpad-up": {
+        "frame": {
+          "x": 256,
+          "y": 256,
+          "w": 256,
+          "h": 256
+        }
+      },
+      "menu": {
+        "frame": {
+          "x": 512,
+          "y": 256,
+          "w": 256,
+          "h": 256
+        }
+      },
+      "mute": {
+        "frame": {
+          "x": 768,
+          "y": 256,
+          "w": 256,
+          "h": 256
+        }
+      },
+      "ps-circle": {
+        "frame": {
+          "x": 1024,
+          "y": 256,
+          "w": 256,
+          "h": 256
+        }
+      },
+      "ps-create": {
+        "frame": {
+          "x": 1280,
+          "y": 256,
+          "w": 256,
+          "h": 256
+        }
+      },
+      "ps-cross": {
+        "frame": {
+          "x": 0,
+          "y": 512,
+          "w": 256,
+          "h": 256
+        }
+      },
+      "ps-square": {
+        "frame": {
+          "x": 256,
+          "y": 512,
+          "w": 256,
+          "h": 256
+        }
+      },
+      "ps-triangle": {
+        "frame": {
+          "x": 512,
+          "y": 512,
+          "w": 256,
+          "h": 256
+        }
+      },
+      "select": {
+        "frame": {
+          "x": 768,
+          "y": 512,
+          "w": 256,
+          "h": 256
+        }
+      },
+      "start": {
+        "frame": {
+          "x": 1024,
+          "y": 512,
+          "w": 256,
+          "h": 256
+        }
+      },
+      "stick-left-move": {
+        "frame": {
+          "x": 1280,
+          "y": 512,
+          "w": 256,
+          "h": 256
+        }
+      },
+      "stick-right-move": {
+        "frame": {
+          "x": 0,
+          "y": 768,
+          "w": 256,
+          "h": 256
+        }
+      },
+      "text-l1": {
+        "frame": {
+          "x": 256,
+          "y": 768,
+          "w": 256,
+          "h": 256
+        }
+      },
+      "text-l2": {
+        "frame": {
+          "x": 512,
+          "y": 768,
+          "w": 256,
+          "h": 256
+        }
+      },
+      "text-l3": {
+        "frame": {
+          "x": 768,
+          "y": 768,
+          "w": 256,
+          "h": 256
+        }
+      },
+      "text-r1": {
+        "frame": {
+          "x": 1024,
+          "y": 768,
+          "w": 256,
+          "h": 256
+        }
+      },
+      "text-r2": {
+        "frame": {
+          "x": 1280,
+          "y": 768,
+          "w": 256,
+          "h": 256
+        }
+      },
+      "text-r3": {
+        "frame": {
+          "x": 0,
+          "y": 1024,
+          "w": 256,
+          "h": 256
+        }
+      },
+      "text-share": {
+        "frame": {
+          "x": 256,
+          "y": 1024,
+          "w": 256,
+          "h": 256
+        }
+      }
+    },
+    "meta": {
+      "image": "glyphs.png",
+      "size": {
+        "w": 2048,
+        "h": 2048
+      }
+    }
+  },
+  "inputs": [
+    {
+      "id": "bumper-l1",
+      "container": "controller-shoulder",
+      "glyph": "text-l1",
+      "glyphRect": [0.2, 0.35, 0.6, 0.3],
+      "tint": "#F1F0F6"
+    },
+    {
+      "id": "trigger-l2",
+      "container": "controller-trigger-left",
+      "glyph": "text-l2",
+      "glyphRect": [0.29, 0.39, 0.42, 0.34],
+      "tint": "#F1F0F6"
+    },
+    {
+      "id": "bumper-r1",
+      "container": "controller-shoulder",
+      "glyph": "text-r1",
+      "glyphRect": [0.2, 0.35, 0.6, 0.3],
+      "tint": "#F1F0F6"
+    },
+    {
+      "id": "trigger-r2",
+      "container": "controller-trigger-right",
+      "glyph": "text-r2",
+      "glyphRect": [0.29, 0.39, 0.42, 0.34],
+      "tint": "#F1F0F6"
+    },
+    {
+      "id": "dpad-all",
+      "container": "controller-round",
+      "glyph": "dpad-all",
+      "glyphRect": [0.21, 0.21, 0.58, 0.58],
+      "tint": "#F1F0F6"
+    },
+    {
+      "id": "dpad-up",
+      "container": "controller-round",
+      "glyph": "dpad-up",
+      "glyphRect": [0.21, 0.21, 0.58, 0.58],
+      "tint": "#F1F0F6"
+    },
+    {
+      "id": "dpad-down",
+      "container": "controller-round",
+      "glyph": "dpad-down",
+      "glyphRect": [0.21, 0.21, 0.58, 0.58],
+      "tint": "#F1F0F6"
+    },
+    {
+      "id": "dpad-left",
+      "container": "controller-round",
+      "glyph": "dpad-left",
+      "glyphRect": [0.21, 0.21, 0.58, 0.58],
+      "tint": "#F1F0F6"
+    },
+    {
+      "id": "dpad-right",
+      "container": "controller-round",
+      "glyph": "dpad-right",
+      "glyphRect": [0.21, 0.21, 0.58, 0.58],
+      "tint": "#F1F0F6"
+    },
+    {
+      "id": "stick-left",
+      "container": "controller-round",
+      "glyph": "stick-left-move",
+      "glyphRect": [0.21, 0.21, 0.58, 0.58],
+      "tint": "#F1F0F6"
+    },
+    {
+      "id": "stick-left-click",
+      "container": "controller-round",
+      "glyph": "text-l3",
+      "glyphRect": [0.21, 0.21, 0.58, 0.58],
+      "tint": "#F1F0F6"
+    },
+    {
+      "id": "stick-right",
+      "container": "controller-round",
+      "glyph": "stick-right-move",
+      "glyphRect": [0.21, 0.21, 0.58, 0.58],
+      "tint": "#F1F0F6"
+    },
+    {
+      "id": "stick-right-click",
+      "container": "controller-round",
+      "glyph": "text-r3",
+      "glyphRect": [0.21, 0.21, 0.58, 0.58],
+      "tint": "#F1F0F6"
+    },
+    {
+      "id": "face-cross",
+      "container": "controller-round",
+      "glyph": "ps-cross",
+      "glyphRect": [0.21, 0.21, 0.58, 0.58],
+      "tint": "#5AA5FF"
+    },
+    {
+      "id": "face-circle",
+      "container": "controller-round",
+      "glyph": "ps-circle",
+      "glyphRect": [0.21, 0.21, 0.58, 0.58],
+      "tint": "#F16A72"
+    },
+    {
+      "id": "face-square",
+      "container": "controller-round",
+      "glyph": "ps-square",
+      "glyphRect": [0.21, 0.21, 0.58, 0.58],
+      "tint": "#E58DC8"
+    },
+    {
+      "id": "face-triangle",
+      "container": "controller-round",
+      "glyph": "ps-triangle",
+      "glyphRect": [0.21, 0.21, 0.58, 0.58],
+      "tint": "#6BD8B5"
+    },
+    {
+      "id": "home",
+      "container": "controller-round",
+      "glyph": "brand-playstation",
+      "glyphRect": [0.21, 0.21, 0.58, 0.58],
+      "tint": "#F1F0F6"
+    },
+    {
+      "id": "options",
+      "container": "controller-grip",
+      "glyph": "menu",
+      "glyphRect": [0.31, 0.35, 0.38, 0.3],
+      "tint": "#F1F0F6"
+    },
+    {
+      "id": "create",
+      "container": "controller-grip",
+      "glyph": "ps-create",
+      "glyphRect": [0.31, 0.35, 0.38, 0.3],
+      "tint": "#F1F0F6"
+    },
+    {
+      "id": "share-dualshock4",
+      "container": "controller-grip",
+      "glyph": "text-share",
+      "glyphRect": [0.31, 0.35, 0.38, 0.3],
+      "tint": "#F1F0F6"
+    },
+    {
+      "id": "start-legacy",
+      "container": "controller-shoulder",
+      "glyph": "start",
+      "glyphRect": [0.2, 0.35, 0.6, 0.3],
+      "tint": "#F1F0F6"
+    },
+    {
+      "id": "select-legacy",
+      "container": "controller-shoulder",
+      "glyph": "select",
+      "glyphRect": [0.2, 0.35, 0.6, 0.3],
+      "tint": "#F1F0F6"
+    },
+    {
+      "id": "mute",
+      "container": "controller-shoulder",
+      "glyph": "mute",
+      "glyphRect": [0.2, 0.35, 0.6, 0.3],
+      "tint": "#F1F0F6"
+    },
+    {
+      "id": "touchpad",
+      "container": "controller-touchpad-wide",
+      "glyph": "contact",
+      "glyphRect": [0.25, 0.32, 0.5, 0.36],
+      "tint": "#F1F0F6"
+    },
+    {
+      "id": "touchpad-click",
+      "container": "controller-touchpad-wide",
+      "glyph": "contact-click",
+      "glyphRect": [0.25, 0.32, 0.5, 0.36],
+      "tint": "#F1F0F6"
+    }
+  ]
+}

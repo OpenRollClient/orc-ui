@@ -1,0 +1,48 @@
+/* `slop` — the legacy unmigrated look, kept so what has not moved to the
+   designed skin stays visible. Selectable from Settings → Debug. */
+html[data-theme='slop'] {
+  --orc-font-display: 'Modesto Condensed', serif;
+  --orc-font-ui: 'Outfit', sans-serif;
+  --orc-font-lore: ui-serif, Georgia, 'Times New Roman', serif;
+  --orc-font-arcane: 'Noto Sans Runic', sans-serif;
+  --orc-font-mark: 'Modesto', ui-serif, Georgia, serif;
+  --orc-font-poster: 'Modesto', ui-serif, Georgia, serif;
+  --orc-font-code: ui-monospace, monospace;
+
+  --orc-void: #09090b;
+  --orc-surface: #18181b;
+  --orc-surface-raised: #18181b;
+  --orc-stroke: rgb(255 255 255 / 0.1);
+  --orc-veil: rgb(0 0 0 / 0.72);
+
+  --orc-ink: #f4f4f5;
+  --orc-ink-muted: #a1a1aa;
+  --orc-ink-faint: #71717a;
+
+  --orc-action: #7c3aed;
+  --orc-action-hover: #8b5cf6;
+  --orc-action-ink: #f4f4f5;
+  --orc-action-text: #a78bfa;
+
+  --orc-arcane: #7c3aed;
+  --orc-arcane-hover: #8b5cf6;
+  --orc-arcane-ink: #f4f4f5;
+
+  --orc-danger: #ef4444;
+  --orc-danger-hover: #ef4444;
+  --orc-danger-ink: #f4f4f5;
+
+  --orc-focus-ring: #7c3aed;
+
+  --orc-zinc-50: #fafafa;
+  --orc-zinc-100: #f4f4f5;
+  --orc-zinc-200: #e4e4e7;
+  --orc-zinc-300: #d4d4d8;
+  --orc-zinc-400: #a1a1aa;
+  --orc-zinc-500: #71717a;
+  --orc-zinc-600: #52525b;
+  --orc-zinc-700: #3f3f46;
+  --orc-zinc-800: #27272a;
+  --orc-zinc-900: #18181b;
+  --orc-zinc-950: #09090b;
+}

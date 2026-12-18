@@ -1,0 +1,164 @@
+ui-game-icon-studies {
+  display: block;
+  color: var(--color-ink);
+  font-family: var(--font-ui);
+  container-type: inline-size;
+}
+
+ui-game-icon-header {
+  display: block;
+  margin-bottom: 1.5rem;
+}
+
+ui-game-icon-header > h1 {
+  margin-block: 0.4rem;
+  font: 500 clamp(1.5rem, 3vw, 2.25rem) / 1.2 var(--font-display);
+  color: var(--color-ink);
+}
+
+ui-game-icon-header > p {
+  max-width: 52rem;
+  margin-block: 0.65rem;
+  color: var(--color-ink-muted);
+  font-size: 0.875rem;
+  line-height: 1.6;
+}
+
+ui-game-icon-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-block: 1.5rem 0.65rem;
+}
+
+ui-game-icon-summary {
+  display: block;
+  margin-bottom: 1.5rem;
+  color: var(--color-ink-muted);
+  font-size: 0.75rem;
+  font-variant-numeric: tabular-nums;
+}
+
+ui-game-icon-pairs {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(8rem, 1fr));
+  gap: 0.75rem;
+}
+
+ui-game-icon-pair {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 1rem;
+  border: 1px solid var(--ui-frame-line-soft);
+  border-radius: 0.4rem;
+  background: var(--color-void);
+}
+
+ui-game-icon-pair-art {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.8rem;
+  min-height: 4.25rem;
+}
+
+ui-game-icon-pair > strong {
+  color: var(--color-ink);
+  font-size: 0.8rem;
+  font-weight: 500;
+}
+
+ui-game-icon-pair > span {
+  color: var(--color-ink-muted);
+  font-size: 0.7rem;
+}
+
+ui-game-icon-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+  gap: 0.75rem;
+}
+
+ui-game-icon-specimen {
+  display: block;
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid var(--ui-frame-line-soft);
+  border-radius: 0.4rem;
+  background: var(--color-surface);
+}
+
+ui-game-icon-specimen-title {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.65rem 0.75rem;
+}
+
+ui-game-icon-specimen-title > strong {
+  color: var(--color-ink);
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+
+ui-game-icon-specimen-title > span {
+  color: var(--color-ink-faint);
+  font-size: 0.65rem;
+  font-variant-numeric: tabular-nums;
+}
+
+ui-game-icon-plates {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+ui-game-icon-plate {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.3rem;
+  min-width: 0;
+  padding: 0.5rem;
+}
+
+ui-game-icon-plate.dark {
+  color: var(--color-ink);
+  background: var(--color-void);
+}
+
+ui-game-icon-plate.light {
+  color: var(--orc-parchment-ink);
+  background: var(--orc-parchment-surface);
+}
+
+ui-game-icon-density {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 0.4rem;
+  width: 100%;
+}
+
+ui-game-icon-size {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+ui-game-icon-sample {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 3.5rem;
+}
+
+ui-game-icon-size > span,
+ui-game-icon-plate > span {
+  font-size: 0.625rem;
+  font-variant-numeric: tabular-nums;
+  opacity: 0.75;
+}

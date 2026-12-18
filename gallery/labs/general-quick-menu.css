@@ -1,0 +1,44 @@
+#orc-general-quick-menu .quick-menu-collection {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 0.25rem;
+  padding-inline-end: 0.5rem;
+}
+
+#orc-general-quick-menu .quick-menu-collection > ui-tooltip > ui-button[data-icon='1'] > button {
+  inline-size: 2.5rem;
+  block-size: 2.5rem;
+  min-inline-size: 44px;
+  min-block-size: 44px;
+}
+
+#orc-general-quick-menu .quick-menu-collection > ui-tooltip ui-icon {
+  --ui-icon-size: 2rem;
+}
+
+#orc-general-quick-menu ui-nav-actions[data-utility][data-desktop='1'] {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+#orc-general-quick-menu ui-nav-actions[data-utility][data-desktop='1'] ui-visual-root[data-root='content'] {
+  grid-template-columns: 1.5rem minmax(0, 1fr);
+}
+
+#orc-general-quick-menu ui-nav-actions[data-utility][data-desktop='1'] ui-icon {
+  --ui-icon-size: 1.5rem;
+}
+
+#orc-general-quick-menu .quick-menu-catalog > .ui-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  padding-inline-start: 0.95rem;
+}
+
+#orc-general-quick-menu .quick-menu-catalog ui-nav-item[data-variant='sidebar'] {
+  --ui-list-icon-size: 1.65rem;
+  --ui-list-row-min-height: 2.4rem;
+  --ui-list-row-padding: 0.25rem 0.3rem;
+  --ui-list-row-gap: 0.35rem;
+  --ui-list-font-size: 0.875rem;
+}

@@ -1,0 +1,58 @@
+/* VELLUM. The daylight reading of the system: aged paper plates, brown ink,
+   bronze frames, and the logo violet still carrying every action. For long
+   sessions in a bright room, and for the book-like surfaces (sheets, journals)
+   that want to be read, not scanned. */
+html[data-theme='orc-vellum'] {
+  --orc-font-display: 'Modesto Condensed', 'Modesto', serif;
+  --orc-font-ui: 'Outfit', sans-serif;
+  --orc-font-lore: 'Modesto Text', ui-serif, Georgia, 'Times New Roman', serif;
+  --orc-font-arcane: 'Noto Sans Runic', sans-serif;
+  --orc-font-mark: 'Modesto', ui-serif, Georgia, serif;
+  --orc-font-poster: 'Modesto Poster', 'Modesto', serif;
+  --orc-font-code: ui-monospace, monospace;
+
+  --orc-void: #cdbd96;
+  --orc-surface: #f1e6cc;
+  --orc-surface-raised: #f9f1de;
+  --orc-stroke: #8a6f45;
+  --orc-veil: rgb(58 42 24 / 0.62);
+
+  --orc-ink: #2a2118;
+  --orc-ink-muted: #54453a;
+  --orc-ink-faint: #6b5b49;
+
+  --orc-action: #7538d4;
+  --orc-action-hover: #6335b2;
+  --orc-action-ink: #faf3e4;
+  --orc-action-text: #5a2fa6;
+
+  --orc-arcane: #5b3fa8;
+  --orc-arcane-hover: #6a47c4;
+  --orc-arcane-ink: #faf3e4;
+
+  --orc-danger: #b42318;
+  --orc-danger-hover: #8f1f18;
+  --orc-danger-ink: #fbeae7;
+
+  --orc-focus-ring: #6335b2;
+
+  --orc-metal: #a8802f;
+  --orc-metal-hi: #d4b15e;
+  --orc-metal-lo: #6a4d1c;
+  --orc-metal-ink: #21180a;
+  --orc-title: #3a2a0e;
+  --orc-metal-text: #5c4010;
+  --orc-on-world: #f3e6bf;
+
+  --orc-zinc-50: #2a2118;
+  --orc-zinc-100: #3a2d20;
+  --orc-zinc-200: #54453a;
+  --orc-zinc-300: #6b5b49;
+  --orc-zinc-400: #8a6f45;
+  --orc-zinc-500: #a58a5c;
+  --orc-zinc-600: #c2aa7c;
+  --orc-zinc-700: #d9c7a0;
+  --orc-zinc-800: #e6d8b8;
+  --orc-zinc-900: #f1e6cc;
+  --orc-zinc-950: #f9f1de;
+}

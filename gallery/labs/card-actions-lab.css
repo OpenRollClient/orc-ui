@@ -1,0 +1,74 @@
+#card-actions,
+#card-action-modes,
+#card-choices,
+#slot-cards,
+#quick-menu-cards {
+  margin-block-end: 1.2rem;
+}
+
+.card-action-lab-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.card-action-lab-controls > ui-input {
+  flex: 1 1 9rem;
+  min-width: 0;
+  width: auto;
+}
+
+.card-action-lab-finishes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr));
+  gap: clamp(0.55rem, 1.5vw, 1rem);
+  margin-block: 1.1rem 0.8rem;
+}
+
+.card-action-lab-pickers {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+  gap: clamp(0.6rem, 1.6vw, 1rem);
+}
+
+:is(.card-action-lab-finishes, .card-action-lab-pickers) > figure {
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  min-width: 0;
+  margin: 0;
+  padding: 0.6rem;
+  border: 1px solid var(--ui-frame-line);
+  border-radius: 0.4rem;
+  background: radial-gradient(ellipse at 50% 70%, var(--ui-plate-bg), var(--color-veil));
+}
+
+:is(.card-action-lab-finishes, .card-action-lab-pickers) figcaption {
+  color: var(--color-ink-muted);
+  font-family: var(--font-display);
+  letter-spacing: 0.05em;
+}
+
+.card-action-lab-cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.8rem;
+  max-width: 31rem;
+}
+
+.card-action-lab-menu {
+  max-width: 23rem;
+  padding: 0.65rem;
+  border: 1px solid var(--ui-frame-line);
+  border-radius: 0.45rem;
+  background: var(--ui-plate-bg);
+}
+
+.card-action-lab-status {
+  display: block;
+  min-height: 1.3em;
+  margin-block-start: 0.7em;
+  color: var(--color-ink-muted);
+  font-size: 0.85rem;
+}

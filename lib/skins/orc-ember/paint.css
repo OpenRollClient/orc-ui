@@ -1,0 +1,47 @@
+/* EMBER. The hearth reading of the metal family: warm umber-black plates framed in copper, peach-ivory titles, the logo violet still carrying every action. */
+html[data-theme='orc-ember'] {
+  --orc-font-display: 'Modesto Condensed', 'Modesto', serif;
+  --orc-font-ui: 'Outfit', sans-serif;
+  --orc-font-lore: 'Modesto Text', ui-serif, Georgia, 'Times New Roman', serif;
+  --orc-font-arcane: 'Noto Sans Runic', sans-serif;
+  --orc-font-mark: 'Modesto', ui-serif, Georgia, serif;
+  --orc-font-poster: 'Modesto Poster', 'Modesto', serif;
+  --orc-font-code: ui-monospace, monospace;
+  --orc-void: #0c091c;
+  --orc-surface: #1b1511;
+  --orc-surface-raised: #271e18;
+  --orc-stroke: #6b4a38;
+  --orc-veil: rgb(14 9 6 / 0.8);
+  --orc-ink: #f1f0f6;
+  --orc-ink-muted: #c9bdb4;
+  --orc-ink-faint: #ad9f95;
+  --orc-action: #7538d4;
+  --orc-action-hover: #6335b2;
+  --orc-action-ink: #f1f0f6;
+  --orc-action-text: #bfa4ff;
+  --orc-arcane: #8b5cf6;
+  --orc-arcane-hover: #a78bfa;
+  --orc-arcane-ink: #0c091c;
+  --orc-danger: #b3261e;
+  --orc-danger-hover: #8f1f18;
+  --orc-danger-ink: #fbeae7;
+  --orc-focus-ring: #bfa4ff;
+  --orc-metal: #c9774a;
+  --orc-metal-hi: #f0b48a;
+  --orc-metal-lo: #7a3f22;
+  --orc-metal-ink: #1a0d07;
+  --orc-title: #f6dcc4;
+  --orc-metal-text: #e8a67c;
+  --orc-on-world: #f0c8a4;
+  --orc-zinc-50: #f8f7fb;
+  --orc-zinc-100: #f1f0f6;
+  --orc-zinc-200: #dfdce8;
+  --orc-zinc-300: #cbc6d8;
+  --orc-zinc-400: #b6b1c6;
+  --orc-zinc-500: #928aa5;
+  --orc-zinc-600: #6f667e;
+  --orc-zinc-700: #504761;
+  --orc-zinc-800: #302b40;
+  --orc-zinc-900: #201d32;
+  --orc-zinc-950: #100e1a;
+}

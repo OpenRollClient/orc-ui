@@ -1,0 +1,771 @@
+{
+  "schema": 1,
+  "sources": {
+    "lib/icon/manifest.json": "8a60478f82cea6615d0b8359d4d2f1135d5f03d97fd6b25e0642acbb639c3651",
+    "lib/input-prompt/steam.json": "afd0c6b0e9164a2a2c688284e9aa9704522ae18ddd10654394abfc141adb353e",
+    "lib/input-prompt/steam-2015.json": "94864ba65a2eb973726aaf63ddc65952dda4ff9e148a3ac515983766125a1725",
+    "lib/input-prompt/xbox.json": "7f38c57f6bb0d78a60d64ffc80a332df38c629bfccae0899ce3991b1f536dd97",
+    "lib/input-prompt/playstation.json": "d4af1d519fe666477d93a5032798f81df5a866efd77c219fa4d0dd78057ee0f3",
+    "lib/input-prompt/keyboard.json": "f85b5f229930e54a96eba9d36584f2764e8b0edf9718ae0211f8bfcba07369ca"
+  },
+  "assets": {
+    "classes/wizard/portrait-thumb.png": {
+      "url": "https://static.openrollclient.com/classes/wizard/portrait-thumb.png",
+      "bytes": 74567,
+      "sha256": "099af917f77c377749854b43ee86b6ad5b0defac4114eca967c174d68f9af64c",
+      "mime": "image/png"
+    },
+    "classes/wizard/portrait.png": {
+      "url": "https://static.openrollclient.com/classes/wizard/portrait.png",
+      "bytes": 1753655,
+      "sha256": "2b757ab2cd5abf57a8ee22616ca35aebf91a8d439e5567ba964b6b81d0aca4fb",
+      "mime": "image/png"
+    },
+    "creatures/dragon-red/portrait-thumb.png": {
+      "url": "https://static.openrollclient.com/creatures/dragon-red/portrait-thumb.png",
+      "bytes": 69872,
+      "sha256": "63496d3e159fc1a19abe1600b81ef57f7ade19307b40ed55f3e2f2a248a74245",
+      "mime": "image/png"
+    },
+    "creatures/ghoul/portrait-thumb.png": {
+      "url": "https://static.openrollclient.com/creatures/ghoul/portrait-thumb.png",
+      "bytes": 76376,
+      "sha256": "b4e5e4fc4a76415e5991fa12ab5c40cad5203688152a1c44197044f3276618b6",
+      "mime": "image/png"
+    },
+    "creatures/ghoul/portrait.png": {
+      "url": "https://static.openrollclient.com/creatures/ghoul/portrait.png",
+      "bytes": 2207213,
+      "sha256": "5c9fc6dab07a9570898c02d8fc1eacb3d7af7f8a9174ea12044781101c7744bb",
+      "mime": "image/png"
+    },
+    "creatures/hound-tindalos/portrait-thumb.png": {
+      "url": "https://static.openrollclient.com/creatures/hound-tindalos/portrait-thumb.png",
+      "bytes": 55359,
+      "sha256": "5bfde7d255e27f7e2c53b74215fbef1fd672a41a0ac82548c7aceb7247b1c25a",
+      "mime": "image/png"
+    },
+    "creatures/incubus/portrait-thumb.png": {
+      "url": "https://static.openrollclient.com/creatures/incubus/portrait-thumb.png",
+      "bytes": 13131,
+      "sha256": "0e0c56c84adcaf90e347ab1d62f6b520900c191ed42e8d5e081ca1e5f7c530f4",
+      "mime": "image/png"
+    },
+    "creatures/intellect-devourer/portrait-thumb.png": {
+      "url": "https://static.openrollclient.com/creatures/intellect-devourer/portrait-thumb.png",
+      "bytes": 63216,
+      "sha256": "5eba64af7557c4ddbd8d3abbc25b6b4c23de19d40255243512c946a1aa5c6b24",
+      "mime": "image/png"
+    },
+    "creatures/kobold-warrior/portrait-thumb.png": {
+      "url": "https://static.openrollclient.com/creatures/kobold-warrior/portrait-thumb.png",
+      "bytes": 56841,
+      "sha256": "35573d7d52f18706f914d50af315a403ce555d80a29abd94511ad2f900ab42e2",
+      "mime": "image/png"
+    },
+    "creatures/rat/portrait-thumb.png": {
+      "url": "https://static.openrollclient.com/creatures/rat/portrait-thumb.png",
+      "bytes": 64014,
+      "sha256": "e89a18d1268368cc75962d4306aff47223d2ba2916264723908bda884a777f9e",
+      "mime": "image/png"
+    },
+    "creatures/slaad-green/portrait-thumb.png": {
+      "url": "https://static.openrollclient.com/creatures/slaad-green/portrait-thumb.png",
+      "bytes": 63562,
+      "sha256": "092839753e3ddb25dde8aefc787ffb22b6a4b4b083fa3522d3837e7207739ab8",
+      "mime": "image/png"
+    },
+    "creatures/specter/portrait-thumb.png": {
+      "url": "https://static.openrollclient.com/creatures/specter/portrait-thumb.png",
+      "bytes": 58332,
+      "sha256": "b988531da5de2a94e9f53ebd98035c8f6bf2823a92065d2bbc42be68d6649c74",
+      "mime": "image/png"
+    },
+    "creatures/wizard-young/portrait-thumb.png": {
+      "url": "https://static.openrollclient.com/creatures/wizard-young/portrait-thumb.png",
+      "bytes": 63623,
+      "sha256": "1a6678675ad5fa0f673bacb01010b7293b44e0e0bd2e87e8ccff4f1964dfcd94",
+      "mime": "image/png"
+    },
+    "fonts/Modesto-Bold.otf": {
+      "url": "https://static.openrollclient.com/fonts/Modesto-Bold.otf",
+      "bytes": 41416,
+      "sha256": "569364fc9f82b71a195af10105e15c33c56e7048371b317c6027efbbe6ba5443",
+      "mime": "application/vnd.ms-opentype"
+    },
+    "fonts/Modesto-Condensed.otf": {
+      "url": "https://static.openrollclient.com/fonts/Modesto-Condensed.otf",
+      "bytes": 28484,
+      "sha256": "373b8ec9941afa16688690bf84333ee2ec0cfd807b2cc86f8860e858725d5140",
+      "mime": "application/vnd.ms-opentype"
+    },
+    "fonts/Modesto-Poster-Regular.otf": {
+      "url": "https://static.openrollclient.com/fonts/Modesto-Poster-Regular.otf",
+      "bytes": 46924,
+      "sha256": "20aac702bbcab0cab8256d823502f651237ad449fe1192ddd7747d657ea98096",
+      "mime": "application/vnd.ms-opentype"
+    },
+    "fonts/Modesto-Regular.otf": {
+      "url": "https://static.openrollclient.com/fonts/Modesto-Regular.otf",
+      "bytes": 47900,
+      "sha256": "b063a29f9b271b479754e7a61d1ebae8aa1e92eaf43f0b1bf7d7c644cf69bafc",
+      "mime": "application/vnd.ms-opentype"
+    },
+    "fonts/Modesto-Text-Bold.otf": {
+      "url": "https://static.openrollclient.com/fonts/Modesto-Text-Bold.otf",
+      "bytes": 48108,
+      "sha256": "92b6adad213bd82a3363f97158c705cf4e673fe4fd06e0b68138b4edbb0e164d",
+      "mime": "application/vnd.ms-opentype"
+    },
+    "fonts/Modesto-Text-Light.otf": {
+      "url": "https://static.openrollclient.com/fonts/Modesto-Text-Light.otf",
+      "bytes": 45756,
+      "sha256": "4009fbcc8ea9949f6a9aa87966bd67aa6f2b1e453159aec0b09551dc20bb4b99",
+      "mime": "application/vnd.ms-opentype"
+    },
+    "fonts/Modesto-Text-Medium.otf": {
+      "url": "https://static.openrollclient.com/fonts/Modesto-Text-Medium.otf",
+      "bytes": 47220,
+      "sha256": "23f53796df80ef80984bac1db79933d6f02b55887756f1cd0ae1310166eb35ea",
+      "mime": "application/vnd.ms-opentype"
+    },
+    "game-icons/atlases/game-icons-audio-00-128-ce11ba2d5666.webp": {
+      "url": "https://openrollclient.com/game-icons/atlases/game-icons-audio-00-128-ce11ba2d5666.webp",
+      "bytes": 87802,
+      "sha256": "ce11ba2d566607707ef8db7b8157e75025694939be006bf38e14dd209795ebe4",
+      "mime": "image/webp",
+      "width": 512,
+      "height": 256
+    },
+    "game-icons/atlases/game-icons-audio-00-256-ceaa8998b704.webp": {
+      "url": "https://openrollclient.com/game-icons/atlases/game-icons-audio-00-256-ceaa8998b704.webp",
+      "bytes": 291532,
+      "sha256": "ceaa8998b7040dce4d72907bbaf05b5e5554fafd586a9c303bbe44c9a587e497",
+      "mime": "image/webp",
+      "width": 1024,
+      "height": 512
+    },
+    "game-icons/atlases/game-icons-audio-00-64-d6f8bee177cb.webp": {
+      "url": "https://openrollclient.com/game-icons/atlases/game-icons-audio-00-64-d6f8bee177cb.webp",
+      "bytes": 27440,
+      "sha256": "d6f8bee177cbf8690c878d401f2b306ac2b975e433c164ff67ec4e14005ce84d",
+      "mime": "image/webp",
+      "width": 256,
+      "height": 128
+    },
+    "game-icons/atlases/game-icons-character-00-128-b1eb9d2c2675.webp": {
+      "url": "https://openrollclient.com/game-icons/atlases/game-icons-character-00-128-b1eb9d2c2675.webp",
+      "bytes": 226724,
+      "sha256": "b1eb9d2c2675faa9d33405d3571577fa2b9c2f6023e7d051fe22ab2084562c2f",
+      "mime": "image/webp",
+      "width": 512,
+      "height": 512
+    },
+    "game-icons/atlases/game-icons-character-00-256-468a134626bf.webp": {
+      "url": "https://openrollclient.com/game-icons/atlases/game-icons-character-00-256-468a134626bf.webp",
+      "bytes": 745930,
+      "sha256": "468a134626bf12133aba0fa991505b30f79ac1c1a6d125fc7f6a8bed1b17b018",
+      "mime": "image/webp",
+      "width": 1024,
+      "height": 1024
+    },
+    "game-icons/atlases/game-icons-character-00-64-0d44d342c8e6.webp": {
+      "url": "https://openrollclient.com/game-icons/atlases/game-icons-character-00-64-0d44d342c8e6.webp",
+      "bytes": 67568,
+      "sha256": "0d44d342c8e6773856c9f632bc2dd84f2db7f412adba20c1d92464292b80d95b",
+      "mime": "image/webp",
+      "width": 256,
+      "height": 256
+    },
+    "game-icons/atlases/game-icons-controls-00-128-8a10390c9b7f.webp": {
+      "url": "https://openrollclient.com/game-icons/atlases/game-icons-controls-00-128-8a10390c9b7f.webp",
+      "bytes": 247688,
+      "sha256": "8a10390c9b7ff774a0670fd2e3f8df1f6251f81aa84e77a73db93a3ad9633f7f",
+      "mime": "image/webp",
+      "width": 512,
+      "height": 512
+    },
+    "game-icons/atlases/game-icons-controls-00-256-5e924825f1a4.webp": {
+      "url": "https://openrollclient.com/game-icons/atlases/game-icons-controls-00-256-5e924825f1a4.webp",
+      "bytes": 841216,
+      "sha256": "5e924825f1a44729e5c18c0c59bbdb1bae7e7bc69e0cfb22f05a8805a43b87ea",
+      "mime": "image/webp",
+      "width": 1024,
+      "height": 1024
+    },
+    "game-icons/atlases/game-icons-controls-00-64-86689695afeb.webp": {
+      "url": "https://openrollclient.com/game-icons/atlases/game-icons-controls-00-64-86689695afeb.webp",
+      "bytes": 73316,
+      "sha256": "86689695afebb5111dac0855727e3141a218fc5e2380ea4ec422da39cfcf8fe2",
+      "mime": "image/webp",
+      "width": 256,
+      "height": 256
+    },
+    "game-icons/atlases/game-icons-controls-01-128-ba610fd74620.webp": {
+      "url": "https://openrollclient.com/game-icons/atlases/game-icons-controls-01-128-ba610fd74620.webp",
+      "bytes": 51584,
+      "sha256": "ba610fd74620bea7d6c4ba5c2746127235f3cbe47cacb3cb3ef748c5a0a4c0e1",
+      "mime": "image/webp",
+      "width": 256,
+      "height": 256
+    },
+    "game-icons/atlases/game-icons-controls-01-256-bacc79d8ae8a.webp": {
+      "url": "https://openrollclient.com/game-icons/atlases/game-icons-controls-01-256-bacc79d8ae8a.webp",
+      "bytes": 174016,
+      "sha256": "bacc79d8ae8a13f41dabca1adea45d372a1c2e48fdf2253207ceb2c729cf1dc4",
+      "mime": "image/webp",
+      "width": 512,
+      "height": 512
+    },
+    "game-icons/atlases/game-icons-controls-01-64-875c917df4be.webp": {
+      "url": "https://openrollclient.com/game-icons/atlases/game-icons-controls-01-64-875c917df4be.webp",
+      "bytes": 16208,
+      "sha256": "875c917df4befa9040267dba7bf96c82bafe4c2b01063a69f1017941b95efa6b",
+      "mime": "image/webp",
+      "width": 128,
+      "height": 128
+    },
+    "game-icons/atlases/game-icons-creatures-00-128-d8e4ee3b4d8b.webp": {
+      "url": "https://openrollclient.com/game-icons/atlases/game-icons-creatures-00-128-d8e4ee3b4d8b.webp",
+      "bytes": 233266,
+      "sha256": "d8e4ee3b4d8bd27d6e33db4114b8525ab6f4b3e2a94dfd7566efacdcda22ab05",
+      "mime": "image/webp",
+      "width": 512,
+      "height": 512
+    },
+    "game-icons/atlases/game-icons-creatures-00-256-f294ddbb20b1.webp": {
+      "url": "https://openrollclient.com/game-icons/atlases/game-icons-creatures-00-256-f294ddbb20b1.webp",
+      "bytes": 776630,
+      "sha256": "f294ddbb20b125a44151ef4c1f9687e9fe79d65043ca8a2838f0f4cf80bfe9e3",
+      "mime": "image/webp",
+      "width": 1024,
+      "height": 1024
+    },
+    "game-icons/atlases/game-icons-creatures-00-64-4575d7c18fe9.webp": {
+      "url": "https://openrollclient.com/game-icons/atlases/game-icons-creatures-00-64-4575d7c18fe9.webp",
+      "bytes": 69520,
+      "sha256": "4575d7c18fe9b882caf54bd3710a50b9b0052234e8eeef3b1293717efc7a82d7",
+      "mime": "image/webp",
+      "width": 256,
+      "height": 256
+    },
+    "game-icons/atlases/game-icons-editor-00-128-7e0fc10874a9.webp": {
+      "url": "https://openrollclient.com/game-icons/atlases/game-icons-editor-00-128-7e0fc10874a9.webp",
+      "bytes": 244676,
+      "sha256": "7e0fc10874a9d4cd762735b6ee965bf73463261dd8442b9f8dc8772c0d0b6866",
+      "mime": "image/webp",
+      "width": 512,
+      "height": 512
+    },
+    "game-icons/atlases/game-icons-editor-00-256-3c99c5ffadae.webp": {
+      "url": "https://openrollclient.com/game-icons/atlases/game-icons-editor-00-256-3c99c5ffadae.webp",
+      "bytes": 830310,
+      "sha256": "3c99c5ffadaea5401021bfa91465008e5be1b9a1dce8ca5a36a0eb073483e447",
+      "mime": "image/webp",
+      "width": 1024,
+      "height": 1024
+    },
+    "game-icons/atlases/game-icons-editor-00-64-58ba1648b4f4.webp": {
+      "url": "https://openrollclient.com/game-icons/atlases/game-icons-editor-00-64-58ba1648b4f4.webp",
+      "bytes": 72616,
+      "sha256": "58ba1648b4f44ce07a1991c48276c660be924b873a6d53a82d5b8cea51d211a5",
+      "mime": "image/webp",
+      "width": 256,
+      "height": 256
+    },
+    "game-icons/atlases/game-icons-editor-01-128-f6eba05307fc.webp": {
+      "url": "https://openrollclient.com/game-icons/atlases/game-icons-editor-01-128-f6eba05307fc.webp",
+      "bytes": 49354,
+      "sha256": "f6eba05307fc4aadd3111c9018610e8439cd0b7227ad0b723419a8047bf31de9",
+      "mime": "image/webp",
+      "width": 256,
+      "height": 256
+    },
+    "game-icons/atlases/game-icons-editor-01-256-7fa1fb2ba82d.webp": {
+      "url": "https://openrollclient.com/game-icons/atlases/game-icons-editor-01-256-7fa1fb2ba82d.webp",
+      "bytes": 165450,
+      "sha256": "7fa1fb2ba82dd67418d266ff9a97c98412521d7867a974604b20b3ce5653fa80",
+      "mime": "image/webp",
+      "width": 512,
+      "height": 512
+    },
+    "game-icons/atlases/game-icons-editor-01-64-28c95f621392.webp": {
+      "url": "https://openrollclient.com/game-icons/atlases/game-icons-editor-01-64-28c95f621392.webp",
+      "bytes": 14940,
+      "sha256": "28c95f6213922b6955f27b19998d3fb0870e7cd866bcfe777ef231944df7a434",
+      "mime": "image/webp",
+      "width": 128,
+      "height": 128
+    },
+    "game-icons/atlases/game-icons-equipment-00-128-469065a2b42c.webp": {
+      "url": "https://openrollclient.com/game-icons/atlases/game-icons-equipment-00-128-469065a2b42c.webp",
+      "bytes": 246108,
+      "sha256": "469065a2b42cdeee4913a729375eb859b70cb3ad0db700f30f412778890d65dd",
+      "mime": "image/webp",
+      "width": 512,
+      "height": 512
+    },
+    "game-icons/atlases/game-icons-equipment-00-256-b17b2ba28eb8.webp": {
+      "url": "https://openrollclient.com/game-icons/atlases/game-icons-equipment-00-256-b17b2ba28eb8.webp",
+      "bytes": 836452,
+      "sha256": "b17b2ba28eb8b351355b328ac38d86ba2e1bb2e5bae2ec0ef1cbd01feb5c55a5",
+      "mime": "image/webp",
+      "width": 1024,
+      "height": 1024
+    },
+    "game-icons/atlases/game-icons-equipment-00-64-3b4d0ebe4691.webp": {
+      "url": "https://openrollclient.com/game-icons/atlases/game-icons-equipment-00-64-3b4d0ebe4691.webp",
+      "bytes": 73030,
+      "sha256": "3b4d0ebe4691724e1ae52e9b4d1f3d6dd53bcf03fcd67ded7f4b387bf6d10d3d",
+      "mime": "image/webp",
+      "width": 256,
+      "height": 256
+    },
+    "game-icons/atlases/game-icons-equipment-01-128-db1cbd8edecb.webp": {
+      "url": "https://openrollclient.com/game-icons/atlases/game-icons-equipment-01-128-db1cbd8edecb.webp",
+      "bytes": 148750,
+      "sha256": "db1cbd8edecb8fc6a7f782a56afe12dd7922ccac0aa7f2b6ce09b14378cb22b2",
+      "mime": "image/webp",
+      "width": 512,
+      "height": 512
+    },
+    "game-icons/atlases/game-icons-equipment-01-256-144c8cd8429e.webp": {
+      "url": "https://openrollclient.com/game-icons/atlases/game-icons-equipment-01-256-144c8cd8429e.webp",
+      "bytes": 491922,
+      "sha256": "144c8cd8429e1f55138a3dfad4695735a691cb5a5210f2f2cc6bb4f0019762f5",
+      "mime": "image/webp",
+      "width": 1024,
+      "height": 1024
+    },
+    "game-icons/atlases/game-icons-equipment-01-64-f234754eb690.webp": {
+      "url": "https://openrollclient.com/game-icons/atlases/game-icons-equipment-01-64-f234754eb690.webp",
+      "bytes": 44982,
+      "sha256": "f234754eb690e7def838d0727ca7c6c359eac6fa5e8f7f0641ad6086f74e9cb5",
+      "mime": "image/webp",
+      "width": 256,
+      "height": 256
+    },
+    "game-icons/atlases/game-icons-general-00-128-7a26ef5ad63d.webp": {
+      "url": "https://openrollclient.com/game-icons/atlases/game-icons-general-00-128-7a26ef5ad63d.webp",
+      "bytes": 38930,
+      "sha256": "7a26ef5ad63d5a698c0fd96c10104940680410314f134eae131c3ee32bd89472",
+      "mime": "image/webp",
+      "width": 256,
+      "height": 256
+    },
+    "game-icons/atlases/game-icons-general-00-256-97eed0aa8111.webp": {
+      "url": "https://openrollclient.com/game-icons/atlases/game-icons-general-00-256-97eed0aa8111.webp",
+      "bytes": 129846,
+      "sha256": "97eed0aa81116309aa3a4a05a0ab21e66abfae5fb1731157521f7a4bb2c5cb86",
+      "mime": "image/webp",
+      "width": 512,
+      "height": 512
+    },
+    "game-icons/atlases/game-icons-general-00-64-0c83a0ee6e77.webp": {
+      "url": "https://openrollclient.com/game-icons/atlases/game-icons-general-00-64-0c83a0ee6e77.webp",
+      "bytes": 12312,
+      "sha256": "0c83a0ee6e77a7b3dc476f0a489416c4b2297add7d5b6560f8496c6fae43defa",
+      "mime": "image/webp",
+      "width": 128,
+      "height": 128
+    },
+    "game-icons/atlases/game-icons-navigation-00-128-fbc2c70b6154.webp": {
+      "url": "https://openrollclient.com/game-icons/atlases/game-icons-navigation-00-128-fbc2c70b6154.webp",
+      "bytes": 56970,
+      "sha256": "fbc2c70b6154ead248e92a7f72f675365b87bb751307503fe7426d16d450b60c",
+      "mime": "image/webp",
+      "width": 256,
+      "height": 256
+    },
+    "game-icons/atlases/game-icons-navigation-00-256-87eed978fe20.webp": {
+      "url": "https://openrollclient.com/game-icons/atlases/game-icons-navigation-00-256-87eed978fe20.webp",
+      "bytes": 198988,
+      "sha256": "87eed978fe204145e70bbd64d6068fabd8b6c5151d934919fe8039d0751866ca",
+      "mime": "image/webp",
+      "width": 512,
+      "height": 512
+    },
+    "game-icons/atlases/game-icons-navigation-00-64-15caa3f08ecc.webp": {
+      "url": "https://openrollclient.com/game-icons/atlases/game-icons-navigation-00-64-15caa3f08ecc.webp",
+      "bytes": 17162,
+      "sha256": "15caa3f08ecc7d430e3b092ff3c3c17bcb1da1fcd5b7dae248fb471fe3652841",
+      "mime": "image/webp",
+      "width": 128,
+      "height": 128
+    },
+    "game-icons/atlases/game-icons-quick-menu-00-128-e6a34b67579f.webp": {
+      "url": "https://openrollclient.com/game-icons/atlases/game-icons-quick-menu-00-128-e6a34b67579f.webp",
+      "bytes": 283156,
+      "sha256": "e6a34b67579fa09423cb67a268145db19610ab744d74b85e33ef6194f2033c8a",
+      "mime": "image/webp",
+      "width": 512,
+      "height": 512
+    },
+    "game-icons/atlases/game-icons-quick-menu-00-256-f020841c1ff8.webp": {
+      "url": "https://openrollclient.com/game-icons/atlases/game-icons-quick-menu-00-256-f020841c1ff8.webp",
+      "bytes": 962068,
+      "sha256": "f020841c1ff8cf8efe9ea3bc0393e5296e8e03877b3e1fc5b84c6c5864d397de",
+      "mime": "image/webp",
+      "width": 1024,
+      "height": 1024
+    },
+    "game-icons/atlases/game-icons-quick-menu-00-64-a50e325a80a6.webp": {
+      "url": "https://openrollclient.com/game-icons/atlases/game-icons-quick-menu-00-64-a50e325a80a6.webp",
+      "bytes": 83604,
+      "sha256": "a50e325a80a6f925d374132e18065e9f92a6cfca4439e0e0a1561f7c8f25ccb0",
+      "mime": "image/webp",
+      "width": 256,
+      "height": 256
+    },
+    "game-icons/atlases/game-icons-shell-00-128-2fbe354ce39d.webp": {
+      "url": "https://openrollclient.com/game-icons/atlases/game-icons-shell-00-128-2fbe354ce39d.webp",
+      "bytes": 218958,
+      "sha256": "2fbe354ce39d94aa1d848146bbf4c4c3c9336368fe5bafea50f1f1a8d48bc032",
+      "mime": "image/webp",
+      "width": 512,
+      "height": 512
+    },
+    "game-icons/atlases/game-icons-shell-00-256-bc3c8f18ed30.webp": {
+      "url": "https://openrollclient.com/game-icons/atlases/game-icons-shell-00-256-bc3c8f18ed30.webp",
+      "bytes": 724046,
+      "sha256": "bc3c8f18ed3005e51bee9a72b29a0f7aaaf1a4e624015d18cb4e61a4ab1fe5b7",
+      "mime": "image/webp",
+      "width": 1024,
+      "height": 1024
+    },
+    "game-icons/atlases/game-icons-shell-00-64-fbb4ab565d0f.webp": {
+      "url": "https://openrollclient.com/game-icons/atlases/game-icons-shell-00-64-fbb4ab565d0f.webp",
+      "bytes": 66154,
+      "sha256": "fbb4ab565d0f3e861f664287b9706b7d4bec110bd37bc14ae7449d5df0283bb7",
+      "mime": "image/webp",
+      "width": 256,
+      "height": 256
+    },
+    "game-icons/atlases/game-icons-utility-00-128-9ed7018d6a01.webp": {
+      "url": "https://openrollclient.com/game-icons/atlases/game-icons-utility-00-128-9ed7018d6a01.webp",
+      "bytes": 100798,
+      "sha256": "9ed7018d6a0197a1642cc06a0876e760b90965c27641c644ef1a76b63e48fc15",
+      "mime": "image/webp",
+      "width": 512,
+      "height": 256
+    },
+    "game-icons/atlases/game-icons-utility-00-256-27109bb21724.webp": {
+      "url": "https://openrollclient.com/game-icons/atlases/game-icons-utility-00-256-27109bb21724.webp",
+      "bytes": 331782,
+      "sha256": "27109bb21724c2155dfda0afc2bdcdf1880157862bbea0a8e252b675694b61ac",
+      "mime": "image/webp",
+      "width": 1024,
+      "height": 512
+    },
+    "game-icons/atlases/game-icons-utility-00-64-bb28ac2f36d5.webp": {
+      "url": "https://openrollclient.com/game-icons/atlases/game-icons-utility-00-64-bb28ac2f36d5.webp",
+      "bytes": 31928,
+      "sha256": "bb28ac2f36d508720c3896ad78880222db57860ba40da5114581752f45faa145",
+      "mime": "image/webp",
+      "width": 256,
+      "height": 128
+    },
+    "game-icons/atlases/game-icons-world-00-128-c5a323e6edec.webp": {
+      "url": "https://openrollclient.github.io/orc-ui/game-icons/atlases/game-icons-world-00-128-c5a323e6edec.webp",
+      "bytes": 179262,
+      "sha256": "c5a323e6edec3b7ade742c7e4a23746899021b615212ce4b3465a3d6fd330350",
+      "mime": "image/webp",
+      "width": 512,
+      "height": 512
+    },
+    "game-icons/atlases/game-icons-world-00-256-8e64b4df4b18.webp": {
+      "url": "https://openrollclient.github.io/orc-ui/game-icons/atlases/game-icons-world-00-256-8e64b4df4b18.webp",
+      "bytes": 596062,
+      "sha256": "8e64b4df4b18503d76358e8ab8d618c12d79a658f6153ded3d7860a1163e499d",
+      "mime": "image/webp",
+      "width": 1024,
+      "height": 1024
+    },
+    "game-icons/atlases/game-icons-world-00-64-a8ac4a641b1e.webp": {
+      "url": "https://openrollclient.github.io/orc-ui/game-icons/atlases/game-icons-world-00-64-a8ac4a641b1e.webp",
+      "bytes": 53994,
+      "sha256": "a8ac4a641b1e6a6c53e04b6440666398a834d897b9a24eb8172d8b500ea64aad",
+      "mime": "image/webp",
+      "width": 256,
+      "height": 256
+    },
+    "input-prompts/painted-obsidian/keyboard/containers.png": {
+      "url": "https://openrollclient.com/input-prompts/painted-obsidian/keyboard/containers.png",
+      "bytes": 388664,
+      "sha256": "f5acb627c3ba7160dc9b086787e45067d9fa041dbfbedae5b4ab3d966353c854",
+      "mime": "image/png",
+      "width": 512,
+      "height": 512
+    },
+    "input-prompts/painted-obsidian/keyboard/glyphs.png": {
+      "url": "https://openrollclient.com/input-prompts/painted-obsidian/keyboard/glyphs.png",
+      "bytes": 110965,
+      "sha256": "78b4bb60a62ffb649024b6a577accb8e3112408d72fea2dbad406fb0af243188",
+      "mime": "image/png",
+      "width": 2048,
+      "height": 2048
+    },
+    "input-prompts/painted-obsidian/playstation/containers.png": {
+      "url": "https://openrollclient.com/input-prompts/painted-obsidian/playstation/containers.png",
+      "bytes": 1556786,
+      "sha256": "0464f70ad8abb978e4be2dacc2fb2ebf971641978c4a9284cd2510065e07f46c",
+      "mime": "image/png",
+      "width": 2048,
+      "height": 1024
+    },
+    "input-prompts/painted-obsidian/playstation/glyphs.png": {
+      "url": "https://openrollclient.com/input-prompts/painted-obsidian/playstation/glyphs.png",
+      "bytes": 127455,
+      "sha256": "f88931731c16eeba42eeb71f6f2dc57e252a0c968fe010495ed5e4102feca4f7",
+      "mime": "image/png",
+      "width": 2048,
+      "height": 2048
+    },
+    "input-prompts/painted-obsidian/steam-2015/containers.png": {
+      "url": "https://openrollclient.com/input-prompts/painted-obsidian/steam-2015/containers.png",
+      "bytes": 1346965,
+      "sha256": "c4b56bc5f5b1e8cc9252b77a23c939595d17031c8612289d75f099a2bbcf0437",
+      "mime": "image/png",
+      "width": 2048,
+      "height": 1024
+    },
+    "input-prompts/painted-obsidian/steam-2015/glyphs.png": {
+      "url": "https://openrollclient.com/input-prompts/painted-obsidian/steam-2015/glyphs.png",
+      "bytes": 95909,
+      "sha256": "e6fa0676ddd9fa0d0cdfc88062aeda4d59f47034c5b25dc19ee135d11daef435",
+      "mime": "image/png",
+      "width": 2048,
+      "height": 2048
+    },
+    "input-prompts/painted-obsidian/steam/containers.png": {
+      "url": "https://openrollclient.com/input-prompts/painted-obsidian/steam/containers.png",
+      "bytes": 1737412,
+      "sha256": "5e9ea9bae575983c6b08bfae48ab1bf13bf00a5147d3ffdb3982aa47093394ed",
+      "mime": "image/png",
+      "width": 2048,
+      "height": 1024
+    },
+    "input-prompts/painted-obsidian/steam/glyphs.png": {
+      "url": "https://openrollclient.com/input-prompts/painted-obsidian/steam/glyphs.png",
+      "bytes": 103564,
+      "sha256": "436c74d5ca582714e14a0657c4300bd9dc1ba736112b1074993b49244bc2da64",
+      "mime": "image/png",
+      "width": 2048,
+      "height": 2048
+    },
+    "input-prompts/painted-obsidian/xbox/containers.png": {
+      "url": "https://openrollclient.com/input-prompts/painted-obsidian/xbox/containers.png",
+      "bytes": 1067628,
+      "sha256": "ea77890c8cdf8dd57baf2d057351f47a9c2beaa8af32959ae977f2946aa6bd2f",
+      "mime": "image/png",
+      "width": 1024,
+      "height": 1024
+    },
+    "input-prompts/painted-obsidian/xbox/glyphs.png": {
+      "url": "https://openrollclient.com/input-prompts/painted-obsidian/xbox/glyphs.png",
+      "bytes": 90940,
+      "sha256": "a5257d8a8f4565561fdf9e6fd26d4937a5ac82afdffae9c5d86dbf90d04716a9",
+      "mime": "image/png",
+      "width": 2048,
+      "height": 2048
+    },
+    "items/dagger/portrait-thumb.png": {
+      "url": "https://static.openrollclient.com/items/dagger/portrait-thumb.png",
+      "bytes": 39768,
+      "sha256": "4ffe626434dbd386bd061706218bb50d20a1f44f0ddfea492c6405aef4db86cd",
+      "mime": "image/png"
+    },
+    "items/dagger/portrait.png": {
+      "url": "https://static.openrollclient.com/items/dagger/portrait.png",
+      "bytes": 1429460,
+      "sha256": "f853957c299c43347b996eabf36f3513c6d0cd0437676474b771dc3905ece1d6",
+      "mime": "image/png"
+    },
+    "items/longsword/portrait-thumb.png": {
+      "url": "https://static.openrollclient.com/items/longsword/portrait-thumb.png",
+      "bytes": 57707,
+      "sha256": "9536047e95933cbbbb1925bd845379fe37bc3b13e065d3c1ef4a6b4b15e5cd89",
+      "mime": "image/png"
+    },
+    "items/longsword/portrait.png": {
+      "url": "https://static.openrollclient.com/items/longsword/portrait.png",
+      "bytes": 1401336,
+      "sha256": "66b4c454663211069f5a6763cbb51f95f142b1fe671a2ea8771764123a74e14a",
+      "mime": "image/png"
+    },
+    "spells/acid-arrow/portrait-thumb.png": {
+      "url": "https://static.openrollclient.com/spells/acid-arrow/portrait-thumb.png",
+      "bytes": 82605,
+      "sha256": "b5102696e10aad1169546a74c59cbe7bcdaed246f9ac262841ae66e39638e897",
+      "mime": "image/png"
+    },
+    "spells/acid-arrow/portrait.png": {
+      "url": "https://static.openrollclient.com/spells/acid-arrow/portrait.png",
+      "bytes": 3047039,
+      "sha256": "252393b65cf4e84c37fbcf7f8ac1601034ed4b021b6c5b23582b7127e648d50f",
+      "mime": "image/png"
+    },
+    "spells/fireball/portrait-thumb.png": {
+      "url": "https://static.openrollclient.com/spells/fireball/portrait-thumb.png",
+      "bytes": 67021,
+      "sha256": "1e7f3baf832279f8c7e794526c8fc72f858955190dcb772b7ecebc20c985c99d",
+      "mime": "image/png"
+    },
+    "spells/fireball/portrait.png": {
+      "url": "https://static.openrollclient.com/spells/fireball/portrait.png",
+      "bytes": 1430217,
+      "sha256": "31cbfc5c424599a58f0a9db2810439eccaf8a46d52d292ecfe5cef66ca69c4a7",
+      "mime": "image/png"
+    },
+    "spells/magic-missile/portrait-thumb.png": {
+      "url": "https://static.openrollclient.com/spells/magic-missile/portrait-thumb.png",
+      "bytes": 81847,
+      "sha256": "7ee1cea4123328f8505944837348e60ffff67ccfc5641ecfc3f8234a7fb2d119",
+      "mime": "image/png"
+    },
+    "spells/magic-missile/portrait.png": {
+      "url": "https://static.openrollclient.com/spells/magic-missile/portrait.png",
+      "bytes": 2452917,
+      "sha256": "499783324312357524c18487f2650cfb58efc816f9770ededb6ec06d3b230bce",
+      "mime": "image/png"
+    },
+    "spells/shield/portrait-thumb.png": {
+      "url": "https://static.openrollclient.com/spells/shield/portrait-thumb.png",
+      "bytes": 73283,
+      "sha256": "ff6daf3c92a8e364794cb7f695288bcbb57a4c05c214443137fbb3041e1f4a28",
+      "mime": "image/png"
+    },
+    "spells/shield/portrait.png": {
+      "url": "https://static.openrollclient.com/spells/shield/portrait.png",
+      "bytes": 1594913,
+      "sha256": "933b11d6b514ceb23cc9ce4c59e296963f7e22fe1d649b157ade6ed7595b2145",
+      "mime": "image/png"
+    },
+    "ui/orcard/creatures/frame-aberrant.9.svg": {
+      "url": "https://openrollclient.com/ui/orcard/creatures/frame-aberrant.9.svg",
+      "bytes": 188,
+      "sha256": "da036db7c6af2f50ecba1856c0995760f8d1e12aca901c7d23ab46fe288a0f42",
+      "mime": "image/svg+xml"
+    },
+    "ui/orcard/creatures/frame-aberration.9.svg": {
+      "url": "https://openrollclient.com/ui/orcard/creatures/frame-aberration.9.svg",
+      "bytes": 188,
+      "sha256": "da036db7c6af2f50ecba1856c0995760f8d1e12aca901c7d23ab46fe288a0f42",
+      "mime": "image/svg+xml"
+    },
+    "ui/orcard/creatures/frame-beast.9.svg": {
+      "url": "https://openrollclient.com/ui/orcard/creatures/frame-beast.9.svg",
+      "bytes": 188,
+      "sha256": "9928ea5bbb9e0d4d620d6a194e39e1e0c9e1e1feac887f4a3045008ead07f5ea",
+      "mime": "image/svg+xml"
+    },
+    "ui/orcard/creatures/frame-celestial.9.svg": {
+      "url": "https://openrollclient.com/ui/orcard/creatures/frame-celestial.9.svg",
+      "bytes": 188,
+      "sha256": "b14e8dfaf4aa2db9a3bb9c597fd63f8c7bb7610beb050a6ce9c849f2288f97fc",
+      "mime": "image/svg+xml"
+    },
+    "ui/orcard/creatures/frame-construct.9.svg": {
+      "url": "https://openrollclient.com/ui/orcard/creatures/frame-construct.9.svg",
+      "bytes": 188,
+      "sha256": "1f62d795cb9eafdb4ed541dc58a1e0eaed0e582b63e78bee9740ee960455cb08",
+      "mime": "image/svg+xml"
+    },
+    "ui/orcard/creatures/frame-dragon.9.svg": {
+      "url": "https://openrollclient.com/ui/orcard/creatures/frame-dragon.9.svg",
+      "bytes": 188,
+      "sha256": "a65c4741adda61cf94b2412d2641b6b55c0d1d06408ce103d0df331a16d18c4c",
+      "mime": "image/svg+xml"
+    },
+    "ui/orcard/creatures/frame-elemental.9.svg": {
+      "url": "https://openrollclient.com/ui/orcard/creatures/frame-elemental.9.svg",
+      "bytes": 188,
+      "sha256": "215dbbc1ac75d1859ad8e6419dea1c4828c45be55f0f108c0e35fc24a70f2461",
+      "mime": "image/svg+xml"
+    },
+    "ui/orcard/creatures/frame-fey.9.svg": {
+      "url": "https://openrollclient.com/ui/orcard/creatures/frame-fey.9.svg",
+      "bytes": 188,
+      "sha256": "d0790e853fddbfa8be738a30e3328acddb9613a77b7ebdb61d9476de5d1a823e",
+      "mime": "image/svg+xml"
+    },
+    "ui/orcard/creatures/frame-fiend.9.svg": {
+      "url": "https://openrollclient.com/ui/orcard/creatures/frame-fiend.9.svg",
+      "bytes": 188,
+      "sha256": "a244d278f701a522fe7024f3bc37f83309b7f88323d246bc2e44cab04c0476fb",
+      "mime": "image/svg+xml"
+    },
+    "ui/orcard/creatures/frame-giant.9.svg": {
+      "url": "https://openrollclient.com/ui/orcard/creatures/frame-giant.9.svg",
+      "bytes": 188,
+      "sha256": "4ab15939002aad5654619a136dcadbaa1c0423a572cceb5335479fda38c05124",
+      "mime": "image/svg+xml"
+    },
+    "ui/orcard/creatures/frame-godavatar.9.svg": {
+      "url": "https://openrollclient.com/ui/orcard/creatures/frame-godavatar.9.svg",
+      "bytes": 188,
+      "sha256": "b14e8dfaf4aa2db9a3bb9c597fd63f8c7bb7610beb050a6ce9c849f2288f97fc",
+      "mime": "image/svg+xml"
+    },
+    "ui/orcard/creatures/frame-humanoid.9.svg": {
+      "url": "https://openrollclient.com/ui/orcard/creatures/frame-humanoid.9.svg",
+      "bytes": 188,
+      "sha256": "1c8cba5a8f96ea009719a58e27501a19bd19a16334a11b25349b75ad44735644",
+      "mime": "image/svg+xml"
+    },
+    "ui/orcard/creatures/frame-monstrosity.9.svg": {
+      "url": "https://openrollclient.com/ui/orcard/creatures/frame-monstrosity.9.svg",
+      "bytes": 188,
+      "sha256": "51f9a350d06100330097e0c2001319e2aafc78c3e1f29deb8be67857907e4126",
+      "mime": "image/svg+xml"
+    },
+    "ui/orcard/creatures/frame-ooze.9.svg": {
+      "url": "https://openrollclient.com/ui/orcard/creatures/frame-ooze.9.svg",
+      "bytes": 188,
+      "sha256": "6a9c78433305b386a4d68854b27254c212cb3bfe1938daefabf53836a8b328da",
+      "mime": "image/svg+xml"
+    },
+    "ui/orcard/creatures/frame-plant.9.svg": {
+      "url": "https://openrollclient.com/ui/orcard/creatures/frame-plant.9.svg",
+      "bytes": 188,
+      "sha256": "10688c7b65033eb201ce2ea156b50e2fa07c3f4135f42b39a4222cd7367b9759",
+      "mime": "image/svg+xml"
+    },
+    "ui/orcard/creatures/frame-undead.9.svg": {
+      "url": "https://openrollclient.com/ui/orcard/creatures/frame-undead.9.svg",
+      "bytes": 188,
+      "sha256": "a41e98c59f2f4c16604391c77da5fb292595d9639f3c136d0b6264a9f502b768",
+      "mime": "image/svg+xml"
+    },
+    "ui/orcard/creatures/frame-unidentified.9.svg": {
+      "url": "https://openrollclient.com/ui/orcard/creatures/frame-unidentified.9.svg",
+      "bytes": 188,
+      "sha256": "073125c9d68bfea6edd40d1a5575b391288ce82885607e7f581271dff085e026",
+      "mime": "image/svg+xml"
+    },
+    "ui/orcard/creatures/frame-unknown.9.svg": {
+      "url": "https://openrollclient.com/ui/orcard/creatures/frame-unknown.9.svg",
+      "bytes": 188,
+      "sha256": "fa02f2088decef16fa5b67f8d08f6273c5cb0659dae23e1df1b7df91cab5ccb3",
+      "mime": "image/svg+xml"
+    },
+    "ui/orcard/creatures/name-accent.svg": {
+      "url": "https://openrollclient.com/ui/orcard/creatures/name-accent.svg",
+      "bytes": 126,
+      "sha256": "6c2f72c34e201622b028b22a918cbb331a89f36a1de65b93e926434be22f28a8",
+      "mime": "image/svg+xml"
+    },
+    "ui/orcard/creatures/threat-underline.svg": {
+      "url": "https://openrollclient.com/ui/orcard/creatures/threat-underline.svg",
+      "bytes": 135,
+      "sha256": "109197828b32d078d06138963d3dc5e6d72d96ff7b4c2b28f7138c575826a1b0",
+      "mime": "image/svg+xml"
+    },
+    "ui/orcard/creatures/vignette.9.svg": {
+      "url": "https://openrollclient.com/ui/orcard/creatures/vignette.9.svg",
+      "bytes": 343,
+      "sha256": "a1c23ec68db4058bf56f5478742ffd6ce810a547fc94bdcdee10d93ccc425630",
+      "mime": "image/svg+xml"
+    }
+  }
+}

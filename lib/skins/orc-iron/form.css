@@ -1,0 +1,39 @@
+/* IRON: the minimal form. Variables for the shared air layer
+   (forms/base.css) and the few things that are this theme's alone. */
+
+html[data-theme='orc-iron'] {
+  --frame: url('../forms/frames/iron.svg');
+  --line: #8d98ab;
+  --line-soft: rgb(141 152 171 / 38%);
+  --line-faint: rgb(141 152 171 / 16%);
+  --accent: #cdd5e1;
+  --title: #e8ecf3;
+  --on-world: #dfe5ee;
+  --veil: color-mix(in srgb, var(--color-surface) 74%, transparent);
+  --chevron: url('data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%229%22 height=%226%22 viewBox=%220 0 9 6%22%3E%3Cpath d=%22M0 0H9L4.5 6Z%22 fill=%22%238d98ab%22/%3E%3C/svg%3E');
+  --scene-grade: radial-gradient(130% 110% at 50% 46%, transparent 45%, rgb(5 7 12 / 55%) 100%), rgb(88 104 134 / 26%);
+  --scene-blend: color;
+  --r: 0;
+  --r-ctl: 0;
+  --r-portrait: 0;
+  --r-wheel: 22%;
+  --title-size: 1rem;
+
+  /* left-aligned title over a short steel bar; tabs keep the line */
+  & ui-window > ui-window-header > h2 {
+    text-align: left;
+    text-indent: 0;
+    padding-right: 2rem;
+  }
+
+  & ui-window > ui-window-header > h2::after {
+    width: 2.6rem;
+    height: 2px;
+    margin: 0.4rem 0 0;
+    background: var(--accent);
+  }
+
+  & ui-window > ui-window-header:not(:has(ui-tab-head)) {
+    text-align: left;
+  }
+}

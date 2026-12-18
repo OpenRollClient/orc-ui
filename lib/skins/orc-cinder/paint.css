@@ -1,0 +1,55 @@
+/* CINDER. Forge-black obsidian with ember-lit cracks. Heat is decoration and
+   warning; the logo violet stays the magic, so a violet button on black glass
+   reads as a spell cooling in the forge. */
+html[data-theme='orc-cinder'] {
+  --orc-font-display: 'Karla', 'Outfit', sans-serif;
+  --orc-font-ui: 'Karla', 'Outfit', sans-serif;
+  --orc-font-lore: 'Karla', 'Modesto Text', sans-serif;
+  --orc-font-arcane: 'Noto Sans Runic', sans-serif;
+  --orc-font-mark: 'Pirata One', 'Modesto', serif;
+  --orc-font-poster: 'Pirata One', 'Modesto Poster', serif;
+  --orc-font-code: ui-monospace, monospace;
+
+  --orc-void: #080504;
+  --orc-surface: #150f0e;
+  --orc-surface-raised: #241a17;
+  --orc-stroke: #6b3018;
+  --orc-veil: rgb(8 4 3 / 0.82);
+
+  --orc-ink: #f4ece5;
+  --orc-ink-muted: #d0c2b8;
+  --orc-ink-faint: #b3a396;
+
+  --orc-action: #7538d4;
+  --orc-action-hover: #6335b2;
+  --orc-action-ink: #f1f0f6;
+  --orc-action-text: #c9b0ff;
+
+  --orc-arcane: #8b5cf6;
+  --orc-arcane-hover: #a78bfa;
+  --orc-arcane-ink: #0c091c;
+
+  --orc-danger: #b3261e;
+  --orc-danger-hover: #8f1f18;
+  --orc-danger-ink: #fbeae7;
+
+  --orc-focus-ring: #ffd08a;
+
+  --f-ember: #ff7a2a;
+  --f-ember-hi: #ffd08a;
+  --f-ember-lo: #7a2a0c;
+  --f-title: #ffe9cf;
+  --f-on-world: #ffe3c2;
+
+  --orc-zinc-50: #f8f7fb;
+  --orc-zinc-100: #f1f0f6;
+  --orc-zinc-200: #dfdce8;
+  --orc-zinc-300: #cbc6d8;
+  --orc-zinc-400: #b6b1c6;
+  --orc-zinc-500: #928aa5;
+  --orc-zinc-600: #6f667e;
+  --orc-zinc-700: #504761;
+  --orc-zinc-800: #302b40;
+  --orc-zinc-900: #201d32;
+  --orc-zinc-950: #100e1a;
+}

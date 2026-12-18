@@ -24,7 +24,7 @@ const requests: Array<() => void> = []
 let active = 0
 
 let base: () => string = () => '/'
-export function registerIconAtlas(manifest:{cell:number;atlases:{frames:Record<string,IGameIconRect>;variants:{cell:number;image:string;size:{w:number;h:number}}[]}[]},resolveBase:()=>string){
+export function registerIconAtlas(manifest:{cell:number;atlases:{frames:Record<string,IGameIconRect | undefined>;variants:{cell:number;image:string;size:{w:number;h:number}}[]}[]},resolveBase:()=>string,resolvePage?:(path:string)=>string){
 base=resolveBase
 sprites.clear()
 for (const page of manifest.atlases) {
@@ -40,6 +40,7 @@ for (const page of manifest.atlases) {
           atlas: {
             get url(): string {
               // Kit resolves paths relative to the current prerendered page.
+              if(resolvePage)return resolvePage("game-icons/atlases/"+variant.image)
               return `${base()}game-icons/atlases/${variant.image}`
             },
             width: variant.size.w,

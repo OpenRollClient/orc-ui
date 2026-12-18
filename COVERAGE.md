@@ -144,3 +144,8 @@ Source paths are relative to the game UI directory. Pixel checks cover isolated 
 | window/UIWindowFooter.svelte | UIWindowFooter | #UIWindowFooter | 6 | — |
 | window/UIWindowHeader.svelte | UIWindowHeader | #UIWindowHeader | 6 | — |
 | window/UIWindowTabHints.svelte | UIWindowTabHints | #UIWindowTabHints | 0 | — |
+| ../base/UIItem.svelte | UIItem | #UIItem | Nested in UIItemGroup | — |
+| ../base/UIItemGroup.svelte | UIItemGroup | #UIItemGroup | 72 | — |
+| ../base/UIWindow.svelte | UIWindow | #UIWindow | Compatibility forwarding wrapper | — |
+
+The 36 Lab routes include 35 shared control pages and the 3D card world. Card pages use authorized sample presentation data. Content-specific pages and the full game integration are still under review.

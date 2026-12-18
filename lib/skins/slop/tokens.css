@@ -1,0 +1,107 @@
+/*
+ * The ROLE surface every skin fills — the same names under `slop` (the legacy
+ * look) and `orc-dark` (the designed default).
+ *
+ * Roles exist for component CSS (`ui-window { color: var(--color-ink) }` / `@apply`).
+ * Feature markup and `.svelte` files must not paint with palette utilities
+ * (`bg-primary-*`, `text-secondary`, `text-tertiary`). Those names are deprecated
+ * aliases so the existing app does not go unstyled during adapt-* migrations.
+ *
+ * `static` because that var() usage is invisible to Tailwind's scanner: without it
+ * every role whose UTILITY nobody happens to write is shaken out of the build, and
+ * a component reading the role then silently gets nothing. focus-ring was already
+ * missing from a production bundle when this was found.
+ */
+@theme static {
+  --font-display: var(--orc-font-display);
+  --font-ui: var(--orc-font-ui);
+  --font-lore: var(--orc-font-lore);
+  --font-arcane: var(--orc-font-arcane);
+  --font-poster: var(--orc-font-poster);
+  --font-sans: var(--orc-font-ui);
+  --font-modesto: var(--orc-font-display);
+  --font-runic: var(--orc-font-arcane);
+  --font-mark: var(--orc-font-mark);
+  --font-code: var(--orc-font-code);
+
+  --color-void: var(--orc-void);
+  --color-surface: var(--orc-surface);
+  --color-surface-raised: var(--orc-surface-raised);
+  --color-stroke: var(--orc-stroke);
+  --color-veil: var(--orc-veil);
+
+  --color-ink: var(--orc-ink);
+  --color-ink-muted: var(--orc-ink-muted);
+  --color-ink-faint: var(--orc-ink-faint);
+
+  --color-action: var(--orc-action);
+  --color-action-hover: var(--orc-action-hover);
+  --color-action-ink: var(--orc-action-ink);
+  --color-action-text: var(--orc-action-text);
+
+  --color-arcane: var(--orc-arcane);
+  --color-arcane-hover: var(--orc-arcane-hover);
+  --color-arcane-ink: var(--orc-arcane-ink);
+
+  --color-danger: var(--orc-danger);
+  --color-danger-hover: var(--orc-danger-hover);
+  --color-danger-ink: var(--orc-danger-ink);
+
+  --color-focus-ring: var(--orc-focus-ring);
+
+  --color-void-800: var(--orc-surface);
+  --color-void-900: var(--orc-void);
+  --color-void-950: #000000;
+
+  --color-background: var(--orc-void);
+  --color-border: var(--orc-stroke);
+  --color-text: var(--orc-ink);
+  --color-text-secondary: var(--orc-ink-muted);
+  --color-text-tertiary: var(--orc-ink-faint);
+
+  /* Tailwind's zinc ladder, routed through the skin so unmigrated markup
+     follows the active skin's neutral surfaces. */
+  --color-zinc-50: var(--orc-zinc-50);
+  --color-zinc-100: var(--orc-zinc-100);
+  --color-zinc-200: var(--orc-zinc-200);
+  --color-zinc-300: var(--orc-zinc-300);
+  --color-zinc-400: var(--orc-zinc-400);
+  --color-zinc-500: var(--orc-zinc-500);
+  --color-zinc-600: var(--orc-zinc-600);
+  --color-zinc-700: var(--orc-zinc-700);
+  --color-zinc-800: var(--orc-zinc-800);
+  --color-zinc-900: var(--orc-zinc-900);
+  --color-zinc-950: var(--orc-zinc-950);
+
+  /* Deprecated aliases for unmigrated consumers. New UI uses roles. */
+  --color-primary-50: #f5f3ff;
+  --color-primary-100: #ede9fe;
+  --color-primary-200: #ddd6fe;
+  --color-primary-300: #c4b5fd;
+  --color-primary-400: #a78bfa;
+  --color-primary-500: var(--orc-arcane-hover);
+  --color-primary-600: var(--orc-arcane);
+  --color-primary-700: #6d28d9;
+  --color-primary-800: #5b21b6;
+  --color-primary-900: #4c1d95;
+  --color-primary-950: #2e1065;
+
+  --color-rarity-common: #a1a1aa;
+  --color-rarity-uncommon: #34d399;
+  --color-rarity-rare: #60a5fa;
+  --color-rarity-veryrare: #c084fc;
+  --color-rarity-legendary: #fbbf24;
+  --color-rarity-artifact: #ef4444;
+
+  --color-school-abjuration: #60a5fa;
+  --color-school-conjuration: #fbbf24;
+  --color-school-divination: #818cf8;
+  --color-school-enchantment: #f472b6;
+  --color-school-evocation: #f87171;
+  --color-school-illusion: #e879f9;
+  --color-school-necromancy: #84cc16;
+  --color-school-transmutation: #fb923c;
+  --color-school-generic: #a1a1aa;
+
+  --shadow-selected: 0 0 15px color-mix(in srgb, var(--color-action) 50%, transparent);
+}

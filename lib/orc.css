@@ -1,0 +1,58 @@
+@layer base {
+  @font-face {
+    font-family: 'Modesto Text';
+    src: url('https://static.openrollclient.com/fonts/Modesto-Text-Light.otf') format('opentype');
+    font-weight: 300;
+    font-display: swap;
+  }
+
+  @font-face {
+    font-family: 'Modesto Text';
+    src: url('https://static.openrollclient.com/fonts/Modesto-Text-Medium.otf') format('opentype');
+    font-weight: 400 500;
+    font-display: swap;
+  }
+
+  @font-face {
+    font-family: 'Modesto Text';
+    src: url('https://static.openrollclient.com/fonts/Modesto-Text-Bold.otf') format('opentype');
+    font-weight: 700;
+    font-display: swap;
+  }
+
+  @font-face {
+    font-family: 'Modesto Poster';
+    src: url('https://static.openrollclient.com/fonts/Modesto-Poster-Regular.otf') format('opentype');
+    font-weight: 400;
+    font-display: swap;
+  }
+}
+
+@font-face{font-family:'Modesto Condensed';src:url('https://static.openrollclient.com/fonts/Modesto-Condensed.otf') format('opentype');font-weight:400;font-display:swap}
+@font-face{font-family:'Modesto';src:url('https://static.openrollclient.com/fonts/Modesto-Regular.otf') format('opentype');font-weight:400;font-display:swap}
+@font-face{font-family:'Modesto';src:url('https://static.openrollclient.com/fonts/Modesto-Bold.otf') format('opentype');font-weight:700;font-display:swap}
+@font-face{font-family:'ORC Card Bold';src:url('https://static.openrollclient.com/fonts/Modesto-Bold.otf') format('opentype');font-weight:700;font-display:swap}
+@font-face{font-family:'ORC Object Title';src:url('https://static.openrollclient.com/fonts/Modesto-Condensed.otf') format('opentype');font-weight:400;font-display:swap}
+:root{
+--orc-creature-underline-asset:url('https://openrollclient.com/ui/orcard/creatures/threat-underline.svg');
+--orc-creature-name-accent-asset:url('https://openrollclient.com/ui/orcard/creatures/name-accent.svg');
+--orc-creature-vignette-asset:url('https://openrollclient.com/ui/orcard/creatures/vignette.9.svg');
+--orc-creature-frame-humanoid-asset:url('https://openrollclient.com/ui/orcard/creatures/frame-humanoid.9.svg');
+--orc-creature-frame-beast-asset:url('https://openrollclient.com/ui/orcard/creatures/frame-beast.9.svg');
+--orc-creature-frame-undead-asset:url('https://openrollclient.com/ui/orcard/creatures/frame-undead.9.svg');
+--orc-creature-frame-construct-asset:url('https://openrollclient.com/ui/orcard/creatures/frame-construct.9.svg');
+--orc-creature-frame-dragon-asset:url('https://openrollclient.com/ui/orcard/creatures/frame-dragon.9.svg');
+--orc-creature-frame-elemental-asset:url('https://openrollclient.com/ui/orcard/creatures/frame-elemental.9.svg');
+--orc-creature-frame-fey-asset:url('https://openrollclient.com/ui/orcard/creatures/frame-fey.9.svg');
+--orc-creature-frame-aberration-asset:url('https://openrollclient.com/ui/orcard/creatures/frame-aberration.9.svg');
+--orc-creature-frame-giant-asset:url('https://openrollclient.com/ui/orcard/creatures/frame-giant.9.svg');
+--orc-creature-frame-monstrosity-asset:url('https://openrollclient.com/ui/orcard/creatures/frame-monstrosity.9.svg');
+--orc-creature-frame-ooze-asset:url('https://openrollclient.com/ui/orcard/creatures/frame-ooze.9.svg');
+--orc-creature-frame-plant-asset:url('https://openrollclient.com/ui/orcard/creatures/frame-plant.9.svg');
+--orc-creature-frame-celestial-asset:url('https://openrollclient.com/ui/orcard/creatures/frame-celestial.9.svg');
+--orc-creature-frame-fiend-asset:url('https://openrollclient.com/ui/orcard/creatures/frame-fiend.9.svg');
+--orc-creature-frame-aberrant-asset:url('https://openrollclient.com/ui/orcard/creatures/frame-aberrant.9.svg');
+--orc-creature-frame-godavatar-asset:url('https://openrollclient.com/ui/orcard/creatures/frame-godavatar.9.svg');
+--orc-creature-frame-unknown-asset:url('https://openrollclient.com/ui/orcard/creatures/frame-unknown.9.svg');
+--orc-creature-frame-unidentified-asset:url('https://openrollclient.com/ui/orcard/creatures/frame-unidentified.9.svg');
+}

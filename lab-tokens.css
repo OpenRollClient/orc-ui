@@ -1,0 +1,4 @@
+@import "tailwindcss/utilities.css" layer(utilities) source(none);
+@reference "tailwindcss";
+@reference "./lib/themes/tokens.css";
+@source "./gallery/labs/**/*.svelte";

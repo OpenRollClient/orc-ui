@@ -1,0 +1,172 @@
+#talent-variants,
+#talent-shapes,
+#talent-usage,
+#talent-interactive,
+#talent-nameplates {
+  margin-block-end: 1.4rem;
+}
+
+.talent-lab-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.25rem;
+  margin-block-end: 1.25rem;
+  padding: 0.7rem 0.9rem;
+  border: 1px solid var(--ui-frame-line-soft);
+  background: color-mix(in srgb, var(--color-void) 76%, var(--color-surface));
+}
+
+.talent-lab-control-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.talent-lab-control-label {
+  margin-inline-end: 0.25rem;
+  color: var(--color-ink-muted);
+  font-family: var(--font-mark);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.talent-lab-variant-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 21rem), 1fr));
+  gap: 1rem;
+}
+
+.talent-lab-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  margin: 0;
+  padding: 1rem 1.15rem 1.4rem;
+  border: 1px solid var(--ui-frame-line-soft);
+  background: radial-gradient(ellipse at 50% 44%, color-mix(in srgb, var(--color-action) 14%, transparent), transparent 72%), color-mix(in srgb, var(--color-void) 82%, var(--color-surface));
+}
+
+.talent-lab-card-head {
+  display: flex;
+  flex-direction: column;
+  gap: 0.22rem;
+}
+
+.talent-lab-card-head > strong {
+  color: var(--color-ink);
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.talent-lab-card-head > span {
+  color: var(--color-ink-muted);
+  font-size: 0.78rem;
+  line-height: 1.4;
+}
+
+.talent-lab-tier-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-around;
+  gap: 1.4rem 1.2rem;
+  padding-block: 1.1rem 2.75rem;
+}
+
+.talent-lab-slider-bar {
+  max-width: 28rem;
+  margin-block-end: 1.35rem;
+}
+
+.talent-lab-stage-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-evenly;
+  gap: 2.4rem 2.2rem;
+  padding: 1.8rem 1.2rem 3.4rem;
+  border: 1px solid var(--ui-frame-line-soft);
+  background: radial-gradient(circle at 50% 45%, color-mix(in srgb, var(--color-arcane) 12%, transparent), transparent 68%), color-mix(in srgb, var(--color-void) 86%, var(--color-surface));
+}
+
+.talent-lab-specimen {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.65rem;
+  min-width: 7.5rem;
+}
+
+.talent-lab-specimen-caption {
+  margin-block-start: 2.15rem;
+  color: var(--color-ink-faint);
+  font-family: var(--font-ui);
+  font-size: 0.7rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.talent-lab-split {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr));
+  gap: 1rem;
+}
+
+.talent-lab-interactive-pane {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  padding: 1rem 1.15rem 1.25rem;
+  border: 1px solid var(--ui-frame-line-soft);
+  background: radial-gradient(circle at 50% 42%, color-mix(in srgb, var(--color-action) 13%, transparent), transparent 72%), color-mix(in srgb, var(--color-void) 84%, var(--color-surface));
+}
+
+.talent-lab-interactive-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-around;
+  gap: 2.6rem 2.4rem;
+  padding: 1.4rem 0.8rem 3.2rem;
+}
+
+.talent-lab-status {
+  display: block;
+  min-height: 1.3rem;
+  padding: 0.45rem 0.7rem;
+  border: 1px solid var(--ui-frame-line-soft);
+  background: color-mix(in srgb, var(--color-void) 92%, transparent);
+  color: var(--color-ink-muted);
+  font-family: var(--font-ui);
+  font-size: 0.78rem;
+}
+
+.talent-lab-nameplate-matrix {
+  display: flex;
+  flex-direction: column;
+  gap: 1.15rem;
+}
+
+.talent-lab-nameplate-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.85rem 1rem;
+}
+
+.talent-lab-row-tag {
+  min-width: 5.5rem;
+  color: var(--color-ink-muted);
+  font-family: var(--font-mark);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}

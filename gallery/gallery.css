@@ -1,5 +1,5 @@
 .gallery{--orc-gold:var(--orc-action-text);--orc-bright:var(--orc-action-text);--orc-muted:var(--orc-ink-muted)}
-@scope (.gallery) to (.stage > *) {
+@scope (.gallery) to (.stage > *, .labspace > *) {
 * {
   box-sizing: border-box;
 }
@@ -21,7 +21,7 @@
 }
 .bar strong {
   font:
-    600 1.35rem Georgia,
+    600 1.15rem var(--font-ui),
     serif;
 }
 .bar b,
@@ -84,7 +84,7 @@ main {
 }
 h1 {
   font:
-    normal clamp(32px, 4vw, 54px) Georgia,
+    normal clamp(30px, 3.3vw, 44px) var(--font-display),
     serif;
   margin: 12px 0 24px;
   overflow-wrap: anywhere;
@@ -241,3 +241,20 @@ pre {
 }
 .stage{position:relative;isolation:isolate;container-type:inline-size;overflow:auto;transform:translateZ(0)}
 .stage:is([data-component=UIRadialInput],[data-component=UIWindow],[data-component^=ORCard]){height:420px}
+
+.labview{max-width:none;padding:1.4rem;min-width:0}
+.labspace{position:relative;isolation:isolate;transform:translateZ(0);min-width:0;overflow:auto;container-type:inline-size;padding:1rem 0;color:var(--color-ink)}
+.labspace[data-lab=world]{height:88vh;min-height:34rem}
+.labspace[data-lab=world] ui-lab-page{height:100%;padding:0}
+.lablinks{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1.2rem}
+.lab-list{margin:.6rem 0}
+.lab-list summary{padding:.65rem;cursor:pointer}
+.bar{flex-wrap:wrap}
+.gallery .stage[data-component=UIQuickMenu]{min-height:26rem}
+.gallery .stage[data-component=UIQuickMenu] ui-shell-rail{position:relative;width:min(20rem,96%);height:22rem}
+.gallery .stage[data-component=UIQuickMenu] ui-quick-menu{position:relative;inset:auto}
+.gallery .stage:is([data-component^=ORCard],[data-component$=EntryCard],[data-component=EntryORCard])>*{max-width:100%}
+@media(max-width:720px){.labspace ui-lab-page{padding:.5rem}.labview{padding:.5rem}.bar{gap:.5rem}}
+
+.gallery .stage[data-component^=ORCard] > :first-child{max-height:100%}
+.lab-list[open]{max-height:47vh;overflow-y:auto;display:block}.lab-list[open] button{display:block;width:100%;text-align:left}.gallery .lablinks button{font-size:.875rem}.gallery .library{scrollbar-color:var(--color-stroke) transparent}.gallery .lab-list summary{position:sticky;top:0;background:var(--color-void);z-index:3}

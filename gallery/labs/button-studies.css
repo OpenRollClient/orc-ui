@@ -1,0 +1,431 @@
+ui-button-studies {
+  display: block;
+  margin-bottom: 2.5rem;
+  font-family: var(--font-ui);
+  color: var(--color-ink);
+  container-type: inline-size;
+}
+
+ui-button-study-tools {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+  margin-bottom: 1rem;
+}
+ui-button-study-tools > ui-field {
+  width: 13rem;
+  --ui-field-columns: auto minmax(0, 1fr);
+}
+ui-button-study-tools ui-field-control > ui-input {
+  width: 100%;
+}
+ui-button-study-tools ui-toggle > label {
+  font: 500 0.8125rem / 1.4 var(--font-ui);
+  color: var(--color-ink);
+}
+ui-button-study-options > small {
+  margin-left: auto;
+  color: var(--color-ink-faint);
+  font-size: 0.75rem;
+}
+ui-button-study-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+ui-button-study {
+  display: block;
+  min-width: 0;
+  padding-block: 0.25rem 0.65rem;
+  border-bottom: 1px solid var(--ui-frame-line-soft);
+}
+ui-button-study-heading {
+  display: flex;
+  align-items: baseline;
+  gap: 0.65rem;
+}
+ui-button-study-heading > span {
+  font-size: 0.75rem;
+  color: var(--color-action-text);
+  font-variant-numeric: tabular-nums;
+}
+ui-button-study-heading > h3 {
+  margin: 0;
+  font: 500 1rem / 1.4 var(--font-ui);
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--color-ink);
+}
+ui-button-study > p {
+  margin: 0.15rem 0 0.65rem;
+  font: 400 0.75rem / 1.4 var(--font-ui);
+  color: var(--color-ink-muted);
+}
+ui-button-study-row {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 0.6rem;
+}
+ui-button-study-row.featured > ui-button,
+ui-button-study-row.featured > ui-button > button {
+  width: 100%;
+}
+ui-button-study-row.states {
+  margin-top: 0.9rem;
+}
+
+/* These studies deliberately share UIButton's roots and effects. Every paint
+   rule is contained by the Labs study host until a design is selected. */
+ui-button-studies ui-button-study[data-style]:where(:not([data-style='8'], [data-style='11'])) ui-button[data-intent] {
+  --study-tone: var(--color-action);
+  --study-fill: transparent;
+  --study-line: color-mix(in srgb, var(--study-tone) 65%, var(--color-stroke));
+  --study-ink: var(--color-action-text);
+  --study-radius: 2px;
+  --ui-radius: var(--study-radius);
+  --ui-rim: inset 0 0 0 transparent;
+  --ui-face: 0 1px 2px color-mix(in srgb, black 15%, transparent);
+  --ui-well: inset 0 1px 3px color-mix(in srgb, black 15%, transparent);
+}
+ui-button-studies ui-button-study[data-style]:where(:not([data-style='8'], [data-style='11'])) ui-button[data-intent='1'] {
+  --study-tone: var(--color-ink-muted);
+  --study-fill: color-mix(in srgb, var(--color-surface-raised) 45%, transparent);
+  --study-line: var(--ui-frame-line-soft);
+  --study-ink: var(--color-ink);
+}
+ui-button-studies ui-button-study[data-style]:where(:not([data-style='8'], [data-style='11'])) ui-button[data-intent='2'] {
+  --study-tone: var(--color-ink-muted);
+  --study-fill: transparent;
+  --study-line: transparent;
+  --study-ink: var(--color-ink-muted);
+}
+ui-button-studies ui-button-study[data-style]:where(:not([data-style='8'], [data-style='11'])) ui-button[data-intent='3'] {
+  --study-tone: var(--color-danger);
+  --study-fill: color-mix(in srgb, var(--color-danger) 9%, transparent);
+  --study-line: color-mix(in srgb, var(--color-danger) 38%, transparent);
+  --study-ink: color-mix(in srgb, var(--color-danger) 55%, var(--color-ink));
+}
+ui-button-studies ui-button-study[data-style]:where(:not([data-style='8'], [data-style='11'])) ui-button[data-intent] > button {
+  min-height: 2.25rem;
+  border-radius: var(--study-radius);
+  padding: 0.45rem 0.85rem;
+  font: 500 0.875rem / 1.4 var(--font-ui);
+  letter-spacing: 0;
+  text-shadow: none;
+  color: var(--study-ink);
+}
+ui-button-studies ui-button-study[data-style]:where(:not([data-style='8'], [data-style='11'])) ui-button[data-intent][data-density='1'] > button {
+  min-height: 2rem;
+  font-size: 0.8125rem;
+}
+ui-button-studies ui-button-study[data-style]:where(:not([data-style='8'], [data-style='11'])) ui-button[data-intent][data-icon='1'] > button {
+  width: 2.25rem;
+  height: 2.25rem;
+  padding: 0;
+}
+ui-button-studies ui-button-study[data-style]:where(:not([data-style='8'], [data-style='11'])) ui-button[data-intent] ui-visual-face {
+  border: 1px solid var(--study-line);
+  border-radius: var(--study-radius);
+  background: var(--study-fill);
+  box-shadow: var(--ui-face);
+}
+ui-button-studies ui-button-study[data-construction='first'] ui-button[data-intent] ui-visual-face > i,
+ui-button-studies ui-button-study[data-construction='first'] ui-button[data-intent]:hover ui-visual-face > i,
+ui-button-studies ui-button-study[data-construction='first'] ui-button[data-highlight='1'] ui-visual-face > i {
+  background: transparent;
+  box-shadow: none;
+  border: 0;
+}
+ui-button-studies ui-button-study[data-style]:where(:not([data-style='8'], [data-style='11'])) ui-visual-face > i::before,
+ui-button-studies ui-button-study[data-style]:where(:not([data-style='8'], [data-style='11'])) ui-visual-face > i::after {
+  content: none;
+}
+ui-button-studies ui-button-study[data-style]:where(:not([data-style='8'], [data-style='11'])) ui-button[data-intent][data-disabled='0']:is(:hover, [data-highlight='1']) ui-visual-face {
+  border-color: color-mix(in srgb, var(--study-tone) 75%, var(--color-ink));
+  filter: brightness(1.1);
+  box-shadow:
+    var(--ui-face),
+    0 0 0.7rem color-mix(in srgb, var(--study-tone) 15%, transparent);
+}
+ui-button-studies ui-button-study[data-style]:where(:not([data-style='8'], [data-style='11'])) ui-button[data-intent='2'][data-disabled='0']:hover ui-visual-face {
+  background: color-mix(in srgb, var(--color-ink) 4%, transparent);
+}
+ui-button-studies ui-button-study[data-style]:where(:not([data-style='8'], [data-style='11'])) ui-button[data-intent] > button:focus-visible {
+  outline: 2px solid var(--color-focus-ring);
+  outline-offset: 3px;
+}
+ui-button-studies ui-button-study[data-style]:where(:not([data-style='8'], [data-style='11'])) ui-button[data-intent][data-disabled='0'] > button:active ui-visual-face {
+  filter: brightness(0.94);
+  box-shadow: var(--ui-well);
+}
+
+ui-button-studies ui-button-study[data-style='2'] ui-button[data-intent] {
+  --study-radius: 6px;
+}
+ui-button-studies ui-button-study[data-style='2'] ui-button[data-intent='0'] {
+  --study-fill: color-mix(in srgb, var(--color-action) 78%, var(--color-surface));
+  --study-line: transparent;
+  --study-ink: var(--color-action-ink);
+}
+ui-button-studies ui-button-study[data-style='3'] ui-button[data-intent] {
+  --study-radius: 999px;
+}
+ui-button-studies ui-button-study[data-style='3'] ui-button[data-intent='0'] {
+  --study-fill: color-mix(in srgb, var(--color-action) 22%, var(--color-surface));
+  --study-line: color-mix(in srgb, var(--color-action-text) 28%, transparent);
+}
+ui-button-studies ui-button-study[data-style='4'] ui-button[data-intent] {
+  --study-radius: 8px;
+}
+ui-button-studies ui-button-study[data-style='4'] ui-button[data-intent]:not([data-intent='2']) ui-visual-face {
+  background: linear-gradient(145deg, color-mix(in srgb, white 5%, transparent), transparent 65%), color-mix(in srgb, var(--study-tone) 10%, var(--color-surface));
+  border-color: color-mix(in srgb, var(--study-tone) 22%, var(--color-stroke));
+  backdrop-filter: blur(6px);
+  box-shadow:
+    inset 0 1px 0 color-mix(in srgb, white 5%, transparent),
+    var(--ui-face);
+}
+ui-button-studies ui-button-study[data-style='5'] ui-button[data-intent] {
+  --study-radius: 0px;
+  --study-line: transparent;
+}
+ui-button-studies ui-button-study[data-style='5'] ui-button[data-intent]:not([data-intent='2']) ui-visual-face {
+  background: color-mix(in srgb, var(--study-tone) 7%, transparent);
+  border-left: 2px solid var(--study-tone);
+}
+ui-button-studies ui-button-study[data-style='6'] ui-button[data-intent] {
+  --study-radius: 0px;
+}
+ui-button-studies ui-button-study[data-style='6'] ui-button[data-intent] ui-visual-face {
+  border: 0;
+  clip-path: polygon(0 0, calc(100% - 7px) 0, 100% 7px, 100% 100%, 7px 100%, 0 calc(100% - 7px));
+  background: var(--study-line);
+}
+ui-button-studies ui-button-study[data-style='6'] ui-button[data-intent] ui-visual-face::before {
+  content: '';
+  position: absolute;
+  inset: 1px;
+  clip-path: polygon(0 0, calc(100% - 6px) 0, 100% 6px, 100% 100%, 6px 100%, 0 calc(100% - 6px));
+  background: color-mix(in srgb, var(--study-tone) 8%, var(--color-surface));
+}
+ui-button-studies ui-button-study[data-style='6'] ui-button[data-intent='2'] ui-visual-face::before {
+  background: var(--study-fill);
+}
+
+@container (max-width: 48rem) {
+  ui-button-study-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@container (max-width: 30rem) {
+  ui-button-study-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  ui-button-study-tools {
+    gap: 0.75rem 1rem;
+  }
+  ui-button-study-tools > ui-field {
+    width: 100%;
+  }
+}
+@media (pointer: coarse), (max-width: 1099px), (max-height: 519px) {
+  ui-button-studies ui-button-study[data-style]:where(:not([data-style='8'], [data-style='11'])) ui-button[data-intent][data-density] > button {
+    min-height: 44px;
+    min-width: 44px;
+  }
+  ui-button-studies ui-button-study[data-style]:where(:not([data-style='8'], [data-style='11'])) ui-button[data-intent][data-icon='1'] > button {
+    min-width: 44px;
+    height: 44px;
+  }
+}
+
+ui-button-studies[data-badge='1'] ui-button-study ui-visual-root[data-root='invite'] {
+  right: 1.5rem;
+}
+
+/* Fixed corner cells and stretchable edge/center cells use the production
+   UIButton face. The optional native border-image frame follows those same
+   tracks. Face ::after and the other roots remain available for kit effects. */
+ui-button-studies[data-collection='sliced'] ui-button-study-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+ui-button-study-tools > ui-field:first-child {
+  width: 15rem;
+}
+ui-button-studies ui-button-study[data-construction='sliced']:where(:not([data-style='8'], [data-style='11'])) ui-button[data-intent] {
+  --study-slice: 8px;
+  --study-fill-strength: 8%;
+  --study-radius: 0px;
+  --study-fill: color-mix(in srgb, var(--study-tone) var(--study-fill-strength), var(--color-surface));
+  --study-line: color-mix(in srgb, var(--study-tone) 40%, var(--color-stroke));
+  --study-inset: 0px;
+}
+ui-button-studies ui-button-study[data-construction='sliced']:where(:not([data-style='8'], [data-style='11'])) ui-button[data-intent='2'] {
+  --study-fill: transparent;
+  --study-line: transparent;
+}
+ui-button-studies ui-button-study[data-construction='sliced']:where(:not([data-style='8'], [data-style='11'])) ui-button[data-intent][data-disabled='0']:is(:hover, [data-highlight='1']) {
+  --study-line: color-mix(in srgb, var(--study-tone) 75%, var(--color-ink));
+  --study-fill: color-mix(in srgb, var(--study-tone) calc(var(--study-fill-strength) + 5%), var(--color-surface));
+}
+ui-button-studies ui-button-study[data-construction='sliced']:where(:not([data-style='8'], [data-style='11'])) ui-button[data-intent] ui-visual-face {
+  grid-template-columns: var(--study-slice) minmax(0, 1fr) var(--study-slice);
+  grid-template-rows: var(--study-slice) minmax(0, 1fr) var(--study-slice);
+  border: 0;
+  background: transparent;
+  overflow: hidden;
+  isolation: isolate;
+  --slice-top: transparent;
+  --slice-right: transparent;
+  --slice-bottom: transparent;
+  --slice-left: transparent;
+}
+ui-button-studies ui-button-study[data-construction='sliced']:where(:not([data-style='8'], [data-style='11'])) ui-button[data-intent] ui-visual-face > i {
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+  background: var(--study-fill);
+  box-shadow: none;
+}
+ui-button-studies ui-button-study[data-construction='sliced']:where(:not([data-style='8'], [data-style='11'])) ui-visual-face > i:nth-child(-n + 3) {
+  --slice-top: var(--study-line);
+}
+ui-button-studies ui-button-study[data-construction='sliced']:where(:not([data-style='8'], [data-style='11'])) ui-visual-face > i:nth-child(3n) {
+  --slice-right: var(--study-line);
+}
+ui-button-studies ui-button-study[data-construction='sliced']:where(:not([data-style='8'], [data-style='11'])) ui-visual-face > i:nth-child(n + 7) {
+  --slice-bottom: var(--study-line);
+}
+ui-button-studies ui-button-study[data-construction='sliced']:where(:not([data-style='8'], [data-style='11'])) ui-visual-face > i:nth-child(3n + 1) {
+  --slice-left: var(--study-line);
+}
+ui-button-studies ui-button-study[data-construction='sliced']:where(:not([data-style='8'], [data-style='11'])) ui-visual-face > i::after {
+  content: '';
+  position: absolute;
+  inset: var(--study-inset);
+  pointer-events: none;
+  box-shadow:
+    inset 0 1px 0 var(--slice-top),
+    inset -1px 0 0 var(--slice-right),
+    inset 0 -1px 0 var(--slice-bottom),
+    inset 1px 0 0 var(--slice-left);
+}
+/* Each corner moves inward on its outside edges only. Adjacent edge cells
+   still meet it exactly; the center stays free to expand in either axis. */
+ui-button-studies ui-button-study[data-construction='sliced']:where(:not([data-style='8'], [data-style='11'])) ui-visual-face > i:nth-child(2)::after {
+  inset-inline: 0;
+}
+ui-button-studies ui-button-study[data-construction='sliced']:where(:not([data-style='8'], [data-style='11'])) ui-visual-face > i:nth-child(8)::after {
+  inset-inline: 0;
+}
+ui-button-studies ui-button-study[data-construction='sliced']:where(:not([data-style='8'], [data-style='11'])) ui-visual-face > i:nth-child(4)::after {
+  inset-block: 0;
+}
+ui-button-studies ui-button-study[data-construction='sliced']:where(:not([data-style='8'], [data-style='11'])) ui-visual-face > i:nth-child(6)::after {
+  inset-block: 0;
+}
+ui-button-studies ui-button-study[data-construction='sliced']:where(:not([data-style='8'], [data-style='11'])) ui-visual-face > i:nth-child(1)::after {
+  inset-inline-end: 0;
+  inset-block-end: 0;
+}
+ui-button-studies ui-button-study[data-construction='sliced']:where(:not([data-style='8'], [data-style='11'])) ui-visual-face > i:nth-child(3)::after {
+  inset-inline-start: 0;
+  inset-block-end: 0;
+}
+ui-button-studies ui-button-study[data-construction='sliced']:where(:not([data-style='8'], [data-style='11'])) ui-visual-face > i:nth-child(7)::after {
+  inset-inline-end: 0;
+  inset-block-start: 0;
+}
+ui-button-studies ui-button-study[data-construction='sliced']:where(:not([data-style='8'], [data-style='11'])) ui-visual-face > i:nth-child(9)::after {
+  inset-inline-start: 0;
+  inset-block-start: 0;
+}
+
+ui-button-studies ui-button-study[data-construction='sliced'][data-style='9'] ui-button[data-intent] {
+  --study-fill-strength: 3%;
+}
+ui-button-studies ui-button-study[data-construction='sliced'][data-style='9'] ui-button[data-intent='2'] {
+  --study-fill: transparent;
+}
+ui-button-studies ui-button-study[data-construction='sliced'][data-style='9'] ui-visual-face > i:is(:nth-child(2), :nth-child(4), :nth-child(6), :nth-child(8))::after {
+  content: none;
+}
+ui-button-studies ui-button-study[data-construction='sliced'][data-style='10'] ui-button[data-intent] {
+  --study-inset: 3px;
+  --study-fill-strength: 5%;
+  --study-line: color-mix(in srgb, var(--study-tone) 28%, var(--color-stroke));
+  --ui-face: inset 0 1px 2px color-mix(in srgb, black 18%, transparent);
+}
+ui-button-studies ui-button-study[data-construction='sliced'][data-style='10'] ui-button[data-intent='2'] {
+  --study-fill: transparent;
+  --study-line: transparent;
+}
+
+/* Native nine-slice sampling keeps SVG art from fitting its aspect ratio
+   into long edge cells. Border-image stretches only the sampled edge strips;
+   corner art stays fixed. The face's ::after is still exclusively kit VFX. */
+ui-button-studies[data-ornaments='1']
+  ui-button-study[data-construction='sliced']:where(:not([data-style='8'], [data-style='11']))
+  ui-button[data-intent]:not([data-intent='2'])
+  ui-visual-face::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  border: var(--study-slice, var(--ui-button-slice)) solid transparent;
+  border-image-source: var(--study-ornament-sheet, url('./window.svg'));
+  border-image-slice: var(--study-ornament-cut, 16);
+  border-image-width: 1;
+  border-image-repeat: stretch;
+}
+
+@container (max-width: 30rem) {
+  ui-button-studies[data-collection='sliced'] ui-button-study-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  ui-button-study-tools > ui-field:first-child {
+    width: 100%;
+  }
+}
+
+ui-button-studies ui-button-study[data-construction='sliced']:where(:not([data-style='8'], [data-style='11'])) ui-button[data-intent='2'][data-disabled='0']:hover ui-visual-face {
+  background: transparent;
+}
+
+ui-button-study-options {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+  flex-basis: 100%;
+}
+ui-button-study-tools {
+  row-gap: 0.75rem;
+}
+
+ui-button-studies ui-button-study[data-construction='sliced'][data-style='9'] ui-button[data-intent] {
+  --study-fill-strength: 1%;
+  --study-slice: 6px;
+  --study-line: color-mix(in srgb, var(--color-ink-muted) 40%, transparent);
+  --study-ink: var(--color-ink);
+  --ui-face: 0 0 0 transparent;
+}
+ui-button-studies ui-button-study[data-construction='sliced'][data-style='9'] ui-button[data-intent='2'] {
+  --study-line: transparent;
+  --study-ink: var(--color-ink-muted);
+}
+ui-button-studies ui-button-study[data-construction='sliced'][data-style='9'] ui-button[data-intent='3'] {
+  --study-line: color-mix(in srgb, var(--color-danger) 40%, transparent);
+  --study-ink: color-mix(in srgb, var(--color-danger) 55%, var(--color-ink));
+}
+ui-button-studies ui-button-study[data-construction='sliced'][data-style='9'] ui-button[data-intent][data-disabled='0']:is(:hover, [data-highlight='1']) ui-visual-face {
+  box-shadow: 0 0 0.45rem color-mix(in srgb, var(--study-tone) 9%, transparent);
+}
+
+ui-button-studies[data-ornaments='1'] ui-button-study[data-style='8'] ui-button:not([data-intent='2']) {
+  --ui-button-ornament-sheet: var(--study-ornament-sheet, url('./window.svg'));
+  --ui-button-ornament-cut: var(--study-ornament-cut, 16);
+}

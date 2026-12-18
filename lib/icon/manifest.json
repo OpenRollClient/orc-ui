@@ -1,0 +1,1563 @@
+{
+  "version": 2,
+  "cell": 256,
+  "content": 224,
+  "alphaThreshold": 16,
+  "atlases": [
+    {
+      "image": "game-icons-audio-00-256-ceaa8998b704.webp",
+      "group": "audio",
+      "size": {
+        "w": 1024,
+        "h": 512
+      },
+      "frames": {
+        "audio-ambience.png": {
+          "x": 0,
+          "y": 0,
+          "w": 256,
+          "h": 256
+        },
+        "audio-effects.png": {
+          "x": 256,
+          "y": 0,
+          "w": 256,
+          "h": 256
+        },
+        "audio-interface.png": {
+          "x": 512,
+          "y": 0,
+          "w": 256,
+          "h": 256
+        },
+        "audio-master.png": {
+          "x": 768,
+          "y": 0,
+          "w": 256,
+          "h": 256
+        },
+        "audio-music.png": {
+          "x": 0,
+          "y": 256,
+          "w": 256,
+          "h": 256
+        },
+        "audio-voices.png": {
+          "x": 256,
+          "y": 256,
+          "w": 256,
+          "h": 256
+        }
+      },
+      "variants": [
+        {
+          "cell": 64,
+          "image": "game-icons-audio-00-64-d6f8bee177cb.webp",
+          "size": {
+            "w": 256,
+            "h": 128
+          },
+          "bytes": 27440
+        },
+        {
+          "cell": 128,
+          "image": "game-icons-audio-00-128-ce11ba2d5666.webp",
+          "size": {
+            "w": 512,
+            "h": 256
+          },
+          "bytes": 87802
+        },
+        {
+          "cell": 256,
+          "image": "game-icons-audio-00-256-ceaa8998b704.webp",
+          "size": {
+            "w": 1024,
+            "h": 512
+          },
+          "bytes": 291532
+        }
+      ],
+      "sourceHash": "f3e2eb3d8d002527b3e4ec3947d7875ba00f57b71cb4e2f467e8678946005322"
+    },
+    {
+      "image": "game-icons-character-00-256-468a134626bf.webp",
+      "group": "character",
+      "size": {
+        "w": 1024,
+        "h": 1024
+      },
+      "frames": {
+        "agility.png": {
+          "x": 0,
+          "y": 0,
+          "w": 256,
+          "h": 256
+        },
+        "charisma.png": {
+          "x": 256,
+          "y": 0,
+          "w": 256,
+          "h": 256
+        },
+        "cold.png": {
+          "x": 512,
+          "y": 0,
+          "w": 256,
+          "h": 256
+        },
+        "constitution.png": {
+          "x": 768,
+          "y": 0,
+          "w": 256,
+          "h": 256
+        },
+        "fire.png": {
+          "x": 0,
+          "y": 256,
+          "w": 256,
+          "h": 256
+        },
+        "health.png": {
+          "x": 256,
+          "y": 256,
+          "w": 256,
+          "h": 256
+        },
+        "holy.png": {
+          "x": 512,
+          "y": 256,
+          "w": 256,
+          "h": 256
+        },
+        "lightning.png": {
+          "x": 768,
+          "y": 256,
+          "w": 256,
+          "h": 256
+        },
+        "magic.png": {
+          "x": 0,
+          "y": 512,
+          "w": 256,
+          "h": 256
+        },
+        "mind.png": {
+          "x": 256,
+          "y": 512,
+          "w": 256,
+          "h": 256
+        },
+        "movement.png": {
+          "x": 512,
+          "y": 512,
+          "w": 256,
+          "h": 256
+        },
+        "rest.png": {
+          "x": 768,
+          "y": 512,
+          "w": 256,
+          "h": 256
+        },
+        "strength.png": {
+          "x": 0,
+          "y": 768,
+          "w": 256,
+          "h": 256
+        },
+        "time.png": {
+          "x": 256,
+          "y": 768,
+          "w": 256,
+          "h": 256
+        },
+        "trait.png": {
+          "x": 512,
+          "y": 768,
+          "w": 256,
+          "h": 256
+        },
+        "water.png": {
+          "x": 768,
+          "y": 768,
+          "w": 256,
+          "h": 256
+        }
+      },
+      "variants": [
+        {
+          "cell": 64,
+          "image": "game-icons-character-00-64-0d44d342c8e6.webp",
+          "size": {
+            "w": 256,
+            "h": 256
+          },
+          "bytes": 67568
+        },
+        {
+          "cell": 128,
+          "image": "game-icons-character-00-128-b1eb9d2c2675.webp",
+          "size": {
+            "w": 512,
+            "h": 512
+          },
+          "bytes": 226724
+        },
+        {
+          "cell": 256,
+          "image": "game-icons-character-00-256-468a134626bf.webp",
+          "size": {
+            "w": 1024,
+            "h": 1024
+          },
+          "bytes": 745930
+        }
+      ],
+      "sourceHash": "bf1832ff121b02b0437a8d9c81024cc1c4b460f49d3ed9471b9aeb9c32bcdd7e"
+    },
+    {
+      "image": "game-icons-controls-00-256-5e924825f1a4.webp",
+      "group": "controls",
+      "size": {
+        "w": 1024,
+        "h": 1024
+      },
+      "frames": {
+        "add.png": {
+          "x": 0,
+          "y": 0,
+          "w": 256,
+          "h": 256
+        },
+        "back.png": {
+          "x": 256,
+          "y": 0,
+          "w": 256,
+          "h": 256
+        },
+        "bans.png": {
+          "x": 512,
+          "y": 0,
+          "w": 256,
+          "h": 256
+        },
+        "email-unverified.png": {
+          "x": 768,
+          "y": 0,
+          "w": 256,
+          "h": 256
+        },
+        "filter.png": {
+          "x": 0,
+          "y": 256,
+          "w": 256,
+          "h": 256
+        },
+        "flag.png": {
+          "x": 256,
+          "y": 256,
+          "w": 256,
+          "h": 256
+        },
+        "forward.png": {
+          "x": 512,
+          "y": 256,
+          "w": 256,
+          "h": 256
+        },
+        "grid.png": {
+          "x": 768,
+          "y": 256,
+          "w": 256,
+          "h": 256
+        },
+        "hex-grid.png": {
+          "x": 0,
+          "y": 512,
+          "w": 256,
+          "h": 256
+        },
+        "level.png": {
+          "x": 256,
+          "y": 512,
+          "w": 256,
+          "h": 256
+        },
+        "list.png": {
+          "x": 512,
+          "y": 512,
+          "w": 256,
+          "h": 256
+        },
+        "move-down.png": {
+          "x": 768,
+          "y": 512,
+          "w": 256,
+          "h": 256
+        },
+        "move-up.png": {
+          "x": 0,
+          "y": 768,
+          "w": 256,
+          "h": 256
+        },
+        "range.png": {
+          "x": 256,
+          "y": 768,
+          "w": 256,
+          "h": 256
+        },
+        "refresh.png": {
+          "x": 512,
+          "y": 768,
+          "w": 256,
+          "h": 256
+        },
+        "refused.png": {
+          "x": 768,
+          "y": 768,
+          "w": 256,
+          "h": 256
+        }
+      },
+      "variants": [
+        {
+          "cell": 64,
+          "image": "game-icons-controls-00-64-86689695afeb.webp",
+          "size": {
+            "w": 256,
+            "h": 256
+          },
+          "bytes": 73316
+        },
+        {
+          "cell": 128,
+          "image": "game-icons-controls-00-128-8a10390c9b7f.webp",
+          "size": {
+            "w": 512,
+            "h": 512
+          },
+          "bytes": 247688
+        },
+        {
+          "cell": 256,
+          "image": "game-icons-controls-00-256-5e924825f1a4.webp",
+          "size": {
+            "w": 1024,
+            "h": 1024
+          },
+          "bytes": 841216
+        }
+      ],
+      "sourceHash": "aabed223380e7c30fd633bd42a6c173aa37ef3a5193bda3751ec367d0ab1b20d"
+    },
+    {
+      "image": "game-icons-controls-01-256-bacc79d8ae8a.webp",
+      "group": "controls",
+      "size": {
+        "w": 512,
+        "h": 512
+      },
+      "frames": {
+        "remove.png": {
+          "x": 0,
+          "y": 0,
+          "w": 256,
+          "h": 256
+        },
+        "subtract.png": {
+          "x": 256,
+          "y": 0,
+          "w": 256,
+          "h": 256
+        },
+        "verified.png": {
+          "x": 0,
+          "y": 256,
+          "w": 256,
+          "h": 256
+        },
+        "zoom-out.png": {
+          "x": 256,
+          "y": 256,
+          "w": 256,
+          "h": 256
+        }
+      },
+      "variants": [
+        {
+          "cell": 64,
+          "image": "game-icons-controls-01-64-875c917df4be.webp",
+          "size": {
+            "w": 128,
+            "h": 128
+          },
+          "bytes": 16208
+        },
+        {
+          "cell": 128,
+          "image": "game-icons-controls-01-128-ba610fd74620.webp",
+          "size": {
+            "w": 256,
+            "h": 256
+          },
+          "bytes": 51584
+        },
+        {
+          "cell": 256,
+          "image": "game-icons-controls-01-256-bacc79d8ae8a.webp",
+          "size": {
+            "w": 512,
+            "h": 512
+          },
+          "bytes": 174016
+        }
+      ],
+      "sourceHash": "94e9add4eb878f95c31a200a603a4c2316bd11fb681515e4bd254265592319fa"
+    },
+    {
+      "image": "game-icons-creatures-00-256-f294ddbb20b1.webp",
+      "group": "creatures",
+      "size": {
+        "w": 1024,
+        "h": 1024
+      },
+      "frames": {
+        "aberration.png": {
+          "x": 0,
+          "y": 0,
+          "w": 256,
+          "h": 256
+        },
+        "beast.png": {
+          "x": 256,
+          "y": 0,
+          "w": 256,
+          "h": 256
+        },
+        "blinded.png": {
+          "x": 512,
+          "y": 0,
+          "w": 256,
+          "h": 256
+        },
+        "celestial.png": {
+          "x": 768,
+          "y": 0,
+          "w": 256,
+          "h": 256
+        },
+        "construct.png": {
+          "x": 0,
+          "y": 256,
+          "w": 256,
+          "h": 256
+        },
+        "creature-unknown.png": {
+          "x": 256,
+          "y": 256,
+          "w": 256,
+          "h": 256
+        },
+        "dragon.png": {
+          "x": 512,
+          "y": 256,
+          "w": 256,
+          "h": 256
+        },
+        "elemental.png": {
+          "x": 768,
+          "y": 256,
+          "w": 256,
+          "h": 256
+        },
+        "fey.png": {
+          "x": 0,
+          "y": 512,
+          "w": 256,
+          "h": 256
+        },
+        "fiend.png": {
+          "x": 256,
+          "y": 512,
+          "w": 256,
+          "h": 256
+        },
+        "giant.png": {
+          "x": 512,
+          "y": 512,
+          "w": 256,
+          "h": 256
+        },
+        "ooze.png": {
+          "x": 768,
+          "y": 512,
+          "w": 256,
+          "h": 256
+        },
+        "plant.png": {
+          "x": 0,
+          "y": 768,
+          "w": 256,
+          "h": 256
+        },
+        "undead.png": {
+          "x": 256,
+          "y": 768,
+          "w": 256,
+          "h": 256
+        }
+      },
+      "variants": [
+        {
+          "cell": 64,
+          "image": "game-icons-creatures-00-64-4575d7c18fe9.webp",
+          "size": {
+            "w": 256,
+            "h": 256
+          },
+          "bytes": 69520
+        },
+        {
+          "cell": 128,
+          "image": "game-icons-creatures-00-128-d8e4ee3b4d8b.webp",
+          "size": {
+            "w": 512,
+            "h": 512
+          },
+          "bytes": 233266
+        },
+        {
+          "cell": 256,
+          "image": "game-icons-creatures-00-256-f294ddbb20b1.webp",
+          "size": {
+            "w": 1024,
+            "h": 1024
+          },
+          "bytes": 776630
+        }
+      ],
+      "sourceHash": "840d3ce0bdf8681cc1fbaeae57b18910f88519f858b5a29f1f681a3a05246247"
+    },
+    {
+      "image": "game-icons-editor-00-256-3c99c5ffadae.webp",
+      "group": "editor",
+      "size": {
+        "w": 1024,
+        "h": 1024
+      },
+      "frames": {
+        "building.png": {
+          "x": 0,
+          "y": 0,
+          "w": 256,
+          "h": 256
+        },
+        "card.png": {
+          "x": 256,
+          "y": 0,
+          "w": 256,
+          "h": 256
+        },
+        "copy.png": {
+          "x": 512,
+          "y": 0,
+          "w": 256,
+          "h": 256
+        },
+        "elevate.png": {
+          "x": 768,
+          "y": 0,
+          "w": 256,
+          "h": 256
+        },
+        "erase.png": {
+          "x": 0,
+          "y": 256,
+          "w": 256,
+          "h": 256
+        },
+        "floors.png": {
+          "x": 256,
+          "y": 256,
+          "w": 256,
+          "h": 256
+        },
+        "hammer.png": {
+          "x": 512,
+          "y": 256,
+          "w": 256,
+          "h": 256
+        },
+        "move.png": {
+          "x": 768,
+          "y": 256,
+          "w": 256,
+          "h": 256
+        },
+        "paint.png": {
+          "x": 0,
+          "y": 512,
+          "w": 256,
+          "h": 256
+        },
+        "place.png": {
+          "x": 256,
+          "y": 512,
+          "w": 256,
+          "h": 256
+        },
+        "prop.png": {
+          "x": 512,
+          "y": 512,
+          "w": 256,
+          "h": 256
+        },
+        "redo.png": {
+          "x": 768,
+          "y": 512,
+          "w": 256,
+          "h": 256
+        },
+        "rotate.png": {
+          "x": 0,
+          "y": 768,
+          "w": 256,
+          "h": 256
+        },
+        "save.png": {
+          "x": 256,
+          "y": 768,
+          "w": 256,
+          "h": 256
+        },
+        "select.png": {
+          "x": 512,
+          "y": 768,
+          "w": 256,
+          "h": 256
+        },
+        "share.png": {
+          "x": 768,
+          "y": 768,
+          "w": 256,
+          "h": 256
+        }
+      },
+      "variants": [
+        {
+          "cell": 64,
+          "image": "game-icons-editor-00-64-58ba1648b4f4.webp",
+          "size": {
+            "w": 256,
+            "h": 256
+          },
+          "bytes": 72616
+        },
+        {
+          "cell": 128,
+          "image": "game-icons-editor-00-128-7e0fc10874a9.webp",
+          "size": {
+            "w": 512,
+            "h": 512
+          },
+          "bytes": 244676
+        },
+        {
+          "cell": 256,
+          "image": "game-icons-editor-00-256-3c99c5ffadae.webp",
+          "size": {
+            "w": 1024,
+            "h": 1024
+          },
+          "bytes": 830310
+        }
+      ],
+      "sourceHash": "e9a63f272feb868e299347ec9e4822b18606989d57841fbdedff25fed909525b"
+    },
+    {
+      "image": "game-icons-editor-01-256-7fa1fb2ba82d.webp",
+      "group": "editor",
+      "size": {
+        "w": 512,
+        "h": 512
+      },
+      "frames": {
+        "spawner.png": {
+          "x": 0,
+          "y": 0,
+          "w": 256,
+          "h": 256
+        },
+        "trap.png": {
+          "x": 256,
+          "y": 0,
+          "w": 256,
+          "h": 256
+        },
+        "undo.png": {
+          "x": 0,
+          "y": 256,
+          "w": 256,
+          "h": 256
+        }
+      },
+      "variants": [
+        {
+          "cell": 64,
+          "image": "game-icons-editor-01-64-28c95f621392.webp",
+          "size": {
+            "w": 128,
+            "h": 128
+          },
+          "bytes": 14940
+        },
+        {
+          "cell": 128,
+          "image": "game-icons-editor-01-128-f6eba05307fc.webp",
+          "size": {
+            "w": 256,
+            "h": 256
+          },
+          "bytes": 49354
+        },
+        {
+          "cell": 256,
+          "image": "game-icons-editor-01-256-7fa1fb2ba82d.webp",
+          "size": {
+            "w": 512,
+            "h": 512
+          },
+          "bytes": 165450
+        }
+      ],
+      "sourceHash": "d110f26530a1621103abc605ccb5ef1c159956a3400e6843497fcde6b4bb0021"
+    },
+    {
+      "image": "game-icons-equipment-00-256-b17b2ba28eb8.webp",
+      "group": "equipment",
+      "size": {
+        "w": 1024,
+        "h": 1024
+      },
+      "frames": {
+        "ammunition.png": {
+          "x": 0,
+          "y": 0,
+          "w": 256,
+          "h": 256
+        },
+        "amulet.png": {
+          "x": 256,
+          "y": 0,
+          "w": 256,
+          "h": 256
+        },
+        "armor.png": {
+          "x": 512,
+          "y": 0,
+          "w": 256,
+          "h": 256
+        },
+        "belt.png": {
+          "x": 768,
+          "y": 0,
+          "w": 256,
+          "h": 256
+        },
+        "book.png": {
+          "x": 0,
+          "y": 256,
+          "w": 256,
+          "h": 256
+        },
+        "boots.png": {
+          "x": 256,
+          "y": 256,
+          "w": 256,
+          "h": 256
+        },
+        "bracers.png": {
+          "x": 512,
+          "y": 256,
+          "w": 256,
+          "h": 256
+        },
+        "chest.png": {
+          "x": 768,
+          "y": 256,
+          "w": 256,
+          "h": 256
+        },
+        "clothing.png": {
+          "x": 0,
+          "y": 512,
+          "w": 256,
+          "h": 256
+        },
+        "controller.png": {
+          "x": 256,
+          "y": 512,
+          "w": 256,
+          "h": 256
+        },
+        "gifts.png": {
+          "x": 512,
+          "y": 512,
+          "w": 256,
+          "h": 256
+        },
+        "gloves.png": {
+          "x": 768,
+          "y": 512,
+          "w": 256,
+          "h": 256
+        },
+        "hat.png": {
+          "x": 0,
+          "y": 768,
+          "w": 256,
+          "h": 256
+        },
+        "helmet.png": {
+          "x": 256,
+          "y": 768,
+          "w": 256,
+          "h": 256
+        },
+        "leggings.png": {
+          "x": 512,
+          "y": 768,
+          "w": 256,
+          "h": 256
+        },
+        "mask.png": {
+          "x": 768,
+          "y": 768,
+          "w": 256,
+          "h": 256
+        }
+      },
+      "variants": [
+        {
+          "cell": 64,
+          "image": "game-icons-equipment-00-64-3b4d0ebe4691.webp",
+          "size": {
+            "w": 256,
+            "h": 256
+          },
+          "bytes": 73030
+        },
+        {
+          "cell": 128,
+          "image": "game-icons-equipment-00-128-469065a2b42c.webp",
+          "size": {
+            "w": 512,
+            "h": 512
+          },
+          "bytes": 246108
+        },
+        {
+          "cell": 256,
+          "image": "game-icons-equipment-00-256-b17b2ba28eb8.webp",
+          "size": {
+            "w": 1024,
+            "h": 1024
+          },
+          "bytes": 836452
+        }
+      ],
+      "sourceHash": "b63c79f428cdf8febf2672aa9ea6af49a1b9d84eb6100626a8bf7321c4279413"
+    },
+    {
+      "image": "game-icons-equipment-01-256-144c8cd8429e.webp",
+      "group": "equipment",
+      "size": {
+        "w": 1024,
+        "h": 1024
+      },
+      "frames": {
+        "money.png": {
+          "x": 0,
+          "y": 0,
+          "w": 256,
+          "h": 256
+        },
+        "necklace.png": {
+          "x": 256,
+          "y": 0,
+          "w": 256,
+          "h": 256
+        },
+        "potion.png": {
+          "x": 512,
+          "y": 0,
+          "w": 256,
+          "h": 256
+        },
+        "pouch.png": {
+          "x": 768,
+          "y": 0,
+          "w": 256,
+          "h": 256
+        },
+        "ring.png": {
+          "x": 0,
+          "y": 256,
+          "w": 256,
+          "h": 256
+        },
+        "scales.png": {
+          "x": 256,
+          "y": 256,
+          "w": 256,
+          "h": 256
+        },
+        "scroll.png": {
+          "x": 512,
+          "y": 256,
+          "w": 256,
+          "h": 256
+        },
+        "sword.png": {
+          "x": 768,
+          "y": 256,
+          "w": 256,
+          "h": 256
+        },
+        "wand.png": {
+          "x": 0,
+          "y": 512,
+          "w": 256,
+          "h": 256
+        },
+        "weight.png": {
+          "x": 256,
+          "y": 512,
+          "w": 256,
+          "h": 256
+        },
+        "wings.png": {
+          "x": 512,
+          "y": 512,
+          "w": 256,
+          "h": 256
+        }
+      },
+      "variants": [
+        {
+          "cell": 64,
+          "image": "game-icons-equipment-01-64-f234754eb690.webp",
+          "size": {
+            "w": 256,
+            "h": 256
+          },
+          "bytes": 44982
+        },
+        {
+          "cell": 128,
+          "image": "game-icons-equipment-01-128-db1cbd8edecb.webp",
+          "size": {
+            "w": 512,
+            "h": 512
+          },
+          "bytes": 148750
+        },
+        {
+          "cell": 256,
+          "image": "game-icons-equipment-01-256-144c8cd8429e.webp",
+          "size": {
+            "w": 1024,
+            "h": 1024
+          },
+          "bytes": 491922
+        }
+      ],
+      "sourceHash": "884b67c2d24b4c01614d4b592632afd33ee46d37950402705a32da06b6ae42c4"
+    },
+    {
+      "image": "game-icons-general-00-256-97eed0aa8111.webp",
+      "group": "general",
+      "size": {
+        "w": 512,
+        "h": 512
+      },
+      "frames": {
+        "achievement.png": {
+          "x": 0,
+          "y": 0,
+          "w": 256,
+          "h": 256
+        },
+        "floor-add.png": {
+          "x": 256,
+          "y": 0,
+          "w": 256,
+          "h": 256
+        },
+        "shield.png": {
+          "x": 0,
+          "y": 256,
+          "w": 256,
+          "h": 256
+        }
+      },
+      "variants": [
+        {
+          "cell": 64,
+          "image": "game-icons-general-00-64-0c83a0ee6e77.webp",
+          "size": {
+            "w": 128,
+            "h": 128
+          },
+          "bytes": 12312
+        },
+        {
+          "cell": 128,
+          "image": "game-icons-general-00-128-7a26ef5ad63d.webp",
+          "size": {
+            "w": 256,
+            "h": 256
+          },
+          "bytes": 38930
+        },
+        {
+          "cell": 256,
+          "image": "game-icons-general-00-256-97eed0aa8111.webp",
+          "size": {
+            "w": 512,
+            "h": 512
+          },
+          "bytes": 129846
+        }
+      ],
+      "sourceHash": "51e2e330c0a002e79e3245df0186f7a0bbe1edb0562d0c7774b852117146ad2e"
+    },
+    {
+      "image": "game-icons-navigation-00-256-87eed978fe20.webp",
+      "group": "navigation",
+      "size": {
+        "w": 512,
+        "h": 512
+      },
+      "frames": {
+        "game-master.png": {
+          "x": 0,
+          "y": 0,
+          "w": 256,
+          "h": 256
+        },
+        "party.png": {
+          "x": 256,
+          "y": 0,
+          "w": 256,
+          "h": 256
+        },
+        "roadmap.png": {
+          "x": 0,
+          "y": 256,
+          "w": 256,
+          "h": 256
+        }
+      },
+      "variants": [
+        {
+          "cell": 64,
+          "image": "game-icons-navigation-00-64-15caa3f08ecc.webp",
+          "size": {
+            "w": 128,
+            "h": 128
+          },
+          "bytes": 17162
+        },
+        {
+          "cell": 128,
+          "image": "game-icons-navigation-00-128-fbc2c70b6154.webp",
+          "size": {
+            "w": 256,
+            "h": 256
+          },
+          "bytes": 56970
+        },
+        {
+          "cell": 256,
+          "image": "game-icons-navigation-00-256-87eed978fe20.webp",
+          "size": {
+            "w": 512,
+            "h": 512
+          },
+          "bytes": 198988
+        }
+      ],
+      "sourceHash": "80c1f66f29b48c0599931d9be81916c4369a37e809cd887e021cff8bb43aeb1a"
+    },
+    {
+      "image": "game-icons-quick-menu-00-256-f020841c1ff8.webp",
+      "group": "quick-menu",
+      "size": {
+        "w": 1024,
+        "h": 1024
+      },
+      "frames": {
+        "abilities.png": {
+          "x": 0,
+          "y": 0,
+          "w": 256,
+          "h": 256
+        },
+        "backgrounds.png": {
+          "x": 256,
+          "y": 0,
+          "w": 256,
+          "h": 256
+        },
+        "campaigns.png": {
+          "x": 512,
+          "y": 0,
+          "w": 256,
+          "h": 256
+        },
+        "character-creator.png": {
+          "x": 768,
+          "y": 0,
+          "w": 256,
+          "h": 256
+        },
+        "classes.png": {
+          "x": 0,
+          "y": 256,
+          "w": 256,
+          "h": 256
+        },
+        "donations.png": {
+          "x": 256,
+          "y": 256,
+          "w": 256,
+          "h": 256
+        },
+        "help.png": {
+          "x": 512,
+          "y": 256,
+          "w": 256,
+          "h": 256
+        },
+        "heroes.png": {
+          "x": 768,
+          "y": 256,
+          "w": 256,
+          "h": 256
+        },
+        "humanoid.png": {
+          "x": 0,
+          "y": 512,
+          "w": 256,
+          "h": 256
+        },
+        "inventory.png": {
+          "x": 256,
+          "y": 512,
+          "w": 256,
+          "h": 256
+        },
+        "leave.png": {
+          "x": 512,
+          "y": 512,
+          "w": 256,
+          "h": 256
+        },
+        "monstrosity.png": {
+          "x": 768,
+          "y": 512,
+          "w": 256,
+          "h": 256
+        },
+        "news.png": {
+          "x": 0,
+          "y": 768,
+          "w": 256,
+          "h": 256
+        },
+        "races.png": {
+          "x": 256,
+          "y": 768,
+          "w": 256,
+          "h": 256
+        },
+        "scenario-creator.png": {
+          "x": 512,
+          "y": 768,
+          "w": 256,
+          "h": 256
+        },
+        "spells.png": {
+          "x": 768,
+          "y": 768,
+          "w": 256,
+          "h": 256
+        }
+      },
+      "variants": [
+        {
+          "cell": 64,
+          "image": "game-icons-quick-menu-00-64-a50e325a80a6.webp",
+          "size": {
+            "w": 256,
+            "h": 256
+          },
+          "bytes": 83604
+        },
+        {
+          "cell": 128,
+          "image": "game-icons-quick-menu-00-128-e6a34b67579f.webp",
+          "size": {
+            "w": 512,
+            "h": 512
+          },
+          "bytes": 283156
+        },
+        {
+          "cell": 256,
+          "image": "game-icons-quick-menu-00-256-f020841c1ff8.webp",
+          "size": {
+            "w": 1024,
+            "h": 1024
+          },
+          "bytes": 962068
+        }
+      ],
+      "sourceHash": "dee51ec2f4a404bc37715ac12c6e61dad55f6164515001877c52d6bae5ee295b"
+    },
+    {
+      "image": "game-icons-shell-00-256-bc3c8f18ed30.webp",
+      "group": "shell",
+      "size": {
+        "w": 1024,
+        "h": 1024
+      },
+      "frames": {
+        "alert.png": {
+          "x": 0,
+          "y": 0,
+          "w": 256,
+          "h": 256
+        },
+        "check.png": {
+          "x": 256,
+          "y": 0,
+          "w": 256,
+          "h": 256
+        },
+        "chevron.png": {
+          "x": 512,
+          "y": 0,
+          "w": 256,
+          "h": 256
+        },
+        "close.png": {
+          "x": 768,
+          "y": 0,
+          "w": 256,
+          "h": 256
+        },
+        "hidden.png": {
+          "x": 0,
+          "y": 256,
+          "w": 256,
+          "h": 256
+        },
+        "home.png": {
+          "x": 256,
+          "y": 256,
+          "w": 256,
+          "h": 256
+        },
+        "language.png": {
+          "x": 512,
+          "y": 256,
+          "w": 256,
+          "h": 256
+        },
+        "loading.png": {
+          "x": 768,
+          "y": 256,
+          "w": 256,
+          "h": 256
+        },
+        "locked.png": {
+          "x": 0,
+          "y": 512,
+          "w": 256,
+          "h": 256
+        },
+        "menu.png": {
+          "x": 256,
+          "y": 512,
+          "w": 256,
+          "h": 256
+        },
+        "move-ui.png": {
+          "x": 512,
+          "y": 512,
+          "w": 256,
+          "h": 256
+        },
+        "recenter.png": {
+          "x": 768,
+          "y": 512,
+          "w": 256,
+          "h": 256
+        },
+        "search.png": {
+          "x": 0,
+          "y": 768,
+          "w": 256,
+          "h": 256
+        },
+        "settings.png": {
+          "x": 256,
+          "y": 768,
+          "w": 256,
+          "h": 256
+        },
+        "thunder.png": {
+          "x": 512,
+          "y": 768,
+          "w": 256,
+          "h": 256
+        },
+        "visibility.png": {
+          "x": 768,
+          "y": 768,
+          "w": 256,
+          "h": 256
+        }
+      },
+      "variants": [
+        {
+          "cell": 64,
+          "image": "game-icons-shell-00-64-fbb4ab565d0f.webp",
+          "size": {
+            "w": 256,
+            "h": 256
+          },
+          "bytes": 66154
+        },
+        {
+          "cell": 128,
+          "image": "game-icons-shell-00-128-2fbe354ce39d.webp",
+          "size": {
+            "w": 512,
+            "h": 512
+          },
+          "bytes": 218958
+        },
+        {
+          "cell": 256,
+          "image": "game-icons-shell-00-256-bc3c8f18ed30.webp",
+          "size": {
+            "w": 1024,
+            "h": 1024
+          },
+          "bytes": 724046
+        }
+      ],
+      "sourceHash": "dd7cabed1b6197642ec2c3fc7e47a7c8770a5a82f2147b100a91da5c89975944"
+    },
+    {
+      "image": "game-icons-utility-00-256-27109bb21724.webp",
+      "group": "utility",
+      "size": {
+        "w": 1024,
+        "h": 512
+      },
+      "frames": {
+        "bell.png": {
+          "x": 0,
+          "y": 0,
+          "w": 256,
+          "h": 256
+        },
+        "bugs.png": {
+          "x": 256,
+          "y": 0,
+          "w": 256,
+          "h": 256
+        },
+        "contract.png": {
+          "x": 512,
+          "y": 0,
+          "w": 256,
+          "h": 256
+        },
+        "mail.png": {
+          "x": 768,
+          "y": 0,
+          "w": 256,
+          "h": 256
+        },
+        "placeholder.png": {
+          "x": 0,
+          "y": 256,
+          "w": 256,
+          "h": 256
+        },
+        "spectral-hand.png": {
+          "x": 256,
+          "y": 256,
+          "w": 256,
+          "h": 256
+        },
+        "steam.png": {
+          "x": 512,
+          "y": 256,
+          "w": 256,
+          "h": 256
+        },
+        "zoom.png": {
+          "x": 768,
+          "y": 256,
+          "w": 256,
+          "h": 256
+        }
+      },
+      "variants": [
+        {
+          "cell": 64,
+          "image": "game-icons-utility-00-64-bb28ac2f36d5.webp",
+          "size": {
+            "w": 256,
+            "h": 128
+          },
+          "bytes": 31928
+        },
+        {
+          "cell": 128,
+          "image": "game-icons-utility-00-128-9ed7018d6a01.webp",
+          "size": {
+            "w": 512,
+            "h": 256
+          },
+          "bytes": 100798
+        },
+        {
+          "cell": 256,
+          "image": "game-icons-utility-00-256-27109bb21724.webp",
+          "size": {
+            "w": 1024,
+            "h": 512
+          },
+          "bytes": 331782
+        }
+      ],
+      "sourceHash": "b5ea81f7ec39b80f8e6b3675694f0c0d1118fcaf22b13800145b3a6c2611a6fa"
+    },
+    {
+      "image": "game-icons-world-00-256-8e64b4df4b18.webp",
+      "group": "world",
+      "size": {
+        "w": 1024,
+        "h": 1024
+      },
+      "frames": {
+        "board-settings.png": {
+          "x": 0,
+          "y": 0,
+          "w": 256,
+          "h": 256
+        },
+        "dice-tray.png": {
+          "x": 256,
+          "y": 0,
+          "w": 256,
+          "h": 256
+        },
+        "dice.png": {
+          "x": 512,
+          "y": 0,
+          "w": 256,
+          "h": 256
+        },
+        "map.png": {
+          "x": 768,
+          "y": 0,
+          "w": 256,
+          "h": 256
+        },
+        "marker-remove.png": {
+          "x": 0,
+          "y": 256,
+          "w": 256,
+          "h": 256
+        },
+        "marker.png": {
+          "x": 256,
+          "y": 256,
+          "w": 256,
+          "h": 256
+        },
+        "mood-masks.png": {
+          "x": 512,
+          "y": 256,
+          "w": 256,
+          "h": 256
+        },
+        "portal.png": {
+          "x": 768,
+          "y": 256,
+          "w": 256,
+          "h": 256
+        },
+        "quests.png": {
+          "x": 0,
+          "y": 512,
+          "w": 256,
+          "h": 256
+        },
+        "scroll-search.png": {
+          "x": 256,
+          "y": 512,
+          "w": 256,
+          "h": 256
+        },
+        "terrain.png": {
+          "x": 512,
+          "y": 512,
+          "w": 256,
+          "h": 256
+        }
+      },
+      "variants": [
+        {
+          "cell": 64,
+          "image": "game-icons-world-00-64-a8ac4a641b1e.webp",
+          "size": {
+            "w": 256,
+            "h": 256
+          },
+          "bytes": 53994
+        },
+        {
+          "cell": 128,
+          "image": "game-icons-world-00-128-c5a323e6edec.webp",
+          "size": {
+            "w": 512,
+            "h": 512
+          },
+          "bytes": 179262
+        },
+        {
+          "cell": 256,
+          "image": "game-icons-world-00-256-8e64b4df4b18.webp",
+          "size": {
+            "w": 1024,
+            "h": 1024
+          },
+          "bytes": 596062
+        }
+      ],
+      "sourceHash": "e656e1fce4673ce6b40cc27468598ab106a6b8b2cad06b7187d35a4f7402b99a"
+    }
+  ],
+  "sourceHash": "241bc1eaa04fe92b69a93aeafe5495fbaec17d04f31b01a4f5649b2a75402036"
+}

@@ -7,7 +7,7 @@ Svelte 5 components extracted from OpenRollClient. The package includes controls
 Use a Svelte-aware bundler such as Vite with the Svelte plugin. The package ships Svelte and TypeScript source.
 
 ```sh
-npm install --save-exact @openrollclient/ui@0.2.0
+npm install --save-exact @openrollclient/ui@0.2.1
 ```
 
 Set `data-theme="orc-dark"` on the document element. Set `data-ui-palette` to `orc-dark`, `crimson` or `lagoon`. The global theme includes Tailwind base styles. Import it once.
@@ -24,6 +24,21 @@ Set `data-theme="orc-dark"` on the document element. Set `data-ui-palette` to `o
 </UIButton>
 <UIKbd keys="Ctrl+S" />
 ```
+
+## ORC assets and Labs
+
+Use the optional adapter once at startup to share the game's hosted assets.
+
+```js
+import { configureOrcAssets } from '@openrollclient/ui/orc'
+import '@openrollclient/ui/orc.css'
+import '@openrollclient/ui/skins.css'
+configureOrcAssets()
+```
+
+Custom hosts can pass resolver overrides. Import the theme once as above. The ORC adapter registers generated sprite maps and fetches the corresponding pages on demand. Use `orcPortrait('spells/fireball', true)` for a thumbnail and omit the second argument for a detail view. Input prompt art attribution ships in INPUT-CREDITS.md and INPUT-LICENSE.txt.
+
+Open the [button studies](https://openrollclient.github.io/orc-ui/#lab/buttons) or [3D card world](https://openrollclient.github.io/orc-ui/#lab/world). Three.js and Threlte are gallery dependencies. The Labs use sample presentation data with ORC art. See [asset delivery](https://github.com/OpenRollClient/orc-ui/blob/main/ASSETS.md).
 
 ## Host responsibilities
 

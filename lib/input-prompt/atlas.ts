@@ -61,7 +61,7 @@ function decodeAtlas(url: string): Promise<void> {
 }
 
 async function prepareAtlas(url: string): Promise<void> {
-  if (typeof URL.createObjectURL === 'function') {
+  if (typeof URL.createObjectURL === 'function' && new URL(url,document.baseURI).origin === location.origin) {
     const response = await fetch(url)
     if (!response.ok) throw new Error(`Input atlas failed to load: ${url}`)
     const source = URL.createObjectURL(await response.blob())

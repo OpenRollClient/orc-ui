@@ -1,0 +1,10 @@
+ui-lab-slider-variants {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+  align-items: start;
+  gap: 1.5rem 2rem;
+}
+
+ui-lab-slider-variants > ui-lab-control {
+  min-width: 0;
+}

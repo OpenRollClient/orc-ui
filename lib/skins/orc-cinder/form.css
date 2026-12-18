@@ -1,0 +1,108 @@
+/* CINDER: the minimal form. Variables for the shared air layer
+   (forms/base.css) and the few things that are this theme's alone. */
+
+html[data-theme='orc-cinder'] {
+  --cs: 26px;
+  --frame: url('../forms/frames/cinder.svg');
+  --line: #ff7a2a;
+  --line-soft: rgb(255 122 42 / 42%);
+  --line-faint: rgb(255 122 42 / 16%);
+  --accent: #ff9a4a;
+  --title: #ffe9cf;
+  --on-world: #ffe3c2;
+  --veil: color-mix(in srgb, var(--color-surface) 78%, transparent);
+  --chevron: url('data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%229%22 height=%226%22 viewBox=%220 0 9 6%22%3E%3Cpath d=%22M0 0H9L4.5 6Z%22 fill=%22%23ff7a2a%22/%3E%3C/svg%3E');
+  --scene-grade: radial-gradient(120% 70% at 50% 108%, rgb(255 90 20 / 24%), transparent 62%), radial-gradient(130% 110% at 50% 44%, transparent 38%, rgb(6 2 1 / 66%) 100%);
+  --scene-blend: normal;
+  --r: 0;
+  --r-ctl: 0;
+  --r-bar: 0;
+  --r-portrait: 0;
+  --frame-in: frame-in-cinder;
+  --font-label: var(--font-ui);
+  --title-size: 1.3rem;
+
+  & .shell-root-vignette::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background:
+      radial-gradient(circle at 15% 92%, #ffb060 0 1px, transparent 2.6px), radial-gradient(circle at 38% 97%, #ff7a2a 0 1.2px, transparent 3px),
+      radial-gradient(circle at 62% 94%, #ffd08a 0 1px, transparent 2.4px), radial-gradient(circle at 86% 90%, #ff7a2a 0 1.2px, transparent 3px);
+    animation: cinder-rise 7s linear infinite;
+  }
+
+  & ui-tab-button > a::after,
+  & ui-tab-button > button::after {
+    height: 3px;
+    clip-path: polygon(0 0, 100% 0, calc(100% - 4px) 100%, 0 100%);
+  }
+
+  & ui-window > ui-window-header > h2 {
+    font-family: 'Pirata One', 'Modesto Condensed', serif;
+    text-align: left;
+    text-indent: 0;
+    letter-spacing: 0.04em;
+    text-transform: none;
+    padding-right: 2rem;
+  }
+
+  & ui-window > ui-window-header > h2::after {
+    width: 100%;
+    margin: 0.35rem 0 0;
+    background: linear-gradient(90deg, var(--line), transparent 70%);
+    height: 1px;
+  }
+
+  & ui-wheel-slot > ui-tooltip > button {
+    border-radius: 0;
+    clip-path: polygon(50% 2%, 98% 50%, 50% 98%, 2% 50%);
+    box-shadow: none;
+    background: color-mix(in srgb, var(--color-void) 70%, transparent);
+    filter: drop-shadow(0 0 1.2px var(--line));
+  }
+
+  & ui-wheel-slot > ui-tooltip > button[data-focus='1'] {
+    box-shadow: none;
+    filter: drop-shadow(0 0 7px var(--accent));
+  }
+}
+
+@keyframes frame-in-cinder {
+  0% {
+    opacity: 0;
+  }
+
+  18% {
+    opacity: 1;
+  }
+
+  30% {
+    opacity: 0.35;
+  }
+
+  46% {
+    opacity: 1;
+  }
+
+  62% {
+    opacity: 0.7;
+  }
+
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes cinder-rise {
+  from {
+    transform: translateY(2%);
+    opacity: 1;
+  }
+
+  to {
+    transform: translateY(-22%);
+    opacity: 0;
+  }
+}

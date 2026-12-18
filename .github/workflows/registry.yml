@@ -22,3 +22,9 @@ jobs:
       - run: npm run verify:release -- --gallery-only
       - run: npm run consumer
       - run: npm test
+      - run: npm run assets:check
+      - run: npm run test:labs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: verified-gallery
+          path: gallery/dist

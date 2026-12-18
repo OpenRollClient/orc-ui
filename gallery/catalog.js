@@ -20,7 +20,7 @@ export const catalog=[
     "name": "UIIconButton",
     "props": {
       "name": 1,
-      "iconAppearance": 1,
+      "iconAppearance": 0,
       "label": "Search",
       "disabled": false
     },
@@ -89,7 +89,7 @@ export const catalog=[
     "name": "Icon",
     "props": {
       "name": 1,
-      "appearance": 1,
+      "appearance": 0,
       "label": "Search",
       "size": 48,
       "rotate": 0
@@ -910,12 +910,16 @@ export const catalog=[
     "group": "Windows",
     "name": "UIQuickMenu",
     "props": {
-      "id": "journal",
-      "label": "Journal",
+      "id": "orc-general-quick-menu",
+      "label": "General menu",
       "closeLabel": "Close",
-      "open": true
+      "open": true,
+      "title": "OpenRollClient",
+      "width": "100%",
+      "height": "100%",
+      "outside": 1
     },
-    "body": "<UIButton>Read</UIButton>",
+    "body": "<ui-nav-group><UIList semantic><li class=\"quick-menu-collection\"><UIListItem label=\"My characters\" onClick={()=>props.title=\"My characters\"}>{#snippet icon()}<Icon name={3} label=\"My characters\" />{/snippet}</UIListItem></li><li class=\"quick-menu-collection\"><UIListItem label=\"My campaigns\" onClick={()=>props.title=\"My campaigns\"}>{#snippet icon()}<Icon name={153} label=\"My campaigns\" />{/snippet}</UIListItem></li><li class=\"quick-menu-collection\"><UIListItem label=\"My scenarios\" onClick={()=>props.title=\"My scenarios\"}>{#snippet icon()}<Icon name={75} label=\"My scenarios\" />{/snippet}</UIListItem></li></UIList></ui-nav-group>",
     "extra": "onDismiss={()=>props.open=false}"
   },
   {
@@ -1013,7 +1017,7 @@ export const catalog=[
     "name": "UIIconHolder",
     "props": {
       "name": 1,
-      "iconAppearance": 1,
+      "iconAppearance": 0,
       "holder": 1,
       "size": 64,
       "label": "Search"
@@ -1058,7 +1062,7 @@ export const catalog=[
     "name": "MediaBackground",
     "props": {
       "image": {
-        "url": "./orc.png"
+        "url": "https://static.openrollclient.com/creatures/ghoul/portrait.png"
       },
       "alt": "OpenRollClient",
       "obscured": false
@@ -1070,9 +1074,10 @@ export const catalog=[
     "group": "Media",
     "name": "BlurUpImage",
     "props": {
-      "src": "./orc.png",
+      "src": "https://static.openrollclient.com/creatures/ghoul/portrait.png",
       "alt": "OpenRollClient",
-      "obscured": false
+      "obscured": false,
+      "thumb": "https://static.openrollclient.com/creatures/ghoul/portrait-thumb.png"
     },
     "body": "",
     "extra": ""
@@ -1250,14 +1255,64 @@ export const catalog=[
     "body": "",
     "extra": "{entity} variant={props.variant}",
     "props": {
-      "name": "Ember",
-      "description": "A light in the dark.",
+      "name": "Longsword",
+      "description": "A versatile blade with a straight, double-edged point.",
       "flavor": "From the old watchtower.",
       "masked": false,
-      "variant": "card"
+      "variant": "card",
+      "art": "https://static.openrollclient.com/items/longsword/portrait.png"
     },
     "card": {
-      "kind": "item"
+      "kind": "item",
+      "facts": {
+        "notation": [
+          {
+            "text": "1d8",
+            "sides": 0
+          }
+        ],
+        "defense": "",
+        "school": null,
+        "rarity": {
+          "key": "common",
+          "label": "Common"
+        },
+        "effects": [
+          {
+            "key": "slashing",
+            "label": "Slashing"
+          }
+        ],
+        "equipment": null,
+        "shape": null,
+        "range": "",
+        "handling": [],
+        "action": null,
+        "category": "Weapon",
+        "price": "15",
+        "currency": "gp",
+        "weight": "3",
+        "weightUnit": "lb",
+        "counter": null
+      },
+      "theme": {
+        "corner": {
+          "bg": "bg-amber-700",
+          "clip": "",
+          "icon": "",
+          "text": "2",
+          "masked": false
+        },
+        "outline": {
+          "border": "border-amber-500",
+          "text": "text-amber-500"
+        },
+        "banner": {
+          "text": "Scout",
+          "masked": false
+        },
+        "chips": []
+      }
     }
   },
   {
@@ -1266,10 +1321,11 @@ export const catalog=[
     "body": "",
     "extra": "{entity} view={entity.view} kind={entity.kind}",
     "props": {
-      "name": "Ember",
-      "description": "A light in the dark.",
+      "name": "Longsword",
+      "description": "A versatile blade with a straight, double-edged point.",
       "flavor": "From the old watchtower.",
-      "masked": false
+      "masked": false,
+      "art": "https://static.openrollclient.com/items/longsword/portrait.png"
     },
     "card": {
       "kind": "item",
@@ -1300,7 +1356,38 @@ export const catalog=[
           "dice": [],
           "flags": 0
         }
-      ]
+      ],
+      "facts": {
+        "notation": [
+          {
+            "text": "1d8",
+            "sides": 0
+          }
+        ],
+        "defense": "",
+        "school": null,
+        "rarity": {
+          "key": "common",
+          "label": "Common"
+        },
+        "effects": [
+          {
+            "key": "slashing",
+            "label": "Slashing"
+          }
+        ],
+        "equipment": null,
+        "shape": null,
+        "range": "",
+        "handling": [],
+        "action": null,
+        "category": "Weapon",
+        "price": "15",
+        "currency": "gp",
+        "weight": "3",
+        "weightUnit": "lb",
+        "counter": null
+      }
     }
   },
   {
@@ -1309,10 +1396,11 @@ export const catalog=[
     "body": "",
     "extra": "{entity} view={entity.view} kind={entity.kind}",
     "props": {
-      "name": "Ember",
-      "description": "A light in the dark.",
+      "name": "Longsword",
+      "description": "A versatile blade with a straight, double-edged point.",
       "flavor": "From the old watchtower.",
-      "masked": false
+      "masked": false,
+      "art": "https://static.openrollclient.com/items/longsword/portrait.png"
     },
     "card": {
       "kind": "item",
@@ -1343,7 +1431,38 @@ export const catalog=[
           "dice": [],
           "flags": 0
         }
-      ]
+      ],
+      "facts": {
+        "notation": [
+          {
+            "text": "1d8",
+            "sides": 0
+          }
+        ],
+        "defense": "",
+        "school": null,
+        "rarity": {
+          "key": "common",
+          "label": "Common"
+        },
+        "effects": [
+          {
+            "key": "slashing",
+            "label": "Slashing"
+          }
+        ],
+        "equipment": null,
+        "shape": null,
+        "range": "",
+        "handling": [],
+        "action": null,
+        "category": "Weapon",
+        "price": "15",
+        "currency": "gp",
+        "weight": "3",
+        "weightUnit": "lb",
+        "counter": null
+      }
     }
   },
   {
@@ -1352,10 +1471,11 @@ export const catalog=[
     "body": "",
     "extra": "{entity} view={entity.view} kind={entity.kind}",
     "props": {
-      "name": "Ember",
-      "description": "A light in the dark.",
+      "name": "Longsword",
+      "description": "A versatile blade with a straight, double-edged point.",
       "flavor": "From the old watchtower.",
-      "masked": false
+      "masked": false,
+      "art": "https://static.openrollclient.com/items/longsword/portrait.png"
     },
     "card": {
       "kind": "item",
@@ -1386,7 +1506,38 @@ export const catalog=[
           "dice": [],
           "flags": 0
         }
-      ]
+      ],
+      "facts": {
+        "notation": [
+          {
+            "text": "1d8",
+            "sides": 0
+          }
+        ],
+        "defense": "",
+        "school": null,
+        "rarity": {
+          "key": "common",
+          "label": "Common"
+        },
+        "effects": [
+          {
+            "key": "slashing",
+            "label": "Slashing"
+          }
+        ],
+        "equipment": null,
+        "shape": null,
+        "range": "",
+        "handling": [],
+        "action": null,
+        "category": "Weapon",
+        "price": "15",
+        "currency": "gp",
+        "weight": "3",
+        "weightUnit": "lb",
+        "counter": null
+      }
     }
   },
   {
@@ -1514,11 +1665,12 @@ export const catalog=[
     "body": "",
     "extra": "{entity} view={entity.view} variant={props.variant}",
     "props": {
-      "name": "Ember",
+      "name": "Ghoul",
       "description": "A light in the dark.",
       "flavor": "From the old watchtower.",
       "masked": false,
-      "variant": "card"
+      "variant": "card",
+      "art": "https://static.openrollclient.com/creatures/ghoul/portrait.png"
     },
     "card": {
       "kind": "creature",
@@ -1567,6 +1719,24 @@ export const catalog=[
           }
         ],
         "attributes": []
+      },
+      "theme": {
+        "corner": {
+          "bg": "bg-amber-700",
+          "clip": "",
+          "icon": "",
+          "text": "2",
+          "masked": false
+        },
+        "outline": {
+          "border": "border-amber-500",
+          "text": "text-amber-500"
+        },
+        "banner": {
+          "text": "Scout",
+          "masked": false
+        },
+        "chips": []
       }
     }
   },
@@ -1576,10 +1746,11 @@ export const catalog=[
     "body": "",
     "extra": "{entity} view={entity.view}",
     "props": {
-      "name": "Ember",
+      "name": "Ghoul",
       "description": "A light in the dark.",
       "flavor": "From the old watchtower.",
-      "masked": false
+      "masked": false,
+      "art": "https://static.openrollclient.com/creatures/ghoul/portrait.png"
     },
     "card": {
       "kind": "creature",
@@ -1628,6 +1799,24 @@ export const catalog=[
           }
         ],
         "attributes": []
+      },
+      "theme": {
+        "corner": {
+          "bg": "bg-amber-700",
+          "clip": "",
+          "icon": "",
+          "text": "2",
+          "masked": false
+        },
+        "outline": {
+          "border": "border-amber-500",
+          "text": "text-amber-500"
+        },
+        "banner": {
+          "text": "Scout",
+          "masked": false
+        },
+        "chips": []
       }
     }
   },
@@ -1691,15 +1880,34 @@ export const catalog=[
     "body": "",
     "extra": "{entity} view={entity.view} kind={0} variant={props.variant}",
     "props": {
-      "name": "Ember",
+      "name": "Wizard",
       "description": "A light in the dark.",
       "flavor": "From the old watchtower.",
       "masked": false,
-      "variant": "card"
+      "variant": "card",
+      "art": "https://static.openrollclient.com/classes/wizard/portrait.png"
     },
     "card": {
       "kind": "class",
-      "hitDie": 8
+      "hitDie": 8,
+      "theme": {
+        "corner": {
+          "bg": "bg-amber-700",
+          "clip": "",
+          "icon": "",
+          "text": "2",
+          "masked": false
+        },
+        "outline": {
+          "border": "border-amber-500",
+          "text": "text-amber-500"
+        },
+        "banner": {
+          "text": "Scout",
+          "masked": false
+        },
+        "chips": []
+      }
     }
   },
   {
@@ -1708,14 +1916,33 @@ export const catalog=[
     "body": "",
     "extra": "{entity} view={entity.view} kind={0} variant=\"horizontal\"",
     "props": {
-      "name": "Ember",
+      "name": "Wizard",
       "description": "A light in the dark.",
       "flavor": "From the old watchtower.",
-      "masked": false
+      "masked": false,
+      "art": "https://static.openrollclient.com/classes/wizard/portrait.png"
     },
     "card": {
       "kind": "class",
-      "hitDie": 8
+      "hitDie": 8,
+      "theme": {
+        "corner": {
+          "bg": "bg-amber-700",
+          "clip": "",
+          "icon": "",
+          "text": "2",
+          "masked": false
+        },
+        "outline": {
+          "border": "border-amber-500",
+          "text": "text-amber-500"
+        },
+        "banner": {
+          "text": "Scout",
+          "masked": false
+        },
+        "chips": []
+      }
     }
   },
   {
@@ -1724,14 +1951,33 @@ export const catalog=[
     "body": "",
     "extra": "{entity} view={entity.view}",
     "props": {
-      "name": "Ember",
+      "name": "Wizard",
       "description": "A light in the dark.",
       "flavor": "From the old watchtower.",
-      "masked": false
+      "masked": false,
+      "art": "https://static.openrollclient.com/classes/wizard/portrait.png"
     },
     "card": {
       "kind": "class",
-      "hitDie": 8
+      "hitDie": 8,
+      "theme": {
+        "corner": {
+          "bg": "bg-amber-700",
+          "clip": "",
+          "icon": "",
+          "text": "2",
+          "masked": false
+        },
+        "outline": {
+          "border": "border-amber-500",
+          "text": "text-amber-500"
+        },
+        "banner": {
+          "text": "Scout",
+          "masked": false
+        },
+        "chips": []
+      }
     }
   },
   {
@@ -1740,17 +1986,62 @@ export const catalog=[
     "body": "",
     "extra": "{entity} view={entity.view} kind={entity.kind} variant={props.variant}",
     "props": {
-      "name": "Ember",
-      "description": "A light in the dark.",
+      "name": "Fireball",
+      "description": "A bright streak blossoms into flame.",
       "flavor": "From the old watchtower.",
       "masked": false,
-      "variant": "card"
+      "variant": "card",
+      "art": "https://static.openrollclient.com/spells/fireball/portrait.png"
     },
     "card": {
       "kind": "spell",
       "damage": [
         "2d6"
-      ]
+      ],
+      "facts": {
+        "notation": [
+          {
+            "text": "8d6",
+            "sides": 0
+          }
+        ],
+        "defense": "",
+        "school": {
+          "key": "evocation",
+          "label": "Evocation"
+        },
+        "rarity": null,
+        "effects": [],
+        "equipment": null,
+        "shape": null,
+        "range": "150 ft",
+        "handling": [],
+        "action": null,
+        "category": "Weapon",
+        "price": "15",
+        "currency": "gp",
+        "weight": "3",
+        "weightUnit": "lb",
+        "counter": null
+      },
+      "theme": {
+        "corner": {
+          "bg": "bg-amber-700",
+          "clip": "",
+          "icon": "",
+          "text": "2",
+          "masked": false
+        },
+        "outline": {
+          "border": "border-amber-500",
+          "text": "text-amber-500"
+        },
+        "banner": {
+          "text": "Scout",
+          "masked": false
+        },
+        "chips": []
+      }
     }
   },
   {
@@ -1759,17 +2050,62 @@ export const catalog=[
     "body": "",
     "extra": "{entity} view={entity.view} variant={props.variant}",
     "props": {
-      "name": "Ember",
-      "description": "A light in the dark.",
+      "name": "Fireball",
+      "description": "A bright streak blossoms into flame.",
       "flavor": "From the old watchtower.",
       "masked": false,
-      "variant": "card"
+      "variant": "card",
+      "art": "https://static.openrollclient.com/spells/fireball/portrait.png"
     },
     "card": {
       "kind": "spell",
       "damage": [
         "2d6"
-      ]
+      ],
+      "facts": {
+        "notation": [
+          {
+            "text": "8d6",
+            "sides": 0
+          }
+        ],
+        "defense": "",
+        "school": {
+          "key": "evocation",
+          "label": "Evocation"
+        },
+        "rarity": null,
+        "effects": [],
+        "equipment": null,
+        "shape": null,
+        "range": "150 ft",
+        "handling": [],
+        "action": null,
+        "category": "Weapon",
+        "price": "15",
+        "currency": "gp",
+        "weight": "3",
+        "weightUnit": "lb",
+        "counter": null
+      },
+      "theme": {
+        "corner": {
+          "bg": "bg-amber-700",
+          "clip": "",
+          "icon": "",
+          "text": "2",
+          "masked": false
+        },
+        "outline": {
+          "border": "border-amber-500",
+          "text": "text-amber-500"
+        },
+        "banner": {
+          "text": "Scout",
+          "masked": false
+        },
+        "chips": []
+      }
     }
   },
   {
@@ -1778,14 +2114,64 @@ export const catalog=[
     "body": "",
     "extra": "{entity} view={entity.view} variant={props.variant}",
     "props": {
-      "name": "Ember",
-      "description": "A light in the dark.",
+      "name": "Longsword",
+      "description": "A versatile blade with a straight, double-edged point.",
       "flavor": "From the old watchtower.",
       "masked": false,
-      "variant": "card"
+      "variant": "card",
+      "art": "https://static.openrollclient.com/items/longsword/portrait.png"
     },
     "card": {
-      "kind": "item"
+      "kind": "item",
+      "facts": {
+        "notation": [
+          {
+            "text": "1d8",
+            "sides": 0
+          }
+        ],
+        "defense": "",
+        "school": null,
+        "rarity": {
+          "key": "common",
+          "label": "Common"
+        },
+        "effects": [
+          {
+            "key": "slashing",
+            "label": "Slashing"
+          }
+        ],
+        "equipment": null,
+        "shape": null,
+        "range": "",
+        "handling": [],
+        "action": null,
+        "category": "Weapon",
+        "price": "15",
+        "currency": "gp",
+        "weight": "3",
+        "weightUnit": "lb",
+        "counter": null
+      },
+      "theme": {
+        "corner": {
+          "bg": "bg-amber-700",
+          "clip": "",
+          "icon": "",
+          "text": "2",
+          "masked": false
+        },
+        "outline": {
+          "border": "border-amber-500",
+          "text": "text-amber-500"
+        },
+        "banner": {
+          "text": "Scout",
+          "masked": false
+        },
+        "chips": []
+      }
     }
   },
   {
@@ -1808,13 +2194,63 @@ export const catalog=[
     "body": "",
     "extra": "view={entity.view} kind={entity.kind} variant=\"card\"",
     "props": {
-      "name": "Ember",
-      "description": "A light in the dark.",
+      "name": "Longsword",
+      "description": "A versatile blade with a straight, double-edged point.",
       "flavor": "From the old watchtower.",
-      "masked": false
+      "masked": false,
+      "art": "https://static.openrollclient.com/items/longsword/portrait.png"
     },
     "card": {
-      "kind": "item"
+      "kind": "item",
+      "facts": {
+        "notation": [
+          {
+            "text": "1d8",
+            "sides": 0
+          }
+        ],
+        "defense": "",
+        "school": null,
+        "rarity": {
+          "key": "common",
+          "label": "Common"
+        },
+        "effects": [
+          {
+            "key": "slashing",
+            "label": "Slashing"
+          }
+        ],
+        "equipment": null,
+        "shape": null,
+        "range": "",
+        "handling": [],
+        "action": null,
+        "category": "Weapon",
+        "price": "15",
+        "currency": "gp",
+        "weight": "3",
+        "weightUnit": "lb",
+        "counter": null
+      },
+      "theme": {
+        "corner": {
+          "bg": "bg-amber-700",
+          "clip": "",
+          "icon": "",
+          "text": "2",
+          "masked": false
+        },
+        "outline": {
+          "border": "border-amber-500",
+          "text": "text-amber-500"
+        },
+        "banner": {
+          "text": "Scout",
+          "masked": false
+        },
+        "chips": []
+      }
     }
   },
   {
@@ -1829,7 +2265,25 @@ export const catalog=[
       "masked": false
     },
     "card": {
-      "kind": "trait"
+      "kind": "trait",
+      "theme": {
+        "corner": {
+          "bg": "bg-amber-700",
+          "clip": "",
+          "icon": "",
+          "text": "2",
+          "masked": false
+        },
+        "outline": {
+          "border": "border-amber-500",
+          "text": "text-amber-500"
+        },
+        "banner": {
+          "text": "Scout",
+          "masked": false
+        },
+        "chips": []
+      }
     }
   },
   {
@@ -1838,16 +2292,61 @@ export const catalog=[
     "body": "",
     "extra": "{entity} view={entity.view} rangeLabel=\"30 ft\"",
     "props": {
-      "name": "Ember",
-      "description": "A light in the dark.",
+      "name": "Fireball",
+      "description": "A bright streak blossoms into flame.",
       "flavor": "From the old watchtower.",
-      "masked": false
+      "masked": false,
+      "art": "https://static.openrollclient.com/spells/fireball/portrait.png"
     },
     "card": {
       "kind": "spell",
       "damage": [
         "2d6"
-      ]
+      ],
+      "facts": {
+        "notation": [
+          {
+            "text": "8d6",
+            "sides": 0
+          }
+        ],
+        "defense": "",
+        "school": {
+          "key": "evocation",
+          "label": "Evocation"
+        },
+        "rarity": null,
+        "effects": [],
+        "equipment": null,
+        "shape": null,
+        "range": "150 ft",
+        "handling": [],
+        "action": null,
+        "category": "Weapon",
+        "price": "15",
+        "currency": "gp",
+        "weight": "3",
+        "weightUnit": "lb",
+        "counter": null
+      },
+      "theme": {
+        "corner": {
+          "bg": "bg-amber-700",
+          "clip": "",
+          "icon": "",
+          "text": "2",
+          "masked": false
+        },
+        "outline": {
+          "border": "border-amber-500",
+          "text": "text-amber-500"
+        },
+        "banner": {
+          "text": "Scout",
+          "masked": false
+        },
+        "chips": []
+      }
     }
   },
   {
@@ -1865,7 +2364,7 @@ export const catalog=[
     "name": "UIInputButton",
     "props": {
       "device": 4,
-      "input": "Enter",
+      "input": "enter",
       "label": "Confirm",
       "size": 48,
       "disabled": false
@@ -1879,7 +2378,7 @@ export const catalog=[
     "name": "UIInputIcon",
     "props": {
       "device": 4,
-      "input": "Enter",
+      "input": "enter",
       "label": "Confirm",
       "size": 48
     },
@@ -2154,10 +2653,11 @@ export const catalog=[
     "group": "Composition",
     "name": "PublicCreatureEntryCard",
     "props": {
-      "name": "Ember",
+      "name": "Ghoul",
       "description": "A light in the dark.",
       "masked": false,
-      "variant": "large"
+      "variant": "large",
+      "art": "https://static.openrollclient.com/creatures/ghoul/portrait.png"
     },
     "body": "",
     "extra": "profile={entity} variant={props.variant}",
@@ -2209,6 +2709,24 @@ export const catalog=[
           }
         ],
         "attributes": []
+      },
+      "theme": {
+        "corner": {
+          "bg": "bg-amber-700",
+          "clip": "",
+          "icon": "",
+          "text": "2",
+          "masked": false
+        },
+        "outline": {
+          "border": "border-amber-500",
+          "text": "text-amber-500"
+        },
+        "banner": {
+          "text": "Scout",
+          "masked": false
+        },
+        "chips": []
       }
     }
   },
@@ -2216,10 +2734,11 @@ export const catalog=[
     "group": "Composition",
     "name": "PublicEntryCard",
     "props": {
-      "name": "Ember",
-      "description": "A light in the dark.",
+      "name": "Longsword",
+      "description": "A versatile blade with a straight, double-edged point.",
       "masked": false,
-      "variant": "large"
+      "variant": "large",
+      "art": "https://static.openrollclient.com/items/longsword/portrait.png"
     },
     "body": "",
     "extra": "profile={entity} variant={props.variant}",
@@ -2253,17 +2772,49 @@ export const catalog=[
           "dice": [],
           "flags": 0
         }
-      ]
+      ],
+      "facts": {
+        "notation": [
+          {
+            "text": "1d8",
+            "sides": 0
+          }
+        ],
+        "defense": "",
+        "school": null,
+        "rarity": {
+          "key": "common",
+          "label": "Common"
+        },
+        "effects": [
+          {
+            "key": "slashing",
+            "label": "Slashing"
+          }
+        ],
+        "equipment": null,
+        "shape": null,
+        "range": "",
+        "handling": [],
+        "action": null,
+        "category": "Weapon",
+        "price": "15",
+        "currency": "gp",
+        "weight": "3",
+        "weightUnit": "lb",
+        "counter": null
+      }
     }
   },
   {
     "group": "Composition",
     "name": "EntryORCard",
     "props": {
-      "name": "Ember",
-      "description": "A light in the dark.",
+      "name": "Longsword",
+      "description": "A versatile blade with a straight, double-edged point.",
       "masked": false,
-      "variant": "large"
+      "variant": "large",
+      "art": "https://static.openrollclient.com/items/longsword/portrait.png"
     },
     "body": "",
     "extra": "{entity} variant={props.variant}",
@@ -2297,17 +2848,49 @@ export const catalog=[
           "dice": [],
           "flags": 0
         }
-      ]
+      ],
+      "facts": {
+        "notation": [
+          {
+            "text": "1d8",
+            "sides": 0
+          }
+        ],
+        "defense": "",
+        "school": null,
+        "rarity": {
+          "key": "common",
+          "label": "Common"
+        },
+        "effects": [
+          {
+            "key": "slashing",
+            "label": "Slashing"
+          }
+        ],
+        "equipment": null,
+        "shape": null,
+        "range": "",
+        "handling": [],
+        "action": null,
+        "category": "Weapon",
+        "price": "15",
+        "currency": "gp",
+        "weight": "3",
+        "weightUnit": "lb",
+        "counter": null
+      }
     }
   },
   {
     "group": "Composition",
     "name": "UICardHandSlideshow",
     "props": {
-      "name": "Ember",
-      "description": "A light in the dark.",
+      "name": "Longsword",
+      "description": "A versatile blade with a straight, double-edged point.",
       "masked": false,
-      "variant": "large"
+      "variant": "large",
+      "art": "https://static.openrollclient.com/items/longsword/portrait.png"
     },
     "body": "",
     "extra": "items={[{id:\"one\",label:props.name,entity},{id:\"two\",label:\"Second\",entity:{...entity,view:{...entity.view,name:\"Second\"}}}]} variant={props.variant}",
@@ -2341,7 +2924,61 @@ export const catalog=[
           "dice": [],
           "flags": 0
         }
-      ]
+      ],
+      "facts": {
+        "notation": [
+          {
+            "text": "1d8",
+            "sides": 0
+          }
+        ],
+        "defense": "",
+        "school": null,
+        "rarity": {
+          "key": "common",
+          "label": "Common"
+        },
+        "effects": [
+          {
+            "key": "slashing",
+            "label": "Slashing"
+          }
+        ],
+        "equipment": null,
+        "shape": null,
+        "range": "",
+        "handling": [],
+        "action": null,
+        "category": "Weapon",
+        "price": "15",
+        "currency": "gp",
+        "weight": "3",
+        "weightUnit": "lb",
+        "counter": null
+      }
     }
+  },
+  {
+    "name": "UIItem",
+    "group": "Selection",
+    "props": {
+      "data": "Scout",
+      "disabled": false,
+      "selected": false
+    },
+    "extra": "onSelect={()=>props.selected=!props.selected}",
+    "body": "{props.data}"
+  },
+  {
+    "name": "UIItemGroup",
+    "group": "Selection",
+    "props": {
+      "mode": 0,
+      "value": 1,
+      "orientation": 0,
+      "variant": 0
+    },
+    "extra": "bind:value={props.value}",
+    "body": "<UIItem data=\"a\" flag={1}>Scout</UIItem><UIItem data=\"b\" flag={2}>Guide</UIItem>"
   }
 ]

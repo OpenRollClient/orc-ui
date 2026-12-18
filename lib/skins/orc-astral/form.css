@@ -1,0 +1,96 @@
+/* ASTRAL: the minimal form. Variables for the shared air layer
+   (forms/base.css) and the few things that are this theme's alone. */
+
+html[data-theme='orc-astral'] {
+  --cs: 20px;
+  --frame: url('../forms/frames/astral.svg');
+  --line: #bfa4ff;
+  --line-soft: rgb(191 164 255 / 42%);
+  --line-faint: rgb(191 164 255 / 16%);
+  --accent: #d6c4ff;
+  --title: #f6f1ff;
+  --on-world: #e6dcff;
+  --veil: color-mix(in srgb, var(--color-surface) 58%, transparent);
+  --chevron: url('data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%229%22 height=%226%22 viewBox=%220 0 9 6%22%3E%3Cpath d=%22M0 0H9L4.5 6Z%22 fill=%22%23bfa4ff%22/%3E%3C/svg%3E');
+  --scene-grade: radial-gradient(120% 100% at 50% 40%, rgb(100 60 220 / 18%), transparent 58%), radial-gradient(130% 110% at 50% 46%, transparent 40%, rgb(3 1 12 / 66%) 100%);
+  --scene-blend: normal;
+  --r: 14px;
+  --r-ctl: 999px;
+  --r-bar: 999px;
+  --frame-in: frame-in-astral;
+  --blur: blur(14px) saturate(1.3);
+  --title-size: 0.98rem;
+
+  & ui-window {
+    --r: 22px;
+  }
+
+  & ui-tab-button > a::after,
+  & ui-tab-button > button::after {
+    top: 0;
+    bottom: auto;
+    width: 3px;
+    height: 3px;
+    border-radius: 50%;
+    opacity: 0;
+    box-shadow: 0 0 8px 1px var(--accent);
+    transition: opacity 240ms ease;
+  }
+
+  & ui-tab-button[data-selected='1'] > a::after,
+  & ui-tab-button[data-selected='1'] > button::after,
+  & ui-tab-button > a:hover::after,
+  & ui-tab-button > button:hover::after {
+    width: 3px;
+    opacity: 1;
+  }
+
+  & ui-shell-medallion {
+    position: relative;
+    outline: 0;
+  }
+
+  & ui-shell-medallion::before {
+    content: '';
+    position: absolute;
+    inset: -5px;
+    border-radius: 50%;
+    border: 1px solid var(--line-soft);
+    border-top-color: transparent;
+    border-left-color: transparent;
+    animation: astral-orbit 22s linear infinite;
+  }
+
+  & ui-wheel-slot > ui-tooltip > button[data-focus='1'] {
+    animation: astral-pulse 2.4s ease-in-out infinite;
+  }
+}
+
+@keyframes frame-in-astral {
+  from {
+    opacity: 0;
+    scale: 1.04;
+    filter: blur(6px);
+  }
+
+  to {
+    opacity: 1;
+    scale: 1;
+    filter: blur(0);
+  }
+}
+
+@keyframes astral-orbit {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes astral-pulse {
+  50% {
+    box-shadow:
+      inset 0 0 0 1px var(--accent),
+      0 0 0 8px color-mix(in srgb, var(--accent) 12%, transparent),
+      0 0 28px 3px color-mix(in srgb, var(--accent) 45%, transparent);
+  }
+}

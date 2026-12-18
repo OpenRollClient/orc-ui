@@ -1,0 +1,33 @@
+/*
+ * THE GILT ORNAMENT CONTRACT. Same vocabulary as every skin (see orc-dark),
+ * drawn in gold: a lit hairline, four filigree corners, a gem on the rule.
+ * Art lives in ./assets so it can be edited and previewed as plain SVG.
+ */
+
+html[data-theme='orc-gilt'] {
+  --ui-frame-line: color-mix(in srgb, var(--orc-metal) 78%, var(--orc-metal-lo));
+  --ui-frame-line-soft: color-mix(in srgb, var(--orc-metal) 30%, transparent);
+  --ui-plate-bg:
+    radial-gradient(120% 90% at 50% -10%, color-mix(in srgb, var(--orc-metal) 7%, transparent), transparent 62%), linear-gradient(180deg, color-mix(in srgb, white 3.5%, transparent), transparent 24%),
+    var(--color-surface);
+  --ui-plate-shadow:
+    inset 0 1px 0 color-mix(in srgb, var(--orc-metal-hi) 22%, transparent), inset 0 0 0 1px rgb(0 0 0 / 55%), inset 0 0 3.2rem rgb(0 0 0 / 38%), 0 0.9rem 2.4rem rgb(0 0 0 / 55%),
+    0 0.15rem 0.5rem rgb(0 0 0 / 45%);
+  --ui-plate-veil: color-mix(in srgb, var(--color-void) 88%, transparent);
+  --ui-floating-shadow: 0 0.5rem 1.4rem rgb(0 0 0 / 50%), 0 0.1rem 0.3rem rgb(0 0 0 / 40%);
+  --ui-weave: url('./assets/gilt/grain.svg');
+  --ui-corner-size: 2.3rem;
+  --ui-corners:
+    url('./assets/gilt/corner-tl.svg') left top / var(--ui-corner-size) var(--ui-corner-size) no-repeat,
+    url('./assets/gilt/corner-tr.svg') right top / var(--ui-corner-size) var(--ui-corner-size) no-repeat,
+    url('./assets/gilt/corner-bl.svg') left bottom / var(--ui-corner-size) var(--ui-corner-size) no-repeat,
+    url('./assets/gilt/corner-br.svg') right bottom / var(--ui-corner-size) var(--ui-corner-size) no-repeat;
+  --ui-rule: url('./assets/gilt/divider.svg');
+  --ui-rim: 0 0 0 1px rgb(0 0 0 / 70%);
+  --ui-rule-left: url('./assets/gilt/rule-left.svg');
+  --ui-etch: 0 1px 0 rgb(0 0 0 / 70%);
+  --ui-well-bg: color-mix(in srgb, var(--color-void) 80%, var(--color-surface));
+  --ui-well-shade: rgb(0 0 0 / 38%);
+  --ui-title-filter: drop-shadow(0 2px 0 rgb(0 0 0 / 70%)) drop-shadow(0 0 0.6rem color-mix(in srgb, var(--orc-metal) 18%, transparent));
+  --ui-title-gradient: linear-gradient(180deg, #fbf1d3 0%, var(--orc-metal-hi) 38%, var(--orc-metal) 72%, #a07f3e 100%);
+}

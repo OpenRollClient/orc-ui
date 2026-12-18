@@ -1,0 +1,422 @@
+/* THE LAB CHROME — the page furniture every /tests/ui lab shares: a kicker
+   over an ornamented heading, a lore intro, group labels on a hairline,
+   readouts under a control, and forged plates for control decks, arenas and
+   stages. Roles and ornament tokens only; the fixtures inside a stage stay
+   whatever the lab is auditioning. `ui-lab-page` and `ui-showcase-*` live in
+   showcase.css. */
+
+/* ---------- page head ---------- */
+
+ui-lab-head {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.6rem;
+  max-width: 44rem;
+  margin-bottom: 2.5rem;
+}
+
+ui-lab-kicker {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: color-mix(in srgb, var(--color-action-text) 75%, var(--color-ink-muted));
+  text-shadow: 0 1px 0 color-mix(in srgb, black 60%, transparent);
+}
+
+ui-lab-intro {
+  display: block;
+  font-family: var(--font-lore);
+  font-size: 1.05rem;
+  line-height: 1.55;
+  color: var(--color-ink-muted);
+}
+
+ui-lab-intro > strong,
+ui-lab-blurb > strong {
+  font-weight: 600;
+  color: var(--color-ink);
+}
+
+/* ---------- sections ---------- */
+
+ui-lab-section {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+ui-lab-section + ui-lab-section {
+  margin-top: 3rem;
+}
+
+ui-lab-section-head {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  max-width: 48rem;
+}
+
+/* The "1/6" index mark inside a section heading. */
+ui-lab-mark {
+  display: inline-block;
+  margin-right: 0.6rem;
+  font-family: var(--font-ui);
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  vertical-align: middle;
+  color: var(--color-ink-faint);
+}
+
+ui-lab-blurb {
+  display: block;
+  font-family: var(--font-lore);
+  font-size: 0.95rem;
+  line-height: 1.55;
+  color: var(--color-ink-muted);
+}
+
+ui-lab-note {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-ink-faint);
+}
+
+/* A label over a group of controls, on a hairline. */
+ui-lab-group-label {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin: 2rem 0 0.75rem;
+  font-family: var(--font-display);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: color-mix(in srgb, var(--color-action-text) 70%, var(--color-ink-muted));
+  text-shadow: 0 1px 0 color-mix(in srgb, black 60%, transparent);
+}
+
+ui-lab-group-label::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--ui-frame-line-soft);
+}
+
+ui-lab-group-label:first-child {
+  margin-top: 0;
+}
+
+/* ---------- one control ---------- */
+
+ui-lab-label {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--color-ink-muted);
+}
+
+ui-lab-readout {
+  display: block;
+  font-family: var(--font-ui);
+  font-size: 0.78rem;
+  line-height: 1.5;
+  color: var(--color-ink-faint);
+}
+
+ui-lab-readout > code {
+  padding: 0 0.3em;
+  border-radius: var(--ui-radius, 0.25rem);
+  background: color-mix(in srgb, var(--color-void) 60%, transparent);
+  font-family: var(--font-ui);
+  font-size: 0.92em;
+  color: var(--color-ink-muted);
+}
+
+ui-lab-control {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  min-width: 0;
+}
+
+ui-lab-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+ui-lab-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+/* ---------- the control deck (wheel) ---------- */
+
+ui-lab-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 1rem 1.5rem;
+  margin-bottom: 1.5rem;
+  padding: 1rem 1.25rem;
+  border: 1px solid var(--color-stroke);
+  background: var(--ui-weave), var(--ui-plate-bg);
+  box-shadow: var(--ui-plate-shadow);
+}
+
+ui-lab-controls > ui-lab-control {
+  min-width: 10rem;
+}
+
+ui-lab-control > ui-stepper,
+ui-lab-control > ui-toggle {
+  align-self: flex-start;
+}
+
+/* ---------- the arena (wheel) ---------- */
+
+ui-lab-arena {
+  display: block;
+  position: relative;
+  height: 620px;
+  overflow: hidden;
+  border: 1px solid var(--color-stroke);
+  background: var(--color-void);
+  box-shadow: var(--ui-plate-shadow);
+}
+
+ui-lab-arena::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background: var(--ui-corners);
+  pointer-events: none;
+}
+
+ui-lab-arena[data-backdrop='board'] {
+  background: transparent;
+}
+
+ui-lab-arena[data-backdrop='parchment'] {
+  background: linear-gradient(140deg, var(--color-ink), color-mix(in srgb, var(--color-ink) 70%, var(--color-action)) 60%, color-mix(in srgb, var(--color-ink-muted) 75%, var(--color-action)));
+}
+
+ui-lab-arena[data-backdrop='checker'] {
+  background-color: var(--color-ink-faint);
+  background-image:
+    linear-gradient(45deg, var(--color-ink-muted) 25%, transparent 25%), linear-gradient(-45deg, var(--color-ink-muted) 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, var(--color-ink-muted) 75%), linear-gradient(-45deg, transparent 75%, var(--color-ink-muted) 75%);
+  background-size: 24px 24px;
+  background-position:
+    0 0,
+    0 12px,
+    12px -12px,
+    -12px 0;
+}
+
+ui-lab-caption {
+  position: absolute;
+  top: 0.75rem;
+  left: 1rem;
+  z-index: 3;
+  font-family: var(--font-lore);
+  font-size: 0.85rem;
+  font-style: italic;
+  color: var(--color-ink-muted);
+  pointer-events: none;
+}
+
+ui-lab-arena[data-backdrop='parchment'] > ui-lab-caption,
+ui-lab-arena[data-backdrop='checker'] > ui-lab-caption {
+  color: var(--color-action-ink);
+}
+
+/* ---------- a proposal stage (labels) ---------- */
+
+ui-lab-stage {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+  padding: 2.75rem 3.5rem;
+  overflow: hidden;
+  border: 1px solid var(--color-stroke);
+  background: var(--ui-weave), var(--ui-plate-bg);
+  box-shadow: var(--ui-plate-shadow);
+}
+
+/* A demo tile — the sunk box a fixture sits in: a carousel panel, a
+   right-click target. Dashed when the tile itself is the thing to act on. */
+ui-lab-tile {
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--ui-frame-line-soft);
+  border-radius: var(--ui-radius, 0.25rem);
+  background: color-mix(in srgb, var(--color-void) 60%, transparent);
+  font-size: 0.875rem;
+  color: var(--color-ink-faint);
+}
+
+ui-lab-tile[data-dashed='1'] {
+  border-style: dashed;
+}
+
+/* ---------- proposal cards (loading) ---------- */
+
+ui-lab-cards {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem;
+}
+
+@media (width >= 40rem) {
+  ui-lab-cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+ui-lab-card {
+  display: flex;
+  position: relative;
+  flex-direction: column;
+  gap: 1rem;
+  padding: 1.25rem;
+  border: 1px solid var(--color-stroke);
+  background: var(--ui-weave), var(--ui-plate-bg);
+  box-shadow: var(--ui-plate-shadow);
+  transition: box-shadow 150ms ease;
+}
+
+ui-lab-card:hover {
+  box-shadow:
+    var(--ui-plate-shadow),
+    0 0 0.9em color-mix(in srgb, var(--color-action) 22%, transparent);
+}
+
+ui-lab-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+ui-lab-swatch {
+  display: block;
+  width: 0.75rem;
+  height: 0.75rem;
+  border-radius: 50%;
+  background: var(--swatch);
+  box-shadow: 0 0 12px var(--swatch);
+}
+
+ui-lab-slug {
+  font-family: var(--font-ui);
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--color-ink-faint);
+}
+
+ui-lab-presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+ui-lab-presets > a {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.35rem 0.6rem;
+  border: 1px solid var(--ui-frame-line-soft);
+  border-radius: var(--ui-radius, 0.25rem);
+  background: color-mix(in srgb, var(--color-void) 55%, var(--color-surface));
+  font-family: var(--font-display);
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--color-ink-muted);
+  transition: box-shadow 150ms ease;
+}
+
+ui-lab-presets > a:hover {
+  border-color: var(--ui-frame-line);
+  color: var(--color-action-text);
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--color-action) 30%, transparent);
+}
+
+/* The frame every lab page renders inside — the tab window's content region
+   is flush by design (app windows own their own insets), so the labs put
+   theirs here. */
+ui-lab-page {
+  display: block;
+  padding: 1.5em 2em 3em;
+}
+
+ui-showcase {
+  display: block;
+  scroll-margin-top: 6em;
+}
+
+ui-showcase-head {
+  display: block;
+  margin-bottom: 1em;
+}
+
+ui-showcase-head > h2 {
+  color: var(--color-ink);
+  font-family: var(--font-display);
+  font-size: 1.6em;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+ui-showcase-head > p {
+  max-width: 42em;
+  margin-top: 0.55em;
+  color: var(--color-ink-muted);
+  font-size: 0.88em;
+  line-height: 1.55;
+}
+
+ui-showcase-stage {
+  display: block;
+  position: relative;
+  overflow: visible;
+  border: 1px solid var(--color-stroke);
+  background: color-mix(in srgb, var(--color-void) 70%, var(--color-surface));
+  padding: 2em;
+}
+
+ui-showcase-code {
+  display: block;
+  margin-top: 0.5em;
+}
+
+ui-showcase-code > pre {
+  overflow-x: auto;
+  margin-top: 0.35em;
+  border: 1px solid var(--color-stroke);
+  background: var(--color-void);
+  color: var(--color-ink-muted);
+  padding: 1em;
+  font-size: 0.75em;
+  line-height: 1.5;
+}

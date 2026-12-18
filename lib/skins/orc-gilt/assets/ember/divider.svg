@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 16" width="320" height="16" preserveAspectRatio="xMidYMid meet">
+  <defs>
+    <linearGradient id="l" x1="0" x2="1"><stop offset="0" stop-color="#c9774a" stop-opacity="0"/><stop offset=".35" stop-color="#c9774a" stop-opacity=".85"/><stop offset="1" stop-color="#f0b48a"/></linearGradient>
+    <linearGradient id="r" x1="1" x2="0"><stop offset="0" stop-color="#c9774a" stop-opacity="0"/><stop offset=".35" stop-color="#c9774a" stop-opacity=".85"/><stop offset="1" stop-color="#f0b48a"/></linearGradient>
+    <linearGradient id="d" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe4cc"/><stop offset=".5" stop-color="#e09a6c"/><stop offset="1" stop-color="#6e3a20"/></linearGradient>
+  </defs>
+  <rect x="4" y="7.5" width="132" height="1" fill="url(#l)"/>
+  <rect x="184" y="7.5" width="132" height="1" fill="url(#r)"/>
+  <path d="M148 8 154 3 160 8 154 13Z" transform="translate(6 0)" fill="url(#d)" stroke="#3a1c0e" stroke-width=".6"/>
+  <path d="M156 8 160 4.5 164 8 160 11.5Z" fill="#1a0d07" opacity=".8" transform="translate(0 0)"/>
+  <path d="M138 8 141.5 4.5 145 8 141.5 11.5Z" fill="url(#d)" opacity=".9"/>
+  <path d="M175 8 178.5 4.5 182 8 178.5 11.5Z" fill="url(#d)" opacity=".9"/>
+  <circle cx="132" cy="8" r="1.1" fill="#f0b48a"/><circle cx="188" cy="8" r="1.1" fill="#f0b48a"/>
+</svg>

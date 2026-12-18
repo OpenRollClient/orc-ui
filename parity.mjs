@@ -15,12 +15,13 @@ const pkg=JSON.parse(readFileSync('gallery/node_modules/@openrollclient/ui/packa
 const canonical='lib/orc/components/ui'
 const sha=b=>createHash('sha256').update(b).digest('hex')
 const skip=new Set('UIDial UIPolarInput UITintWheel UIColorRail UIBranchTree UITreeNode Logo ORCardBrand UISecret UIQuickMenu UIItemShelf UIStepper UIListItem UITabButton UIItemTabButton ORCardFooter UIDeckTile UIIconHolder UIChip UIMicroSubmenu MediaBackground BlurUpImage UIWindowAction UIWindow UIIconButton UIToolButton Icon UIMenu UIContextMenu UIPanel UIPanelSection UIStat UIToast UINotice UIBadge UILockBadge UIInput UINumber UITextarea UISlider UIDropdown UIRadialInput UITalentBubble UIDeckRow UIRequirementChain UITile UITileGroup UIListRow UIPagination UICarousel ORCardPalette ORCardWorldNameplate ORCardIcon ORCardName ORCardDesc ORCardBanner CardTypeIcon UIList UITileGrid UIField ORCardPaperSurface'.split(' '))
-const fixtures=catalog.filter(c=>c.group!=='Composition'&&!c.card&&!['ORCardThumb','ORCardGlossary','ORCardCorner','ORCardNotation','ORCGlossaryTip','ORCardCreatureBadges'].includes(c.name)&&!skip.has(c.name))
+const fixtures=catalog.filter(c=>c.group!=='Selection'&&c.group!=='Composition'&&!c.card&&!['ORCardThumb','ORCardGlossary','ORCardCorner','ORCardNotation','ORCGlossaryTip','ORCardCreatureBadges'].includes(c.name)&&!skip.has(c.name))
 const seen=new Set()
 function add(name,props){fixtures.push({...catalog.find(c=>c.name===name),props})}
 for(let appearance=0;appearance<3;appearance++)for(let intent=0;intent<4;intent++)for(let density=0;density<3;density++)add('UIButton',{appearance,intent,density})
 for(let props of [{disabled:true},{disabled:true,focusableWhenDisabled:true},{loading:true},{flags:4}])add('UIButton',props)
 for(let tone=0;tone<6;tone++)for(const segments of [0,8])add('UIMeter',{label:'Health',tone,value:22,max:100,segments})
+for(let variant=0;variant<6;variant++)for(let value of [1,2])fixtures.push({name:'UIItemGroup',props:{variant,value},body:'<UIItem data="a" flag={1}>Scout</UIItem><UIItem data="b" flag={2}>Guide</UIItem>',extra:''})
 const tags=fixtures.map((c,i)=>{
 const {name,body,extra,props}=c
 const slot=body||''
@@ -39,15 +40,17 @@ for(const base of [true,false]){
  const dir=mkdtempSync(resolve('gallery/.parity-'))
  const imports=[...seen].map(name=>{
  const path=pkg.exports['./'+name+'.svelte'].slice(6)
- if(base)assert.ok(existsSync(join(root,canonical,path)),path)
- return 'import '+name+' from "'+(base?'#lib/orc/components/ui/'+path:'@openrollclient/ui/'+name+'.svelte')+'"'
+ const prefix=path.startsWith('base/')?'lib/orc/components/':canonical+'/'
+ if(base)assert.ok(existsSync(join(root,prefix,path)),path)
+ return 'import '+name+' from "'+(base?'#'+prefix+path:'@openrollclient/ui/'+name+'.svelte')+'"'
  }).join('\n')
  const windowStyle=base?'#lib/orc/components/ui/window/window.css':'@openrollclient/ui/window.css'
  writeFileSync(join(dir,'App.svelte'),'<script>\n'+imports+'\nimport "'+windowStyle+'"\n</script>\n'+tags.join('\n'))
  writeFileSync(join(dir,'index.html'),'<html data-theme="orc-dark"><body><div id="app"></div><script type="module" src="./main.js"></script></body></html>')
- writeFileSync(join(dir,'main.js'),"import {mount} from 'svelte';import '@openrollclient/ui/theme.css';import App from './App.svelte';mount(App,{target:document.querySelector('#app')})")
+ writeFileSync(join(dir,'main.js'),(base?'':"import {configureOrcAssets} from '@openrollclient/ui/orc';configureOrcAssets();")+"import '@openrollclient/ui/orc.css';"+"import {mount} from 'svelte';import '@openrollclient/ui/theme.css';import App from './App.svelte';mount(App,{target:document.querySelector('#app')})")
  cpSync('gallery/public/orc.png',join(dir,'orc.png'))
- const config={root:dir,configFile:false,plugins:[svelte({configFile:false})],logLevel:'error',resolve:{dedupe:['svelte','@openrollclient/flags'],alias:base?{'@openrollclient/flags/core':resolve(root,'flags/core.ts'),'@openrollclient/flags':resolve(root,'flags/flags.ts'),'#lib':resolve(root,'lib').replaceAll('\\','/')}:{}},preview:{host:'127.0.0.1'}}
+ writeFileSync(join(dir,'paths.js'),"export const resolve=()=> 'https://openrollclient.com/'")
+ const config={root:dir,configFile:false,plugins:[svelte({configFile:false})],logLevel:'error',resolve:{dedupe:['svelte','@openrollclient/flags'],alias:base?{'$app/paths':join(dir,'paths.js'),'@openrollclient/flags/core':resolve(root,'flags/core.ts'),'@openrollclient/flags':resolve(root,'flags/flags.ts'),'#lib':resolve(root,'lib').replaceAll('\\','/')}:{}},preview:{host:'127.0.0.1'}}
  await build(config)
  const server=await preview(config)
  try{
@@ -57,6 +60,8 @@ for(const base of [true,false]){
  await page.goto(server.resolvedUrls.local[0])
  await page.addStyleTag({content:css})
  await page.evaluate(()=>document.fonts.ready)
+ await page.locator('ui-icon[data-atlas]').first().evaluate(el=>el.scrollIntoView()).catch(()=>{})
+ await page.evaluate(async()=>{for(const el of document.querySelectorAll('ui-icon[data-atlas]')){el.scrollIntoView();await new Promise(r=>requestAnimationFrame(r))}window.scrollTo(0,0)})
  assert.deepEqual(errors,[])
  assert.equal(await page.locator('section[data-case]').count(),fixtures.length)
  for(const width of [360,880])for(const palette of ['orc-dark','crimson','lagoon']){

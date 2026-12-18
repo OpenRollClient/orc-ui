@@ -1,0 +1,60 @@
+import {preview} from 'vite'
+import {chromium} from 'playwright'
+import assert from 'node:assert/strict'
+import {labs} from './gallery/labs/routes.js'
+import {mkdirSync} from 'node:fs'
+const root=process.env.GALLERY_URL
+const server=root?null:await preview({root:'gallery',preview:{host:'127.0.0.1'}})
+const browser=await chromium.launch({...(process.platform==='win32'?{channel:'chrome'}:{}),args:['--enable-unsafe-swiftshader']})
+const errors=[],failed=new Set()
+try{
+const p=await browser.newPage({viewport:{width:1440,height:960}})
+p.setDefaultTimeout(8000)
+let id='Button'
+p.on('pageerror',e=>{errors.push(id+' '+e.message);console.log('error',errors.at(-1))})
+p.on('response',r=>{if(r.status()>=400)failed.add(r.url())})
+p.on('requestfailed',r=>{if(!['net::ERR_ABORTED','net::ERR_FAILED'].includes(r.failure()?.errorText))failed.add(r.url()+' '+r.failure()?.errorText)})
+const snap=async name=>{if(!process.env.EVIDENCE_DIR)return;mkdirSync(process.env.EVIDENCE_DIR,{recursive:true});await p.screenshot({path:process.env.EVIDENCE_DIR+'/'+name+'.png'})}
+await p.goto((root||server.resolvedUrls.local[0])+'#UIButton',{waitUntil:'domcontentloaded'})
+await p.locator('.comparison ui-button').first().waitFor()
+assert.equal(await p.locator('.comparison ui-button').count(),36)
+await p.evaluate(async()=>{await document.fonts.load('20px "Modesto Condensed"');await document.fonts.ready})
+await snap('button')
+for(const name of ['UIQuickMenu','UIInput','ORCard']){
+ await p.locator('.library nav').getByRole('button',{name,exact:true}).click()
+ await p.locator('.stage[data-component='+name+']').waitFor()
+ await p.evaluate(()=>Promise.all([...document.querySelectorAll('.stage img')].map(img=>img.decode().catch(()=>null))))
+ if(name==='UIQuickMenu')await p.locator('.stage ui-icon[data-atlas-ready="1"]').first().waitFor({state:'attached',timeout:2000})
+ await snap(name)
+}
+for(id of Object.keys(labs)){
+ try{
+ const details=p.locator('.lab-list')
+ if(await details.getAttribute('open')===null)await details.locator('summary').click()
+ await details.getByRole('button',{name:labs[id].title,exact:true}).click()
+ const lab=p.locator('[data-lab="'+id+'"]')
+ await lab.locator('ui-lab-page').waitFor({state:'attached'})
+ if(id==='world'){
+ await lab.locator('canvas').waitFor()
+ await lab.locator('img').first().waitFor({state:'attached'})
+ await lab.evaluate(el=>Promise.all([...el.querySelectorAll('img')].map(i=>i.decode().catch(()=>null))))
+ const box=await lab.locator('canvas').boundingBox()
+ await p.waitForFunction(()=>[...document.querySelectorAll('.world-stage img')].filter(i=>i.naturalWidth>0).length>=6)
+ await lab.evaluate(async el=>{await Promise.all(el.getAnimations({subtree:true}).filter(a=>a.effect.getTiming().iterations===1).map(a=>a.finished.catch(()=>{})))})
+ await snap('world')
+ const coords=()=>lab.locator('[data-card-drag-face]').first().boundingBox()
+ const before=await coords()
+ await p.mouse.move(box.x+70,box.y+150);await p.mouse.down();await p.mouse.move(box.x+185,box.y+180,{steps:12});await p.mouse.up()
+ await p.waitForFunction(x=>Math.abs(document.querySelector('[data-lab=world] [data-card-drag-face]').getBoundingClientRect().x-x)>1,before.x)
+ }
+ if(id==='buttons'){await lab.locator('.comparison').first().waitFor();await lab.locator('ui-button-study').first().waitFor();await snap('button-lab')}
+ if(id==='input-prompts')await lab.locator('[data-ready="1"]').first().waitFor({state:'attached'})
+ const size=await lab.locator('ui-lab-page').evaluate(el=>el.children.length)
+ if(!size)errors.push('empty '+id)
+ console.log(id,size)
+ }catch(e){errors.push(id+' '+e.message.slice(0,155));console.log('failure',errors.at(-1))}
+}
+console.log('failed assets',failed.size,[...failed].slice(0,15))
+assert.deepEqual(errors,[])
+assert.deepEqual([...failed],[])
+}finally{await browser.close();await server?.close()}

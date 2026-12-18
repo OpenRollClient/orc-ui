@@ -1,0 +1,132 @@
+ui-input-studies {
+  display: grid;
+  gap: 2em;
+  max-width: 90em;
+  margin-inline: auto;
+}
+
+ui-input-study-header {
+  display: block;
+  border-bottom: 1px solid var(--color-stroke);
+  padding-block: 0.5em 1.5em;
+}
+
+ui-input-study-header h1 {
+  margin-block: 0.45em 0.3em;
+  color: var(--color-ink);
+  font-family: var(--font-display);
+  font-size: clamp(1.8em, 3vw, 3em);
+  line-height: 1.15;
+}
+
+ui-input-study-header p {
+  max-width: 48em;
+  color: var(--color-ink-muted);
+  line-height: 1.6;
+}
+
+ui-input-study-controls,
+ui-input-study-control,
+ui-input-study-actions,
+ui-input-study-hint,
+ui-input-study-equation {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6em;
+}
+
+ui-input-study-control {
+  gap: 0.25em;
+}
+
+ui-input-study-control > span,
+ui-input-study-summary {
+  color: var(--color-ink-muted);
+  font-size: 0.8em;
+}
+
+ui-input-study-control > span {
+  margin-inline-end: 0.5em;
+}
+
+ui-input-study-summary {
+  display: block;
+  margin-block: 1em;
+}
+
+ui-input-study-gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(8.5em, 1fr));
+  gap: 0.65em;
+}
+
+ui-input-study-card {
+  display: grid;
+  align-content: start;
+  justify-items: center;
+  gap: 0.45em;
+  min-width: 0;
+  border: 1px solid var(--color-stroke);
+  border-radius: 0.35em;
+  padding: 0.75em 0.5em;
+  background: var(--color-surface);
+}
+
+ui-input-study-art {
+  display: grid;
+  place-items: center;
+  min-height: 6em;
+}
+
+ui-input-study-card > span,
+ui-input-study-example > span {
+  max-width: 100%;
+  color: var(--color-ink-muted);
+  font-size: 0.67em;
+  letter-spacing: 0.06em;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+ui-input-study-equation {
+  gap: clamp(0.5em, 3vw, 2em);
+}
+
+ui-input-study-equation > b {
+  color: var(--color-ink-muted);
+  font-size: 1.6em;
+  font-weight: 400;
+}
+
+ui-input-study-example {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: end;
+  gap: 0.6em;
+}
+
+ui-input-study-actions {
+  gap: 1.25em;
+}
+
+ui-input-study-hint {
+  gap: 0.35em;
+  color: var(--color-ink);
+  font-family: var(--font-ui);
+}
+
+@media (max-width: 48em) {
+  ui-input-study-gallery {
+    grid-template-columns: repeat(auto-fill, minmax(6.5em, 1fr));
+  }
+  ui-input-study-equation {
+    justify-content: center;
+  }
+}
+
+ui-input-study-controls ui-button button[aria-pressed='true'] {
+  color: var(--color-action-text);
+  box-shadow: inset 0 -2px 0 var(--color-action);
+}

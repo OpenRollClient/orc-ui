@@ -1,0 +1,57 @@
+/* MOONSTEEL. The obsidian of Gilt under cool silver: the same plates and the
+   same violet energy, framed in moon-lit steel with ice-white titles. A quieter,
+   more arcane-library reading of the logo palette. */
+html[data-theme='orc-moon'] {
+  --orc-font-display: 'Modesto Condensed', 'Modesto', serif;
+  --orc-font-ui: 'Outfit', sans-serif;
+  --orc-font-lore: 'Modesto Text', ui-serif, Georgia, 'Times New Roman', serif;
+  --orc-font-arcane: 'Noto Sans Runic', sans-serif;
+  --orc-font-mark: 'Modesto', ui-serif, Georgia, serif;
+  --orc-font-poster: 'Modesto Poster', 'Modesto', serif;
+  --orc-font-code: ui-monospace, monospace;
+
+  --orc-void: #0c091c;
+  --orc-surface: #131526;
+  --orc-surface-raised: #1c1f35;
+  --orc-stroke: #4a5575;
+  --orc-veil: rgb(8 8 24 / 0.78);
+
+  --orc-ink: #f1f0f6;
+  --orc-ink-muted: #bbc1d8;
+  --orc-ink-faint: #a0a9c4;
+
+  --orc-action: #7538d4;
+  --orc-action-hover: #6335b2;
+  --orc-action-ink: #f1f0f6;
+  --orc-action-text: #bfa4ff;
+
+  --orc-arcane: #8b5cf6;
+  --orc-arcane-hover: #a78bfa;
+  --orc-arcane-ink: #0c091c;
+
+  --orc-danger: #b3261e;
+  --orc-danger-hover: #8f1f18;
+  --orc-danger-ink: #fbeae7;
+
+  --orc-focus-ring: #bfa4ff;
+
+  --orc-metal: #a9b8d8;
+  --orc-metal-hi: #eef4ff;
+  --orc-metal-lo: #5b6a8c;
+  --orc-metal-ink: #0a0e1c;
+  --orc-title: #e9f0ff;
+  --orc-metal-text: #c9d6ee;
+  --orc-on-world: #dbe5f7;
+
+  --orc-zinc-50: #f8f7fb;
+  --orc-zinc-100: #f1f0f6;
+  --orc-zinc-200: #dfdce8;
+  --orc-zinc-300: #cbc6d8;
+  --orc-zinc-400: #b6b1c6;
+  --orc-zinc-500: #928aa5;
+  --orc-zinc-600: #6f667e;
+  --orc-zinc-700: #504761;
+  --orc-zinc-800: #302b40;
+  --orc-zinc-900: #201d32;
+  --orc-zinc-950: #100e1a;
+}

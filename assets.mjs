@@ -1,0 +1,94 @@
+import assert from 'node:assert/strict'
+import {readFileSync,writeFileSync,mkdirSync,existsSync} from 'node:fs'
+import {createHash} from 'node:crypto'
+import {join} from 'node:path'
+const app='https://openrollclient.com/',cdn='https://static.openrollclient.com/',pages='https://openrollclient.github.io/orc-ui/'
+const sha=b=>createHash('sha256').update(b).digest('hex')
+const read=p=>readFileSync(p,'utf8')
+const input=process.env.ORC_FRONT
+const sync=process.argv.includes('--sync')
+const remote=process.argv.includes('--live')
+assert.ok(!sync||input,'Set ORC_FRONT to the generated front directory')
+const output='gallery/public/ui-assets.json'
+const prior=existsSync(output)?JSON.parse(read(output)):{}
+const entries={},sources={},missing=[]
+function index(relative,local){
+ const bytes=readFileSync(sync?join(input,'src/lib/generated',relative):local)
+ if(sync)writeFileSync(local,bytes)
+ sources[local]=sha(bytes)
+ return JSON.parse(bytes)
+}
+function bounds(rect,size){
+ assert.ok(rect.w>0&&rect.h>0&&rect.x>=0&&rect.y>=0&&rect.x+rect.w<=size.w&&rect.y+rect.h<=size.h,'Out-of-bounds atlas frame')
+}
+const queue=[]
+function asset(key,url,options={}){
+ if(!queue.some(e=>e.key===key))queue.push({key,url,...options})
+}
+const icons=index('game-icons/manifest.json','lib/icon/manifest.json')
+for(const page of icons.atlases){
+ for(const rect of Object.values(page.frames))bounds(rect,page.size)
+ for(const v of page.variants){
+  assert.match(v.image,/^[a-z0-9-]+\.webp$/)
+  const key='game-icons/atlases/'+v.image
+  asset(key,app+key,{width:v.size.w,height:v.size.h,bytes:v.bytes,atlas:true})
+ }
+}
+for(const device of ['steam','steam-2015','xbox','playstation','keyboard']){
+ const d=index('input-prompts/'+device+'.json','lib/input-prompt/'+device+'.json')
+ assert.equal(device,d.device)
+ for(const layer of [d.containers,d.glyphs]){
+  for(const {frame} of Object.values(layer.frames))bounds(frame,layer.meta.size)
+  assert.match(layer.meta.image,/^(glyphs|containers)\.png$/)
+  const key='input-prompts/painted-obsidian/'+device+'/'+layer.meta.image
+  asset(key,app+key,{width:layer.meta.size.w,height:layer.meta.size.h,atlas:true})
+ }
+}
+for(const [,url] of read('lib/orc.css').matchAll(/url\('([^']+)'\)/g))asset(new URL(url).pathname.slice(1),url)
+for(const path of ['spells/fireball','spells/acid-arrow','spells/magic-missile','spells/shield','items/dagger','items/longsword','classes/wizard','creatures/ghoul']){
+ for(const file of ['portrait-thumb.png','portrait.png'])asset(path+'/'+file,cdn+path+'/'+file)
+}
+for(const [,path] of read('gallery/labs/icons.svelte').matchAll(/orcPortrait\('([^']+)',true\)/g))asset(path+'/portrait-thumb.png',cdn+path+'/portrait-thumb.png')
+async function collect(){
+ while(queue.length){
+ const {key,url,bytes,width,height,atlas}=queue.shift()
+ try{
+ const local=sync&&atlas?readFileSync(join(input,'static',key)):null
+ const old=prior.assets?.[key]
+ let target=!sync&&old?old.url:url
+ let data,mime
+ if(!remote&&target.startsWith(pages)){data=readFileSync('gallery/public/'+key);mime='image/webp'}
+ else{
+ const r=await fetch(target,{headers:{Origin:'https://openrollclient.github.io'},signal:AbortSignal.timeout(25000)})
+ if(sync&&local&&key.startsWith('game-icons/atlases/')&&r.status===404){
+   assert.ok(key.endsWith(sha(local).slice(0,12)+'.webp'))
+   mkdirSync('gallery/public/game-icons/atlases',{recursive:true})
+   writeFileSync('gallery/public/'+key,local)
+   data=local;mime='image/webp';target=pages+key
+ } else {
+ assert.equal(r.status,200,target+' HTTP '+r.status)
+ mime=r.headers.get('content-type')?.split(';')[0]
+ data=Buffer.from(await r.arrayBuffer())
+ if(key.endsWith('.otf'))assert.ok(['*','https://openrollclient.github.io'].includes(r.headers.get('access-control-allow-origin')))
+ }}
+ assert.ok(/^(image\/|font\/|application\/vnd.ms-opentype)/.test(mime),mime)
+ if(bytes)assert.equal(data.length,bytes)
+ if(key.endsWith('portrait-thumb.png'))assert.ok(data.readUInt32BE(16)<=144 && data.readUInt32BE(20)>0,'Oversized thumbnail '+key)
+ if(local)assert.equal(sha(data),sha(local),'Generator output differs from served atlas')
+ if(key.endsWith('.png')){assert.equal(data.toString('ascii',1,4),'PNG');if(width){assert.equal(data.readUInt32BE(16),width);assert.equal(data.readUInt32BE(20),height)}}
+ if(key.endsWith('.webp')){assert.equal(data.toString('ascii',8,12),'WEBP');assert.ok(key.endsWith(sha(data).slice(0,12)+'.webp'))}
+ if(key.endsWith('.otf'))assert.equal(data.toString('ascii',0,4),'OTTO')
+ const row={url:target,bytes:data.length,sha256:sha(data),mime,width,height}
+ entries[key]=row
+ if(!sync)assert.deepEqual(JSON.parse(JSON.stringify(row)),old,key+' changed')
+ }catch(error){missing.push([key,error.message.slice(0,140)])}
+ }
+}
+await Promise.all(Array.from({length:4},collect))
+console.log(Object.keys(entries).length,'verified assets',missing)
+assert.equal(missing.length,0)
+const sorted=Object.fromEntries(Object.entries(entries).sort(([a],[b])=>a.localeCompare(b)))
+if(sync){
+ writeFileSync(output,JSON.stringify({schema:1,sources,assets:sorted},null,2)+'\n')
+ writeFileSync('lib/icon/locations.json',JSON.stringify(Object.keys(sorted).filter(k=>sorted[k].url.startsWith(pages)),null,2)+'\n')
+}else{assert.deepEqual(prior.sources,sources);assert.equal(Object.keys(prior.assets).length,Object.keys(entries).length)}
