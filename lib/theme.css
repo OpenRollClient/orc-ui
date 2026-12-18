@@ -1,0 +1,308 @@
+:root,
+[data-orc-skin="night"] {
+  --orc-surface: #201c36;
+  --orc-void: #100f20;
+  --orc-ink: #faf5ff;
+  --orc-muted: #c6bbdb;
+  --orc-stroke: #514767;
+  --orc-action: #7342ce;
+  --orc-bright: #c9aeff;
+  --orc-gold: #efc989;
+  color-scheme: dark;
+}
+[data-orc-skin="forest"] {
+  --orc-void: #091b1c;
+  --orc-surface: #142f2e;
+  --orc-stroke: #38655b;
+  --orc-action: #136b52;
+  --orc-ink: #edfff5;
+  --orc-muted: #b0d7c4;
+  --orc-bright: #7ef5ca;
+  --orc-gold: #fcd998;
+  color-scheme: dark;
+}
+[data-orc-skin="paper"] {
+  --orc-void: #eadfc8;
+  --orc-surface: #fff6e3;
+  --orc-stroke: #b39c7e;
+  --orc-action: #814534;
+  --orc-ink: #372219;
+  --orc-muted: #624635;
+  --orc-bright: #822f14;
+  --orc-gold: #815315;
+  color-scheme: light;
+}
+[data-orc-skin] {
+  color: var(--orc-ink);
+  background: var(--orc-void);
+}
+.orc-root:not([hidden]) {
+  display: inline-flex;
+  position: relative;
+}
+.orc-button {
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  min-width: 44px;
+  padding: 0.7em 1.35em;
+  cursor: pointer;
+  font: inherit;
+  font-weight: 650;
+  border: 0;
+  background: none;
+  color: white;
+}
+.orc-button [data-root="face"] {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: 8px;
+  background:
+    linear-gradient(#ffffff21, transparent 55%, #0002), var(--orc-action);
+  border: 1px solid #ffffff52;
+  box-shadow:
+    inset 0 1px #ffffff33,
+    0 3px 7px #0003;
+  transition:
+    filter 140ms ease,
+    transform 140ms ease;
+}
+.orc-button[data-intent="3"] [data-root="face"] {
+  background-color: #a52e43;
+}
+.orc-button:is([data-intent="1"], [data-intent="2"]) {
+  color: var(--orc-ink);
+}
+.orc-button[data-intent="1"] [data-root="face"] {
+  background: var(--orc-surface);
+  border-color: var(--orc-stroke);
+}
+.orc-button[data-intent="2"] [data-root="face"] {
+  background: none;
+  border-color: transparent;
+  box-shadow: none;
+}
+.orc-button[data-highlight="true"] [data-root="face"] {
+  outline: 1px solid var(--orc-gold);
+  outline-offset: 2px;
+}
+.orc-button[data-density="1"] {
+  padding: 0.3em 0.65em;
+}
+.orc-button[data-density="2"] {
+  padding: 1em 2em;
+}
+.orc-button:is(:disabled, [aria-disabled="true"]) {
+  opacity: 0.62;
+  cursor: not-allowed;
+}
+.orc-button:enabled:not([aria-disabled="true"]):hover [data-root="face"] {
+  filter: brightness(1.2);
+}
+.orc-button:enabled:not([aria-disabled="true"]):active [data-root="face"] {
+  transform: translateY(2px);
+}
+.orc-button:focus-visible,
+.orc-field :focus-visible,
+.orc-window button:focus-visible,
+.orc-panel summary:focus-visible {
+  outline: 3px solid var(--orc-bright);
+  outline-offset: 4px;
+}
+.orc-window,
+.orc-card,
+.orc-panel,
+.orc-notice,
+.orc-windowheader,
+.orc-windowcontent,
+.orc-windowfooter,
+.orc-stat,
+.orc-list {
+  background: var(--orc-surface);
+  border: 1px solid var(--orc-stroke);
+  border-radius: 12px;
+  color: var(--orc-ink);
+  padding: 1.2rem;
+  max-width: 100%;
+  box-sizing: border-box;
+  overflow-wrap: anywhere;
+}
+.orc-window,
+.orc-card {
+  padding: 0;
+  width: min(21rem, 100%);
+  box-shadow: 0 14px 35px #0004;
+}
+.orc-window::backdrop {
+  background: #080718b8;
+}
+.orc-window > header,
+.orc-windowheader,
+.orc-heading,
+.orc-card h3 {
+  font:
+    600 1.32rem Georgia,
+    serif;
+  color: var(--orc-gold);
+}
+.orc-window > header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--orc-stroke);
+  padding: 1rem;
+}
+.orc-window > div,
+.orc-window > form {
+  padding: 1rem;
+}
+.orc-window button:not(.orc-button) {
+  background: none;
+  color: inherit;
+  border: 0;
+  font-size: 1.5rem;
+  cursor: pointer;
+}
+.orc-card {
+  padding: 1.3rem;
+  border: 3px double var(--orc-gold);
+  background: linear-gradient(140deg, #fff1, transparent), var(--orc-surface);
+}
+.orc-card h3 {
+  margin: 0.6rem 0;
+}
+.orc-card header,
+.orc-stat {
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  font-size: 0.75rem;
+  color: var(--orc-muted);
+}
+.orc-stat strong {
+  display: block;
+  color: var(--orc-gold);
+  font-size: 2rem;
+}
+.orc-chip,
+.orc-badge,
+.orc-kbd {
+  display: inline-block;
+  padding: 0.4rem 0.8rem;
+  background: var(--orc-surface);
+  border: 1px solid var(--orc-stroke);
+  border-radius: 6px;
+  color: var(--orc-ink);
+}
+.orc-badge {
+  border-color: var(--orc-gold);
+  color: var(--orc-gold);
+  border-radius: 2px;
+}
+.orc-chip {
+  border-radius: 2em;
+  color: var(--orc-bright);
+}
+.orc-kbd {
+  box-shadow: 0 3px var(--orc-stroke);
+}
+.orc-holder,
+.orc-toolbar {
+  display: flex;
+  gap: 0.75rem;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.orc-toolbar {
+  padding: 0.6rem;
+  border-block: 1px solid var(--orc-stroke);
+}
+.orc-notice {
+  border-inline-start: 4px solid var(--orc-bright);
+}
+.orc-panel summary {
+  cursor: pointer;
+  color: var(--orc-bright);
+}
+.orc-panel[open] summary {
+  margin-bottom: 1em;
+}
+.orc-list {
+  padding-inline-start: 2rem;
+}
+.orc-field {
+  display: grid;
+  gap: 0.6rem;
+  max-width: 100%;
+  accent-color: var(--orc-action);
+  color: var(--orc-ink);
+}
+.orc-field :is(input, select, textarea, progress) {
+  box-sizing: border-box;
+  min-width: 0;
+  max-width: 100%;
+  font: inherit;
+}
+.orc-field :is(input[type="text"], input[type="number"], select, textarea) {
+  background: var(--orc-surface);
+  color: var(--orc-ink);
+  padding: 0.7rem;
+  border: 1px solid var(--orc-stroke);
+  border-radius: 6px;
+}
+.orc-field[data-kind="checkbox"] {
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+}
+.orc-field input[type="checkbox"] {
+  width: 1.4rem;
+  height: 1.4rem;
+}
+.orc-field input[role="switch"] {
+  appearance: none;
+  width: 3rem;
+  height: 1.7rem;
+  border-radius: 2rem;
+  background: var(--orc-stroke);
+  cursor: pointer;
+}
+.orc-field input[role="switch"]:checked {
+  background: var(--orc-action);
+}
+.orc-field input[role="switch"]::before {
+  content: "";
+  display: block;
+  margin: 0.2rem;
+  width: 1.3rem;
+  height: 1.3rem;
+  background: white;
+  border-radius: 50%;
+  transition: transform 150ms ease;
+}
+.orc-field input[role="switch"]:checked::before {
+  transform: translateX(1.3rem);
+}
+.orc-tip {
+  position: relative;
+}
+.orc-tip [role="tooltip"] {
+  position: absolute;
+  bottom: calc(100% + 0.6rem);
+  left: 50%;
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: 14rem;
+  background: var(--orc-surface);
+  color: var(--orc-ink);
+  padding: 0.6rem;
+  border: 1px solid var(--orc-stroke);
+  border-radius: 0.5rem;
+  visibility: hidden;
+}
+.orc-tip:is(:hover, :focus-within) [role="tooltip"] {
+  visibility: visible;
+}
