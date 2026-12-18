@@ -42,6 +42,8 @@
     { key: 'cost', name: 'Athletics', kind: 'Skill', state: EUiTreeState.Available, stateLabel: 'Available', cost: 'Cost 1', reason: '', isNew: 0, canAdd: 1, icon: EUiIconName.Achievement },
   ]
 
+  let added = $state<string[]>([])
+  let message = $state('')
   let selected = $state('available')
   let removed = $state('')
   let chain = $state('')
@@ -54,23 +56,27 @@
 >
   <div class="grid grid-cols-2 gap-3 sm:grid-cols-3">
     {#each TILES as tile (tile.key)}
+      {@const held = added.includes(tile.key)}
       <UIDeckTile
         name={tile.name}
         kind={tile.kind}
-        state={tile.state}
-        stateLabel={tile.stateLabel}
+        state={held ? EUiTreeState.Held : tile.state}
+        stateLabel={held ? 'Held' : tile.stateLabel}
         cost={tile.cost}
         reason={tile.reason}
         isNew={tile.isNew}
         newLabel="New"
-        canAdd={tile.canAdd}
+        canAdd={held ? 0 : tile.canAdd}
         addLabel={`Add to deck: ${tile.name}`}
         icon={tile.icon}
         selected={selected === tile.key ? 1 : 0}
-        onSelect={() => (selected = tile.key)}
+        onSelect={() => {selected = tile.key; message = 'Selected ' + tile.name}}
+        onSecondary={() => (message = 'Inspect ' + tile.name)}
+        onAdd={() => {added = [...added, tile.key]; message = 'Added ' + tile.name}}
       />
     {/each}
   </div>
+  <output aria-live="polite">{message}</output>
 </ShowcaseSection>
 
 <ShowcaseSection

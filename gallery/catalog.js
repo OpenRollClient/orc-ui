@@ -1019,13 +1019,20 @@ export const catalog=[
     "group": "Cards",
     "name": "UIDeckTile",
     "props": {
-      "name": "Crossroads",
-      "kind": "Location",
+      "name": "Athletics",
+      "kind": "Skill",
       "selected": 0,
-      "stateLabel": "Available"
+      "state": 2,
+      "stateLabel": "Available",
+      "cost": "Cost 1",
+      "reason": "Needs Fighter level 3",
+      "isNew": 0,
+      "newLabel": "New",
+      "canAdd": 1,
+      "addLabel": "Add to deck"
     },
     "body": "",
-    "extra": ""
+    "extra": "onSelect={()=>{props.selected=1;picked='Selected '+props.name}} onSecondary={()=>picked='Inspect '+props.name} onAdd={()=>{props.canAdd=0;props.state=0;props.stateLabel='Held';picked='Added '+props.name}}"
   },
   {
     "group": "Actions",

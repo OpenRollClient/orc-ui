@@ -106,7 +106,7 @@ const entity=$derived(item.card?defineCard({...presentation(item,props),view:pro
 {#if item.name==='UITabButton'}<UITabButton {...props} onSelect={(id)=>props.selected=id}></UITabButton>{/if}
 {#if item.name==='UIItemTabButton'}<UIItemTabButton {...props} onSelect={(id)=>props.selected=id}></UIItemTabButton>{/if}
 {#if item.name==='ORCardFooter'}<ORCardFooter {...props} ></ORCardFooter>{/if}
-{#if item.name==='UIDeckTile'}<UIDeckTile {...props} ></UIDeckTile>{/if}
+{#if item.name==='UIDeckTile'}<div style="display:grid;width:min(100%,18rem);gap:1rem"><UIDeckTile {...props} onSelect={()=>{props.selected=1;picked='Selected '+props.name}} onSecondary={()=>picked='Inspect '+props.name} onAdd={()=>{props.canAdd=0;props.state=0;props.stateLabel='Held';picked='Added '+props.name}}/><output aria-live="polite">{picked}</output></div>{/if}
 {#if item.name==='UIIconHolder'}<UIIconHolder {...props} ></UIIconHolder>{/if}
 {#if item.name==='UIChip'}<UIChip {...props} ></UIChip>{/if}
 {#if item.name==='UIMicroSubmenu'}<div style="display:grid;justify-items:center;gap:1rem"><UIMicroSubmenu {...props} onopen={()=>props.open=true} onclose={()=>props.open=false} onselect={id=>{picked=id;props.current=id;props.open=false}}></UIMicroSubmenu><output aria-live="polite">{picked}</output></div>{/if}

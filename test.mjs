@@ -23,6 +23,26 @@ assert.equal(await p.locator('html').getAttribute('data-ui-version'),pkg.version
 const stage=p.locator('.stage')
 const pick=async name=>{active=name;await p.locator('.library nav').getByRole('button',{name,exact:true}).first().click();await p.locator('h1').getByText(name,{exact:true}).waitFor()}
 await verifyBackground(p,stage,pick)
+await pick('UIDeckTile')
+{
+ const primary=stage.getByRole('button',{name:/^Athletics/})
+ const add=stage.getByRole('button',{name:'Add to deck'})
+ const state=p.getByRole('combobox',{name:'Tile state',exact:true})
+ await primary.press('Enter')
+ assert.equal(await primary.getAttribute('aria-pressed'),'true')
+ await primary.click({button:'right'})
+ assert.equal(await stage.locator('output').innerText(),'Inspect Athletics')
+ await state.selectOption({label:'Locked'})
+ assert.equal(await add.count(),0)
+ assert.match(await primary.getAttribute('aria-label'),/Locked, Cost 1, Needs Fighter level 3/)
+ await state.selectOption({label:'Granted'})
+ assert.match(await primary.getAttribute('aria-label'),/Granted/)
+ await state.selectOption({label:'Available'})
+ await add.press('Space')
+ assert.equal(await stage.locator('output').innerText(),'Added Athletics')
+ assert.equal(await add.count(),0)
+ assert.match(await primary.getAttribute('aria-label'),/Held/)
+}
 await verifyMenus(p,stage,pick)
 for(const c of catalog){
 await pick(c.name)

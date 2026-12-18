@@ -201,6 +201,20 @@ for(id of Object.keys(labs)){
    await lab.getByRole('img',{name:'Strength'}).hover()
    await p.getByText('Physical power used to lift, push and carry.',{exact:true}).first().waitFor()
  }
+ if(id==='deck'){
+   const primary=lab.getByRole('button',{name:/^Athletics, Skill/})
+   const result=lab.locator('output').first()
+   await primary.press('Enter')
+   assert.equal(await primary.getAttribute('aria-pressed'),'true')
+   await primary.click({button:'right'})
+   assert.equal(await result.innerText(),'Inspect Athletics')
+   const add=lab.getByRole('button',{name:'Add to deck: Athletics'})
+   await add.click()
+   assert.equal(await result.innerText(),'Added Athletics')
+   assert.equal(await add.count(),0)
+   assert.match(await primary.getAttribute('aria-label'),/Held/)
+   assert.equal(await lab.getByRole('button',{name:/Add to deck: Eldritch Knight/}).count(),0)
+ }
  if(id==='menus'){
    const menu=lab.getByRole('menu')
    const result=lab.locator('ui-lab-readout')

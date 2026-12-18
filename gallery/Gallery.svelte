@@ -112,6 +112,7 @@
     const extra=iconButton?' label={'+JSON.stringify(caption||'Search').replaceAll('<','\\u003c')+'}':item.extra?' '+item.extra:''
     let markup=(item.before??'')+'<'+item.name+attrs+extra+'>'+body+'</'+item.name+'>'
     const menu=['UIMenu','UIContextMenu','UIMicroSubmenu'].includes(item.name)
+    if(item.name==='UIDeckTile')markup='<div style="display:grid;width:min(100%,18rem);gap:1rem">'+markup+'<output aria-live="polite">{picked}</output></div>'
     if(menu)markup='<div style="display:grid;justify-items:center;gap:1rem">'+markup+'<output aria-live="polite">{picked}</output></div>'
     if(item.name==='UIWindow')markup='{#if open}'+markup+'{:else}<UIButton onclick={()=>open=true}>Reopen window</UIButton>{/if}'
     if(item.width)markup='<div style="width:min(100%,'+cardWidth+'px)">'+markup+'</div>'
@@ -130,7 +131,7 @@
     }
     if(item.name==='UITreeNode')markup='<ui-tree style="height:8rem;width:100%">'+markup+'</ui-tree>'
     const init=item.name==='UIWindow'?'let open=$state(true)\n':item.card?'let props=$state('+JSON.stringify(props).replaceAll('<','\\u003c')+')\nconst entity=$derived(defineCard({...'+JSON.stringify(presentation(item,props))+',view:props}))\n':item.extra.includes('props.')?'let props=$state('+JSON.stringify(props).replaceAll('<','\\u003c')+')\n':''
-    return '<script>\n import { '+names.join(', ')+" } from '@openrollclient/ui'\n import {configureOrcAssets} from '@openrollclient/ui/orc'\n configureOrcAssets()\n"+(item.group==='Cards'?cardSetup.replace('export function','function')+'\ninstallCardArt()\n':'')+" import '@openrollclient/ui/orc.css'\n import '@openrollclient/ui/skins.css'\n import '@openrollclient/ui/theme.css'\n import '@openrollclient/ui/window.css'\n import {onMount} from 'svelte'\n onMount(()=>{document.documentElement.dataset.theme='"+theme+"';document.documentElement.dataset.uiPalette='"+skin+"'})\n"+(item.name==='UITreeNode'?"import '@openrollclient/ui/UIBranchTree.svelte'\n":"")+(menu?"let picked=$state('')\n":'')+init+"<"+'/script>\n'+markup+(item.name==='ORCardTrait'?'\n<style>:global {'+roleStyles+'}</style>':'')
+    return '<script>\n import { '+names.join(', ')+" } from '@openrollclient/ui'\n import {configureOrcAssets} from '@openrollclient/ui/orc'\n configureOrcAssets()\n"+(item.group==='Cards'?cardSetup.replace('export function','function')+'\ninstallCardArt()\n':'')+" import '@openrollclient/ui/orc.css'\n import '@openrollclient/ui/skins.css'\n import '@openrollclient/ui/theme.css'\n import '@openrollclient/ui/window.css'\n import {onMount} from 'svelte'\n onMount(()=>{document.documentElement.dataset.theme='"+theme+"';document.documentElement.dataset.uiPalette='"+skin+"'})\n"+(item.name==='UITreeNode'?"import '@openrollclient/ui/UIBranchTree.svelte'\n":"")+(menu||item.name==='UIDeckTile'?"let picked=$state('')\n":'')+init+"<"+'/script>\n'+markup+(item.name==='ORCardTrait'?'\n<style>:global {'+roleStyles+'}</style>':'')
   }
   $effect(()=>{document.documentElement.dataset.theme=theme;document.documentElement.dataset.uiPalette=skin})
   async function copy(text, key) {
@@ -208,7 +209,15 @@
         <h2>Properties</h2>
         <div class="fields">
           {#each Object.keys(item.props) as k}
-            {#if item.name==='ORCardCreatureBadges' && k==='card'}
+            {#if item.name==='UIDeckTile' && k==='state'}
+              <label>Tile state<select value={props.state} onchange={event=>{
+                props.state=Number(event.currentTarget.value)
+                props.stateLabel=event.currentTarget.selectedOptions[0].text
+                props.canAdd=props.state===2?1:0
+              }}>{#each ['Held','Granted','Available','Locked'] as label,index}<option value={index}>{label}</option>{/each}</select></label>
+            {:else if item.name==='UIDeckTile' && ['selected','isNew','canAdd'].includes(k)}
+              <label><input type="checkbox" checked={props[k]===1} disabled={k==='canAdd'&&props.state!==2} onchange={event=>props[k]=Number(event.currentTarget.checked)}/>{k}</label>
+            {:else if item.name==='ORCardCreatureBadges' && k==='card'}
               <label>Badge<select value={props.card.showsThreat?'threat':'class'} onchange={event=>props.card=event.currentTarget.value==='threat'?item.props.card:{...item.props.card,showsThreat:false,classes:[{slug:'wizard',label:'Wizard',image:{url:'https://static.openrollclient.com/classes/wizard/portrait-thumb.png'}}]}}>
                 <option value="threat">Threat</option>
                 <option value="class">Class</option>
