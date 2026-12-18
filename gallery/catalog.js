@@ -1242,7 +1242,7 @@ export const catalog=[
     "name": "Logo",
     "props": {
       "size": 80,
-      "source": "./logonat.webp"
+      "source": "https://static.openrollclient.com/logonat.webp"
     },
     "body": "",
     "extra": ""
@@ -1252,7 +1252,7 @@ export const catalog=[
     "name": "ORCardBrand",
     "props": {
       "path": "",
-      "source": "./logonat.webp"
+      "source": "https://static.openrollclient.com/logonat.png"
     },
     "body": "",
     "extra": ""
@@ -1608,6 +1608,14 @@ export const catalog=[
           "icon": 1,
           "dice": [],
           "flags": 0
+        },
+        {
+          "term": "Recovery",
+          "value": "2d6",
+          "meaning": "Roll twice and add the results",
+          "icon": 1,
+          "dice": [6,6],
+          "flags": 0
         }
       ]
     }
@@ -1637,7 +1645,7 @@ export const catalog=[
       "kind": "item",
       "horizontal": false
     },
-    "width": 230
+    "width": 240
   },
   {
     "name": "ORCardFeel",

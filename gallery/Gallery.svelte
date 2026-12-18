@@ -19,6 +19,7 @@
   }
   const binary={Off:0,On:1}
   const choices={
+    ORCardThumb:{kind:{Spell:'spell',Creature:'creature',Item:'item',Class:'class',Race:'race',Background:'background',Trait:'trait'}},
     UIBadge:{tone:EUiTone,density:EUiInputDensity,cut:EUiBadgeCut,ornament:EUiBadgeOrnament,
       round:binary,rarity:{None:0,...EOrcRarity},obscured:binary},
     UIChip:{tone:EUiTone},UINotice:{tone:EUiTone},UIMeter:{tone:EUiTone},UIProgressRing:{tone:EUiTone},
@@ -108,6 +109,8 @@
     if(['UIWindowContent','UIWindowHeader','UIWindowFooter'].includes(item.name))markup='<ui-window class="embedded">'+markup+'</ui-window>'
     if(item.name==='UIQuickMenu')markup='<ui-shell-rail style="position:relative;display:block;width:20rem;height:22rem">'+markup+'</ui-shell-rail>'
     if(item.name==='UIVeil')markup='<div style="isolation:isolate;position:relative;padding:2rem">Expedition journal'+markup+'</div>'
+    if(item.name==='ORCardBrand')markup='<div style="position:relative;width:min(100%,420px);height:5em;font-size:clamp(12px,3.5cqw,16px);background:var(--orc-ability-paper-texture) center/cover">'+markup+'</div>'
+    if(item.name==='ORCardGlossary')markup='<div style="width:min(100%,600px);padding:1em;font-size:clamp(12px,3.5cqw,18px);background:var(--orc-ability-paper-texture) center/cover">'+markup+'</div>'
     if(item.name==='ORCardNotation')markup='<div style="font-size:1px;width:280px">'+markup+'</div>'
     if(item.name==='UIListItem'){
       names.push('UIList')
@@ -131,7 +134,7 @@
 
 <div class="gallery" data-orc-skin={skin}>
   <header class="bar">
-    <img src="./logonat.webp" width="44" height="44" alt="" /><strong>
+    <img src="https://static.openrollclient.com/logonat.webp" width="44" height="44" alt="" /><strong>
       OpenRollClient <b>UI</b>
     </strong><a href="https://github.com/OpenRollClient/orc-ui">
       GitHub ↗

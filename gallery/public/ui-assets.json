@@ -893,6 +893,18 @@
       "sha256": "66b4c454663211069f5a6763cbb51f95f142b1fe671a2ea8771764123a74e14a",
       "mime": "image/png"
     },
+    "logonat.png": {
+      "url": "https://static.openrollclient.com/logonat.png",
+      "bytes": 231801,
+      "sha256": "ef2f1e4ffe3c7a1a7724b418778ea799d6c888d9f7ce34f74f3220d24733e0b0",
+      "mime": "image/png"
+    },
+    "logonat.webp": {
+      "url": "https://static.openrollclient.com/logonat.webp",
+      "bytes": 15422,
+      "sha256": "c35fef459cb95f0d0be3e3dc0715dbad084d1cc461e933b249d3ca962b12bb18",
+      "mime": "image/webp"
+    },
     "spells/acid-arrow/portrait-thumb.png": {
       "url": "https://static.openrollclient.com/spells/acid-arrow/portrait-thumb.png",
       "bytes": 82605,

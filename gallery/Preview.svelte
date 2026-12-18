@@ -117,13 +117,13 @@ const entity=$derived(item.card?defineCard({...item.card,view:props}):null)
 {#if item.name==='UIBranchTree'}<UIBranchTree {...props} >{caption}</UIBranchTree>{/if}
 {#if item.name==='UITreeNode'}<ui-tree style="height:8rem;width:100%"><UITreeNode {...props} onPick={()=>props.selected=1-props.selected}/></ui-tree>{/if}
 {#if item.name==='Logo'}<Logo {...props} ></Logo>{/if}
-{#if item.name==='ORCardBrand'}<ORCardBrand {...props} ></ORCardBrand>{/if}
+{#if item.name==='ORCardBrand'}<div style="position:relative;width:min(100%,420px);height:5em;font-size:clamp(12px,3.5cqw,16px);background:var(--orc-ability-paper-texture) center/cover"><ORCardBrand {...props} /></div>{/if}
 {#if item.name==='ORCard'}<ORCard {entity} variant={props.variant} />{/if}
 {#if item.name==='ORCardSmall'}<ORCardSmall {entity} view={entity.view} kind={entity.kind} />{/if}
 {#if item.name==='ORCardHorizontal'}<ORCardHorizontal {entity} view={entity.view} kind={entity.kind} />{/if}
 {#if item.name==='ORCardTooltip'}<ORCardTooltip {entity} view={entity.view} kind={entity.kind} />{/if}
 {#if item.name==='ORCardContained'}<ORCardContained {entity} view={entity.view} kind={entity.kind} />{/if}
-{#if item.name==='ORCardGlossary'}<ORCardGlossary {...props} />{/if}
+{#if item.name==='ORCardGlossary'}<div style="width:min(100%,600px);padding:1em;font-size:clamp(12px,3.5cqw,18px);background:var(--orc-ability-paper-texture) center/cover"><ORCardGlossary {...props} /></div>{/if}
 {#if item.name==='ORCardCorner'}<ORCardCorner {...props} />{/if}
 {#if item.name==='ORCardThumb'}<ORCardThumb {...props} />{/if}
 {#if item.name==='ORCardFeel'}<ORCardFeel {entity} view={entity.view} />{/if}

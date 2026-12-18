@@ -41,6 +41,13 @@ add('ORCGlossaryTip',{term:'Guard',meaning:'Protection against a strike'})
 for(const sides of [4,6,8,10,12,20])for(const mode of ['inline','description','cut','counter']){
  add('ORCardNotation',{parts:[{text:'2',sides},{text:'+',sides:0},{text:'3',sides:0}],mode})
 }
+for(const kind of ['spell','creature','item','class','race','background','trait']){
+ for(const horizontal of [false,true])add('ORCardThumb',{kind,horizontal})
+}
+const glossary=catalog.find(c=>c.name==='ORCardGlossary').props.entries
+for(const flags of [0,1])add('ORCardGlossary',{entries:glossary.map(entry=>({...entry,flags}))})
+for(const size of [32,80])add('Logo',{size,source:'https://static.openrollclient.com/logonat.webp'})
+for(const path of ['','journal'])add('ORCardBrand',{path,source:'https://static.openrollclient.com/logonat.png'})
 const prompts=['steam','steam-2015','xbox','playstation','keyboard']
 for(const device of prompts.keys()){
   const input=device===4?'enter':device===3?'face-cross':'face-a'
@@ -58,7 +65,7 @@ for(const entry of catalog.filter(c=>['UIListItem','UITabButton','UIItemTabButto
   add(entry.name,{...entry.props,selected:entry.name==='UIListItem'?true:entry.props.selected?0:1})
 }
 for(const selected of [false,true])add('UIListItem',{label:'Journal',selected,disabled:false,current:selected})
-const heights=fixtures.map(c=>instruments.has(c.name)?432:c.name==='UITreeNode'?288:144)
+const heights=fixtures.map(c=>(instruments.has(c.name)||c.name==='ORCardThumb')?432:c.name==='ORCardGlossary'?288:c.name==='UITreeNode'?288:144)
 const offsets=[0]
 for(const height of heights)offsets.push(offsets.at(-1)+height)
 const tags=fixtures.map((c,i)=>{
@@ -67,6 +74,9 @@ const extra=name==='UIInput'?'':c.extra
 const slot=name==='ORCRarityFrame'?'Moonstone':body||''
 for(const tag of [name,...Array.from(slot.matchAll(/<([A-Z]\w*)/g),m=>m[1])])seen.add(tag)
 let text='<'+name+' {...'+JSON.stringify(props)+'} '+extra+'>'+slot+'</'+name+'>'
+if(name==='ORCardThumb')text='<div style="width:min(100%,'+(props.horizontal?420:240)+'px)">'+text+'</div>'
+if(name==='ORCardBrand')text='<div style="position:relative;width:min(100%,420px);height:5em;font-size:clamp(12px,3.5cqw,16px);background:var(--orc-ability-paper-texture) center/cover">'+text+'</div>'
+if(name==='ORCardGlossary')text='<div style="width:min(100%,600px);padding:1em;font-size:clamp(12px,3.5cqw,18px);background:var(--orc-ability-paper-texture) center/cover">'+text+'</div>'
 if(name==='ORCardNotation')text='<div style="font-size:1px;width:280px">'+text+'</div>'
 if(name==='UIVeil')text='<span>Expedition journal</span>'+text
 if(name.startsWith('UIWindow'))text='<ui-window class="embedded">'+text+'</ui-window>'
@@ -93,10 +103,11 @@ for(const base of [true,false]){
  if(base)assert.ok(existsSync(join(root,prefix,path)),path)
  return 'import '+name+' from "'+(base?'#'+prefix+path:'@openrollclient/ui/'+name+'.svelte')+'"'
  }).join('\n')
+ const containedStyle=base?'#lib/orc/components/ui/orcard/contained.css':'../node_modules/@openrollclient/ui/lib/orcard/contained.css'
  const objectStyle=base?'#lib/orc/components/ui/orcard/object.css':'../node_modules/@openrollclient/ui/lib/orcard/object.css'
  const treeStyle=base?'#lib/orc/components/ui/tree/tree.css':'../node_modules/@openrollclient/ui/lib/tree/tree.css'
  const windowStyle=base?'#lib/orc/components/ui/window/window.css':'@openrollclient/ui/window.css'
- writeFileSync(join(dir,'App.svelte'),'<script>\n'+imports+'\nimport "'+objectStyle+'"\nimport "'+treeStyle+'"\nimport "'+windowStyle+'"\n</script>\n'+tags.join('\n'))
+ writeFileSync(join(dir,'App.svelte'),'<script>\n'+imports+'\nimport "'+containedStyle+'"\nimport "'+objectStyle+'"\nimport "'+treeStyle+'"\nimport "'+windowStyle+'"\n</script>\n'+tags.join('\n'))
  writeFileSync(join(dir,'index.html'),'<html data-theme="orc-dark"><body><div id="app"></div><script type="module" src="./main.js"></script></body></html>')
  writeFileSync(join(dir,'main.js'),"import '@openrollclient/ui/orc.css';"+"import {mount} from 'svelte';import '@openrollclient/ui/theme.css';import App from './App.svelte';"+(base?'':"import {configureOrcAssets} from '@openrollclient/ui/orc';import {installCardArt} from '../card-assets.js';configureOrcAssets();installCardArt();")+"mount(App,{target:document.querySelector('#app')})")
  cpSync('gallery/public/orc.png',join(dir,'public','orc.png'))
@@ -127,7 +138,8 @@ for(const base of [true,false]){
    }
  }
  writeFileSync(join(dir,'paths.js'),"export const resolve=()=> '/'")
- const config={root:dir,configFile:false,plugins:[svelte({configFile:false})],logLevel:'error',resolve:{dedupe:['svelte','animejs','@openrollclient/flags'],alias:base?{'@openrollclient/core/creatures/flags':resolve(root,'core/creatures/flags/index.ts'),'@openrollclient/core/shared/flags':resolve(root,'core/shared/flags/index.ts'),'@openrollclient/core/navigation/types':resolve(root,'core/navigation/types/index.ts'),'@openrollclient/core/input/types':resolve(root,'core/input/types/index.ts'),'@openrollclient/core/input':resolve(root,'core/input/resolve/index.ts'),'$app/paths':join(dir,'paths.js'),'@openrollclient/flags/core':resolve(root,'flags/core.ts'),'@openrollclient/flags':resolve(root,'flags/flags.ts'),'#lib':resolve(root,'lib').replaceAll('\\','/')}:{}},preview:{host:'127.0.0.1'}}
+ writeFileSync(join(dir,'environment.js'),"export const PUBLIC_STATIC_BASE_URL='https://static.openrollclient.com'")
+ const config={root:dir,configFile:false,plugins:[svelte({configFile:false})],logLevel:'error',resolve:{dedupe:['svelte','animejs','@openrollclient/flags'],alias:base?{'@openrollclient/core/creatures/flags':resolve(root,'core/creatures/flags/index.ts'),'@openrollclient/core/shared/flags':resolve(root,'core/shared/flags/index.ts'),'@openrollclient/core/navigation/types':resolve(root,'core/navigation/types/index.ts'),'@openrollclient/core/input/types':resolve(root,'core/input/types/index.ts'),'@openrollclient/core/input':resolve(root,'core/input/resolve/index.ts'),'$app/env/public':join(dir,'environment.js'),'$app/paths':join(dir,'paths.js'),'@openrollclient/flags/core':resolve(root,'flags/core.ts'),'@openrollclient/flags':resolve(root,'flags/flags.ts'),'@openrollclient/core':resolve(root,'core'),'#lib':resolve(root,'lib').replaceAll('\\','/')}:{}},preview:{host:'127.0.0.1'}}
  await build(config)
  const server=await preview(config)
  try{

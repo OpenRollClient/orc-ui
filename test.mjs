@@ -72,6 +72,26 @@ for(const sample of ['UIInputIcon','UIInputButton']){
   await p.getByRole('checkbox',{name:'Monochrome',exact:true}).check()
   await stage.locator('ui-input-icon[data-input="esc"][data-ready="1"][data-monochrome="1"]').waitFor()
 }
+for(const [name,file] of [['Logo','logonat.webp'],['ORCardBrand','logonat.png']]){
+  await pick(name)
+  const image=stage.locator('img').first()
+  await image.evaluate(el=>el.decode())
+  assert.equal(await image.getAttribute('src'),'https://static.openrollclient.com/'+file)
+}
+await pick('ORCardGlossary')
+assert.equal(await stage.locator('orc-card-reference dt').count(),2)
+assert.equal(await stage.locator('orc-card-reference ui-icon img[src*="/d6-"]').count(),2)
+await pick('ORCardThumb')
+for(const kind of ['spell','creature','item','class','race','background','trait']){
+  await p.getByRole('combobox',{name:'kind',exact:true}).selectOption(kind)
+  const thumb=stage.locator('[data-card-drag-face]')
+  const box=await thumb.boundingBox()
+  assert.equal(box.width,240)
+  assert.ok(Math.abs(box.height/box.width-(['class','background','trait'].includes(kind)?4/3:1.5))<0.01)
+}
+await p.getByRole('checkbox',{name:'horizontal',exact:true}).check()
+const wide=await stage.locator('[data-card-drag-face]').boundingBox()
+assert.ok(Math.abs(wide.height/wide.width-12/25)<0.01)
 await pick('ORCardNotation')
 assert.equal(await stage.locator('orc-card-notation').getAttribute('aria-label'),'2d6')
 await stage.locator('orc-notation-term ui-icon').waitFor()

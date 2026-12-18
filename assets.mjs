@@ -70,6 +70,7 @@ const cards={dice,marks:urls([...keys,...shapes,'piercing','bludgeoning'],object
 const cardSetup="import {configureCardAssets} from '@openrollclient/ui'\nconst art="+JSON.stringify(cards,null,2)+"\nexport function installCardArt(){configureCardAssets({\n  die:n=>art.dice[n]??'',\n  mark:k=>art.marks[k]??art.marks.hidden,\n  action:k=>art.actions[k]??art.actions.action\n})}\n"
 if(sync)writes.set('gallery/card-assets.js',cardSetup)
 else assert.equal(read('gallery/card-assets.js').replaceAll('\r',''),cardSetup)
+for(const file of ['logonat.png','logonat.webp'])asset(file,cdn+file)
 asset('ui/home-logo.webp',app+'ui/home-logo.webp')
 for(const [,url] of read('lib/skins/slop/ornaments.css').matchAll(/url\('(https:[^']+)'\)/g))asset(new URL(url).pathname.slice(1),url)
 
