@@ -15,6 +15,7 @@ export const attachViewportGestures:ViewportDriver=(node,id,gestures)=>{
  if(driver)return driver(node,id,gestures)
  const controller=new AbortController()
  const options={signal:controller.signal}
+ const host=node.ownerDocument.defaultView ?? window
  const targetOf=(element:EventTarget|null)=>gestures.targetAt?(element instanceof Element?gestures.targetAt(element):undefined):''
  let drag:{id:number;x:number;y:number;target:string;active:boolean}|undefined
  let suppress=false
@@ -24,13 +25,14 @@ export const attachViewportGestures:ViewportDriver=(node,id,gestures)=>{
   const target=targetOf(event.target)
   if(target===undefined)return
   drag={id:event.pointerId,x:event.clientX,y:event.clientY,target,active:false}
-  node.setPointerCapture(event.pointerId)
  },options)
- node.addEventListener('pointermove',event=>{
+ // Keep taps on their native button. Capture only once a pan begins.
+ host.addEventListener('pointermove',event=>{
   if(!drag||drag.id!==event.pointerId)return
   const x=event.clientX-drag.x,y=event.clientY-drag.y
   if(!drag.active){
    if(Math.hypot(x,y)<4)return
+   if(event.buttons!==0)node.setPointerCapture(event.pointerId)
    drag.active=true
    gestures.beginPan(drag.target)
   }
@@ -44,9 +46,9 @@ export const attachViewportGestures:ViewportDriver=(node,id,gestures)=>{
   if(current.active){suppress=true;gestures.finish?.(commit)}
   else if(commit&&current.target===targetOf(node.ownerDocument.elementFromPoint(event.clientX,event.clientY)))gestures.tap?.(current.target,{x:event.clientX,y:event.clientY})
  }
- node.addEventListener('pointerup',end,options)
- node.addEventListener('pointercancel',end,options)
- node.addEventListener('lostpointercapture',end,options)
+ host.addEventListener('pointerup',end,options)
+ host.addEventListener('pointercancel',end,options)
+ node.addEventListener('lostpointercapture',event=>{if(event.target===node)end(event)},options)
  node.addEventListener('dragstart',e=>e.preventDefault(),options)
  node.addEventListener('click',e=>{if(suppress&&e.detail){suppress=false;e.preventDefault();e.stopPropagation()}},{...options,capture:true})
  if(gestures.zoom)node.addEventListener('wheel',e=>{

@@ -2662,20 +2662,30 @@ export const catalog=[
     "props": {
       "branches": [
         {
-          "id": "a",
-          "label": "Scout",
-          "icon": 1
+          "id": "hunt",
+          "label": "Hunt",
+          "icon": 27
         },
         {
-          "id": "b",
-          "label": "Hunter",
-          "icon": 2
+          "id": "strike",
+          "label": "Strike",
+          "icon": 44
+        },
+        {
+          "id": "lore",
+          "label": "Lore",
+          "icon": 121
+        },
+        {
+          "id": "magic",
+          "label": "Magic",
+          "icon": 48
         }
       ],
       "label": "Paths",
-      "selected": "a"
+      "selected": "hunt"
     },
-    "body": "{#snippet card()}<ORCardThumb kind=\"item\" />{/snippet}{#snippet controls()}<UILabel>Paths</UILabel>{/snippet}",
+    "body": "{#snippet card()}<ORCardArtFrame variant=\"small\">{#snippet artwork()}<MediaBackground image={{url:\"https://static.openrollclient.com/creatures/ghoul/portrait.png\"}} alt=\"Ghoul\" kind={1} eager />{/snippet}{#snippet children()}<ORCardName name=\"Ghoul\" class=\"absolute bottom-0 left-0\" />{/snippet}</ORCardArtFrame>{/snippet}{#snippet controls()}<UILabel>Talents</UILabel>{/snippet}{#snippet footer()}<output aria-live=\"polite\">{props.branches.find(branch=>branch.id===props.selected)?.label}</output>{/snippet}",
     "extra": "bind:selected={props.selected}",
     "before": ""
   },

@@ -155,7 +155,7 @@ const entity=$derived(item.card?defineCard({...presentation(item,props),view:pro
 {#if item.name==='UIThemeSelect'}<UIThemeSelect {...props} onchange={value=>props.theme=value}></UIThemeSelect>{/if}
 {#if item.name==='UIPresetPicker'}<UIPresetPicker {...props} onpick={id=>props.selected=id}></UIPresetPicker>{/if}
 {#if item.name==='UIHolder'}<UIHolder {...props} ><UILabel>Tools</UILabel></UIHolder>{/if}
-{#if item.name==='UICardTalentTree'}<UICardTalentTree {...props} bind:selected={props.selected}>{#snippet card()}<ORCardThumb kind="item" />{/snippet}{#snippet controls()}<UILabel>Paths</UILabel>{/snippet}</UICardTalentTree>{/if}
+{#if item.name==='UICardTalentTree'}<div style="width:min(100%,54rem);height:25rem;container-type:inline-size"><UICardTalentTree {...props} bind:selected={props.selected}>{#snippet card()}<ORCardArtFrame variant="small">{#snippet artwork()}<MediaBackground image={{url:"https://static.openrollclient.com/creatures/ghoul/portrait.png"}} alt="Ghoul" kind={1} eager />{/snippet}{#snippet children()}<ORCardName name="Ghoul" class="absolute bottom-0 left-0" />{/snippet}</ORCardArtFrame>{/snippet}{#snippet controls()}<UILabel>Talents</UILabel>{/snippet}{#snippet footer()}<output aria-live="polite">{props.branches.find(branch=>branch.id===props.selected)?.label}</output>{/snippet}</UICardTalentTree></div>{/if}
 {#if item.name==='PublicCreatureEntryCard'}<PublicCreatureEntryCard profile={entity} variant={props.variant}></PublicCreatureEntryCard>{/if}
 {#if item.name==='PublicEntryCard'}<PublicEntryCard profile={entity} variant={props.variant}></PublicEntryCard>{/if}
 {#if item.name==='EntryORCard'}<EntryORCard {entity} variant={props.variant}></EntryORCard>{/if}

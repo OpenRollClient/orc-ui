@@ -1,6 +1,6 @@
 {
   "name": "@openrollclient/ui",
-  "version": "0.2.2",
+  "version": "0.2.3",
   "description": "Portable Svelte 5 controls, cards and windows with switchable OpenRollClient skins",
   "type": "module",
   "files": [

@@ -37,3 +37,18 @@ export async function exerciseTree(page,scope){
  assert.equal(await node('trail').getAttribute('aria-pressed'),'true')
  return {start,zoomed,panned,fitted}
 }
+
+export async function exerciseTalentTree(scope){
+ const panel=scope.locator('.card-talent-tree')
+ const branch=id=>panel.locator('ui-tree-node[data-slug="'+id+'"] button').first()
+ const selected=panel.locator('output')
+ assert.equal(await selected.textContent(),'Hunt')
+ assert.equal(await panel.getByRole('button',{name:'Fit tree',exact:true}).count(),1)
+ await panel.locator('ui-tree-hub ui-media[data-image="1"]').waitFor({state:'attached',timeout:15000})
+ await branch('lore').press('Enter')
+ assert.equal(await selected.textContent(),'Lore')
+ assert.equal(await branch('lore').getAttribute('aria-pressed'),'true')
+ await branch('strike').click()
+ assert.equal(await selected.textContent(),'Strike')
+ assert.equal(await branch('lore').getAttribute('aria-pressed'),'false')
+}

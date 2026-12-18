@@ -116,6 +116,8 @@ const radialStart=fixtures.length
 fixtures.push(...radialCases(catalog))
 const treeStart=fixtures.length
 fixtures.push({...catalog.find(c=>c.name==='UIBranchTree'),extra:''})
+const talent=catalog.find(c=>c.name==='UICardTalentTree')
+fixtures.push({...talent,extra:''})
 const sceneStart=fixtures.length
 const slideshow=catalog.find(c=>c.name==='BackgroundSlideshow')
 for(const scene of slideshow.props.videos)fixtures.push({...slideshow,props:{...slideshow.props,scene}})
@@ -128,6 +130,7 @@ const extra=name==='UIInput'?'':c.extra
 const slot=name==='ORCRarityFrame'?'Moonstone':body||''
 for(const tag of [name,...Array.from(slot.matchAll(/<([A-Z]\w*)/g),m=>m[1])])seen.add(tag)
 let text='<'+name+' {...'+JSON.stringify(props)+'} '+extra+'>'+slot+'</'+name+'>'
+if(name==='UICardTalentTree')text='<div style="width:min(100%,54rem);height:25rem;container-type:inline-size"><UICardTalentTree {...talentProps} bind:selected={talentProps.selected}>'+slot.replaceAll('props.','talentProps.')+'</UICardTalentTree></div>'
 if(name==='UIBranchTree')text='<div style="width:min(100%,48rem);--tree-height:24rem">'+text+'</div>'
 if(i>=radialStart&&i<treeStart)text='<div class="instrument">'+text+'</div>'
 if(name==='UIDeckTile')text='<div style="width:min(100%,18rem)">'+text+'</div>'
@@ -186,7 +189,7 @@ for(const base of [true,false]){
  const objectStyle=base?'#lib/orc/components/ui/orcard/object.css':'../node_modules/@openrollclient/ui/lib/orcard/object.css'
  const treeStyle=base?'#lib/orc/components/ui/tree/tree.css':'../node_modules/@openrollclient/ui/lib/tree/tree.css'
  const windowStyle=base?'#lib/orc/components/ui/window/window.css':'@openrollclient/ui/window.css'
- writeFileSync(join(dir,'App.svelte'),'<script>\n'+imports+'\nimport "./roles.css"\n'+presenter+'\nimport "'+creatureStyle+'"\nimport "'+containedStyle+'"\nimport "'+objectStyle+'"\nimport "'+treeStyle+'"\nimport "'+windowStyle+'"\n</script>\n'+'{#if location.search==="?scenes"}<BackgroundSlideshow {...'+JSON.stringify(base?{overlayOpacity:0.5}:slideshow.props)+'}/>{:else if location.search==="?deck"}'+tags.slice(deckStart,sceneStart).join('')+'{:else}'+tags.slice(0,deckStart).join('')+'{/if}')
+ writeFileSync(join(dir,'App.svelte'),'<script>\n'+imports+'\nlet talentProps=$state('+JSON.stringify(talent.props)+')\nimport "./roles.css"\n'+presenter+'\nimport "'+creatureStyle+'"\nimport "'+containedStyle+'"\nimport "'+objectStyle+'"\nimport "'+treeStyle+'"\nimport "'+windowStyle+'"\n</script>\n'+'{#if location.search==="?scenes"}<BackgroundSlideshow {...'+JSON.stringify(base?{overlayOpacity:0.5}:slideshow.props)+'}/>{:else if location.search==="?deck"}'+tags.slice(deckStart,sceneStart).join('')+'{:else}'+tags.slice(0,deckStart).join('')+'{/if}')
  writeFileSync(join(dir,'index.html'),'<html data-theme="orc-dark"><body><div id="app"></div><script type="module" src="./main.js"></script></body></html>')
  writeFileSync(join(dir,'main.js'),"import '@openrollclient/ui/orc.css';"+"import {mount} from 'svelte';import '@openrollclient/ui/theme.css';import App from './App.svelte';"+(base?gameInputHost:"import {configureOrcAssets} from '@openrollclient/ui/orc';import {installCardArt} from '../card-assets.js';configureOrcAssets();installCardArt();")+"mount(App,{target:document.querySelector('#app')})")
  cpSync('gallery/public/orc.png',join(dir,'public','orc.png'))
@@ -217,8 +220,8 @@ for(const base of [true,false]){
    }
  }
  writeFileSync(join(dir,'paths.js'),"export const resolve=()=> '/'")
- writeFileSync(join(dir,'environment.js'),"export const PUBLIC_STATIC_BASE_URL='https://static.openrollclient.com'")
- const config={root:dir,configFile:false,plugins:[svelte({configFile:false})],logLevel:'error',resolve:{dedupe:['svelte','animejs','@openrollclient/flags'],alias:base?{'@openrollclient/core/creatures/flags':resolve(root,'core/creatures/flags/index.ts'),'@openrollclient/core/shared/flags':resolve(root,'core/shared/flags/index.ts'),'@openrollclient/core/navigation/types':resolve(root,'core/navigation/types/index.ts'),'@openrollclient/core/input/service/drag-observer':resolve(root,'core/input/service/drag-observer.ts'),'@openrollclient/core/input/service/channel':resolve(root,'core/input/service/channel.ts'),'@openrollclient/core/input/machine':resolve(root,'core/input/machine/index.ts'),'@openrollclient/core/input/resolve':resolve(root,'core/input/resolve/index.ts'),'@openrollclient/core/input/types':resolve(root,'core/input/types/index.ts'),'@openrollclient/core/input':resolve(root,'core/input/resolve/index.ts'),'$app/env/public':join(dir,'environment.js'),'$app/paths':join(dir,'paths.js'),'@openrollclient/flags/core':resolve(root,'flags/core.ts'),'@openrollclient/flags':resolve(root,'flags/flags.ts'),'@openrollclient/core':resolve(root,'core'),'#lib':resolve(root,'lib').replaceAll('\\','/')}:{}},preview:{host:'127.0.0.1'}}
+ writeFileSync(join(dir,'environment.js'),"export const browser=true;export const PUBLIC_STATIC_BASE_URL='https://static.openrollclient.com'")
+ const config={root:dir,configFile:false,plugins:[svelte({configFile:false})],logLevel:'error',resolve:{dedupe:['svelte','animejs','@openrollclient/flags'],alias:base?{'@openrollclient/core/creatures/flags':resolve(root,'core/creatures/flags/index.ts'),'@openrollclient/core/shared/flags':resolve(root,'core/shared/flags/index.ts'),'@openrollclient/core/navigation/types':resolve(root,'core/navigation/types/index.ts'),'@openrollclient/core/input/service/drag-observer':resolve(root,'core/input/service/drag-observer.ts'),'@openrollclient/core/input/service/channel':resolve(root,'core/input/service/channel.ts'),'@openrollclient/core/input/machine':resolve(root,'core/input/machine/index.ts'),'@openrollclient/core/input/resolve':resolve(root,'core/input/resolve/index.ts'),'@openrollclient/core/input/types':resolve(root,'core/input/types/index.ts'),'@openrollclient/core/input':resolve(root,'core/input/resolve/index.ts'),'$app/env/public':join(dir,'environment.js'),'$app/env':join(dir,'environment.js'),'$app/paths':join(dir,'paths.js'),'@openrollclient/flags/core':resolve(root,'flags/core.ts'),'@openrollclient/flags':resolve(root,'flags/flags.ts'),'@openrollclient/core':resolve(root,'core'),'#lib':resolve(root,'lib').replaceAll('\\','/')}:{}},preview:{host:'127.0.0.1'}}
  await build(config)
  const server=await preview(config)
  try{
