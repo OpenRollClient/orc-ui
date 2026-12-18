@@ -121,7 +121,7 @@
     if(item.name==='UIWindow')markup='{#if open}'+markup+'{:else}<UIButton onclick={()=>open=true}>Reopen window</UIButton>{/if}'
     if(item.width)markup='<div style="width:min(100%,'+cardWidth+'px)">'+markup+'</div>'
     if(['UIWindowContent','UIWindowHeader','UIWindowFooter'].includes(item.name))markup='<ui-window class="embedded">'+markup+'</ui-window>'
-    if(item.name==='UIQuickMenu')markup='<ui-shell-rail style="position:relative;display:block;width:20rem;height:22rem">'+markup+'</ui-shell-rail>'
+    if(item.name==='UIQuickMenu')markup='<ui-shell-rail style="position:relative;display:block;width:20rem;height:22rem">'+markup+'{#if !props.open}<button onclick={()=>props.open=true}>Open menu</button>{/if}</ui-shell-rail>'
     if(item.name==='UIVeil')markup='<div style="isolation:isolate;position:relative;padding:2rem">Expedition journal'+markup+'</div>'
     if(['BlurUpImage','MediaBackground'].includes(item.name))markup='<div style="position:relative;isolation:isolate;width:min(100%,240px);aspect-ratio:3/4;overflow:hidden">'+markup+'</div>'
     if(item.name==='ORCardCreatureBadges')names.push('MediaBackground','UINineSlice')

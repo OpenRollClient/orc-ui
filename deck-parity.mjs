@@ -25,14 +25,14 @@ const focus={
   popFocus(id){const at=layers.indexOf(id);if(at>=0){layers.splice(at,1);notify()}},
   onFocus:{subscribe(handler){watchers.add(handler);handler();return ()=>watchers.delete(handler)}}
 }
-if(location.search==='?deck')document.addEventListener('keydown',event=>{
+if(location.search==='?deck'||location.search.startsWith('?quick='))document.addEventListener('keydown',event=>{
   if(event.key==='Escape'&&!event.defaultPrevented&&layers.length){
     event.preventDefault()
     focus.popFocus(layers.at(-1))
   }
 })
 const axes=new Set(),listeners=new Set(), channels=new Map()
-if(location.search==='?deck')globalThis.orc={navigation:{...focus,stepWindowTab:direction=>window.stepTab(direction)},localization:{translate:(words,params,locale)=>words[locale]},assets:{local:()=>false},time:{now:()=>performance.now()},input:{
+if(location.search==='?deck'||location.search.startsWith('?quick='))globalThis.orc={navigation:{...focus,stepWindowTab:direction=>window.stepTab(direction)},localization:{translate:(words,params,locale)=>words[locale]},assets:{local:()=>false},time:{now:()=>performance.now()},input:{
   devices:()=>({gamepads:[],activeGamepadId:'',activeFamily:1}),
   onDeviceChange:signal(),onBindings:signal(),windowTabBindings:()=>(TAB_BINDINGS),
   driver:{verticalScrollAxis:()=>EInputAxis.ScrollY},
@@ -138,6 +138,19 @@ export async function captureDeck(browser,url,css,height){
    assert.deepEqual(errors,[])
    await page.setViewportSize({width:880,height})
    await page.evaluate(()=>window.scrollTo(0,0))
+   const steppers=page.locator('ui-stepper')
+   const stepButton=(index,verb)=>steppers.nth(index).getByRole('button',{name:verb+' Count',exact:true})
+   assert.equal(await steppers.count(),4)
+   assert.ok(await stepButton(0,'Decrease').isDisabled())
+   assert.ok(await stepButton(2,'Increase').isDisabled())
+   for(const expected of [7,10]){
+     await stepButton(1,'Increase').press('Enter')
+     assert.equal(await page.evaluate(()=>window.stepChange),expected)
+   }
+   assert.ok(await stepButton(1,'Increase').isDisabled())
+   await stepButton(3,'Decrease').press('Space')
+   assert.equal(await page.evaluate(()=>window.stepRequest),3)
+   assert.equal(await steppers.last().locator('ui-stepper-value').textContent(),'4')
    await verifyRadial(page)
    const camera=await exerciseTree(page,page.locator('body'))
    await exerciseTalentTree(page.locator('body'))

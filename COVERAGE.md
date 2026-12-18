@@ -93,7 +93,7 @@ Source paths are relative to the game UI directory. Pixel checks cover isolated 
 | parts/UIHeading.svelte | UIHeading | #UIHeading | 6 | — |
 | parts/UIVeil.svelte | UIVeil | #UIVeil | 6 | — |
 | preset-picker/UIPresetPicker.svelte | UIPresetPicker | #UIPresetPicker | 0 | — |
-| quick-menu/UIQuickMenu.svelte | UIQuickMenu | #UIQuickMenu | 0 | — |
+| quick-menu/UIQuickMenu.svelte | UIQuickMenu | #UIQuickMenu | 12 | — |
 | radial/UIColorRail.svelte | UIColorRail | #UIColorRail | 6 | — |
 | radial/UIDial.svelte | UIDial | #UIDial | 6 | — |
 | radial/UIPolarInput.svelte | UIPolarInput | #UIPolarInput | 6 | — |
@@ -103,7 +103,7 @@ Source paths are relative to the game UI directory. Pixel checks cover isolated 
 | ring/UIProgressRing.svelte | UIProgressRing | #UIProgressRing | 6 | — |
 | secret/UISecret.svelte | UISecret | #UISecret | 48 | — |
 | slider/UISlider.svelte | UISlider | #UISlider | 6 | — |
-| slider/UIStepper.svelte | UIStepper | #UIStepper | 0 | — |
+| slider/UIStepper.svelte | UIStepper | #UIStepper | 24 | — |
 | slot/UISlot.svelte | UISlot | #UISlot | 6 | — |
 | status/UIStat.svelte | UIStat | #UIStat | 6 | — |
 | status/UIStatusBar.svelte | UIStatusBar | #UIStatusBar | 6 | — |
@@ -163,7 +163,7 @@ Source paths are relative to the game UI directory. Pixel checks cover isolated 
 | ../orc/turn-order/ORCTurnOrder.svelte | ORCTurnOrder | #ORCTurnOrder | 6 | — |
 | ../orc/vitals/ORCVitals.svelte | ORCVitals | #ORCVitals | 6 | — |
 
-The local release candidate includes 48 Labs routes and 157 preview examples. The 3D card world uses sample presentation data. Pixel checks compare 474 isolated cases across three palettes and two viewport widths. They cover 128 directly rendered exports. The two renders use the same skin assets. The complete game, remaining studies and actual consumer imports still require verification.
+The local release candidate includes 48 Labs routes and 157 preview examples. The 3D card world uses sample presentation data. Pixel checks compare 480 isolated cases across three palettes and two viewport widths. They cover 130 directly rendered exports. The two renders use the same skin assets. The complete game, remaining studies and actual consumer imports still require verification.
 
 ## Recheck the evidence
 

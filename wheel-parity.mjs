@@ -38,6 +38,16 @@ async function stableScreenshot(page, key) {
 }
 
 export async function captureWheels(browser, url, css, count) {
+  return captureCases(browser,url,css,count,'wheel',288,async page=>{
+      const button = name => page.getByRole("button", { name, exact: true });
+      assert.ok(await button("Move").isDisabled());
+      assert.equal(await button("Pin").getAttribute("aria-pressed"), "true");
+      await button("Inspect").press("Enter");
+      assert.equal(await page.evaluate(() => window.lastCardAction), "inspect");
+  });
+}
+
+export async function captureCases(browser,url,css,count,route,height,verify){
   const captured = new Map();
 
   for (let index = 0; index < count; index++) {
@@ -46,22 +56,22 @@ export async function captureWheels(browser, url, css, count) {
     page.on("pageerror", (error) => pageErrors.push(error));
 
     try {
-      await page.setViewportSize({ width: WIDTHS[0], height: 288 });
-      await page.goto(`${url}?wheel=${index}`);
+      await page.setViewportSize({ width: WIDTHS[0], height });
+      await page.goto(`${url}?${route}=${index}`);
       await page.addStyleTag({ content: css });
       await page.mouse.move(1, 1);
       assert.equal(
         await page.locator("section[data-case]").count(),
         1,
-        `Expected exactly one section[data-case] for wheel ${index}`,
+        `Expected exactly one section[data-case] for ${route} ${index}`,
       );
       assert.ok(
         (await page.locator('section[data-case] :is(button, [role="button"])').count()) > 0,
-        `Expected real action wheel buttons for wheel ${index}`,
+        `Expected real buttons for ${route} ${index}`,
       );
 
       for (const width of WIDTHS) {
-        await page.setViewportSize({ width, height: 288 });
+        await page.setViewportSize({ width, height });
         for (const palette of PALETTES) {
           await page.evaluate((value) => {
             document.documentElement.dataset.uiPalette = value;
@@ -71,17 +81,13 @@ export async function captureWheels(browser, url, css, count) {
           captured.set(key, await stableScreenshot(page, key));
         }
       }
-      const button = name => page.getByRole("button", { name, exact: true });
-      assert.ok(await button("Move").isDisabled());
-      assert.equal(await button("Pin").getAttribute("aria-pressed"), "true");
-      await button("Inspect").press("Enter");
-      assert.equal(await page.evaluate(() => window.lastCardAction), "inspect");
+      await verify(page,index);
     } finally {
       await page.close();
       assert.equal(
         pageErrors.length,
         0,
-        `Page errors for wheel ${index}: ${pageErrors.map(String).join("; ")}`,
+        `Page errors for ${route} ${index}: ${pageErrors.map(String).join("; ")}`,
       );
     }
   }

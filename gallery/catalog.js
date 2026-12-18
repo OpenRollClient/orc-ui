@@ -958,7 +958,7 @@ export const catalog=[
       "label": "Count"
     },
     "body": "",
-    "extra": ""
+    "extra": "bind:value={props.value}"
   },
   {
     "group": "Layout",

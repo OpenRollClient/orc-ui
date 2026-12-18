@@ -1,4 +1,5 @@
-import {captureWheels} from './wheel-parity.mjs'
+import {verifyQuickMenu} from './menu-check.mjs'
+import {captureWheels,captureCases} from './wheel-parity.mjs'
 import {capturePopovers} from './popover-parity.mjs'
 import {radialCases} from './radial-parity.mjs'
 import {gameInputHost,deckCases,captureDeck} from './deck-parity.mjs'
@@ -117,6 +118,9 @@ fixtures.push(panel,{...panel,props:{...panel.props,kicker:'3',icon:1},body:'{#s
 const wheelStart=fixtures.length
 const wheel=catalog.find(c=>c.name==='UICardActions')
 for(const shape of [6,8])for(const appearance of [0,1,2])fixtures.push({...wheel,props:{...wheel.props,shape,appearance},extra:'onaction={id=>window.lastCardAction=id}'})
+const quickStart=fixtures.length
+const quickMenu=catalog.find(c=>c.name==='UIQuickMenu')
+for(const outside of [1,0])fixtures.push({...quickMenu,props:{...quickMenu.props,outside,focusOnOpen:true}})
 const deckStart=fixtures.length
 fixtures.push(...deckCases(catalog.find(c=>c.name==='UIDeckTile')))
 const radialStart=fixtures.length
@@ -132,6 +136,9 @@ const plainWindow=catalog.find(c=>c.name==='UIWindow')
 const tabWindow=catalog.find(c=>c.name==='UITabWindow')
 for(const flags of [4,6,12,68])fixtures.push({...plainWindow,props:{...plainWindow.props,flags}})
 for(const strip of [0,1])fixtures.push({...tabWindow,props:{...tabWindow.props,strip}})
+const stepper=catalog.find(c=>c.name==='UIStepper')
+for(const value of [0,4,10])fixtures.push({...stepper,props:{...stepper.props,value,step:3},extra:'onchange={value=>window.stepChange=value}'})
+fixtures.push({...stepper,extra:'onrequest={value=>window.stepRequest=value}',body:'{#snippet beforeValue()}<span>×</span>{/snippet}{#snippet afterValue()}<span>units</span>{/snippet}'})
 const popStart=fixtures.length
 const popover=catalog.find(c=>c.name==='UICardActionPopover')
 for(const actions of [popover.props.actions,popover.props.actions.slice(0,1)]){
@@ -140,7 +147,7 @@ for(const actions of [popover.props.actions,popover.props.actions.slice(0,1)]){
 const sceneStart=fixtures.length
 const slideshow=catalog.find(c=>c.name==='BackgroundSlideshow')
 for(const scene of slideshow.props.videos)fixtures.push({...slideshow,props:{...slideshow.props,scene}})
-const heights=fixtures.map((c,index)=>(index>=radialStart||c.name===slideshow.name||menus.includes(c.name)||faces.includes(c.name)||instruments.has(c.name)||mediaNames.includes(c.name)||['ORCardThumb','ORCardCreatureBadges'].includes(c.name))?432:['UIPanel','UICardActions','UIDeckTile','ORCRoster','ORCardGlossary'].includes(c.name)?288:c.name==='UITreeNode'?288:144)
+const heights=fixtures.map((c,index)=>(index>=radialStart||c.name==='UIQuickMenu'||c.name===slideshow.name||menus.includes(c.name)||faces.includes(c.name)||instruments.has(c.name)||mediaNames.includes(c.name)||['ORCardThumb','ORCardCreatureBadges'].includes(c.name))?432:['UIPanel','UICardActions','UIDeckTile','ORCRoster','ORCardGlossary'].includes(c.name)?288:c.name==='UITreeNode'?288:144)
 const offsets=[0]
 for(const height of heights)offsets.push(offsets.at(-1)+height)
 const tags=fixtures.map((c,i)=>{
@@ -176,6 +183,15 @@ if(!faces.includes(name)&&(instruments.has(name)||extra.includes('props.'))){
 if(name==='UICardActionPopover')text='<button type="button" style="anchor-name:--card-actions-'+props.id+'" popovertarget="'+props.id+'">Actions</button>'+text
 if(name==='UITabGroup')text='<div id="tab-group" style="width:min(100%,38rem)"><UITabGroup {...'+JSON.stringify(props)+'} selected={selectedTab} onSelect={id=>selectedTab=id}/></div>'
 if(name==='UIWindowTabHints')text='<div id="tab-hints" style="display:flex;align-items:center;justify-content:center;gap:1rem"><UIWindowTabHints {...'+JSON.stringify(props)+'} '+extra+'>'+slot+'</UIWindowTabHints></div>'
+if(name==='UIQuickMenu'){
+ const menuProps={...props}
+ delete menuProps.title
+ delete menuProps.open
+ text='<div style="position:relative;width:min(90%,22rem);height:22rem">'+
+   '<button id="reopen" hidden={quickOpen} onclick={()=>quickOpen=true}>Open menu</button>'+
+   '<UIQuickMenu {...'+JSON.stringify(menuProps)+'} title={quickTitle} open={quickOpen} onDismiss={()=>quickOpen=false}>'+
+   slot.replaceAll('props.title','quickTitle')+'</UIQuickMenu></div>'
+}
 if(name==='UIPanel')text='<div style="width:min(100%,32rem);height:14rem">'+text+'</div>'
 if(name==='UIWindow'){
   const active='windowsOpen['+props.flags+']'
@@ -221,7 +237,7 @@ for(const base of [true,false]){
  const objectStyle=base?'#lib/orc/components/ui/orcard/object.css':'../node_modules/@openrollclient/ui/lib/orcard/object.css'
  const treeStyle=base?'#lib/orc/components/ui/tree/tree.css':'../node_modules/@openrollclient/ui/lib/tree/tree.css'
  const windowStyle=base?'#lib/orc/components/ui/window/window.css':'@openrollclient/ui/window.css'
- writeFileSync(join(dir,'App.svelte'),'<script>\n'+imports+'\nlet windowsOpen=$state({4:true,6:true,12:true,68:true})\nlet windowTabs=$state([1,1])\nlet selectedTab=$state(1)\nconst tabs=["Map","Journal","Party"]\nlet tabIndex=$state(1)\nif(location.search==="?deck")window.stepTab=direction=>tabIndex=(tabIndex+direction+tabs.length)%tabs.length\nlet talentProps=$state('+JSON.stringify(talent.props)+')\nimport "./roles.css"\n'+presenter+'\nimport "'+creatureStyle+'"\nimport "'+containedStyle+'"\nimport "'+objectStyle+'"\nimport "'+treeStyle+'"\nimport "'+windowStyle+'"\n</script>\n'+'{#if location.search==="?scenes"}<BackgroundSlideshow {...'+JSON.stringify(base?{overlayOpacity:0.5}:slideshow.props)+'}/>{:else if location.search==="?deck"}'+tags.slice(deckStart,popStart).join('')+'{:else if location.search==="?actions"}'+tags.slice(popStart,sceneStart).join('')+'{:else if location.search.startsWith("?wheel=")}'+tags.slice(wheelStart,deckStart).map((tag,i)=>'{#if location.search==="?wheel='+i+'"}'+tag+'{/if}').join('')+'{:else}'+tags.slice(0,wheelStart).join('')+'{/if}')
+ writeFileSync(join(dir,'App.svelte'),'<script>\n'+imports+'\nlet quickOpen=$state(true)\nlet quickTitle=$state("OpenRollClient")\nlet windowsOpen=$state({4:true,6:true,12:true,68:true})\nlet windowTabs=$state([1,1])\nlet selectedTab=$state(1)\nconst tabs=["Map","Journal","Party"]\nlet tabIndex=$state(1)\nif(location.search==="?deck")window.stepTab=direction=>tabIndex=(tabIndex+direction+tabs.length)%tabs.length\nlet talentProps=$state('+JSON.stringify(talent.props)+')\nimport "./roles.css"\n'+presenter+'\nimport "'+creatureStyle+'"\nimport "'+containedStyle+'"\nimport "'+objectStyle+'"\nimport "'+treeStyle+'"\nimport "'+windowStyle+'"\n</script>\n'+'{#if location.search==="?scenes"}<BackgroundSlideshow {...'+JSON.stringify(base?{overlayOpacity:0.5}:slideshow.props)+'}/>{:else if location.search==="?deck"}'+tags.slice(deckStart,popStart).join('')+'{:else if location.search==="?actions"}'+tags.slice(popStart,sceneStart).join('')+'{:else if location.search.startsWith("?wheel=")}'+tags.slice(wheelStart,quickStart).map((tag,i)=>'{#if location.search==="?wheel='+i+'"}'+tag+'{/if}').join('')+'{:else if location.search.startsWith("?quick=")}'+tags.slice(quickStart,deckStart).map((tag,i)=>'{#if location.search==="?quick='+i+'"}'+tag+'{/if}').join('')+'{:else}'+tags.slice(0,wheelStart).join('')+'{/if}')
  writeFileSync(join(dir,'index.html'),'<html data-theme="orc-dark"><body><div id="app"></div><script type="module" src="./main.js"></script></body></html>')
  writeFileSync(join(dir,'main.js'),"import '@openrollclient/ui/orc.css';"+"import {mount} from 'svelte';import '@openrollclient/ui/theme.css';import App from './App.svelte';"+(base?gameInputHost.replace('TAB_BINDINGS',JSON.stringify(tabHints.props.bindings)):"import {configureOrcAssets} from '@openrollclient/ui/orc';import {installCardArt} from '../card-assets.js';configureOrcAssets();installCardArt();")+"mount(App,{target:document.querySelector('#app')})")
  cpSync('gallery/public/orc.png',join(dir,'public','orc.png'))
@@ -266,13 +282,20 @@ for(const base of [true,false]){
    assert.ok(href)
    writeFileSync(join(dir,'href.ts'),"import {resolve} from '$app/paths'\n"+href)
  }
- const config={root:dir,configFile:false,plugins:[svelte({configFile:false})],logLevel:'error',resolve:{dedupe:['svelte','@openrollclient/tweens','@openrollclient/flags'],alias:base?{'#lib/orc/navigation/navigate.js':join(dir,'href.ts'),'@openrollclient/core/creatures/flags':resolve(root,'core/creatures/flags/index.ts'),'@openrollclient/core/shared/flags':resolve(root,'core/shared/flags/index.ts'),'@openrollclient/core/navigation/types':resolve(root,'core/navigation/types/index.ts'),'@openrollclient/core/input/service/drag-observer':resolve(root,'core/input/service/drag-observer.ts'),'@openrollclient/core/input/service/channel':resolve(root,'core/input/service/channel.ts'),'@openrollclient/core/input/machine':resolve(root,'core/input/machine/index.ts'),'@openrollclient/core/input/resolve':resolve(root,'core/input/resolve/index.ts'),'@openrollclient/core/input/types':resolve(root,'core/input/types/index.ts'),'@openrollclient/core/input':resolve(root,'core/input/resolve/index.ts'),'$app/navigation':join(dir,'navigation.js'),'$app/env/public':join(dir,'environment.js'),'$app/env':join(dir,'environment.js'),'$app/paths':join(dir,'paths.js'),'@openrollclient/flags/core':resolve(root,'flags/core.ts'),'@openrollclient/flags':resolve(root,'flags/flags.ts'),'@openrollclient/core':resolve(root,'core'),'#lib':resolve(root,'lib').replaceAll('\\','/')}:{}},preview:{host:'127.0.0.1'}}
+ if(base){
+   const service=readFileSync(join(root,'lib/orc/board/input/service.svelte.ts'),'utf8')
+   const chrome=service.match(/^export const ORC_INPUT_CHROME = ['"]chrome['"]/m)
+   assert.ok(chrome,'Original input chrome marker missing')
+   writeFileSync(join(dir,'chrome.ts'),chrome[0])
+ }
+ const config={root:dir,configFile:false,plugins:[svelte({configFile:false})],logLevel:'error',resolve:{dedupe:['svelte','@openrollclient/tweens','@openrollclient/flags'],alias:base?{'#lib/orc/board/input/service.svelte.js':join(dir,'chrome.ts'),'#lib/orc/navigation/navigate.js':join(dir,'href.ts'),'@openrollclient/core/creatures/flags':resolve(root,'core/creatures/flags/index.ts'),'@openrollclient/core/shared/flags':resolve(root,'core/shared/flags/index.ts'),'@openrollclient/core/navigation/types':resolve(root,'core/navigation/types/index.ts'),'@openrollclient/core/input/service/drag-observer':resolve(root,'core/input/service/drag-observer.ts'),'@openrollclient/core/input/service/channel':resolve(root,'core/input/service/channel.ts'),'@openrollclient/core/input/machine':resolve(root,'core/input/machine/index.ts'),'@openrollclient/core/input/resolve':resolve(root,'core/input/resolve/index.ts'),'@openrollclient/core/input/types':resolve(root,'core/input/types/index.ts'),'@openrollclient/core/input':resolve(root,'core/input/resolve/index.ts'),'$app/navigation':join(dir,'navigation.js'),'$app/env/public':join(dir,'environment.js'),'$app/env':join(dir,'environment.js'),'$app/paths':join(dir,'paths.js'),'@openrollclient/flags/core':resolve(root,'flags/core.ts'),'@openrollclient/flags':resolve(root,'flags/flags.ts'),'@openrollclient/core':resolve(root,'core'),'#lib':resolve(root,'lib').replaceAll('\\','/')}:{}},preview:{host:'127.0.0.1'}}
  await build(config)
  const server=await preview(config)
  try{
  const popovers=await capturePopovers(browser,server.resolvedUrls.local[0],css,sceneStart-popStart)
  const frames=await captureScenes(browser,server.resolvedUrls.local[0],root,base,css)
- const wheels=await captureWheels(browser,server.resolvedUrls.local[0],css,deckStart-wheelStart)
+ const wheels=await captureWheels(browser,server.resolvedUrls.local[0],css,quickStart-wheelStart)
+ const quick=await captureCases(browser,server.resolvedUrls.local[0],css,deckStart-quickStart,'quick',432,verifyQuickMenu)
  const deck=await captureDeck(browser,server.resolvedUrls.local[0],css,offsets[popStart]-offsets[deckStart])
  const page=await browser.newPage()
  const errors=[]
@@ -350,9 +373,13 @@ for(const base of [true,false]){
    const count=Math.min(stripHeight,offsets[wheelStart]-top)
    PNG.bitblt(strip,combined,0,top-offset,width,count,0,top)
  }
- for(let i=wheelStart;i<deckStart;i++){
+ for(let i=wheelStart;i<quickStart;i++){
    const frame=wheels.get([width,palette,i-wheelStart].join())
    assert.equal(frame.height,heights[i])
+   PNG.bitblt(frame,combined,0,0,width,heights[i],0,offsets[i])
+ }
+ for(let i=quickStart;i<deckStart;i++){
+   const frame=quick.get([width,palette,i-quickStart].join())
    PNG.bitblt(frame,combined,0,0,width,heights[i],0,offsets[i])
  }
  PNG.bitblt(deck.get([width,palette].join()),combined,0,0,width,offsets[popStart]-offsets[deckStart],0,offsets[deckStart])
