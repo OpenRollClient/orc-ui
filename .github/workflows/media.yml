@@ -11,6 +11,7 @@ on:
       - 'glyphs.mjs'
       - 'gallery/public/**'
       - 'gallery/labs/icons.svelte'
+      - 'gallery/card-assets.js'
       - 'lib/**'
 permissions:
   contents: read

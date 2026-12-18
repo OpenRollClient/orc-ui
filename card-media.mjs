@@ -37,6 +37,7 @@ export function cardMedia(front,pages,writes){
    const font=stage(fonts+'Spectral-'+name+'.ttf','font/ttf')
    return "@font-face { font-family: 'ORC Creature Serif'; src: url('"+font+"') format('truetype'); font-weight: "+weight+"; font-display: swap; }"
  })
+ for(const sides of [4,6,8,10,12,20])stage('src/lib/orc/ui/media/orcard/dice/d'+sides+'.webp','image/webp')
  const css=[...faces,':root {',...declarations,'}',''].join('\n')
  writes.set('lib/card-media.css',css)
  return files

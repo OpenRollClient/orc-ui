@@ -72,6 +72,25 @@ for(const sample of ['UIInputIcon','UIInputButton']){
   await p.getByRole('checkbox',{name:'Monochrome',exact:true}).check()
   await stage.locator('ui-input-icon[data-input="esc"][data-ready="1"][data-monochrome="1"]').waitFor()
 }
+await pick('ORCardNotation')
+assert.equal(await stage.locator('orc-card-notation').getAttribute('aria-label'),'2d6')
+await stage.locator('orc-notation-term ui-icon').waitFor()
+assert.equal(await stage.locator('.die-text').count(),0)
+for(const sides of [4,6,8,10,12,20]){
+  await p.getByRole('combobox',{name:'Die',exact:true}).selectOption(String(sides))
+  const die=stage.locator('orc-notation-term ui-icon img[src*="/d'+sides+'-"]')
+  await die.waitFor()
+  await die.evaluate(image=>image.decode())
+  assert.equal(await stage.locator('orc-card-notation').getAttribute('aria-label'),'2d'+sides)
+}
+await p.getByRole('spinbutton',{name:'Count'}).fill('3')
+await p.getByRole('spinbutton',{name:'Count'}).press('Tab')
+for(const mode of ['description','cut','counter','inline']){
+  await p.getByRole('combobox',{name:'Notation mode'}).selectOption(mode)
+  await stage.locator('orc-card-notation[data-mode="'+mode+'"][aria-label="3d20"]').waitFor()
+  assert.equal(await stage.locator('orc-notation-term span').first().isVisible(),mode!=='cut')
+}
+assert.ok((await p.locator('code').innerText()).includes('"sides":20'))
 await pick('UIMeter')
 assert.equal(await stage.locator('ui-meter-cell').count(),10)
 await p.getByLabel('value',{exact:true}).fill('25')

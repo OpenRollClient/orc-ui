@@ -57,3 +57,9 @@ The default game origin serves input containers as ordinary images. The glyph la
 From 0.2.2 the default configureOrcAssets() setup chooses the mask origin automatically. It keeps container URLs on the game origin and reads the five mask textures from immutable Pages URLs. An embedded game can instead supply its own same-origin asset base. No PNG is included in the npm archive.
 
 Asset sync generates the mask URL map and approved mask copies from the same input atlas build. The inventory binds each mask to its original SHA-256 digest. The live check requires CORS and verifies both copies. Keep previous hashes available for existing clients. The parity suite uses the original local game sheets for its baseline and the default asset setup for the installed package. It compares layers separately as well as pressed, disabled and monochrome states.
+
+## Card dice and notation
+
+The gallery calls installCardArt() from [card-assets.js](gallery/card-assets.js) after configureOrcAssets(). This generated host setup preserves the default mark and action URLs and adds the six painted dice. Version 0.2.2 accepts the URLs through configureCardAssets(). Without a die provider, notation uses the textual fallback. The dice are content-hashed Pages assets and stay outside npm.
+
+Supply the count in text and the die size in sides. For example, {text:'2',sides:6} produces the accessible name 2d6. The cut mode intentionally paints only the die. Tests compare all six sizes across inline, description, cut and counter modes with the original game files.

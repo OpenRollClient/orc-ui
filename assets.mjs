@@ -57,6 +57,19 @@ for(const path of [...[...keys,...shapes,'piercing','bludgeoning'].map(objectMar
    asset(url.pathname.slice(1),url.href)
  }
 }
+const dice={}
+for(const sides of [4,6,8,10,12,20]){
+ const prefix='card-media/d'+sides+'-'
+ const key=(sync?[...staged.keys()]:Object.keys(prior.assets)).find(k=>k.startsWith(prefix))
+ assert.ok(key?.endsWith('.webp'),prefix)
+ dice[sides]=pages+key
+ asset(key,dice[sides])
+}
+const urls=(names,resolve)=>Object.fromEntries(names.map(name=>[name,new URL(resolve(name),app).href]))
+const cards={dice,marks:urls([...keys,...shapes,'piercing','bludgeoning'],objectMarkAsset),actions:urls(['free','passive','reaction','action'],objectActionAsset)}
+const cardSetup="import {configureCardAssets} from '@openrollclient/ui'\nconst art="+JSON.stringify(cards,null,2)+"\nexport function installCardArt(){configureCardAssets({\n  die:n=>art.dice[n]??'',\n  mark:k=>art.marks[k]??art.marks.hidden,\n  action:k=>art.actions[k]??art.actions.action\n})}\n"
+if(sync)writes.set('gallery/card-assets.js',cardSetup)
+else assert.equal(read('gallery/card-assets.js').replaceAll('\r',''),cardSetup)
 asset('ui/home-logo.webp',app+'ui/home-logo.webp')
 for(const [,url] of read('lib/skins/slop/ornaments.css').matchAll(/url\('(https:[^']+)'\)/g))asset(new URL(url).pathname.slice(1),url)
 

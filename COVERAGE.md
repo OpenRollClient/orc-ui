@@ -72,7 +72,7 @@ Source paths are relative to the game UI directory. Pixel checks cover isolated 
 | orcard/ORCardIllustration.svelte | ORCardIllustration | #ORCardIllustration | 0 | — |
 | orcard/ORCardItem.svelte | ORCardItem | #ORCardItem | 0 | — |
 | orcard/ORCardName.svelte | ORCardName | #ORCardName | 6 | — |
-| orcard/ORCardNotation.svelte | ORCardNotation | #ORCardNotation | 0 | — |
+| orcard/ORCardNotation.svelte | ORCardNotation | #ORCardNotation | 144 | — |
 | orcard/ORCardObject.svelte | ORCardObject | #ORCardObject | 0 | — |
 | orcard/ORCardPalette.svelte | ORCardPalette | #ORCardPalette | 6 | — |
 | orcard/ORCardPaperSurface.svelte | ORCardPaperSurface | #ORCardPaperSurface | 6 | — |
@@ -147,7 +147,7 @@ Source paths are relative to the game UI directory. Pixel checks cover isolated 
 | ../base/UIItem.svelte | UIItem | #UIItem | Nested in UIItemGroup | — |
 | ../base/UIItemGroup.svelte | UIItemGroup | #UIItemGroup | 72 | — |
 | ../base/UIWindow.svelte | UIWindow | #UIWindow | Compatibility forwarding wrapper | — |
-| ../orc/glossary/ORCGlossaryTip.svelte | ORCGlossaryTip | #ORCGlossaryTip | 0 | — |
+| ../orc/glossary/ORCGlossaryTip.svelte | ORCGlossaryTip | #ORCGlossaryTip | 6 | — |
 | ../orc/compare/ORCComparisonTip.svelte | ORCComparisonTip | #ORCComparisonTip | 0 | — |
 | ../orc/entity-tip/ORCEntityTip.svelte | ORCEntityTip | #ORCEntityTip | 0 | — |
 | ../orc/inventory/ORCInventory.svelte | ORCInventory | #ORCInventory | 0 | — |
@@ -163,7 +163,7 @@ Source paths are relative to the game UI directory. Pixel checks cover isolated 
 | ../orc/turn-order/ORCTurnOrder.svelte | ORCTurnOrder | #ORCTurnOrder | 6 | — |
 | ../orc/vitals/ORCVitals.svelte | ORCVitals | #ORCVitals | 6 | — |
 
-The local release candidate includes 48 Labs routes and 157 preview examples. The 3D card world uses sample presentation data. Pixel checks compare 320 isolated cases across three palettes and two viewport widths. They cover 91 directly rendered exports. The two renders use the same skin assets. The complete game, remaining studies and actual consumer imports still require verification.
+The local release candidate includes 48 Labs routes and 157 preview examples. The 3D card world uses sample presentation data. Pixel checks compare 345 isolated cases across three palettes and two viewport widths. They cover 93 directly rendered exports. The two renders use the same skin assets. The complete game, remaining studies and actual consumer imports still require verification.
 
 ## Recheck the evidence
 

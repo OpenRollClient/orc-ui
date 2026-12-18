@@ -136,7 +136,7 @@ const entity=$derived(item.card?defineCard({...item.card,view:props}):null)
 {#if item.name==='ORCardObject'}<ORCardObject {entity} view={entity.view} kind={entity.kind} variant={props.variant} />{/if}
 {#if item.name==='ORCardSpell'}<ORCardSpell {entity} view={entity.view} variant={props.variant} />{/if}
 {#if item.name==='ORCardItem'}<ORCardItem {entity} view={entity.view} variant={props.variant} />{/if}
-{#if item.name==='ORCardNotation'}<ORCardNotation {...props} />{/if}
+{#if item.name==='ORCardNotation'}<div style="font-size:1px;width:280px"><ORCardNotation {...props} /></div>{/if}
 {#if item.name==='ORCardIllustration'}<ORCardIllustration view={entity.view} kind={entity.kind} variant="card" />{/if}
 {#if item.name==='ORCardTrait'}<ORCardTrait {entity} view={entity.view} domain="trait" />{/if}
 {#if item.name==='ORCardSpellDamage'}<ORCardSpellDamage {entity} view={entity.view} rangeLabel="30 ft" />{/if}

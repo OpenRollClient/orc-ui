@@ -15,6 +15,42 @@
       "sha256": "7007f907622498e1a40e6cfd549c40254b5131bdbcea44a87265356ffe8ac9ca",
       "mime": "image/webp"
     },
+    "card-media/d10-260d17c1cfd30e5f.webp": {
+      "url": "https://openrollclient.github.io/orc-ui/card-media/d10-260d17c1cfd30e5f.webp",
+      "bytes": 51348,
+      "sha256": "260d17c1cfd30e5fd36ab6b733abd553102a3b01911207b774c72660b381bebe",
+      "mime": "image/webp"
+    },
+    "card-media/d12-c7d0e61382d360e3.webp": {
+      "url": "https://openrollclient.github.io/orc-ui/card-media/d12-c7d0e61382d360e3.webp",
+      "bytes": 77600,
+      "sha256": "c7d0e61382d360e32ec9edc12b92f0a97434e25627ea27eef0367243ca3aa67a",
+      "mime": "image/webp"
+    },
+    "card-media/d20-8e78e120e84a4dac.webp": {
+      "url": "https://openrollclient.github.io/orc-ui/card-media/d20-8e78e120e84a4dac.webp",
+      "bytes": 73936,
+      "sha256": "8e78e120e84a4dac8247663f6d4b6d969306f85a27fb9f39fec10e85e8485abb",
+      "mime": "image/webp"
+    },
+    "card-media/d4-810f7fba0645bb4e.webp": {
+      "url": "https://openrollclient.github.io/orc-ui/card-media/d4-810f7fba0645bb4e.webp",
+      "bytes": 43544,
+      "sha256": "810f7fba0645bb4ed22da07920dde4a32e076736573f21054246fccb9c1e4305",
+      "mime": "image/webp"
+    },
+    "card-media/d6-9aac79ec3fe30e36.webp": {
+      "url": "https://openrollclient.github.io/orc-ui/card-media/d6-9aac79ec3fe30e36.webp",
+      "bytes": 82682,
+      "sha256": "9aac79ec3fe30e363bb801f8647a47b1fe1df77eb7bbff0e4f817f9170b67a07",
+      "mime": "image/webp"
+    },
+    "card-media/d8-16563071bd47f171.webp": {
+      "url": "https://openrollclient.github.io/orc-ui/card-media/d8-16563071bd47f171.webp",
+      "bytes": 53876,
+      "sha256": "16563071bd47f1717c2694244286cb3e727b5ab63ed64e77447868d52113900f",
+      "mime": "image/webp"
+    },
     "card-media/mask-b-01-bcc6bdc3853d3799.webp": {
       "url": "https://openrollclient.github.io/orc-ui/card-media/mask-b-01-bcc6bdc3853d3799.webp",
       "bytes": 26752,

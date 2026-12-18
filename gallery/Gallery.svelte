@@ -8,6 +8,7 @@
     EUiBadgeMotionFlags, EUiMeterMotionFlags, EUiTileVariant, EUiFieldLayout, EOrcRarity, EOrcInventoryDensity
   } from '@openrollclient/ui'
   import {INPUT_DEVICES, loadInputBundle, EUiInputIconFlags} from '@openrollclient/ui'
+  import cardSetup from './card-assets.js?raw'
   const prompt=$derived(item.name==='UIInputIcon'||item.name==='UIInputButton')
   const bundle=$derived(prompt?loadInputBundle(props.device):null)
   function changeDevice(event){
@@ -107,13 +108,14 @@
     if(['UIWindowContent','UIWindowHeader','UIWindowFooter'].includes(item.name))markup='<ui-window class="embedded">'+markup+'</ui-window>'
     if(item.name==='UIQuickMenu')markup='<ui-shell-rail style="position:relative;display:block;width:20rem;height:22rem">'+markup+'</ui-shell-rail>'
     if(item.name==='UIVeil')markup='<div style="isolation:isolate;position:relative;padding:2rem">Expedition journal'+markup+'</div>'
+    if(item.name==='ORCardNotation')markup='<div style="font-size:1px;width:280px">'+markup+'</div>'
     if(item.name==='UIListItem'){
       names.push('UIList')
       markup='<UIList semantic><li>'+markup+'</li></UIList>'
     }
     if(item.name==='UITreeNode')markup='<ui-tree style="height:8rem;width:100%">'+markup+'</ui-tree>'
     const init=item.name==='UIWindow'?'let open=$state(true)\n':item.card?'let props=$state('+JSON.stringify(props).replaceAll('<','\\u003c')+')\nconst entity=$derived(defineCard({...'+JSON.stringify(item.card)+',view:props}))\n':item.extra.includes('props.')?'let props=$state('+JSON.stringify(props).replaceAll('<','\\u003c')+')\n':''
-    return '<script>\n import { '+names.join(', ')+" } from '@openrollclient/ui'\n import {configureOrcAssets} from '@openrollclient/ui/orc'\n configureOrcAssets()\n import '@openrollclient/ui/orc.css'\n import '@openrollclient/ui/skins.css'\n import '@openrollclient/ui/theme.css'\n import '@openrollclient/ui/window.css'\n import {onMount} from 'svelte'\n onMount(()=>{document.documentElement.dataset.theme='"+theme+"';document.documentElement.dataset.uiPalette='"+skin+"'})\n"+(item.name==='UITreeNode'?"import '@openrollclient/ui/UIBranchTree.svelte'\n":"")+init+"<"+'/script>\n'+markup
+    return '<script>\n import { '+names.join(', ')+" } from '@openrollclient/ui'\n import {configureOrcAssets} from '@openrollclient/ui/orc'\n configureOrcAssets()\n"+(item.group==='Cards'?cardSetup.replace('export function','function')+'\ninstallCardArt()\n':'')+" import '@openrollclient/ui/orc.css'\n import '@openrollclient/ui/skins.css'\n import '@openrollclient/ui/theme.css'\n import '@openrollclient/ui/window.css'\n import {onMount} from 'svelte'\n onMount(()=>{document.documentElement.dataset.theme='"+theme+"';document.documentElement.dataset.uiPalette='"+skin+"'})\n"+(item.name==='UITreeNode'?"import '@openrollclient/ui/UIBranchTree.svelte'\n":"")+init+"<"+'/script>\n'+markup
   }
   $effect(()=>{document.documentElement.dataset.theme=theme;document.documentElement.dataset.uiPalette=skin})
   async function copy(text, key) {
@@ -191,7 +193,15 @@
         <h2>Properties</h2>
         <div class="fields">
           {#each Object.keys(item.props) as k}
-            {#if prompt && k==='device'}
+            {#if item.name==='ORCardNotation' && k==='parts'}
+              <label>Die<select value={props.parts[0].sides} onchange={e=>props.parts=[{...props.parts[0],sides:Number(e.currentTarget.value)}]}>
+                {#each [4,6,8,10,12,20] as sides}<option value={sides}>d{sides}</option>{/each}
+              </select></label>
+              <label>Count<input type="number" min="1" max="99" value={props.parts[0].text} onchange={e=>props.parts=[{...props.parts[0],text:String(Math.min(99,Math.max(1,Math.round(Number(e.currentTarget.value)))))}]}/></label>
+              <label>Notation mode<select value={props.mode??'inline'} onchange={e=>props.mode=e.currentTarget.value}>
+                {#each ['inline','description','cut','counter'] as mode}<option value={mode}>{mode}</option>{/each}
+              </select></label>
+            {:else if prompt && k==='device'}
               <label>Device<select value={props.device} onchange={changeDevice}>
                 {#each INPUT_DEVICES as device}<option value={device.id}>{device.label}</option>{/each}
               </select></label>

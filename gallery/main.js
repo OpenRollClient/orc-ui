@@ -8,6 +8,8 @@ import { mount } from "svelte";
 import Gallery from "./Gallery.svelte";
 import "./gallery.css";
 import {configureOrcAssets} from '@openrollclient/ui/orc'
+import {installCardArt} from './card-assets.js'
 configureOrcAssets()
+installCardArt()
 mount(Gallery, { target: document.querySelector("#app") });
 import './labs/general-quick-menu.css'

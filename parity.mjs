@@ -37,6 +37,10 @@ for(const rarity of [1024,2048,4096,8192,16384,32768])for(const obscured of [0,1
 for(const layout of [0,1])add('UIField',{label:'Name',hint:'Character name',layout})
 for(const appearance of [0,1])for(const rotate of [0,90,180,270])add('Icon',{name:1,appearance,rotate,label:'Search',size:48})
 for(const holder of [0,1,2,3,4])add('UIIconHolder',{name:1,holder,size:64,label:'Search'})
+add('ORCGlossaryTip',{term:'Guard',meaning:'Protection against a strike'})
+for(const sides of [4,6,8,10,12,20])for(const mode of ['inline','description','cut','counter']){
+ add('ORCardNotation',{parts:[{text:'2',sides},{text:'+',sides:0},{text:'3',sides:0}],mode})
+}
 const prompts=['steam','steam-2015','xbox','playstation','keyboard']
 for(const device of prompts.keys()){
   const input=device===4?'enter':device===3?'face-cross':'face-a'
@@ -63,6 +67,7 @@ const extra=name==='UIInput'?'':c.extra
 const slot=name==='ORCRarityFrame'?'Moonstone':body||''
 for(const tag of [name,...Array.from(slot.matchAll(/<([A-Z]\w*)/g),m=>m[1])])seen.add(tag)
 let text='<'+name+' {...'+JSON.stringify(props)+'} '+extra+'>'+slot+'</'+name+'>'
+if(name==='ORCardNotation')text='<div style="font-size:1px;width:280px">'+text+'</div>'
 if(name==='UIVeil')text='<span>Expedition journal</span>'+text
 if(name.startsWith('UIWindow'))text='<ui-window class="embedded">'+text+'</ui-window>'
 if(instruments.has(name)||extra.includes('props.')){
@@ -83,20 +88,25 @@ for(const base of [true,false]){
  const label=base?'game':'package'
  const dir=mkdtempSync(resolve('gallery/.parity-'))
  const imports=[...seen].map(name=>{
- const path=pkg.exports['./'+name+'.svelte'].slice(6).replace(/^composites\//,'orc/')
+ const path=name==='ORCGlossaryTip'?'orc/glossary/ORCGlossaryTip.svelte':pkg.exports['./'+name+'.svelte'].slice(6).replace(/^composites\//,'orc/')
  const prefix=(path.startsWith('base/')||path.startsWith('orc/'))?'lib/orc/components/':canonical+'/'
  if(base)assert.ok(existsSync(join(root,prefix,path)),path)
  return 'import '+name+' from "'+(base?'#'+prefix+path:'@openrollclient/ui/'+name+'.svelte')+'"'
  }).join('\n')
+ const objectStyle=base?'#lib/orc/components/ui/orcard/object.css':'../node_modules/@openrollclient/ui/lib/orcard/object.css'
  const treeStyle=base?'#lib/orc/components/ui/tree/tree.css':'../node_modules/@openrollclient/ui/lib/tree/tree.css'
  const windowStyle=base?'#lib/orc/components/ui/window/window.css':'@openrollclient/ui/window.css'
- writeFileSync(join(dir,'App.svelte'),'<script>\n'+imports+'\nimport "'+treeStyle+'"\nimport "'+windowStyle+'"\n</script>\n'+tags.join('\n'))
+ writeFileSync(join(dir,'App.svelte'),'<script>\n'+imports+'\nimport "'+objectStyle+'"\nimport "'+treeStyle+'"\nimport "'+windowStyle+'"\n</script>\n'+tags.join('\n'))
  writeFileSync(join(dir,'index.html'),'<html data-theme="orc-dark"><body><div id="app"></div><script type="module" src="./main.js"></script></body></html>')
- writeFileSync(join(dir,'main.js'),"import '@openrollclient/ui/orc.css';"+"import {mount} from 'svelte';import '@openrollclient/ui/theme.css';import App from './App.svelte';"+(base?'':"import {configureOrcAssets} from '@openrollclient/ui/orc';configureOrcAssets();")+"mount(App,{target:document.querySelector('#app')})")
- cpSync('gallery/public/orc.png',join(dir,'orc.png'))
+ writeFileSync(join(dir,'main.js'),"import '@openrollclient/ui/orc.css';"+"import {mount} from 'svelte';import '@openrollclient/ui/theme.css';import App from './App.svelte';"+(base?'':"import {configureOrcAssets} from '@openrollclient/ui/orc';import {installCardArt} from '../card-assets.js';configureOrcAssets();installCardArt();")+"mount(App,{target:document.querySelector('#app')})")
+ cpSync('gallery/public/orc.png',join(dir,'public','orc.png'))
  if(base){
    const source=process.env.ORC_FRONT_STATIC||resolve(root,'../static')
    const inventory=JSON.parse(readFileSync('gallery/public/ui-assets.json')).assets
+   for(const sides of [4,6,8,10,12,20]){
+     const art=readFileSync(join(root,'lib/orc/ui/media/orcard/dice/d'+sides+'.webp'))
+     assert.equal(inventory['card-media/d'+sides+'-'+sha(art).slice(0,16)+'.webp'].sha256,sha(art))
+   }
    for(const slug of prompts){
      const bundle=JSON.parse(readFileSync(join(root,'lib/generated/input-prompts',slug+'.json')))
      assert.deepEqual(bundle,JSON.parse(readFileSync('gallery/node_modules/@openrollclient/ui/lib/input-prompt/'+slug+'.json')))
@@ -117,7 +127,7 @@ for(const base of [true,false]){
    }
  }
  writeFileSync(join(dir,'paths.js'),"export const resolve=()=> '/'")
- const config={root:dir,configFile:false,plugins:[svelte({configFile:false})],logLevel:'error',resolve:{dedupe:['svelte','animejs','@openrollclient/flags'],alias:base?{'@openrollclient/core/navigation/types':resolve(root,'core/navigation/types/index.ts'),'@openrollclient/core/input/types':resolve(root,'core/input/types/index.ts'),'@openrollclient/core/input':resolve(root,'core/input/resolve/index.ts'),'$app/paths':join(dir,'paths.js'),'@openrollclient/flags/core':resolve(root,'flags/core.ts'),'@openrollclient/flags':resolve(root,'flags/flags.ts'),'#lib':resolve(root,'lib').replaceAll('\\','/')}:{}},preview:{host:'127.0.0.1'}}
+ const config={root:dir,configFile:false,plugins:[svelte({configFile:false})],logLevel:'error',resolve:{dedupe:['svelte','animejs','@openrollclient/flags'],alias:base?{'@openrollclient/core/creatures/flags':resolve(root,'core/creatures/flags/index.ts'),'@openrollclient/core/shared/flags':resolve(root,'core/shared/flags/index.ts'),'@openrollclient/core/navigation/types':resolve(root,'core/navigation/types/index.ts'),'@openrollclient/core/input/types':resolve(root,'core/input/types/index.ts'),'@openrollclient/core/input':resolve(root,'core/input/resolve/index.ts'),'$app/paths':join(dir,'paths.js'),'@openrollclient/flags/core':resolve(root,'flags/core.ts'),'@openrollclient/flags':resolve(root,'flags/flags.ts'),'#lib':resolve(root,'lib').replaceAll('\\','/')}:{}},preview:{host:'127.0.0.1'}}
  await build(config)
  const server=await preview(config)
  try{
@@ -156,7 +166,15 @@ for(const base of [true,false]){
  await page.waitForFunction(el=>el.dataset.atlasReady==='1'||el.dataset.source==='glyph',await cardIcon.elementHandle(),{timeout:7000})
  await page.evaluate(()=>window.scrollTo(0,0))
  const suffix=palette+'-'+width+'.png'
- await page.evaluate(()=>Promise.all([...document.images].map(i=>i.decode().catch(()=>{}))))
+ await page.evaluate(async()=>{
+   const images=[...document.images]
+   for(const image of images)image.loading='eager'
+   await Promise.race([
+     Promise.all(images.map(image=>image.decode().catch(()=>{throw Error('Failed image '+image.src.slice(0,140)+' in '+image.closest('section')?.dataset.case)}))),
+     new Promise((_,reject)=>setTimeout(()=>reject(new Error('Image decode timed out')),15000))
+   ])
+ })
+ assert.equal(await page.locator('orc-card-notation ui-icon img').count(),fixtures.filter(c=>c.name==='ORCardNotation').length)
  await page.evaluate(()=>new Promise(done=>requestAnimationFrame(()=>requestAnimationFrame(()=>done()))))
  // Capture the viewport in strips so lazy artwork stays painted during capture.
  const stripHeight=144*15

@@ -2067,7 +2067,7 @@ export const catalog=[
     "props": {
       "parts": [
         {
-          "text": "2d6",
+          "text": "2",
           "sides": 6
         }
       ]
