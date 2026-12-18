@@ -170,8 +170,11 @@ const entity=$derived(item.card?defineCard({...presentation(item,props),view:pro
 {#if item.name==='ORCPortrait'}<ORCPortrait {...props} ></ORCPortrait>{/if}
 {#if item.name==='ORCRarityFrame'}<ORCRarityFrame {...props} ><UIChip>Moonstone</UIChip></ORCRarityFrame>{/if}
 {#if item.name==='ORCResourceCounter'}<ORCResourceCounter {...props} ></ORCResourceCounter>{/if}
-{#if item.name==='ORCRoster'}<ORCRoster {...props} ></ORCRoster>{/if}
-{#if item.name==='ORCStatusIcons'}<ORCStatusIcons {...props} ></ORCStatusIcons>{/if}
+{#if item.name==='ORCRoster'}<ORCRoster {...props} onPick={picked=>props.rows=props.rows.map(row=>({...row,selected:row.key===picked.key?1:0}))} />{/if}
+{#if item.name==='ORCStatusIcons'}<ORCStatusIcons {...props} >{#snippet icon(row)}
+  <!-- svelte-ignore a11y_no_noninteractive_tabindex (Keyboard focus reveals the definition.) -->
+  <span role="img" style="pointer-events:auto" tabindex="0" aria-label={row.label} aria-description={row.meaning}><Icon name={row.key==='b'?112:108} size={18} /></span>
+{/snippet}</ORCStatusIcons>{/if}
 {#if item.name==='ORCTimer'}<ORCTimer {...props} deadline={Date.now()+30000}></ORCTimer>{/if}
 {#if item.name==='ORCTurnOrder'}<ORCTurnOrder {...props} ></ORCTurnOrder>{/if}
 {#if item.name==='ORCVitals'}<ORCVitals {...props} ></ORCVitals>{/if}

@@ -190,6 +190,17 @@ for(id of Object.keys(labs)){
    await lab.getByRole('button',{name:'Rowan'}).press('Enter')
    await lab.getByText('picked: a').waitFor()
  }
+ if(id==='status'){
+   assert.equal(await lab.locator('orc-status').count(),2)
+   assert.equal(await lab.locator('orc-status ui-icon').count(),4)
+   const guard=lab.getByRole('img',{name:'Guarded'})
+   await guard.focus()
+   await p.getByText('Holding a defensive stance — the next hit is softened.',{exact:true}).first().waitFor()
+   await p.keyboard.press('Tab')
+   assert.ok(await lab.getByRole('img',{name:'Acting'}).evaluate(el=>el===document.activeElement))
+   await lab.getByRole('img',{name:'Strength'}).hover()
+   await p.getByText('Physical power used to lift, push and carry.',{exact:true}).first().waitFor()
+ }
  if(id==='radial'){
 
    for(const [name,count] of [['Three',3],['Eight',8],['Six',6]]){

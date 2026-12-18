@@ -7,7 +7,7 @@ import {mkdirSync,readFileSync,writeFileSync,cpSync,mkdtempSync,existsSync} from
 import {resolve,join} from 'node:path'
 import {createHash} from 'node:crypto'
 import {gameRoles} from './card-roles.mjs'
-import {catalog,presentation} from './gallery/catalog.js'
+import {catalog,presentation,cardIcons} from './gallery/catalog.js'
 const root=process.env.ORC_FRONT_SRC
 assert.ok(root,'Set ORC_FRONT_SRC to the original game front/src directory')
 const output=resolve(process.env.EVIDENCE_DIR||'../ui-evidence')
@@ -70,6 +70,18 @@ for(const name of faces){
    }
  }
 }
+for(const name of cardIcons)add('CardTypeIcon',{name,size:48})
+for(const script of [0,1,2,3])for(const revealed of [0,1])add('UISecret',{text:'Hidden passage',seed:1,script,revealed})
+const portrait=catalog.find(c=>c.name==='ORCPortrait').props
+for(const down of [0,1])add('ORCPortrait',{...portrait,down})
+add('ORCPortrait',{alt:'Unknown',kind:8})
+const roster=catalog.find(c=>c.name==='ORCRoster')
+for(const expanded of [0,1])for(const selected of ['a','b']){
+ add('ORCRoster',{expanded,rows:roster.props.rows.map(row=>({...row,selected:row.key===selected?1:0}))})
+}
+fixtures.push({...roster,props:{rows:roster.props.rows},extra:''})
+add('ORCRoster',{rows:[],emptyLabel:'Party is empty'})
+add('ORCStatusIcons',catalog.find(c=>c.name==='ORCStatusIcons').props)
 const prompts=['steam','steam-2015','xbox','playstation','keyboard']
 for(const device of prompts.keys()){
   const input=device===4?'enter':device===3?'face-cross':'face-a'
@@ -87,7 +99,7 @@ for(const entry of catalog.filter(c=>['UIListItem','UITabButton','UIItemTabButto
   add(entry.name,{...entry.props,selected:entry.name==='UIListItem'?true:entry.props.selected?0:1})
 }
 for(const selected of [false,true])add('UIListItem',{label:'Journal',selected,disabled:false,current:selected})
-const heights=fixtures.map(c=>(faces.includes(c.name)||instruments.has(c.name)||mediaNames.includes(c.name)||['ORCardThumb','ORCardCreatureBadges'].includes(c.name))?432:c.name==='ORCardGlossary'?288:c.name==='UITreeNode'?288:144)
+const heights=fixtures.map(c=>(faces.includes(c.name)||instruments.has(c.name)||mediaNames.includes(c.name)||['ORCardThumb','ORCardCreatureBadges'].includes(c.name))?432:['ORCRoster','ORCardGlossary'].includes(c.name)?288:c.name==='UITreeNode'?288:144)
 const offsets=[0]
 for(const height of heights)offsets.push(offsets.at(-1)+height)
 const tags=fixtures.map((c,i)=>{

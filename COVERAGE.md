@@ -14,7 +14,7 @@ Source paths are relative to the game UI directory. Pixel checks cover isolated 
 | card-actions/UICardActions.svelte | UICardActions | #UICardActions | 0 | — |
 | card-actions/UIQuickMenuCards.svelte | UIQuickMenuCards | #UIQuickMenuCards | 6 | — |
 | card-actions/UISlotCard.svelte | UISlotCard | #UISlotCard | 6 | — |
-| CardTypeIcon.svelte | CardTypeIcon | #CardTypeIcon | 0 | — |
+| CardTypeIcon.svelte | CardTypeIcon | #CardTypeIcon | 66 | — |
 | check/UICheck.svelte | UICheck | #UICheck | 6 | — |
 | chip/UIChip.svelte | UIChip | #UIChip | 6 | — |
 | deck/UIBudgetMeter.svelte | UIBudgetMeter | #UIBudgetMeter | 6 | — |
@@ -101,7 +101,7 @@ Source paths are relative to the game UI directory. Pixel checks cover isolated 
 | radial/UITintWheel.svelte | UITintWheel | #UITintWheel | 0 | — |
 | readout/UIReadout.svelte | UIReadout | #UIReadout | 6 | — |
 | ring/UIProgressRing.svelte | UIProgressRing | #UIProgressRing | 6 | — |
-| secret/UISecret.svelte | UISecret | #UISecret | 0 | — |
+| secret/UISecret.svelte | UISecret | #UISecret | 48 | — |
 | slider/UISlider.svelte | UISlider | #UISlider | 6 | — |
 | slider/UIStepper.svelte | UIStepper | #UIStepper | 0 | — |
 | slot/UISlot.svelte | UISlot | #UISlot | 6 | — |
@@ -154,16 +154,16 @@ Source paths are relative to the game UI directory. Pixel checks cover isolated 
 | ../orc/log/ORCLog.svelte | ORCLog | #ORCLog | 6 | — |
 | ../orc/loot/ORCLootReveal.svelte | ORCLootReveal | #ORCLootReveal | 0 | — |
 | ../orc/minimap/ORCMinimap.svelte | ORCMinimap | #ORCMinimap | 6 | — |
-| ../orc/portrait/ORCPortrait.svelte | ORCPortrait | #ORCPortrait | 0 | — |
+| ../orc/portrait/ORCPortrait.svelte | ORCPortrait | #ORCPortrait | 18 | — |
 | ../orc/rarity/ORCRarityFrame.svelte | ORCRarityFrame | #ORCRarityFrame | 54 | — |
 | ../orc/resources/ORCResourceCounter.svelte | ORCResourceCounter | #ORCResourceCounter | 6 | — |
-| ../orc/roster/ORCRoster.svelte | ORCRoster | #ORCRoster | 0 | — |
-| ../orc/status/ORCStatusIcons.svelte | ORCStatusIcons | #ORCStatusIcons | 0 | — |
+| ../orc/roster/ORCRoster.svelte | ORCRoster | #ORCRoster | 36 | — |
+| ../orc/status/ORCStatusIcons.svelte | ORCStatusIcons | #ORCStatusIcons | 6 | — |
 | ../orc/timer/ORCTimer.svelte | ORCTimer | #ORCTimer | 0 | — |
 | ../orc/turn-order/ORCTurnOrder.svelte | ORCTurnOrder | #ORCTurnOrder | 6 | — |
 | ../orc/vitals/ORCVitals.svelte | ORCVitals | #ORCVitals | 6 | — |
 
-The local release candidate includes 48 Labs routes and 157 preview examples. The 3D card world uses sample presentation data. Pixel checks compare 405 isolated cases across three palettes and two viewport widths. They cover 105 directly rendered exports. The two renders use the same skin assets. The complete game, remaining studies and actual consumer imports still require verification.
+The local release candidate includes 48 Labs routes and 157 preview examples. The 3D card world uses sample presentation data. Pixel checks compare 434 isolated cases across three palettes and two viewport widths. They cover 110 directly rendered exports. The two renders use the same skin assets. The complete game, remaining studies and actual consumer imports still require verification.
 
 ## Recheck the evidence
 

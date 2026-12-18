@@ -1,5 +1,5 @@
 <script>
-  import { catalog, presentation } from "./catalog.js";
+  import { catalog, presentation, cardIcons } from "./catalog.js";
   import {EUiWindowFlags,EUiWindowMotion,EUiTabStripFlags,BLEND_PAPERS,UIInput as InputSample, EUiInputKind, EUiInputDensity, EUiInputFlags, EUiButtonFlags} from '@openrollclient/ui'
   import {
     EUiTone, EUiIconName, EUiIconAppearance, EUiIconHolder, EUiIconHolderVariant,
@@ -21,6 +21,9 @@
   }
   const binary={Off:0,On:1}
   const choices={
+    CardTypeIcon:{name:Object.fromEntries(cardIcons.map(name=>[name,name]))},
+    ORCRoster:{expanded:binary},ORCPortrait:{down:binary},
+    UISecret:{script:{Runic:0,Elven:1,Draconic:2,Demonic:3},revealed:binary},
     ORCardTrait:{domain:{Trait:'trait',Race:'race',Background:'background'}},
     ORCardIllustration:{variant:{Card:'card',Tiny:'tiny',Horizontal:'horizontal',Tooltip:'tooltip'}},
     ORCardThumb:{kind:{Spell:'spell',Creature:'creature',Item:'item',Class:'class',Race:'race',Background:'background',Trait:'trait'}},

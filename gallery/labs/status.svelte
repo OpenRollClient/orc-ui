@@ -1,7 +1,7 @@
 <script lang="ts">
   import type { IOrcStatusRow } from '@openrollclient/ui'
 
-  import { ORCStatusIcons } from '@openrollclient/ui'
+  import { ORCStatusIcons, Icon, EUiIconName } from '@openrollclient/ui'
   import { EUiTone } from '@openrollclient/ui'
   import ShowcaseSection from './ShowcaseSection.svelte'
 
@@ -11,23 +11,29 @@
     { key: 'acting', label: 'Acting', meaning: 'The round is on this character.', tone: EUiTone.Warn },
   ]
 
-  const coreRows: readonly IOrcStatusRow[] = [{ key: 'str', label: 'Strength', meaning: '', tone: EUiTone.Neutral }]
+  const icons:Record<string,number>={down:EUiIconName.Undead,guarded:EUiIconName.Defense,acting:EUiIconName.Lightning,str:EUiIconName.Strength}
+  const attributeRows: readonly IOrcStatusRow[] = [{ key: 'str', label: 'Strength', meaning: 'Physical power used to lift, push and carry.', tone: EUiTone.Neutral }]
 </script>
+
+{#snippet icon(row:IOrcStatusRow)}
+  <!-- svelte-ignore a11y_no_noninteractive_tabindex (Keyboard focus reveals the definition.) -->
+  <span role="img" style="pointer-events:auto" tabindex="0" aria-label={row.label} aria-description={row.meaning}><Icon name={icons[row.key]} size={18} /></span>
+{/snippet}
 
 <ShowcaseSection
   id="sec-1"
   title="Condition chips"
-  description="Each chip explains itself through the glossary tip — hover one."
+  description="Focus or hover a condition to read its meaning."
 >
-  <ORCStatusIcons {rows} />
+  <ORCStatusIcons {rows} {icon} />
 </ShowcaseSection>
 
 <ShowcaseSection
   id="sec-2"
-  title="Core-resolved meaning"
-  description="A row with an empty meaning falls back to the attributes glossary."
+  title="Attribute definition"
+  description="The host supplies the localized meaning alongside the attribute."
 >
-  <ORCStatusIcons rows={coreRows} />
+  <ORCStatusIcons rows={attributeRows} {icon} />
 </ShowcaseSection>
 
 <ShowcaseSection

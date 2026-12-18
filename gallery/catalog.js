@@ -1,4 +1,5 @@
 import {ghoul} from './creature.js'
+export const cardIcons=['Swords','Sparkles','Sun','Leaf','Skull','Dna','Wand2','Shield','Book','Eye','Circle']
 export const catalog=[
   {
     "group": "Actions",
@@ -783,7 +784,7 @@ export const catalog=[
   {
     "group": "Cards",
     "name": "CardTypeIcon",
-    "props": {},
+    "props": {"name":"Swords","size":48},
     "body": "",
     "extra": ""
   },
@@ -906,6 +907,7 @@ export const catalog=[
     "group": "Indicators",
     "name": "UISecret",
     "props": {
+      "script": 0,
       "text": "Hidden passage",
       "revealed": 0,
       "seed": 1
@@ -3188,7 +3190,7 @@ export const catalog=[
       ]
     },
     "body": "",
-    "extra": ""
+    "extra": "onPick={picked=>props.rows=props.rows.map(row=>({...row,selected:row.key===picked.key?1:0}))}"
   },
   {
     "group": "Composites",
@@ -3209,7 +3211,7 @@ export const catalog=[
         }
       ]
     },
-    "body": "",
+    "body": "{#snippet icon(row)}\n  <!-- svelte-ignore a11y_no_noninteractive_tabindex (Keyboard focus reveals the definition.) -->\n  <span role=\"img\" style=\"pointer-events:auto\" tabindex=\"0\" aria-label={row.label} aria-description={row.meaning}><Icon name={row.key==='b'?112:108} size={18} /></span>\n{/snippet}",
     "extra": ""
   },
   {
