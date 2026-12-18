@@ -136,14 +136,14 @@ Source paths are relative to the game UI directory. Pixel checks cover isolated 
 | wayfinding/UITree.svelte | UITree | #UITree | 6 | — |
 | window/UIItemTabButton.svelte | UIItemTabButton | #UIItemTabButton | 12 | — |
 | window/UITabButton.svelte | UITabButton | #UITabButton | 12 | — |
-| window/UITabGroup.svelte | UITabGroup | #UITabGroup | 0 | — |
+| window/UITabGroup.svelte | UITabGroup | #UITabGroup | 6 | — |
 | window/UITabWindow.svelte | UITabWindow | #UITabWindow | 0 | — |
 | window/UIWindow.svelte | UIWindow | #UIWindow | 0 | — |
 | window/UIWindowAction.svelte | UIWindowAction | #UIWindowAction | 6 | — |
 | window/UIWindowContent.svelte | UIWindowContent | #UIWindowContent | 6 | — |
 | window/UIWindowFooter.svelte | UIWindowFooter | #UIWindowFooter | 6 | — |
 | window/UIWindowHeader.svelte | UIWindowHeader | #UIWindowHeader | 6 | — |
-| window/UIWindowTabHints.svelte | UIWindowTabHints | #UIWindowTabHints | 0 | — |
+| window/UIWindowTabHints.svelte | UIWindowTabHints | #UIWindowTabHints | 6 | — |
 | ../base/UIItem.svelte | UIItem | #UIItem | Nested in UIItemGroup | — |
 | ../base/UIItemGroup.svelte | UIItemGroup | #UIItemGroup | 72 | — |
 | ../base/UIWindow.svelte | UIWindow | #UIWindow | Compatibility forwarding wrapper | — |
@@ -163,7 +163,7 @@ Source paths are relative to the game UI directory. Pixel checks cover isolated 
 | ../orc/turn-order/ORCTurnOrder.svelte | ORCTurnOrder | #ORCTurnOrder | 6 | — |
 | ../orc/vitals/ORCVitals.svelte | ORCVitals | #ORCVitals | 6 | — |
 
-The local release candidate includes 48 Labs routes and 157 preview examples. The 3D card world uses sample presentation data. Pixel checks compare 456 isolated cases across three palettes and two viewport widths. They cover 121 directly rendered exports. The two renders use the same skin assets. The complete game, remaining studies and actual consumer imports still require verification.
+The local release candidate includes 48 Labs routes and 157 preview examples. The 3D card world uses sample presentation data. Pixel checks compare 458 isolated cases across three palettes and two viewport widths. They cover 123 directly rendered exports. The two renders use the same skin assets. The complete game, remaining studies and actual consumer imports still require verification.
 
 ## Recheck the evidence
 

@@ -2521,6 +2521,12 @@ export const catalog=[
           "label": "Details",
           "href": "",
           "flags": 0
+        },
+        {
+          "id": 3,
+          "label": "Archive",
+          "href": "",
+          "flags": 1
         }
       ],
       "selected": 1,
@@ -2580,8 +2586,8 @@ export const catalog=[
       },
       "secondary": false
     },
-    "body": "<UILabel>Journal</UILabel>",
-    "extra": "onstep={direction=>props.secondary=direction>0}",
+    "body": "<output aria-live=\"polite\"><UILabel>{tabs[tabIndex]}</UILabel></output>",
+    "extra": "onstep={direction=>tabIndex=(tabIndex+direction+tabs.length)%tabs.length}",
     "before": ""
   },
   {

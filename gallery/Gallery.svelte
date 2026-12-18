@@ -115,6 +115,7 @@
     if(item.name==='UIDeckTile')markup='<div style="display:grid;width:min(100%,18rem);gap:1rem">'+markup+'<output aria-live="polite">{picked}</output></div>'
     if(item.name==='UIBranchTree')markup='<div style="width:min(100%,48rem);--tree-height:24rem">'+markup+'</div>'
     if(item.name==='UICardTalentTree')markup='<div style="width:min(100%,54rem);height:25rem;container-type:inline-size">'+markup+'</div>'
+    if(item.name==='UIWindowTabHints')markup='<div style="display:flex;align-items:center;justify-content:center;gap:1rem">'+markup+'</div>'
     if(menu)markup='<div style="display:grid;justify-items:center;gap:1rem">'+markup+'<output aria-live="polite">{picked}</output></div>'
     if(item.name==='UIWindow')markup='{#if open}'+markup+'{:else}<UIButton onclick={()=>open=true}>Reopen window</UIButton>{/if}'
     if(item.width)markup='<div style="width:min(100%,'+cardWidth+'px)">'+markup+'</div>'
@@ -132,7 +133,7 @@
       markup='<UIList semantic><li>'+markup+'</li></UIList>'
     }
     if(item.name==='UITreeNode')markup='<ui-tree style="height:8rem;width:100%">'+markup+'</ui-tree>'
-    const init=item.name==='UIWindow'?'let open=$state(true)\n':item.card?'let props=$state('+JSON.stringify(props).replaceAll('<','\\u003c')+')\nconst entity=$derived(defineCard({...'+JSON.stringify(presentation(item,props))+',view:props}))\n':item.extra.includes('props.')?'let props=$state('+JSON.stringify(props).replaceAll('<','\\u003c')+')\n':''
+    const init=item.name==='UIWindowTabHints'?"const tabs=['Map','Journal','Party'];let tabIndex=$state(1)\n":item.name==='UIWindow'?'let open=$state(true)\n':item.card?'let props=$state('+JSON.stringify(props).replaceAll('<','\\u003c')+')\nconst entity=$derived(defineCard({...'+JSON.stringify(presentation(item,props))+',view:props}))\n':item.extra.includes('props.')?'let props=$state('+JSON.stringify(props).replaceAll('<','\\u003c')+')\n':''
     return '<script>\n import { '+names.join(', ')+" } from '@openrollclient/ui'\n import {configureOrcAssets} from '@openrollclient/ui/orc'\n configureOrcAssets()\n"+(item.group==='Cards'?cardSetup.replace('export function','function')+'\ninstallCardArt()\n':'')+" import '@openrollclient/ui/orc.css'\n import '@openrollclient/ui/skins.css'\n import '@openrollclient/ui/theme.css'\n import '@openrollclient/ui/window.css'\n import {onMount} from 'svelte'\n onMount(()=>{document.documentElement.dataset.theme='"+theme+"';document.documentElement.dataset.uiPalette='"+skin+"'})\n"+(item.name==='UITreeNode'?"import '@openrollclient/ui/UIBranchTree.svelte'\n":"")+(menu||item.name==='UIDeckTile'?"let picked=$state('')\n":'')+init+"<"+'/script>\n'+markup+(item.name==='ORCardTrait'?'\n<style>:global {'+roleStyles+'}</style>':'')
   }
   $effect(()=>{document.documentElement.dataset.theme=theme;document.documentElement.dataset.uiPalette=skin})

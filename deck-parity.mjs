@@ -1,3 +1,4 @@
+import {exerciseTabs,exerciseHints} from './tabs-test.mjs'
 import {exerciseTree,exerciseTalentTree} from './tree-test.mjs'
 let originalTree
 import {verifyRadial} from './radial-parity.mjs'
@@ -12,8 +13,11 @@ import {observeInputDrag} from '@openrollclient/core/input/service/drag-observer
 import {inputIsPrimaryAction,inputIsInstant,inputDeviceOfPointerType} from '@openrollclient/core/input/resolve'
 import {EInputAxis,INPUT_RESOLUTION_DEFAULTS} from '@openrollclient/core/input/types'
 import {inputIsSecondaryAction} from '@openrollclient/core/input/resolve'
+const signal=()=>{const observers=new Set();return {subscribe(fn){observers.add(fn);return ()=>observers.delete(fn)}}}
 const axes=new Set(),listeners=new Set(), channels=new Map()
-if(location.search==='?deck')globalThis.orc={localization:{translate:(words,params,locale)=>words[locale]},assets:{local:()=>false},time:{now:()=>performance.now()},input:{
+if(location.search==='?deck')globalThis.orc={navigation:{stepWindowTab:direction=>window.stepTab(direction)},localization:{translate:(words,params,locale)=>words[locale]},assets:{local:()=>false},time:{now:()=>performance.now()},input:{
+  devices:()=>({gamepads:[],activeGamepadId:'',activeFamily:1}),
+  onDeviceChange:signal(),onBindings:signal(),windowTabBindings:()=>(TAB_BINDINGS),
   driver:{verticalScrollAxis:()=>EInputAxis.ScrollY},
   can:{drive:axis=>Number(axis===EInputAxis.ScrollY)},
   observeDrag(observer){return observeInputDrag(this.onIntent,observer)},
@@ -75,6 +79,7 @@ export async function captureDeck(browser,url,css,height){
    await page.addStyleTag({content:css})
    assert.deepEqual(errors,[])
    await verifyDeck(page)
+   await page.waitForFunction(()=>document.querySelectorAll('#tab-hints ui-input-icon[data-ready="1"][data-failed="0"]').length===2,null,{timeout:10000})
    await page.locator('.card-talent-tree ui-media[data-image="1"]').waitFor({state:'attached',timeout:15000})
    for(const width of [360,880])for(const palette of ['orc-dark','crimson','lagoon']){
      await page.setViewportSize({width,height})
@@ -92,6 +97,8 @@ export async function captureDeck(browser,url,css,height){
    await verifyRadial(page)
    const camera=await exerciseTree(page,page.locator('body'))
    await exerciseTalentTree(page.locator('body'))
+   await exerciseTabs(page.locator('#tab-group'))
+   await exerciseHints(page.locator('#tab-hints'))
    if(originalTree)assert.deepEqual(camera,originalTree)
    else originalTree=camera
    assert.deepEqual(errors,[])

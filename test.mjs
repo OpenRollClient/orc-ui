@@ -1,3 +1,4 @@
+import {exerciseTabs,exerciseHints} from './tabs-test.mjs'
 import {exerciseTree,exerciseTalentTree} from './tree-test.mjs'
 import {verifyBackground} from './background-test.mjs'
 import {verifyMenus} from './menu-test.mjs'
@@ -24,6 +25,10 @@ assert.equal(await p.locator('html').getAttribute('data-ui-version'),pkg.version
 const stage=p.locator('.stage')
 const pick=async name=>{active=name;await p.locator('.library nav').getByRole('button',{name,exact:true}).first().click();await p.locator('h1').getByText(name,{exact:true}).waitFor()}
 await verifyBackground(p,stage,pick)
+await pick('UITabGroup')
+await exerciseTabs(stage)
+await pick('UIWindowTabHints')
+await exerciseHints(stage)
 await pick('UICardTalentTree')
 await exerciseTalentTree(stage)
 await pick('UIBranchTree')
