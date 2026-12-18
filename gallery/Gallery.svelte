@@ -138,9 +138,9 @@
           Use Svelte 5 with Vite and the Svelte plugin. Install the package,
           then paste the example into a .svelte file.
         </p>
-        <pre>npm install @openrollclient/ui@0.2.0</pre>
+        <pre>bun add --exact @openrollclient/ui@0.2.0</pre>
         <a href="https://www.npmjs.com/package/@openrollclient/ui">
-          View on npm ↗
+          View package ↗
         </a>
       </details>
       {#if copied === "manual"}<p role="status">
