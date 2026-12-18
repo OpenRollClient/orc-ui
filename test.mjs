@@ -15,6 +15,7 @@ const errors=[]
 let active=''
 p.on('pageerror',e=>{errors.push(active+': '+e.message);console.log('error',errors.at(-1))})
 await p.goto(process.env.GALLERY_URL||server.resolvedUrls.local[0])
+assert.equal(await p.locator('html').getAttribute('data-ui-version'),pkg.version)
 const stage=p.locator('.stage')
 const pick=async name=>{active=name;await p.locator('.library nav').getByRole('button',{name,exact:true}).first().click();await p.locator('h1').getByText(name,{exact:true}).waitFor()}
 for(const c of catalog){

@@ -8,7 +8,7 @@ import {execFileSync} from 'node:child_process'
 import {catalog} from './gallery/catalog.js'
 const json=path=>JSON.parse(readFileSync(path,'utf8'))
 const pkg=json('package.json'), name=pkg.name,version=pkg.version
-const metadata=await fetch('https://registry.npmjs.org/'+encodeURIComponent(name)+'/'+version)
+const metadata=await fetch('https://registry.npmjs.org/'+name+'/'+version)
 assert.ok(metadata.ok,'Registry '+name+'@'+version+' returned '+metadata.status)
 const published=await metadata.json()
 assert.equal(published.version,version)
@@ -45,6 +45,14 @@ assert.equal(lock.resolved,tarball)
 assert.equal(lock.integrity,integrity)
 assert.equal(lock.version,version)
 assert.deepEqual(catalog.map(c=>c.name).sort(),Object.keys(published.exports).filter(k=>k.endsWith('.svelte')).map(k=>k.slice(2,-7)).sort())
+const galleryOnly=process.argv.includes('--gallery-only')
+if(galleryOnly){
+ const config=readFileSync('gallery/vite.config.js','utf8')
+ assert.ok(!config.includes(name)&&!config.includes('alias'),'Gallery must resolve through npm')
+ assert.ok(readFileSync('gallery/Preview.svelte','utf8').includes("from '@openrollclient/ui'"))
+ console.log('Gallery verified. Game integration requires the full verify:release command.')
+ process.exit(0)
+}
 assert.ok(process.env.ORC_ROOT,'Provide ORC_ROOT for the game checkout')
 const front=join(process.env.ORC_ROOT,'front')
 check(front)
