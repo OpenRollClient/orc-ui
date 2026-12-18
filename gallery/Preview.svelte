@@ -1,10 +1,15 @@
 <script>
+import {EUiButtonFlags,EUiIconName} from '@openrollclient/ui'
 import {ORCComparisonTip,ORCEntityTip,ORCInventory,ORCLootReveal,ORCLog,ORCMinimap,ORCPortrait,ORCRarityFrame,ORCResourceCounter,ORCRoster,ORCStatusIcons,ORCTimer,ORCTurnOrder,ORCVitals} from '@openrollclient/ui'
 import {UIItemGroup,UIItem,UICardHandSlideshow,EntryORCard,PublicEntryCard,PublicCreatureEntryCard,UICardTalentTree,UIHolder,UIPresetPicker,UIThemeSelect,UIWindowTabHints,UITabWindow,UITabGroup,BackgroundSlideshow,ORCardBlend,UICardActionPopover,UICardActions,UIInputIcon,UIInputButton,defineCard,ORCard,ORCardSmall,ORCardHorizontal,ORCardTooltip,ORCardContained,ORCardGlossary,ORCardCorner,ORCardThumb,ORCardFeel,ORCardCreature,ORCardCreaturePaper,ORCardCreatureBadges,ORCardAbility,ORCardAbilityPaper,ORCardClass,ORCardObject,ORCardSpell,ORCardItem,ORCardNotation,ORCardIllustration,ORCardTrait,ORCardSpellDamage,ORCGlossaryTip,UIDial,UIPolarInput,UITintWheel,UIColorRail,UIBranchTree,UITreeNode,Logo,ORCardBrand,UISecret,UIQuickMenu,UIItemShelf,UIStepper,UIListItem,UITabButton,UIItemTabButton,ORCardFooter,UIDeckTile,UIIconHolder,UIChip,UIMicroSubmenu,MediaBackground,BlurUpImage,UIButton,UIIconButton,UIToolButton,UITooltip,UIMenu,UIContextMenu,Icon,UIKbd,UIWindow,UIWindowHeader,UIWindowFooter,UIWindowContent,UIWindowAction,UIVeil,UIPanel,UIPanelSection,UIInput,UITextarea,UINumber,UISlider,UIDropdown,UICheck,UIToggle,UIField,UIFieldGroup,UISwatch,UISwatchGrid,UIRadialInput,UIMeter,UIProgressRing,UIBadge,UILockBadge,UIStatusBar,UIStat,UIReadout,UIToast,UINotice,UIContentLoading,UIStateMark,UINewMark,UIBudgetMeter,UILevelBanner,UIHeading,UILabel,UIList,UIListRow,UIAccordion,UIDisclosure,UIPresence,UIVisualRoot,UINineSlice,UIToolbar,UIToolbarGroup,UIToolbarSeparator,UIMicroGroup,UIPaletteBrowser,UIBreadcrumb,UITree,UIPagination,UICarousel,ORCardName,ORCardBanner,ORCardDesc,ORCardIcon,ORCardPalette,ORCardWorldNameplate,ORCardArtFrame,ORCardPaperSurface,CardTypeIcon,UIQuickMenuCards,UISlotCard,UISlot,UITile,UITileGrid,UITileGroup,UIDeckRow,UITalentNameplate,UITalentBubble,UIRequirementChain} from '@openrollclient/ui'
 let {item,props=$bindable(),caption}=$props()
 const entity=$derived(item.card?defineCard({...item.card,view:props}):null)
 </script>
-{#if item.name==='UIButton'}<UIButton {...props}  >{caption}</UIButton>{/if}
+{#if item.name==='UIButton'}{#if props.flags & EUiButtonFlags.Icon}
+  <UIButton {...props} label={caption || 'Search'}><Icon name={EUiIconName.Search}/></UIButton>
+{:else}
+  <UIButton {...props}>{caption}</UIButton>
+{/if}{/if}
 {#if item.name==='UIIconButton'}<UIIconButton {...props}  ></UIIconButton>{/if}
 {#if item.name==='UIToolButton'}<UIToolButton {...props}  ></UIToolButton>{/if}
 {#if item.name==='UITooltip'}<UITooltip {...props}  >{#snippet children({describedBy})}<UIButton {describedBy}>Save</UIButton>{/snippet}</UITooltip>{/if}

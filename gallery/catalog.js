@@ -186,11 +186,12 @@ export const catalog=[
       "value": "Rowan",
       "label": "Name",
       "placeholder": "Name",
+      "kind": 0,
       "density": 0,
       "flags": 0
     },
     "body": "",
-    "extra": ""
+    "extra": "bind:value={props.value}"
   },
   {
     "group": "Inputs",

@@ -21,10 +21,19 @@ for(const rarity of [0,1024,2048,8192,16384,32768,17408,40960])add('ORCRarityFra
 function add(name,props){fixtures.push({...catalog.find(c=>c.name===name),props})}
 for(let appearance=0;appearance<3;appearance++)for(let intent=0;intent<4;intent++)for(let density=0;density<3;density++)add('UIButton',{appearance,intent,density})
 for(let props of [{disabled:true},{disabled:true,focusableWhenDisabled:true},{loading:true},{flags:4}])add('UIButton',props)
+for(const clip of [0,1,2,3,4,5])add('UIButton',{flags:4,clip})
+for(const props of [{pressed:1},{flags:2},{flags:2,disabled:true,focusableWhenDisabled:true}])add('UIButton',props)
+for(const density of [0,1]){
+ for(const [kind,value] of [[0,'Rowan'],[1,'Wizard'],[3,'rowan@example.org'],[4,'Moonstone'],[5,'42'],[6,'1d20 + 3'],[7,'2026-12-18'],[8,'12:30'],[9,'#4b78aa']]){
+  add('UIInput',{density,kind,value,label:'Character'})
+ }
+ for(const flags of [1,2,4,64])add('UIInput',{density,flags,value:'Rowan',label:'Name'})
+}
 for(let tone=0;tone<6;tone++)for(const segments of [0,8])add('UIMeter',{label:'Health',tone,value:22,max:100,segments})
 for(let variant=0;variant<6;variant++)for(let value of [1,2])fixtures.push({name:'UIItemGroup',props:{variant,value},body:'<UIItem data="a" flag={1}>Scout</UIItem><UIItem data="b" flag={2}>Guide</UIItem>',extra:''})
 const tags=fixtures.map((c,i)=>{
-const {name,body,extra,props}=c
+const {name,body,props}=c
+const extra=name==='UIInput'?'':c.extra
 const slot=name==='ORCRarityFrame'?'Moonstone':body||''
 for(const tag of [name,...Array.from(slot.matchAll(/<([A-Z]\w*)/g),m=>m[1])])seen.add(tag)
 let text='<'+name+' {...'+JSON.stringify(props)+'} '+extra+'>'+slot+'</'+name+'>'
@@ -51,7 +60,7 @@ for(const base of [true,false]){
  writeFileSync(join(dir,'main.js'),(base?'':"import {configureOrcAssets} from '@openrollclient/ui/orc';configureOrcAssets();")+"import '@openrollclient/ui/orc.css';"+"import {mount} from 'svelte';import '@openrollclient/ui/theme.css';import App from './App.svelte';mount(App,{target:document.querySelector('#app')})")
  cpSync('gallery/public/orc.png',join(dir,'orc.png'))
  writeFileSync(join(dir,'paths.js'),"export const resolve=()=> 'https://openrollclient.com/'")
- const config={root:dir,configFile:false,plugins:[svelte({configFile:false})],logLevel:'error',resolve:{dedupe:['svelte','@openrollclient/flags'],alias:base?{'$app/paths':join(dir,'paths.js'),'@openrollclient/flags/core':resolve(root,'flags/core.ts'),'@openrollclient/flags':resolve(root,'flags/flags.ts'),'#lib':resolve(root,'lib').replaceAll('\\','/')}:{}},preview:{host:'127.0.0.1'}}
+ const config={root:dir,configFile:false,plugins:[svelte({configFile:false})],logLevel:'error',resolve:{dedupe:['svelte','@openrollclient/flags'],alias:base?{'@openrollclient/core/input/types':resolve(root,'core/input/types/index.ts'),'@openrollclient/core/input':resolve(root,'core/input/resolve/index.ts'),'$app/paths':join(dir,'paths.js'),'@openrollclient/flags/core':resolve(root,'flags/core.ts'),'@openrollclient/flags':resolve(root,'flags/flags.ts'),'#lib':resolve(root,'lib').replaceAll('\\','/')}:{}},preview:{host:'127.0.0.1'}}
  await build(config)
  const server=await preview(config)
  try{

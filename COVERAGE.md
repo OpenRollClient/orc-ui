@@ -8,7 +8,7 @@ Source paths are relative to the game UI directory. Pixel checks cover isolated 
 | badge/UIBadge.svelte | UIBadge | #UIBadge | 0 | — |
 | badge/UILockBadge.svelte | UILockBadge | #UILockBadge | 0 | — |
 | BlurUpImage.svelte | BlurUpImage | #BlurUpImage | 0 | — |
-| button/UIButton.svelte | UIButton | #UIButton | 246 | — |
+| button/UIButton.svelte | UIButton | #UIButton | 300 | — |
 | button/UIIconButton.svelte | UIIconButton | #UIIconButton | 6 | — |
 | card-actions/UICardActionPopover.svelte | UICardActionPopover | #UICardActionPopover | 0 | — |
 | card-actions/UICardActions.svelte | UICardActions | #UICardActions | 0 | — |
@@ -33,7 +33,7 @@ Source paths are relative to the game UI directory. Pixel checks cover isolated 
 | input-prompt/UIInputButton.svelte | UIInputButton | #UIInputButton | 0 | — |
 | input-prompt/UIInputIcon.svelte | UIInputIcon | #UIInputIcon | 0 | — |
 | input/UIDropdown.svelte | UIDropdown | #UIDropdown | 0 | — |
-| input/UIInput.svelte | UIInput | #UIInput | 0 | — |
+| input/UIInput.svelte | UIInput | #UIInput | 156 | — |
 | input/UINumber.svelte | UINumber | #UINumber | 0 | — |
 | item-shelf/UIItemShelf.svelte | UIItemShelf | #UIItemShelf | 0 | — |
 | kbd/UIKbd.svelte | UIKbd | #UIKbd | 6 | — |
@@ -163,4 +163,4 @@ Source paths are relative to the game UI directory. Pixel checks cover isolated 
 | ../orc/turn-order/ORCTurnOrder.svelte | ORCTurnOrder | #ORCTurnOrder | 6 | — |
 | ../orc/vitals/ORCVitals.svelte | ORCVitals | #ORCVitals | 6 | — |
 
-The local release candidate includes 48 Labs routes and 157 preview examples. The 3D card world uses sample presentation data. Pixel checks compare 120 isolated cases across three palettes and two viewport widths. They cover 49 directly rendered exports. The two renders use the same skin assets. The complete game, remaining studies and actual consumer imports still require verification.
+The local release candidate includes 48 Labs routes and 157 preview examples. The 3D card world uses sample presentation data. Pixel checks compare 155 isolated cases across three palettes and two viewport widths. They cover 50 directly rendered exports. The two renders use the same skin assets. The complete game, remaining studies and actual consumer imports still require verification.

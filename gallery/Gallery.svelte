@@ -1,5 +1,18 @@
 <script>
   import { catalog } from "./catalog.js";
+  import {UIInput as InputSample, EUiInputKind, EUiInputDensity, EUiInputFlags, EUiButtonFlags} from '@openrollclient/ui'
+  const fields = [
+    ['Text','Rowan'],['Search','Wizard'],['Email','rowan@example.org'],['Password','Moonstone'],
+    ['Number','42'],['Code','1d20 + 3'],['Date','2026-12-18'],['Time','12:30'],['Color','#4b78aa']
+  ]
+  function inputKind(name){
+    props.kind=EUiInputKind[name]
+    props.value=fields.find(([key])=>key===name)[1]
+    props.label=name
+    props.placeholder=name
+  }
+  const inputFlags=['Invalid','Disabled','Clearable','Autofocus','Required'].map(name=>[name,EUiInputFlags[name]])
+  const buttonFlags=Object.entries(EUiButtonFlags).filter(([,bit])=>bit!==0)
   import Preview from "./Preview.svelte";
   import "@openrollclient/ui/theme.css";
   import {labs} from './labs/routes.js'
@@ -47,14 +60,16 @@
       ]),
     ];
     if(item.card)names.push("defineCard")
+    const iconButton=item.name==='UIButton' && (props.flags & EUiButtonFlags.Icon)!==0
+    if(iconButton)names.push('Icon','EUiIconName')
     const attrs = item.card?"": item.extra.includes("props.") ? " {...props}" : Object.entries(props)
       .map(
         ([k, v]) =>
           " " + k + "={" + JSON.stringify(v).replaceAll("<", "\\u003c") + "}",
       )
       .join("");
-    const body=/^[<{]/.test(item.body)?item.body:item.body?'{'+JSON.stringify(caption).replaceAll('<','\\u003c')+'}':''
-    const extra=item.extra?' '+item.extra:''
+    const body=iconButton?'<Icon name={EUiIconName.Search}/>':/^[<{]/.test(item.body)?item.body:item.body?'{'+JSON.stringify(caption).replaceAll('<','\\u003c')+'}':''
+    const extra=iconButton?' label={'+JSON.stringify(caption||'Search').replaceAll('<','\\u003c')+'}':item.extra?' '+item.extra:''
     let markup=(item.before??'')+'<'+item.name+attrs+extra+'>'+body+'</'+item.name+'>'
     if(['UIWindowContent','UIWindowHeader','UIWindowFooter'].includes(item.name))markup='<ui-window class="embedded">'+markup+'</ui-window>'
     if(item.name==='UIQuickMenu')markup='<ui-shell-rail style="position:relative;display:block;width:20rem;height:22rem">'+markup+'</ui-shell-rail>'
@@ -132,7 +147,19 @@
         <h2>Properties</h2>
         <div class="fields">
           {#each Object.keys(item.props) as k}
-            {#if item.name==='ORCard'&&k==='variant'}<label>variant<select aria-label="variant" bind:value={props.variant}>{#each cardVariants as v}<option value={v}>{v}</option>{/each}</select></label>{:else if item.name==='UIButton' && roles[k]}<label>{k}<select aria-label={k} bind:value={props[k]}>{#each roles[k] as title,index}<option value={index}>{title}</option>{/each}</select></label>{:else if k==='intent'}
+            {#if item.name==='UIInput' && k==='kind'}
+              <label>Kind<select aria-label="Kind" value={props.kind} onchange={event=>inputKind(fields[event.currentTarget.selectedIndex][0])}>
+                {#each fields as [key]}<option value={EUiInputKind[key]}>{key}</option>{/each}
+              </select></label>
+            {:else if item.name==='UIInput' && k==='density'}
+              <label>Density<select aria-label="Density" bind:value={props.density}>
+                {#each Object.entries(EUiInputDensity) as [title,value]}<option {value}>{title}</option>{/each}
+              </select></label>
+            {:else if k==='flags' && (item.name==='UIInput'||item.name==='UIButton')}
+              {#each item.name==='UIInput'?inputFlags:buttonFlags as [name,bit]}
+                <label><input type="checkbox" checked={!!(props.flags&bit)} onchange={()=>{props.flags^=bit;if(name==='Autofocus')version++}}/>{name}</label>
+              {/each}
+            {:else if item.name==='ORCard'&&k==='variant'}<label>variant<select aria-label="variant" bind:value={props.variant}>{#each cardVariants as v}<option value={v}>{v}</option>{/each}</select></label>{:else if item.name==='UIButton' && roles[k]}<label>{k}<select aria-label={k} bind:value={props[k]}>{#each roles[k] as title,index}<option value={index}>{title}</option>{/each}</select></label>{:else if k==='intent'}
 <label>{k}<select aria-label={k} bind:value={props[k]}>{#each ['Commit','Quiet','Ghost','Destroy'] as label,i}<option value={i}>{label}</option>{/each}</select></label>
 {:else if k==='value' && item.name==='UIDropdown'}
 <label>{k}<select aria-label={k} bind:value={props[k]}>{#each props.options as opt}<option value={opt.value}>{opt.label}</option>{/each}</select></label>
@@ -149,10 +176,30 @@
           {#if item.body && !/^[<{]/.test(item.body)}<label>
               Content<input bind:value={caption} />
             </label>{/if}
+          {#if item.name==='UIButton'}
+            <label>Pressed<select aria-label="Pressed" value={props.pressed??-1} onchange={event=>{
+              const v=Number(event.currentTarget.value)
+              if(v===-1)delete props.pressed
+              else props.pressed=v
+            }}><option value={-1}>Unset</option><option value={0}>Off</option><option value={1}>On</option></select></label>
+          {/if}
           <button onclick={() => select(item)}>Reset</button>
         </div>
       </section>
       {#if item.name==='UIButton'}<section class="labspace"><Matrix {pick}/></section>{/if}
+      {#if item.name==='UIInput'}
+        <section class="labspace">
+          <h2>Input variants</h2>
+          <div class="input-kinds">
+            {#each fields as [key,value]}
+              <div>
+                <button onclick={()=>{inputKind(key);window.scrollTo(0,0)}}>{key}</button>
+                <InputSample label={key+' sample'} kind={EUiInputKind[key]} density={props.density} {value} />
+              </div>
+            {/each}
+          </div>
+        </section>
+      {/if}
       <section class="example">
         <div>
           <h2>Svelte example</h2>
@@ -180,3 +227,9 @@
     </main>
   </div>
 </div>
+
+<style>
+.input-kinds{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr));gap:1.25rem}
+.input-kinds>div{display:grid;min-width:0;gap:.6rem}
+.input-kinds button{justify-self:start;padding:.3rem .7rem;cursor:pointer;color:var(--color-ink);border:1px solid var(--color-stroke);border-radius:.4rem}
+</style>
