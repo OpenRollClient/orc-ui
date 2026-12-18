@@ -14,21 +14,47 @@ const prior=existsSync(output)?JSON.parse(read(output)):{}
 const entries={},sources={},missing=[]
 function index(relative,local){
  const bytes=readFileSync(sync?join(input,'src/lib/generated',relative):local)
- if(sync)writeFileSync(local,bytes)
+ if(sync)writes.set(local,bytes)
  sources[local]=sha(bytes)
  return JSON.parse(bytes)
 }
 function bounds(rect,size){
  assert.ok(rect.w>0&&rect.h>0&&rect.x>=0&&rect.y>=0&&rect.x+rect.w<=size.w&&rect.y+rect.h<=size.h,'Out-of-bounds atlas frame')
 }
+const writes=new Map()
 const queue=[]
 function asset(key,url,options={}){
  if(!queue.some(e=>e.key===key))queue.push({key,url,...options})
 }
 const icons=index('game-icons/manifest.json','lib/icon/manifest.json')
+const sprites=new Set(icons.atlases.flatMap(page=>Object.keys(page.frames)))
+const painted=read('lib/icon/painted.ts').match(/[\w-]+\.png/g)
+assert.ok(painted?.length)
+for(const file of ['placeholder.png',...painted])assert.ok(sprites.has(file),'Missing sprite '+file)
+const marks=read('lib/orcard/object-assets.ts')
+const {objectMarkAsset,objectActionAsset}=await import('./lib/orcard/object-assets.ts')
+const keys=[...marks.matchAll(/^  (?:'([^']+)'|(\w+)): '/gm)].map(m=>m[1]??m[2])
+const shapes=marks.match(/const SHAPES = new Set\(\[(.+)\]\)/)?.[1].match(/\w+/g)
+assert.ok(keys.length&&shapes?.length)
+for(const path of [...[...keys,...shapes,'piercing','bludgeoning'].map(objectMarkAsset),...['free','passive','reaction','action'].map(objectActionAsset)]){
+ if(path.startsWith('/game-icons/painted/')){
+   assert.ok(sprites.has(path.split('/').at(-1)),'Missing mark '+path)
+ }else{
+   const url=new URL(path,app)
+   asset(url.pathname.slice(1),url.href)
+ }
+}
+asset('ui/home-logo.webp',app+'ui/home-logo.webp')
+for(const [,url] of read('lib/skins/slop/ornaments.css').matchAll(/url\('(https:[^']+)'\)/g))asset(new URL(url).pathname.slice(1),url)
+
 for(const page of icons.atlases){
  for(const rect of Object.values(page.frames))bounds(rect,page.size)
  for(const v of page.variants){
+  const scale=v.cell/icons.cell
+  for(const rect of Object.values(page.frames)){
+   const frame=Object.fromEntries(Object.entries(rect).map(([k,n])=>[k,n*scale]))
+   bounds(frame,v.size)
+  }
   assert.match(v.image,/^[a-z0-9-]+\.webp$/)
   const key='game-icons/atlases/'+v.image
   asset(key,app+key,{width:v.size.w,height:v.size.h,bytes:v.bytes,atlas:true})
@@ -63,7 +89,7 @@ async function collect(){
  if(sync&&local&&key.startsWith('game-icons/atlases/')&&r.status===404){
    assert.ok(key.endsWith(sha(local).slice(0,12)+'.webp'))
    mkdirSync('gallery/public/game-icons/atlases',{recursive:true})
-   writeFileSync('gallery/public/'+key,local)
+   writes.set('gallery/public/'+key,local)
    data=local;mime='image/webp';target=pages+key
  } else {
  assert.equal(r.status,200,target+' HTTP '+r.status)
@@ -76,7 +102,19 @@ async function collect(){
  if(key.endsWith('portrait-thumb.png'))assert.ok(data.readUInt32BE(16)<=144 && data.readUInt32BE(20)>0,'Oversized thumbnail '+key)
  if(local)assert.equal(sha(data),sha(local),'Generator output differs from served atlas')
  if(key.endsWith('.png')){assert.equal(data.toString('ascii',1,4),'PNG');if(width){assert.equal(data.readUInt32BE(16),width);assert.equal(data.readUInt32BE(20),height)}}
- if(key.endsWith('.webp')){assert.equal(data.toString('ascii',8,12),'WEBP');assert.ok(key.endsWith(sha(data).slice(0,12)+'.webp'))}
+ if(key.endsWith('.webp')){
+  assert.equal(data.toString('ascii',8,12),'WEBP')
+  if(atlas){
+   assert.ok(key.endsWith(sha(data).slice(0,12)+'.webp'))
+   const codec=data.toString('ascii',12,16)
+   const packed=data.readUInt32LE(21)
+   const dimensions=codec==='VP8L'?[(packed&16383)+1,((packed>>>14)&16383)+1]:
+     codec==='VP8X'?[data.readUIntLE(24,3)+1,data.readUIntLE(27,3)+1]:
+     codec==='VP8 '?[data.readUInt16LE(26)&16383,data.readUInt16LE(28)&16383]:[]
+   assert.deepEqual(dimensions,[width,height],key+' decoded dimensions')
+  }
+ }
+ if(key.endsWith('.svg'))assert.match(data.toString('utf8'),/<svg\b/)
  if(key.endsWith('.otf'))assert.equal(data.toString('ascii',0,4),'OTTO')
  const row={url:target,bytes:data.length,sha256:sha(data),mime,width,height}
  entries[key]=row
@@ -89,6 +127,7 @@ console.log(Object.keys(entries).length,'verified assets',missing)
 assert.equal(missing.length,0)
 const sorted=Object.fromEntries(Object.entries(entries).sort(([a],[b])=>a.localeCompare(b)))
 if(sync){
+ for(const [path,data] of writes)writeFileSync(path,data)
  writeFileSync(output,JSON.stringify({schema:1,sources,assets:sorted},null,2)+'\n')
  writeFileSync('lib/icon/locations.json',JSON.stringify(Object.keys(sorted).filter(k=>sorted[k].url.startsWith(pages)),null,2)+'\n')
 }else{assert.deepEqual(prior.sources,sources);assert.equal(Object.keys(prior.assets).length,Object.keys(entries).length)}

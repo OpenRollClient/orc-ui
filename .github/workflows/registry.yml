@@ -28,3 +28,36 @@ jobs:
         with:
           name: verified-gallery
           path: gallery/dist
+      - uses: actions/upload-pages-artifact@v3
+        if: startsWith(github.ref, 'refs/tags/v')
+        with:
+          path: gallery/dist
+  deploy:
+    needs: gallery
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    concurrency:
+      group: ui-pages
+      cancel-in-progress: false
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.pages.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Require the current main commit and matching release tag
+        run: |
+          test "$(git rev-parse HEAD)" = "$(git rev-parse origin/main)"
+          test "$GITHUB_REF_NAME" = "v$(node -p 'require("./package.json").version')"
+      - id: pages
+        uses: actions/deploy-pages@v4
+      - run: node assets.mjs --live

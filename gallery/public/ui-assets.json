@@ -87,6 +87,36 @@
       "sha256": "1a6678675ad5fa0f673bacb01010b7293b44e0e0bd2e87e8ccff4f1964dfcd94",
       "mime": "image/png"
     },
+    "cursors/knight_hand_32.png": {
+      "url": "https://static.openrollclient.com/cursors/knight_hand_32.png",
+      "bytes": 1691,
+      "sha256": "1a0a86e1404e6bf36e936a60677b442803e831bce0992faa13a6a50090e241ec",
+      "mime": "image/png"
+    },
+    "cursors/knight_help_32.png": {
+      "url": "https://static.openrollclient.com/cursors/knight_help_32.png",
+      "bytes": 2070,
+      "sha256": "104e4b79e0af76cd8420ad869b9421c50150c00e32d6db7f06e011dfb6ffd69d",
+      "mime": "image/png"
+    },
+    "cursors/knight_pointer_32.png": {
+      "url": "https://static.openrollclient.com/cursors/knight_pointer_32.png",
+      "bytes": 1824,
+      "sha256": "0d08790b44a3ed9188fc899e0aeb8df4c302e02e895a210c1495f05c25799db3",
+      "mime": "image/png"
+    },
+    "cursors/knight_pointer_click_32.png": {
+      "url": "https://static.openrollclient.com/cursors/knight_pointer_click_32.png",
+      "bytes": 1806,
+      "sha256": "6861cd613238a111fc302ce29980fadcb7a27d18fd7e71793ede92700757db51",
+      "mime": "image/png"
+    },
+    "cursors/knight_resize_32.png": {
+      "url": "https://static.openrollclient.com/cursors/knight_resize_32.png",
+      "bytes": 1731,
+      "sha256": "b24e9eab2662d9ce9d7f0646d0f227614fc0b47632925feea5897d8bfcfbc269",
+      "mime": "image/png"
+    },
     "fonts/Modesto-Bold.otf": {
       "url": "https://static.openrollclient.com/fonts/Modesto-Bold.otf",
       "bytes": 41416,
@@ -489,6 +519,42 @@
       "width": 256,
       "height": 256
     },
+    "icons/arcane_enchantment.png": {
+      "url": "https://static.openrollclient.com/icons/arcane_enchantment.png",
+      "bytes": 38666,
+      "sha256": "4932dab58c3da13103aba08f682ba66ab2f775e6f56ed88ddf481882892ea93e",
+      "mime": "image/png"
+    },
+    "icons/hand_spectral.png": {
+      "url": "https://static.openrollclient.com/icons/hand_spectral.png",
+      "bytes": 28608,
+      "sha256": "a7e760990d547b133b64bc0ab24de544a558e7f84a839b9ec1396dfb733687bb",
+      "mime": "image/png"
+    },
+    "icons/masks.png": {
+      "url": "https://static.openrollclient.com/icons/masks.png",
+      "bytes": 143327,
+      "sha256": "0bee04954a5a68a147c785cd15076683ad67ed1ccbe29acb8586786e294126ec",
+      "mime": "image/png"
+    },
+    "icons/spellcasting_elements.png": {
+      "url": "https://static.openrollclient.com/icons/spellcasting_elements.png",
+      "bytes": 53528,
+      "sha256": "37db74155fd9673270d216538d28a79b1149961961dbc9b08ac13a2f7867a8bf",
+      "mime": "image/png"
+    },
+    "icons/transmutation.png": {
+      "url": "https://static.openrollclient.com/icons/transmutation.png",
+      "bytes": 29651,
+      "sha256": "65e7363958922ab8f14170749e0d38aec49582285c7c563f42701f5dfdbb37c4",
+      "mime": "image/png"
+    },
+    "icons/wiz_adjuration.png": {
+      "url": "https://static.openrollclient.com/icons/wiz_adjuration.png",
+      "bytes": 37924,
+      "sha256": "cfb011961d66f8b2e4765d8f42f39f92945fbae8304c1ce11ff2b52fc1d29947",
+      "mime": "image/png"
+    },
     "input-prompts/painted-obsidian/keyboard/containers.png": {
       "url": "https://openrollclient.com/input-prompts/painted-obsidian/keyboard/containers.png",
       "bytes": 388664,
@@ -641,6 +707,12 @@
       "sha256": "933b11d6b514ceb23cc9ce4c59e296963f7e22fe1d649b157ade6ed7595b2145",
       "mime": "image/png"
     },
+    "ui/home-logo.webp": {
+      "url": "https://openrollclient.com/ui/home-logo.webp",
+      "bytes": 27706,
+      "sha256": "25e80a2fb37bf13f143af90a1d2e43b5365320de2d172191ed76703c2f87cd00",
+      "mime": "image/webp"
+    },
     "ui/orcard/creatures/frame-aberrant.9.svg": {
       "url": "https://openrollclient.com/ui/orcard/creatures/frame-aberrant.9.svg",
       "bytes": 188,
@@ -765,6 +837,66 @@
       "url": "https://openrollclient.com/ui/orcard/creatures/vignette.9.svg",
       "bytes": 343,
       "sha256": "a1c23ec68db4058bf56f5478742ffd6ce810a547fc94bdcdee10d93ccc425630",
+      "mime": "image/svg+xml"
+    },
+    "ui/orcard/marks/bludgeoning.png": {
+      "url": "https://openrollclient.com/ui/orcard/marks/bludgeoning.png",
+      "bytes": 455197,
+      "sha256": "0515f356af3c9eb8d28da5d3b1ec7f44d01686994780fc142971c6d5aebc5973",
+      "mime": "image/png"
+    },
+    "ui/orcard/marks/piercing.png": {
+      "url": "https://openrollclient.com/ui/orcard/marks/piercing.png",
+      "bytes": 382656,
+      "sha256": "0c3fdbcc34e0878636540b81ff32be2790c6e2a6f6dc383c30aa897eaf7ff12a",
+      "mime": "image/png"
+    },
+    "ui/orcard/shapes/circle.svg": {
+      "url": "https://openrollclient.com/ui/orcard/shapes/circle.svg",
+      "bytes": 288,
+      "sha256": "c8f8db0bb056f5656bc25826c5801f5a290f94c894a61e66aecaa14c68101a4c",
+      "mime": "image/svg+xml"
+    },
+    "ui/orcard/shapes/cone.svg": {
+      "url": "https://openrollclient.com/ui/orcard/shapes/cone.svg",
+      "bytes": 350,
+      "sha256": "be5e2a785a8558522ba3b8653b1f8678b23ea4a22c29159f1574d99fa73dbff0",
+      "mime": "image/svg+xml"
+    },
+    "ui/orcard/shapes/cube.svg": {
+      "url": "https://openrollclient.com/ui/orcard/shapes/cube.svg",
+      "bytes": 391,
+      "sha256": "d2cdf0f356257e9046a31b313c34345cc479fdebb23ea941d66b565de2aee017",
+      "mime": "image/svg+xml"
+    },
+    "ui/orcard/shapes/cylinder.svg": {
+      "url": "https://openrollclient.com/ui/orcard/shapes/cylinder.svg",
+      "bytes": 374,
+      "sha256": "3c52375c825b0d6b9ac5b09cbb35b2915cc9c225a36d91a608656805ee0fd56f",
+      "mime": "image/svg+xml"
+    },
+    "ui/orcard/shapes/line.svg": {
+      "url": "https://openrollclient.com/ui/orcard/shapes/line.svg",
+      "bytes": 235,
+      "sha256": "5eb37105f28b6e2f069e07ce8afc4389d9e840a22aa657773e1ed5ec59c958a7",
+      "mime": "image/svg+xml"
+    },
+    "ui/orcard/shapes/sphere.svg": {
+      "url": "https://openrollclient.com/ui/orcard/shapes/sphere.svg",
+      "bytes": 413,
+      "sha256": "25ed2969a5be0d162d679c4c6e6f7b15c753ff44e292f09c6bf41538238ff19d",
+      "mime": "image/svg+xml"
+    },
+    "ui/orcard/shapes/square.svg": {
+      "url": "https://openrollclient.com/ui/orcard/shapes/square.svg",
+      "bytes": 289,
+      "sha256": "533934768ddc68bda0183b41c76587c1a3e2ff4ae19e3ead71afbda2ce88691f",
+      "mime": "image/svg+xml"
+    },
+    "ui/orcard/shapes/wall.svg": {
+      "url": "https://openrollclient.com/ui/orcard/shapes/wall.svg",
+      "bytes": 298,
+      "sha256": "0b688ee82c2a51d7834534175cf941155a5da9a2d7e3f7e8ac63bede9dbda95d",
       "mime": "image/svg+xml"
     }
   }
