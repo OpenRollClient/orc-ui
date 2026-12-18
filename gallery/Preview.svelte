@@ -151,7 +151,7 @@ const entity=$derived(item.card?defineCard({...presentation(item,props),view:pro
 {#if item.name==='ORCardBlend'}<ORCardBlend paper={BLEND_PAPERS.find(p => p.id === props.paperId)}>{#snippet card()}<ORCard {entity} flags={EOrcCardDisplayFlags.IllustrationOnly | EOrcCardDisplayFlags.NoHoverVfx} />{/snippet}<p>{props.flavor || props.description}</p></ORCardBlend>{/if}
 {#if item.name==='BackgroundSlideshow'}<BackgroundSlideshow {...props} ></BackgroundSlideshow>{/if}
 {#if item.name==='UITabGroup'}<UITabGroup {...props} onSelect={id=>props.selected=id}></UITabGroup>{/if}
-{#if item.name==='UITabWindow'}<UITabWindow {...props} onSelect={id=>props.selected=id}><UILabel>{props.selected===1?"Overview":"Details"}</UILabel></UITabWindow>{/if}
+{#if item.name==='UITabWindow'}<div style="width:min(100%,42rem);height:24rem"><UITabWindow {...props} onSelect={id=>props.selected=id}><UILabel>{props.selected===1?"Overview":"Details"}</UILabel></UITabWindow></div>{/if}
 {#if item.name==='UIWindowTabHints'}<div style="display:flex;align-items:center;justify-content:center;gap:1rem"><UIWindowTabHints {...props} onstep={direction=>tabIndex=(tabIndex+direction+tabs.length)%tabs.length}><output aria-live="polite"><UILabel>{tabs[tabIndex]}</UILabel></output></UIWindowTabHints></div>{/if}
 {#if item.name==='UIThemeSelect'}<UIThemeSelect {...props} onchange={value=>props.theme=value}></UIThemeSelect>{/if}
 {#if item.name==='UIPresetPicker'}<UIPresetPicker {...props} onpick={id=>props.selected=id}></UIPresetPicker>{/if}

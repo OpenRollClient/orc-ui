@@ -2557,7 +2557,7 @@ export const catalog=[
       "selected": 1,
       "title": "Journal",
       "transitionTabs": true,
-      "flags": 4,
+      "flags": 5,
       "strip": 0,
       "motion": 0
     },

@@ -1,3 +1,4 @@
+import {verifyTabWindow,verifyWindow} from './window-test.mjs'
 import {exerciseTabs,exerciseHints} from './tabs-test.mjs'
 import {exerciseTree,exerciseTalentTree} from './tree-test.mjs'
 let originalTree
@@ -14,8 +15,24 @@ import {inputIsPrimaryAction,inputIsInstant,inputDeviceOfPointerType} from '@ope
 import {EInputAxis,INPUT_RESOLUTION_DEFAULTS} from '@openrollclient/core/input/types'
 import {inputIsSecondaryAction} from '@openrollclient/core/input/resolve'
 const signal=()=>{const observers=new Set();return {subscribe(fn){observers.add(fn);return ()=>observers.delete(fn)}}}
+// Isolated host for transient focus entries only. The game's dismiss adapter
+// observes this stack. Managed workspace shortcuts stay with the full game.
+const layers=[],watchers=new Set()
+const notify=()=>{for(const handler of watchers)handler()}
+const focus={
+  pushEscapeLayer(id){layers.push(id);notify()},
+  hasFocus(id){return Number(layers.includes(id))},
+  popFocus(id){const at=layers.indexOf(id);if(at>=0){layers.splice(at,1);notify()}},
+  onFocus:{subscribe(handler){watchers.add(handler);handler();return ()=>watchers.delete(handler)}}
+}
+if(location.search==='?deck')document.addEventListener('keydown',event=>{
+  if(event.key==='Escape'&&!event.defaultPrevented&&layers.length){
+    event.preventDefault()
+    focus.popFocus(layers.at(-1))
+  }
+})
 const axes=new Set(),listeners=new Set(), channels=new Map()
-if(location.search==='?deck')globalThis.orc={navigation:{stepWindowTab:direction=>window.stepTab(direction)},localization:{translate:(words,params,locale)=>words[locale]},assets:{local:()=>false},time:{now:()=>performance.now()},input:{
+if(location.search==='?deck')globalThis.orc={navigation:{...focus,stepWindowTab:direction=>window.stepTab(direction)},localization:{translate:(words,params,locale)=>words[locale]},assets:{local:()=>false},time:{now:()=>performance.now()},input:{
   devices:()=>({gamepads:[],activeGamepadId:'',activeFamily:1}),
   onDeviceChange:signal(),onBindings:signal(),windowTabBindings:()=>(TAB_BINDINGS),
   driver:{verticalScrollAxis:()=>EInputAxis.ScrollY},
@@ -78,6 +95,13 @@ export async function captureDeck(browser,url,css,height){
    await page.goto(url+'?deck')
    await page.addStyleTag({content:css})
    assert.deepEqual(errors,[])
+   await page.locator('ui-window.parchment').evaluate(async node=>{
+     const image=new Image()
+     const value=getComputedStyle(node).backgroundImage
+     if(!value.startsWith('url('))throw Error('Missing parchment texture')
+     image.src=value.slice(4,-1).replaceAll('"','')
+     await image.decode()
+   })
    await verifyDeck(page)
    await page.waitForFunction(()=>document.querySelectorAll('#tab-hints ui-input-icon[data-ready="1"][data-failed="0"]').length===2,null,{timeout:10000})
    await page.locator('.card-talent-tree ui-media[data-image="1"]').waitFor({state:'attached',timeout:15000})
@@ -91,14 +115,36 @@ export async function captureDeck(browser,url,css,height){
      },palette)
      await page.waitForFunction(()=>[...document.querySelectorAll('ui-icon[data-atlas]')].every(n=>n.dataset.atlasReady==='1'),null,{timeout:8000})
      await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(()=>requestAnimationFrame(resolve)))))
-     frames.set([width,palette].join(),PNG.sync.read(await page.screenshot({animations:'disabled'})))
+     const combined=PNG.sync.read(await page.screenshot({animations:'disabled'}))
+     // Render each window's backdrop at its actual viewport size. A single
+     // very tall surface can span multiple compositor tiles inside a frame.
+     const windows=page.locator('section[data-case]:has(> div > ui-window)')
+     assert.equal(await windows.count(),6)
+     await page.setViewportSize({width,height:432})
+     for(const section of await windows.all()){
+       const offset=await section.evaluate(el=>{
+         window.scrollTo(0,el.getBoundingClientRect().top+window.scrollY)
+         return window.scrollY
+       })
+       await page.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))))
+       const box=await section.boundingBox()
+       assert.equal(box.y,0)
+       assert.equal(box.height,432)
+       const shot=PNG.sync.read(await page.screenshot({animations:'disabled'}))
+       PNG.bitblt(shot,combined,0,0,width,432,0,offset)
+     }
+     frames.set([width,palette].join(),combined)
    }
    assert.deepEqual(errors,[])
+   await page.setViewportSize({width:880,height})
+   await page.evaluate(()=>window.scrollTo(0,0))
    await verifyRadial(page)
    const camera=await exerciseTree(page,page.locator('body'))
    await exerciseTalentTree(page.locator('body'))
    await exerciseTabs(page.locator('#tab-group'))
    await exerciseHints(page.locator('#tab-hints'))
+   for(const strip of [0,1])await verifyTabWindow(page.locator('#tab-window-'+strip))
+   await verifyWindow(page,page.locator('#window-68'))
    if(originalTree)assert.deepEqual(camera,originalTree)
    else originalTree=camera
    assert.deepEqual(errors,[])

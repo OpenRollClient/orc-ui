@@ -1,3 +1,4 @@
+import {verifyTabWindow,verifyWindow} from './window-test.mjs'
 import {exerciseTabs,exerciseHints} from './tabs-test.mjs'
 import {exerciseTree,exerciseTalentTree} from './tree-test.mjs'
 import {verifyBackground} from './background-test.mjs'
@@ -25,7 +26,14 @@ assert.equal(await p.locator('html').getAttribute('data-ui-version'),pkg.version
 const stage=p.locator('.stage')
 const pick=async name=>{active=name;await p.locator('.library nav').getByRole('button',{name,exact:true}).first().click();await p.locator('h1').getByText(name,{exact:true}).waitFor()}
 await verifyBackground(p,stage,pick)
+await pick('UIWindow')
+await verifyWindow(p,stage)
+await pick('UITabWindow')
+await verifyTabWindow(stage)
+await p.getByLabel('Tab placement').selectOption({label:'Vertical'})
+await verifyTabWindow(stage)
 await pick('UITabGroup')
+await stage.locator('ui-window').waitFor({state:'detached'})
 await exerciseTabs(stage)
 await pick('UIWindowTabHints')
 await exerciseHints(stage)
@@ -249,6 +257,9 @@ await p.getByRole('searchbox').fill('Kbd')
 assert.equal(await p.locator('nav button').count(),1)
 await p.setViewportSize({width:360,height:780})
 await p.getByRole('searchbox').fill('')
+await pick('UITabWindow')
+await p.getByLabel('Tab placement').selectOption({label:'Vertical'})
+await verifyTabWindow(stage)
 await verifyMenus(p,stage,pick)
 for(const c of catalog){await pick(c.name);if(!await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth))errors.push('overflow '+c.name)}
 assert.deepEqual(errors,[])

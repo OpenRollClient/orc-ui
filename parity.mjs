@@ -121,6 +121,10 @@ fixtures.push({...talent,extra:''})
 const tabGroup=catalog.find(c=>c.name==='UITabGroup')
 const tabHints=catalog.find(c=>c.name==='UIWindowTabHints')
 fixtures.push({...tabGroup,extra:''},tabHints)
+const plainWindow=catalog.find(c=>c.name==='UIWindow')
+const tabWindow=catalog.find(c=>c.name==='UITabWindow')
+for(const flags of [4,6,12,68])fixtures.push({...plainWindow,props:{...plainWindow.props,flags}})
+for(const strip of [0,1])fixtures.push({...tabWindow,props:{...tabWindow.props,strip}})
 const sceneStart=fixtures.length
 const slideshow=catalog.find(c=>c.name==='BackgroundSlideshow')
 for(const scene of slideshow.props.videos)fixtures.push({...slideshow,props:{...slideshow.props,scene}})
@@ -159,6 +163,15 @@ if(!faces.includes(name)&&(instruments.has(name)||extra.includes('props.'))){
 }
 if(name==='UITabGroup')text='<div id="tab-group" style="width:min(100%,38rem)"><UITabGroup {...'+JSON.stringify(props)+'} selected={selectedTab} onSelect={id=>selectedTab=id}/></div>'
 if(name==='UIWindowTabHints')text='<div id="tab-hints" style="display:flex;align-items:center;justify-content:center;gap:1rem"><UIWindowTabHints {...'+JSON.stringify(props)+'} '+extra+'>'+slot+'</UIWindowTabHints></div>'
+if(name==='UIWindow'){
+  const active='windowsOpen['+props.flags+']'
+  const close='()=>'+active+'=false'
+  text='<div id="window-'+props.flags+'" style="width:min(100%,42rem);height:24rem">{#if '+active+'}<UIWindow {...'+JSON.stringify(props)+'} onDismiss={'+close+'}>'+slot.replace('()=>open=false',close)+'</UIWindow>{:else}<UIButton onclick={()=>'+active+'=true}>Reopen window</UIButton>{/if}</div>'
+}
+if(name==='UITabWindow'){
+  const active='windowTabs['+props.strip+']'
+  text='<div id="tab-window-'+props.strip+'" style="width:min(100%,42rem);height:24rem"><UITabWindow {...'+JSON.stringify(props)+'} selected={'+active+'} onSelect={id=>'+active+'=id}>'+slot.replace('props.selected',active)+'</UITabWindow></div>'
+}
 if(name==='UIListItem'&&props.current!==undefined){
   seen.add('UIList')
   text='<UIList semantic><li>'+text+'</li></UIList>'
@@ -194,13 +207,18 @@ for(const base of [true,false]){
  const objectStyle=base?'#lib/orc/components/ui/orcard/object.css':'../node_modules/@openrollclient/ui/lib/orcard/object.css'
  const treeStyle=base?'#lib/orc/components/ui/tree/tree.css':'../node_modules/@openrollclient/ui/lib/tree/tree.css'
  const windowStyle=base?'#lib/orc/components/ui/window/window.css':'@openrollclient/ui/window.css'
- writeFileSync(join(dir,'App.svelte'),'<script>\n'+imports+'\nlet selectedTab=$state(1)\nconst tabs=["Map","Journal","Party"]\nlet tabIndex=$state(1)\nif(location.search==="?deck")window.stepTab=direction=>tabIndex=(tabIndex+direction+tabs.length)%tabs.length\nlet talentProps=$state('+JSON.stringify(talent.props)+')\nimport "./roles.css"\n'+presenter+'\nimport "'+creatureStyle+'"\nimport "'+containedStyle+'"\nimport "'+objectStyle+'"\nimport "'+treeStyle+'"\nimport "'+windowStyle+'"\n</script>\n'+'{#if location.search==="?scenes"}<BackgroundSlideshow {...'+JSON.stringify(base?{overlayOpacity:0.5}:slideshow.props)+'}/>{:else if location.search==="?deck"}'+tags.slice(deckStart,sceneStart).join('')+'{:else}'+tags.slice(0,deckStart).join('')+'{/if}')
+ writeFileSync(join(dir,'App.svelte'),'<script>\n'+imports+'\nlet windowsOpen=$state({4:true,6:true,12:true,68:true})\nlet windowTabs=$state([1,1])\nlet selectedTab=$state(1)\nconst tabs=["Map","Journal","Party"]\nlet tabIndex=$state(1)\nif(location.search==="?deck")window.stepTab=direction=>tabIndex=(tabIndex+direction+tabs.length)%tabs.length\nlet talentProps=$state('+JSON.stringify(talent.props)+')\nimport "./roles.css"\n'+presenter+'\nimport "'+creatureStyle+'"\nimport "'+containedStyle+'"\nimport "'+objectStyle+'"\nimport "'+treeStyle+'"\nimport "'+windowStyle+'"\n</script>\n'+'{#if location.search==="?scenes"}<BackgroundSlideshow {...'+JSON.stringify(base?{overlayOpacity:0.5}:slideshow.props)+'}/>{:else if location.search==="?deck"}'+tags.slice(deckStart,sceneStart).join('')+'{:else}'+tags.slice(0,deckStart).join('')+'{/if}')
  writeFileSync(join(dir,'index.html'),'<html data-theme="orc-dark"><body><div id="app"></div><script type="module" src="./main.js"></script></body></html>')
  writeFileSync(join(dir,'main.js'),"import '@openrollclient/ui/orc.css';"+"import {mount} from 'svelte';import '@openrollclient/ui/theme.css';import App from './App.svelte';"+(base?gameInputHost.replace('TAB_BINDINGS',JSON.stringify(tabHints.props.bindings)):"import {configureOrcAssets} from '@openrollclient/ui/orc';import {installCardArt} from '../card-assets.js';configureOrcAssets();installCardArt();")+"mount(App,{target:document.querySelector('#app')})")
  cpSync('gallery/public/orc.png',join(dir,'public','orc.png'))
  if(base){
    const source=process.env.ORC_FRONT_STATIC||resolve(root,'../static')
    const inventory=JSON.parse(readFileSync('gallery/public/ui-assets.json')).assets
+   const paper='board/book/paper-y.webp'
+   const paperFile=join(source,paper)
+   const digest=sha(readFileSync(paperFile))
+   assert.equal(inventory['card-media/paper-y-'+digest.slice(0,16)+'.webp'].sha256,digest)
+   cpSync(paperFile,join(dir,'public',paper))
    for(const sides of [4,6,8,10,12,20]){
      const art=readFileSync(join(root,'lib/orc/ui/media/orcard/dice/d'+sides+'.webp'))
      assert.equal(inventory['card-media/d'+sides+'-'+sha(art).slice(0,16)+'.webp'].sha256,sha(art))
@@ -227,7 +245,14 @@ for(const base of [true,false]){
  writeFileSync(join(dir,'paths.js'),"export const resolve=()=> '/'")
  writeFileSync(join(dir,'environment.js'),"export const browser=true;export const PUBLIC_STATIC_BASE_URL='https://static.openrollclient.com'")
  writeFileSync(join(dir,'navigation.js'),"import {onDestroy} from 'svelte';export function onNavigate(callback){const listener=e=>callback(e.detail);window.addEventListener('hostnavigate',listener);onDestroy(()=>window.removeEventListener('hostnavigate',listener))}")
- const config={root:dir,configFile:false,plugins:[svelte({configFile:false})],logLevel:'error',resolve:{dedupe:['svelte','animejs','@openrollclient/flags'],alias:base?{'@openrollclient/core/creatures/flags':resolve(root,'core/creatures/flags/index.ts'),'@openrollclient/core/shared/flags':resolve(root,'core/shared/flags/index.ts'),'@openrollclient/core/navigation/types':resolve(root,'core/navigation/types/index.ts'),'@openrollclient/core/input/service/drag-observer':resolve(root,'core/input/service/drag-observer.ts'),'@openrollclient/core/input/service/channel':resolve(root,'core/input/service/channel.ts'),'@openrollclient/core/input/machine':resolve(root,'core/input/machine/index.ts'),'@openrollclient/core/input/resolve':resolve(root,'core/input/resolve/index.ts'),'@openrollclient/core/input/types':resolve(root,'core/input/types/index.ts'),'@openrollclient/core/input':resolve(root,'core/input/resolve/index.ts'),'$app/navigation':join(dir,'navigation.js'),'$app/env/public':join(dir,'environment.js'),'$app/env':join(dir,'environment.js'),'$app/paths':join(dir,'paths.js'),'@openrollclient/flags/core':resolve(root,'flags/core.ts'),'@openrollclient/flags':resolve(root,'flags/flags.ts'),'@openrollclient/core':resolve(root,'core'),'#lib':resolve(root,'lib').replaceAll('\\','/')}:{}},preview:{host:'127.0.0.1'}}
+ // Keep the real path resolver without booting the game's route registry.
+ if(base){
+   const navigate=readFileSync(join(root,'lib/orc/navigation/navigate.ts'),'utf8')
+   const href=navigate.match(/export function toHref\([^]*?\n\}/)?.[0]
+   assert.ok(href)
+   writeFileSync(join(dir,'href.ts'),"import {resolve} from '$app/paths'\n"+href)
+ }
+ const config={root:dir,configFile:false,plugins:[svelte({configFile:false})],logLevel:'error',resolve:{dedupe:['svelte','animejs','@openrollclient/flags'],alias:base?{'#lib/orc/navigation/navigate.js':join(dir,'href.ts'),'@openrollclient/core/creatures/flags':resolve(root,'core/creatures/flags/index.ts'),'@openrollclient/core/shared/flags':resolve(root,'core/shared/flags/index.ts'),'@openrollclient/core/navigation/types':resolve(root,'core/navigation/types/index.ts'),'@openrollclient/core/input/service/drag-observer':resolve(root,'core/input/service/drag-observer.ts'),'@openrollclient/core/input/service/channel':resolve(root,'core/input/service/channel.ts'),'@openrollclient/core/input/machine':resolve(root,'core/input/machine/index.ts'),'@openrollclient/core/input/resolve':resolve(root,'core/input/resolve/index.ts'),'@openrollclient/core/input/types':resolve(root,'core/input/types/index.ts'),'@openrollclient/core/input':resolve(root,'core/input/resolve/index.ts'),'$app/navigation':join(dir,'navigation.js'),'$app/env/public':join(dir,'environment.js'),'$app/env':join(dir,'environment.js'),'$app/paths':join(dir,'paths.js'),'@openrollclient/flags/core':resolve(root,'flags/core.ts'),'@openrollclient/flags':resolve(root,'flags/flags.ts'),'@openrollclient/core':resolve(root,'core'),'#lib':resolve(root,'lib').replaceAll('\\','/')}:{}},preview:{host:'127.0.0.1'}}
  await build(config)
  const server=await preview(config)
  try{
