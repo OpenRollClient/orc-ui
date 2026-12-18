@@ -1,0 +1,37 @@
+/* Scoped anchors follow each control. The native top layer escapes transformed
+   and clipped holders; unsupported engines retain tooltip.css positioning. */
+@supports (anchor-scope: --ui-tooltip) and (position-area: top) {
+  ui-tooltip {
+    anchor-name: --ui-tooltip;
+    anchor-scope: --ui-tooltip;
+  }
+
+  ui-tooltip[data-side] > ui-tooltip-tip {
+    position: fixed;
+    position-anchor: --ui-tooltip;
+    inset: auto;
+    transform: none;
+    margin: 0.45em;
+    position-try-fallbacks:
+      flip-block,
+      flip-inline,
+      flip-block flip-inline;
+    position-visibility: anchors-visible;
+    max-width: var(--ui-tooltip-max-width, min(18em, calc(100vw - 2rem)));
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
+  ui-tooltip[data-side='0'] > ui-tooltip-tip {
+    position-area: top;
+  }
+  ui-tooltip[data-side='1'] > ui-tooltip-tip {
+    position-area: bottom;
+  }
+  ui-tooltip[data-side='2'] > ui-tooltip-tip {
+    position-area: left;
+  }
+  ui-tooltip[data-side='3'] > ui-tooltip-tip {
+    position-area: right;
+  }
+}

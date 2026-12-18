@@ -1,0 +1,531 @@
+orc-object-card {
+  display: block;
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  container: orc-object / inline-size;
+  --object-palette: var(--orc-object-common);
+
+  &[data-palette='junk'] {
+    --object-palette: var(--orc-object-junk);
+  }
+  &[data-palette='uncommon'] {
+    --object-palette: var(--orc-object-uncommon);
+  }
+  &[data-palette='rare'] {
+    --object-palette: var(--orc-object-rare);
+  }
+  &[data-palette='epic'] {
+    --object-palette: var(--orc-object-epic);
+  }
+  &[data-palette='legendary'] {
+    --object-palette: var(--orc-object-legendary);
+  }
+  &[data-palette='artifact'] {
+    --object-palette: var(--orc-object-artifact);
+  }
+  &[data-palette='unidentified'] {
+    --object-palette: var(--orc-creature-concealed);
+  }
+  &[data-palette='evocation'] {
+    --object-palette: var(--color-school-evocation);
+  }
+  &[data-palette='abjuration'] {
+    --object-palette: var(--color-school-abjuration);
+  }
+  &[data-palette='conjuration'] {
+    --object-palette: var(--color-school-conjuration);
+  }
+  &[data-palette='divination'] {
+    --object-palette: var(--color-school-divination);
+  }
+  &[data-palette='enchantment'] {
+    --object-palette: var(--color-school-enchantment);
+  }
+  &[data-palette='illusion'] {
+    --object-palette: var(--color-school-illusion);
+  }
+  &[data-palette='necromancy'] {
+    --object-palette: var(--color-school-necromancy);
+  }
+  &[data-palette='transmutation'] {
+    --object-palette: var(--color-school-transmutation);
+  }
+}
+
+orc-object-face {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  isolation: isolate;
+  border-radius: 22em;
+  font-size: calc(100cqw / 480);
+  font-family: var(--font-ui);
+  color: var(--orc-object-ink);
+  background: var(--color-void);
+  box-shadow: var(--orc-ability-shadow);
+
+  & .masked {
+    color: var(--orc-creature-concealed);
+    font-family: var(--font-arcane);
+  }
+
+  & orc-card-credit {
+    right: 1.904762em;
+    bottom: 1.238095em;
+    left: 1.904762em;
+    font: 10.5em / 1.2 var(--orc-creature-font-stat);
+    letter-spacing: 0;
+  }
+}
+
+orc-object-art,
+orc-object-shade,
+orc-object-frame {
+  position: absolute;
+  display: block;
+  inset: 0;
+  pointer-events: none;
+  border-radius: inherit;
+}
+orc-object-art {
+  z-index: -3;
+}
+orc-object-shade {
+  z-index: -2;
+  background: var(--orc-object-shade);
+}
+orc-object-frame {
+  z-index: 3;
+  border: 1.5em solid var(--object-palette);
+}
+
+orc-object-readout {
+  position: absolute;
+  top: 22em;
+  left: 0;
+  display: block;
+  max-width: 350em;
+
+  & > small {
+    display: block;
+    margin: 0.7em 0 0 1.22em;
+    font: italic 18em / 1.2 var(--orc-creature-font-stat);
+    text-shadow: var(--orc-ability-text-shadow);
+  }
+}
+
+orc-object-tab-row {
+  position: relative;
+  display: block;
+  width: max-content;
+}
+
+orc-object-tab {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-width: 127em;
+  height: 56em;
+  padding: 0 38em 0 22em;
+  background: var(--orc-object-tab-edge);
+  clip-path: polygon(0 0, 100% 0, calc(100% - 38em) 100%, 0 100%);
+
+  &::before {
+    position: absolute;
+    inset: 0.65em;
+    content: '';
+    background: var(--orc-object-tab-fill);
+    clip-path: inherit;
+  }
+  & > strong {
+    position: relative;
+    font: 700 43em / 1 var(--orc-object-bold);
+    white-space: nowrap;
+  }
+}
+orc-object-readout.simple orc-object-tab {
+  min-width: 90em;
+  padding-right: 49em;
+}
+orc-object-readout.defense orc-object-tab {
+  padding-right: 49em;
+}
+orc-object-cut-icon {
+  position: absolute;
+  top: -3em;
+  right: -21em;
+  display: block;
+  width: 62em;
+  height: 62em;
+
+  & > ui-icon {
+    --ui-icon-size: 62em;
+  }
+}
+
+orc-card-notation {
+  position: relative;
+  display: inline-flex;
+  max-width: 280em;
+  vertical-align: middle;
+  white-space: nowrap;
+  --notation-fit: 1;
+}
+orc-notation-line {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 6em;
+  font-size: calc(1em * var(--notation-fit));
+  white-space: nowrap;
+}
+orc-notation-term {
+  display: inline-flex;
+  align-items: center;
+  gap: 6em;
+
+  & > span {
+    font: 700 43em / 1 var(--orc-object-bold);
+  }
+  & > span.modifier {
+    font-size: 36.55em;
+  }
+  & > span.operator {
+    color: var(--orc-object-operator);
+    font-size: 28.38em;
+  }
+  & > span.die-text {
+    color: var(--orc-object-die-text);
+    font-size: 31em;
+  }
+  & > ui-icon {
+    --ui-icon-size: 46em;
+  }
+}
+orc-card-notation[data-mode='cut'] {
+  & orc-notation-term > span {
+    display: none;
+  }
+  & orc-notation-term > ui-icon {
+    --ui-icon-size: 62em;
+  }
+}
+orc-card-notation[data-mode='description'] {
+  height: 29em;
+  max-width: 100%;
+  padding: 0 6em;
+  border: 0.6em solid var(--orc-object-handling-edge);
+  border-radius: 4em;
+  background: var(--orc-object-tab-fill);
+
+  & orc-notation-line,
+  & orc-notation-term {
+    gap: 3em;
+  }
+  & orc-notation-term > span {
+    font-size: 23em;
+  }
+  & orc-notation-term > span.modifier {
+    font-size: 23em;
+  }
+  & orc-notation-term > span.operator {
+    font-size: 17em;
+  }
+  & orc-notation-term > ui-icon {
+    --ui-icon-size: 25em;
+  }
+}
+orc-card-notation[data-mode='counter'] {
+  max-width: 220em;
+  & orc-notation-line {
+    font-size: calc(0.65em * var(--notation-fit));
+  }
+}
+
+orc-object-marks {
+  position: absolute;
+  top: 17em;
+  right: 30em;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-auto-rows: 81em;
+  width: 60em;
+}
+orc-object-mark {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  grid-template-rows: 60em 21em;
+  grid-template-columns: minmax(0, 1fr);
+  width: 60em;
+
+  & > ui-icon {
+    --ui-icon-size: 60em;
+    filter: var(--orc-object-icon-shadow);
+  }
+  & > span {
+    width: max-content;
+    max-width: 6.470588em;
+    font: 17em / 1 var(--orc-creature-font-stat);
+    text-align: center;
+    text-transform: lowercase;
+    text-shadow: var(--orc-ability-text-shadow);
+  }
+}
+orc-object-name {
+  position: absolute;
+  bottom: 187em;
+  left: 23em;
+  display: block;
+
+  & > h3 {
+    overflow: hidden;
+    max-height: 72.5cqw;
+    margin: 0;
+    font: 400 calc(52em * var(--title-fit, 1)) / 1 var(--orc-object-title);
+    text-transform: uppercase;
+    white-space: nowrap;
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+    text-shadow: var(--orc-ability-text-shadow);
+  }
+}
+orc-object-accent {
+  position: absolute;
+  top: 467em;
+  left: 24em;
+  display: block;
+  width: 40em;
+  height: 1.5em;
+  background: var(--object-palette);
+}
+orc-object-flavor {
+  position: absolute;
+  right: 25em;
+  bottom: 202em;
+  display: none;
+  overflow: hidden;
+  width: 259em;
+  max-height: max(0em, calc(425em - var(--object-mark-count) * 81em));
+
+  & > p {
+    overflow: hidden;
+    max-height: inherit;
+    margin: 0;
+    font: italic 18em / 1.375 var(--font-ui);
+    text-align: right;
+    text-shadow: var(--orc-ability-text-shadow);
+  }
+}
+@container orc-object (min-width: 300px) {
+  orc-object-flavor {
+    display: block;
+  }
+}
+
+orc-object-card[data-variant='large'] orc-object-flavor {
+  display: block;
+}
+orc-object-face:has(orc-object-counter[data-placement='raised']) orc-object-flavor {
+  bottom: 220em;
+}
+
+orc-object-tags {
+  position: absolute;
+  top: 482em;
+  right: 24em;
+  left: 24em;
+  display: flex;
+  align-items: center;
+  gap: 12em;
+  height: 34em;
+}
+orc-object-face:has(orc-object-counter[data-placement='row']) orc-object-tags {
+  right: 172em;
+}
+orc-object-handling {
+  display: flex;
+  align-items: center;
+  height: 34em;
+  padding: 0 12em;
+  border: 0.65em solid var(--orc-object-handling-edge);
+  border-radius: 4em;
+  background: var(--orc-object-handling-fill);
+
+  & > span {
+    font: 700 23em / 1 var(--orc-object-bold);
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+}
+orc-object-action {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  gap: 6em;
+  height: 34em;
+  padding: 0 19em 0 5em;
+  background: var(--orc-object-action-edge);
+  clip-path: polygon(0 0, calc(100% - 10em) 0, 100% 50%, calc(100% - 10em) 100%, 0 100%);
+
+  &::before {
+    position: absolute;
+    inset: 0.65em;
+    z-index: -1;
+    content: '';
+    background: var(--orc-object-action-fill);
+    clip-path: inherit;
+  }
+  & > span {
+    font: 700 23em / 1 var(--orc-object-bold);
+    white-space: nowrap;
+  }
+}
+orc-object-action-icons {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 30em;
+  height: 30em;
+
+  & > ui-icon {
+    --ui-icon-size: 30em;
+  }
+  &:has(> ui-icon:nth-child(2)) > ui-icon {
+    --ui-icon-size: 21em;
+  }
+  & > ui-icon + ui-icon {
+    margin-left: -12em;
+  }
+  &:has(> ui-icon:nth-child(3)) > ui-icon + ui-icon {
+    margin-left: -16.5em;
+  }
+  &[data-action='bonus'] > ui-icon {
+    transform: scaleX(0.85);
+    transform-origin: left center;
+  }
+}
+orc-object-action-add {
+  position: absolute;
+  left: 15.9em;
+  top: 15.9em;
+  display: block;
+  & > ui-icon {
+    --ui-icon-size: 14.1em;
+  }
+}
+orc-object-counter {
+  position: absolute;
+  top: 426em;
+  right: 25em;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  text-align: right;
+
+  &[data-placement='row'] {
+    top: 479em;
+  }
+  & > strong {
+    font: 600 28em / 1.1 var(--orc-creature-font-stat);
+    white-space: nowrap;
+  }
+  & > small {
+    font: 17em / 1.2 var(--orc-creature-font-stat);
+    opacity: 0.85;
+  }
+}
+orc-object-description {
+  position: absolute;
+  top: 525em;
+  right: 25em;
+  left: 25em;
+  display: block;
+  overflow: hidden;
+  height: 33em;
+
+  & > p {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 1;
+    line-clamp: 1;
+    height: 1.5em;
+    overflow: hidden;
+    margin: 0;
+    font: italic 20em / 1.5 var(--orc-creature-font-stat);
+  }
+  & orc-card-notation {
+    font-size: 0.05em;
+  }
+}
+orc-object-commerce {
+  position: absolute;
+  top: 567em;
+  right: 25em;
+  left: 25em;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 9em;
+  height: 44em;
+  border-top: 0.7em solid var(--orc-object-commerce-line);
+}
+orc-object-category {
+  display: block;
+  flex: 0 1 auto;
+  min-width: 0;
+  font: italic 17em / 1.2 var(--orc-creature-font-stat);
+  white-space: nowrap;
+  color: var(--orc-object-muted);
+  text-transform: lowercase;
+
+  & > span {
+    color: var(--orc-object-ink);
+    text-decoration: underline var(--object-palette) 0.07em;
+    text-underline-offset: 0.4em;
+  }
+}
+orc-object-values {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 4em;
+  margin-inline-start: auto;
+  justify-content: flex-end;
+
+  & > ui-icon {
+    --ui-icon-size: 23em;
+  }
+  & > strong {
+    font: 600 17em / 1.2 var(--orc-creature-font-stat);
+    white-space: nowrap;
+  }
+  & > strong small {
+    font-size: 0.86em;
+    color: var(--orc-object-muted);
+    text-transform: lowercase;
+  }
+  & > span {
+    margin-inline: 0.176471em;
+    font-size: 17em;
+  }
+}
+
+orc-object-body {
+  display: contents;
+}
+
+orc-object-card[data-kind='ability'][data-variant='card'],
+orc-object-card[data-kind='ability'][data-variant='small'] {
+  & orc-object-tags {
+    top: auto;
+    bottom: 88em;
+  }
+  & orc-object-description {
+    top: auto;
+    bottom: 40em;
+  }
+}

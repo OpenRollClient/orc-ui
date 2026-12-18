@@ -1,0 +1,205 @@
+@import './deck-tokens.css';
+
+ui-deck-tile {
+  --new-radius: 0.6rem;
+  --tile-frame: var(--ui-frame-line);
+  --tile-tone: var(--deck-lit-text);
+
+  position: relative;
+  display: block;
+  min-width: 0;
+  font-family: var(--font-ui);
+}
+
+ui-deck-tile > button {
+  position: relative;
+  display: block;
+  width: 100%;
+  min-height: 10.75rem;
+  padding: 0;
+  border: 0;
+  border-radius: var(--new-radius);
+  background: none;
+  color: var(--color-ink);
+  font: inherit;
+  cursor: pointer;
+  text-align: left;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 180ms ease;
+}
+
+ui-deck-tile > button:hover {
+  transform: translateY(-0.15rem);
+}
+
+ui-deck-tile > button:focus-visible {
+  outline: 2px solid var(--color-focus-ring);
+  outline-offset: 5px;
+}
+
+ui-deck-tile > button > ui-visual-root[data-root='face'] {
+  position: absolute;
+  inset: 0;
+  border: 1px solid var(--tile-frame);
+  border-radius: inherit;
+  background: linear-gradient(160deg, var(--color-surface-raised), var(--color-surface) 55%, var(--color-void));
+  box-shadow: inset 0 0 0 3px var(--color-void);
+}
+
+ui-deck-tile > button > ui-visual-root[data-root='content'] {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0;
+  padding: 0.7rem;
+  pointer-events: none;
+}
+
+ui-deck-tile-art {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  aspect-ratio: 1.7;
+  min-height: 4.5rem;
+  overflow: hidden;
+  border: 1px solid var(--ui-frame-line-soft);
+  border-radius: 0.3rem;
+  background: radial-gradient(ellipse at 50% 70%, color-mix(in srgb, var(--tile-tone) 14%, transparent), var(--color-void) 88%);
+  color: var(--tile-tone);
+}
+
+ui-deck-tile-art ui-icon {
+  --ui-icon-size: 2.75rem;
+}
+
+ui-deck-tile-art :is(img, video, canvas) {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+ui-deck-tile-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  min-width: 0;
+  padding-top: 0.65rem;
+  padding-bottom: 1.3rem;
+}
+
+ui-deck-tile-body > small {
+  color: var(--tile-tone);
+  font-size: 0.625rem;
+  font-weight: 650;
+  letter-spacing: 0.12em;
+  line-height: 1.3;
+  text-transform: uppercase;
+}
+
+ui-deck-tile-body > strong {
+  color: var(--color-ink);
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+
+ui-deck-tile-reason {
+  display: block;
+  color: var(--color-ink-muted);
+  font-size: 0.6875rem;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+ui-deck-tile > button > ui-visual-root[data-root='overlay'] {
+  inset: 0;
+  border-radius: inherit;
+}
+
+ui-deck-tile > button > ui-visual-root[data-root='overlay'] > ui-state-mark {
+  --mark-size: 1.3rem;
+
+  position: absolute;
+  top: 0.3rem;
+  right: 0.3rem;
+}
+
+ui-deck-tile-cost {
+  position: absolute;
+  bottom: 0.7rem;
+  left: 0.7rem;
+  display: block;
+  color: var(--color-ink-muted);
+  font-size: 0.6875rem;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.25;
+}
+
+ui-deck-tile-add {
+  position: absolute;
+  bottom: 0.25rem;
+  right: 0.25rem;
+  display: block;
+}
+
+ui-deck-tile-add ui-button[data-icon] > button {
+  min-width: var(--deck-hit);
+  min-height: var(--deck-hit);
+}
+
+ui-deck-tile[data-selected='1'] > button > ui-visual-root[data-root='face'] {
+  box-shadow:
+    inset 0 0 0 3px var(--color-void),
+    0 0 0 1px var(--color-ink);
+}
+
+ui-deck-tile[data-state='0'] {
+  --tile-frame: var(--deck-lit);
+}
+
+ui-deck-tile[data-state='1'] {
+  --tile-frame: var(--deck-lit);
+}
+
+ui-deck-tile[data-state='1'] > button > ui-visual-root[data-root='face'] {
+  border-style: dashed;
+}
+
+ui-deck-tile[data-state='3'] {
+  --tile-frame: var(--ui-frame-line-soft);
+  --tile-tone: var(--color-ink-muted);
+}
+
+ui-deck-tile[data-state='3'] ui-deck-tile-art {
+  opacity: 0.5;
+}
+
+ui-deck-tile[data-state='3'] > button > ui-visual-root[data-root='face'] {
+  border-style: dashed;
+}
+
+ui-deck-tile[data-selected='1'] {
+  --tile-frame: var(--color-ink);
+}
+
+@media (forced-colors: active) {
+  ui-deck-tile > button > ui-visual-root[data-root='face'] {
+    border-color: ButtonText;
+    background: Canvas;
+    box-shadow: none;
+  }
+
+  ui-deck-tile[data-state='0'] > button > ui-visual-root[data-root='face'] {
+    border-width: 3px;
+  }
+
+  ui-deck-tile[data-selected='1'] > button {
+    outline: 2px solid Highlight;
+    outline-offset: 3px;
+  }
+}

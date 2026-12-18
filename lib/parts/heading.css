@@ -1,0 +1,52 @@
+/*
+ * THE ORNAMENTAL HEADING — display type as a Part, not a new H1 per screen.
+ *
+ * The rule this replaces: every page restyled its own title, so changing display
+ * typography meant finding them all. Level chooses the semantic tag; RANK chooses
+ * the look, and they are deliberately separate — a page can want a page-sized
+ * title on an `h2` because an `h1` already exists above it.
+ */
+
+ui-heading {
+  display: block;
+  font-family: var(--font-display);
+  color: var(--color-ink);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-shadow: 0 2px 0 rgb(0 0 0 / 50%);
+}
+
+ui-heading > :is(h1, h2, h3) {
+  margin: 0;
+  font: inherit;
+  letter-spacing: inherit;
+}
+
+ui-heading[data-rank='0'] {
+  font-size: 2rem;
+  line-height: 1.05;
+}
+
+ui-heading[data-rank='1'] {
+  font-size: 1.35rem;
+}
+
+ui-heading[data-rank='2'] {
+  font-size: 0.8rem;
+  color: color-mix(in srgb, var(--color-action-text) 70%, var(--color-ink-muted));
+  letter-spacing: 0.24em;
+  text-shadow: none;
+}
+
+ui-heading[data-ornament='1']::after {
+  content: '';
+  display: block;
+  height: 3px;
+  margin-top: 0.45em;
+  background: var(--ui-rule);
+  background-repeat: no-repeat;
+  background-size:
+    100% 100%,
+    100% 1px;
+  background-position: center, center;
+}

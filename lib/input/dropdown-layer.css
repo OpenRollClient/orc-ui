@@ -1,0 +1,22 @@
+ui-input > .scrim[popover] {
+  display: block;
+  width: auto;
+  height: auto;
+  margin: 0;
+  padding: 0;
+}
+
+ui-input > .scrim::backdrop,
+ui-input-menu::backdrop {
+  display: none;
+}
+
+ui-input[data-up] > ui-input-menu[popover] {
+  position: fixed;
+  inset: auto;
+  max-width: calc(100dvw - 2rem);
+  max-height: 16em;
+  margin: 0;
+  box-sizing: border-box;
+  overscroll-behavior: contain;
+}

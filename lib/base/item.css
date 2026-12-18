@@ -1,0 +1,188 @@
+/* A generic selectable host, built as SEPARATED VISUAL ROOTS so states drive
+   layers, not the whole blob: Face is the plaque skin (absolute, painted per
+   group variant), Content carries medallion + body, Overlay is the selection
+   seal (a hidden root until selected — it stamps in), Mask is the hover
+   shine. Plain-class rules on purpose: item-group variants must out-rank the
+   base look, which a Svelte-scoped block would silently win against. */
+
+.ui-item {
+  position: relative;
+  cursor: pointer;
+  border: 1px solid var(--ui-frame-line-soft);
+  border-radius: 0.5rem;
+  color: var(--color-ink);
+  transition: border-color 140ms ease;
+  overflow: hidden;
+}
+
+.ui-item > ui-visual-root[data-root='face'] {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, color-mix(in srgb, white 4%, transparent), transparent 40%), var(--color-surface-raised);
+  transition:
+    background 160ms ease,
+    box-shadow 160ms ease,
+    filter 160ms ease;
+}
+
+.ui-item > ui-visual-root[data-root='content'] {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.65rem 0.75rem;
+}
+
+/* The medallion: a sunk dark disc in a brass rim. */
+.item-medallion {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 50%;
+  border: 1px solid var(--ui-frame-line);
+  background: radial-gradient(circle at 32% 28%, color-mix(in srgb, white 14%, transparent), transparent 60%), color-mix(in srgb, var(--color-void) 55%, var(--color-surface));
+  box-shadow:
+    inset 0 1px 2px color-mix(in srgb, black 55%, transparent),
+    0 1px 0 color-mix(in srgb, white 8%, transparent);
+  color: var(--color-ink);
+}
+
+.item-body {
+  min-width: 0;
+  flex: 1;
+}
+
+.ui-item > ui-visual-root[data-root='overlay'] {
+  position: absolute;
+  top: 50%;
+  right: 0.75rem;
+  translate: 0 -50%;
+}
+
+/* The seal: a struck brass medal with dark ink. */
+.item-seal {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.25rem;
+  height: 1.25rem;
+  border-radius: 50%;
+  border: 1px solid color-mix(in srgb, var(--color-action) 55%, black);
+  background: radial-gradient(circle at 35% 30%, color-mix(in srgb, white 28%, var(--color-action)), var(--color-action) 62%);
+  color: var(--color-action-ink, var(--color-ink));
+  box-shadow: 0 1px 3px color-mix(in srgb, black 50%, transparent);
+}
+
+.ui-item > ui-visual-root[data-root='mask'] {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.ui-item > ui-visual-root[data-root='mask']::after {
+  content: '';
+  position: absolute;
+  inset-block: -40%;
+  width: 35%;
+  left: -45%;
+  rotate: 18deg;
+  background: linear-gradient(90deg, transparent, color-mix(in srgb, white 12%, transparent), transparent);
+}
+
+.ui-item:hover {
+  border-color: var(--ui-frame-line);
+}
+
+/* Selected reads brass: a wash rising from the leading edge and a bar. */
+.ui-item[data-selected='1'] {
+  border-color: var(--color-action);
+}
+
+.ui-item[data-selected='1'] > ui-visual-root[data-root='face'] {
+  background: linear-gradient(90deg, color-mix(in srgb, var(--color-action) 18%, transparent), transparent 80%), var(--color-surface-raised);
+  box-shadow: inset 3px 0 0 var(--color-action);
+}
+
+.ui-item:focus-visible {
+  outline: 2px solid var(--color-focus-ring);
+  outline-offset: 2px;
+}
+
+.ui-item[data-disabled='1'] {
+  cursor: not-allowed;
+}
+
+.ui-item[data-disabled='1'] > ui-visual-root[data-root='face'] {
+  filter: brightness(0.7) saturate(0.4);
+}
+
+.ui-item[data-disabled='1'] > ui-visual-root[data-root='content'] {
+  opacity: 0.5;
+}
+
+.ui-item[data-disabled='1']:hover {
+  border-color: var(--ui-frame-line-soft);
+}
+
+.ui-item:hover:not([data-disabled='1']) > ui-visual-root[data-root='mask']::after {
+  animation: ui-item-shine 650ms ease;
+}
+
+.ui-item[data-selected='1'] > ui-visual-root[data-root='overlay'] {
+  animation: ui-item-seal-stamp 240ms cubic-bezier(0.2, 1.4, 0.4, 1);
+}
+
+.ui-item[data-selected='1'] > ui-visual-root[data-root='face'] {
+  animation: ui-item-pick 240ms ease;
+}
+
+@keyframes ui-item-shine {
+  from {
+    left: -45%;
+  }
+
+  to {
+    left: 115%;
+  }
+}
+
+@keyframes ui-item-seal-stamp {
+  from {
+    scale: 1.9;
+    opacity: 0;
+  }
+
+  to {
+    scale: 1;
+    opacity: 1;
+  }
+}
+
+@keyframes ui-item-pick {
+  0% {
+    filter: brightness(1);
+  }
+
+  35% {
+    filter: brightness(1.25);
+  }
+
+  100% {
+    filter: brightness(1);
+  }
+}
+
+.item-medallion ui-icon {
+  display: block;
+  width: 1.375rem;
+  height: 1.375rem;
+}
+
+.item-medallion ui-icon img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}

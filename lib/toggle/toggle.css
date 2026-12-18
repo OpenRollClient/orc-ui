@@ -1,0 +1,94 @@
+@import '../control.css';
+
+ui-toggle {
+  --toggle-width: 2.125rem;
+  --toggle-height: 1.125rem;
+  --toggle-thumb: 0.75rem;
+  --toggle-inset: 0.1875rem;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--control-gap);
+  vertical-align: middle;
+  font-family: var(--font-ui);
+}
+
+ui-toggle[data-density='1'] {
+  --toggle-width: 1.875rem;
+  --toggle-height: 1rem;
+  --toggle-thumb: 0.625rem;
+}
+
+ui-toggle > button {
+  display: block;
+  position: relative;
+  flex-shrink: 0;
+  width: var(--toggle-width);
+  height: var(--control-h-compact);
+  border: 0;
+  padding: 0;
+  background: transparent;
+  box-shadow: none;
+  cursor: pointer;
+}
+
+ui-toggle > button::before {
+  content: '';
+  position: absolute;
+  inset-inline: 0;
+  top: 50%;
+  height: var(--toggle-height);
+  transform: translateY(-50%);
+  box-sizing: border-box;
+  border: 1px solid var(--ui-frame-line);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--color-ink) 8%, var(--color-void));
+  transition:
+    background 160ms ease,
+    border-color 160ms ease;
+}
+
+ui-toggle-thumb {
+  display: block;
+  position: absolute;
+  top: 50%;
+  left: var(--toggle-inset);
+  width: var(--toggle-thumb);
+  height: var(--toggle-thumb);
+  border-radius: 50%;
+  background: var(--color-ink-muted);
+  transform: translate(0, -50%);
+  transition:
+    transform 180ms cubic-bezier(0.2, 0.7, 0.2, 1),
+    background 160ms ease;
+  pointer-events: none;
+}
+
+ui-toggle[data-on='1'] > button::before {
+  border-color: var(--color-action);
+  background: color-mix(in srgb, var(--color-action) 55%, var(--color-void));
+}
+
+ui-toggle[data-on='1'] ui-toggle-thumb {
+  background: var(--color-action-ink);
+  transform: translate(calc(var(--toggle-width) - var(--toggle-thumb) - var(--toggle-inset) * 2), -50%);
+}
+
+ui-toggle:hover:not([data-disabled='1']) > button::before {
+  border-color: var(--color-ink-muted);
+}
+ui-toggle[data-on='1']:hover:not([data-disabled='1']) > button::before {
+  border-color: var(--color-action-hover);
+}
+ui-toggle > button:focus-visible {
+  outline: 2px solid var(--color-focus-ring);
+  outline-offset: 2px;
+}
+ui-toggle > label {
+  cursor: pointer;
+}
+ui-toggle[data-disabled='1'] {
+  opacity: 0.4;
+}
+ui-toggle[data-disabled='1'] > :is(button, label) {
+  cursor: not-allowed;
+}

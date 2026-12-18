@@ -1,0 +1,65 @@
+/* A NOTICE — one inline line that carries a tone: the frame tints the way a
+   toast's does, the fill stays faint so the copy reads. Quiet drops the frame
+   for a help note or an empty state. */
+ui-notice {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.4rem;
+  padding: 0.25rem 0.45rem;
+  border-radius: 0.3rem;
+  border: 1px solid var(--color-stroke);
+  background: color-mix(in srgb, var(--color-void) 25%, transparent);
+  font-size: 0.625rem;
+  line-height: 1.35;
+  color: var(--color-ink);
+
+  & > ui-icon,
+  & > ui-chip {
+    flex-shrink: 0;
+  }
+
+  & > span {
+    min-width: 0;
+  }
+}
+
+ui-notice[data-tone='1'] {
+  border-color: color-mix(in srgb, var(--color-action) 40%, var(--color-stroke));
+  background: color-mix(in srgb, var(--color-action) 14%, transparent);
+}
+
+ui-notice[data-tone='2'] {
+  border-color: color-mix(in srgb, var(--color-rarity-uncommon) 40%, var(--color-stroke));
+  background: color-mix(in srgb, var(--color-rarity-uncommon) 14%, transparent);
+}
+
+ui-notice[data-tone='3'] {
+  border-color: color-mix(in srgb, var(--color-rarity-legendary) 40%, var(--color-stroke));
+  background: color-mix(in srgb, var(--color-rarity-legendary) 14%, transparent);
+}
+
+ui-notice[data-tone='4'] {
+  border-color: color-mix(in srgb, var(--color-danger) 40%, var(--color-stroke));
+  background: color-mix(in srgb, var(--color-danger) 18%, transparent);
+}
+
+ui-notice[data-tone='5'] {
+  border-color: color-mix(in srgb, var(--color-rarity-veryrare) 45%, var(--color-stroke));
+  background: color-mix(in srgb, var(--color-rarity-veryrare) 14%, transparent);
+}
+
+/* ROOMY — the same notice at reading size, for a form or a page. Quiet still drops the frame. */
+ui-notice[data-roomy='1'] {
+  gap: 0.5rem;
+  padding: 0.6rem 0.8rem;
+  font-size: 0.8125rem;
+  line-height: 1.45;
+}
+
+ui-notice[data-quiet='1'] {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  line-height: 1.4;
+  color: var(--color-ink-faint);
+}

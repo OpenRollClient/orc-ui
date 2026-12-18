@@ -1,0 +1,100 @@
+/* THE PANEL HEAD — a dense window's title row: a glyph, the name, a kicker
+   figure, and a trailing action cell. The plate is the window's. */
+ui-panel-head {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-width: 0;
+  font-family: var(--font-display);
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-ink);
+
+  & > ui-icon {
+    --ui-icon-size: 0.95rem;
+
+    flex-shrink: 0;
+    color: var(--color-action-text);
+  }
+
+  & > strong {
+    flex: 1 1 auto;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  & > span {
+    font-size: 0.625rem;
+    font-weight: 500;
+    letter-spacing: 0;
+    text-transform: none;
+    font-variant-numeric: tabular-nums;
+    color: var(--color-ink-faint);
+  }
+}
+
+ui-panel-action {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 0.2rem;
+}
+
+ui-panel-action ui-button[data-icon='1'][data-density] > button {
+  width: 1.4rem;
+  height: 1.4rem;
+}
+
+ui-panel-action ui-icon {
+  --ui-icon-size: 0.9rem;
+}
+
+/* A SECTION — a titled cluster inside a panel's content column. A form inside
+   one lays out as the section itself. */
+ui-panel-section {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+ui-panel-section > form {
+  display: contents;
+}
+
+ui-panel-section-title {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-family: var(--font-display);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  font-variant-caps: small-caps;
+  color: var(--color-ink-muted);
+
+  & > ui-icon {
+    --ui-icon-size: 0.85rem;
+
+    color: var(--color-action-text);
+  }
+
+  &[data-tone='3'] {
+    color: var(--color-rarity-legendary);
+  }
+
+  &[data-tone='3'] > ui-icon {
+    color: var(--color-rarity-legendary);
+  }
+
+  &[data-tone='4'] {
+    color: var(--color-danger);
+  }
+
+  &[data-tone='4'] > ui-icon {
+    color: var(--color-danger);
+  }
+}

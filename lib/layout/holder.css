@@ -1,0 +1,109 @@
+ui-layout-holder {
+  --holder-edge: var(--hud-edge, 1rem);
+  --holder-top: calc(var(--holder-edge) + var(--hud-top, 3rem) + 1rem);
+  --holder-bottom: calc(var(--holder-edge) + var(--hud-bottom, 2.75rem) + 1rem);
+  position: absolute;
+  /* Above Threlte's world-label band, inside the board's z=0 context.
+     Shell windows still sit above the entire board. */
+  z-index: var(--ui-holder-layer, 16777400);
+  pointer-events: none;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+}
+ui-layout-holder > * {
+  pointer-events: auto;
+}
+ui-layout-holder > ui-place[data-band] {
+  position: relative;
+  inset: auto;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+ui-layout-holder[data-dock='right'] {
+  right: var(--holder-edge);
+  bottom: var(--holder-bottom);
+  width: clamp(17rem, 24vw, 23rem);
+  height: min(24rem, 40vh, calc(100% - var(--holder-top) - var(--holder-bottom) - 6rem));
+}
+ui-layout-holder[data-dock='bottom'] {
+  right: var(--holder-edge);
+  bottom: var(--holder-bottom);
+  width: min(36rem, calc(100% - var(--holder-edge) * 2 - var(--hud-rail-clearance, 0rem)));
+  height: min(28rem, calc(100% - var(--holder-top) - var(--holder-bottom)));
+}
+ui-layout-holder[data-dock='floating'] {
+  left: clamp(var(--holder-edge), calc(var(--holder-x) * 100%), calc(100% - max(12rem, var(--holder-width) * 100%) - var(--holder-edge)));
+  top: clamp(var(--holder-top), calc(var(--holder-y) * 100%), calc(100% - var(--holder-bottom) - var(--holder-height) * 100%));
+  width: max(12rem, calc(var(--holder-width) * 100%));
+  max-width: calc(100% - var(--holder-edge) * 2);
+  height: calc(var(--holder-height) * 100%);
+  max-height: calc(100% - var(--holder-top) - var(--holder-bottom));
+}
+ui-layout-holder[data-collapsed='1'] {
+  top: auto;
+  bottom: var(--holder-bottom);
+  height: auto;
+  width: auto;
+  right: var(--holder-edge);
+}
+@media (max-width: 1099px), (max-height: 519px) {
+  ui-layout-holder[data-collapsed='0'] {
+    right: var(--holder-edge);
+    left: auto;
+    top: auto;
+    bottom: var(--holder-bottom);
+    width: min(28rem, calc(100% - var(--holder-edge) * 2));
+    height: min(30rem, calc(100% - var(--holder-top) - var(--holder-bottom)));
+  }
+}
+
+ui-layout-holder[data-dock='left'] {
+  left: var(--holder-edge);
+  bottom: var(--holder-bottom);
+  width: min(62vw, 58rem);
+  height: auto;
+}
+ui-layout-holder .holder-handle {
+  position: absolute;
+  top: -1.4rem;
+  left: 0;
+  right: 0;
+  height: 1.5rem;
+  border: 1px solid var(--color-action);
+  border-radius: 0.35rem 0.35rem 0 0;
+  background: var(--color-surface);
+  color: var(--color-action-text);
+  cursor: grab;
+  touch-action: none;
+  pointer-events: auto;
+  line-height: 1;
+}
+ui-layout-holder[data-locked='0'] {
+  outline: 1px dashed var(--color-action);
+  outline-offset: 0.25rem;
+}
+@media (max-width: 1099px), (max-height: 519px) {
+  ui-layout-holder[data-dock='left'] {
+    right: auto;
+    left: var(--holder-edge);
+    width: min(65vw, 44rem);
+    height: auto;
+  }
+}
+@media (max-width: 599px) {
+  ui-layout-holder[data-dock='left'] {
+    width: calc(100% - 2 * var(--holder-edge));
+    bottom: calc(var(--holder-edge) + 3rem);
+  }
+}
+
+@media (max-height: 519px) {
+  ui-layout-holder {
+    --holder-top: calc(var(--holder-edge) + var(--hud-top) + 3.5rem);
+  }
+}

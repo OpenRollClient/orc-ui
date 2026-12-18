@@ -1,0 +1,7 @@
+ui-tooltip-tip[popover] {
+  overflow: visible;
+}
+
+ui-tooltip-tip::backdrop {
+  display: none;
+}

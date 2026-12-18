@@ -1,0 +1,275 @@
+/* THE TOOLBAR — a forged band sized to its content: a brand at the head,
+   groups of tool buttons in the middle, the actions at the tail. */
+ui-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  width: max-content;
+  max-width: 100%;
+  padding: 0.35rem 0.6rem;
+  border: 1px solid var(--color-stroke);
+  background: var(--ui-weave), var(--ui-plate-bg);
+  color: var(--color-ink);
+  box-shadow: var(--ui-plate-shadow);
+}
+
+ui-toolbar-brand {
+  display: flex;
+  flex: 0 1 auto;
+  align-items: center;
+  gap: 0.4rem;
+  min-width: 0;
+
+  & > ui-icon {
+    --ui-icon-size: 1rem;
+
+    color: var(--color-action-text);
+  }
+
+  & > strong {
+    max-width: 12rem;
+    overflow: hidden;
+    font-family: var(--font-display);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-overflow: ellipsis;
+    text-transform: uppercase;
+    white-space: nowrap;
+    color: var(--color-ink);
+  }
+
+  & > ui-chip {
+    min-width: 0;
+  }
+}
+
+ui-toolbar-groups,
+ui-toolbar-actions {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 0.2rem;
+}
+
+ui-toolbar-group {
+  display: flex;
+  align-items: center;
+  gap: 0.2rem;
+  min-width: 0;
+}
+
+/* Spread: every child takes an equal share of the line. */
+ui-toolbar-group[data-spread='1'] {
+  gap: 0.25rem;
+  width: 100%;
+
+  & > * {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+
+  & > ui-button > button {
+    width: 100%;
+    padding-inline: 0.2rem;
+  }
+}
+
+/* Stretch: fields take the slack, buttons keep their size and sit on the
+   baseline of a stacked field. */
+ui-toolbar-group[data-stretch='1'] {
+  gap: 0.3rem;
+  width: 100%;
+
+  & > ui-input,
+  & > ui-field {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+
+  & > ui-button {
+    flex: 0 0 auto;
+    align-self: flex-end;
+  }
+}
+
+ui-toolbar-sep {
+  display: block;
+  flex-shrink: 0;
+  width: 1px;
+  height: 1.6rem;
+  margin: 0 0.3rem;
+  background: var(--color-stroke);
+}
+
+/* THE TOOL BUTTON. The armed one wears the Commit face AND a bar under it, so
+   the choice reads even when the face is a colour a skin dims. */
+ui-tool-button {
+  position: relative;
+  display: inline-flex;
+}
+
+ui-tool-button::after {
+  content: '';
+  position: absolute;
+  right: 22%;
+  bottom: -0.3rem;
+  left: 22%;
+  height: 2px;
+  border-radius: 1px;
+  background: var(--color-action);
+  opacity: 0;
+  transition: opacity 120ms ease;
+}
+
+ui-tool-button[data-armed='1']::after {
+  opacity: 1;
+}
+
+/* Alert: a warning ring — the next press is the one that lands. */
+ui-tool-button[data-alert='1'] > ui-tooltip > ui-button {
+  border-radius: 0.4rem;
+  outline: 2px solid var(--color-danger);
+  outline-offset: 1px;
+}
+
+ui-tool-button ui-button[data-icon='1'] > button {
+  width: 2.1rem;
+  height: 2.1rem;
+}
+
+ui-tool-button ui-icon {
+  --ui-icon-size: 1.05rem;
+}
+
+/* Vertical tool rails keep the same buttons, groups and action semantics. */
+ui-toolbar[data-vertical='1'] {
+  flex-direction: column;
+  gap: 0.35rem;
+}
+ui-toolbar[data-vertical='1'] :is(ui-toolbar-groups, ui-toolbar-group, ui-toolbar-actions) {
+  flex-direction: column;
+  gap: 0.2rem;
+}
+ui-toolbar[data-vertical='1'] ui-toolbar-sep {
+  width: 1.6rem;
+  height: 1px;
+  margin: 0.2rem 0;
+}
+ui-toolbar[data-vertical='1'] ui-tool-button::after {
+  inset: 22% auto 22% -0.2rem;
+  width: 2px;
+  height: auto;
+}
+
+/* Rail variant: quieter faces let the artwork and the selected tool read first.
+   The same control owns its hover, keyboard focus and selected edge everywhere. */
+ui-tool-button[data-variant='1'] {
+  & ui-button[data-icon='1'] > button {
+    width: 2.25rem;
+    height: var(--ui-rail-button-height, 2.25rem);
+    color: var(--color-ink-muted);
+    text-shadow: none;
+  }
+  & ui-icon {
+    --ui-icon-size: 1.2rem;
+  }
+  & ui-icon[data-source='art'] {
+    --ui-icon-size: 1.45rem;
+  }
+  & ui-visual-face {
+    border: 1px solid transparent;
+    border-radius: 0.2rem;
+    background: transparent;
+    box-shadow: none;
+    filter: none;
+    transition:
+      background 150ms ease,
+      border-color 150ms ease;
+  }
+  & ui-visual-face > i {
+    display: none;
+  }
+  & ui-button[data-disabled='0'] > button:is(:hover, :focus-visible) {
+    color: var(--color-ink);
+  }
+  & ui-button[data-disabled='0'] > button:is(:hover, :focus-visible) ui-visual-face {
+    border-color: color-mix(in srgb, var(--color-action) 35%, var(--color-stroke));
+    background: color-mix(in srgb, var(--color-action) 12%, var(--color-surface-raised));
+    box-shadow: none;
+    filter: none;
+  }
+  & ui-button > button:focus-visible {
+    outline: 2px solid var(--color-action);
+    outline-offset: 2px;
+  }
+  & ui-button[data-intent='3'] > button {
+    color: var(--color-danger-ink);
+  }
+  & ui-button[data-disabled='0'] > button:active ui-visual-face {
+    background: color-mix(in srgb, var(--color-action) 22%, var(--color-surface-raised));
+  }
+  &[data-armed='1'] ui-visual-face {
+    border-color: color-mix(in srgb, var(--color-action) 30%, var(--color-stroke));
+    background: color-mix(in srgb, var(--color-action) 18%, var(--color-surface-raised));
+  }
+  &[data-armed='1'] ui-button > button {
+    color: var(--color-ink);
+  }
+  &::after {
+    inset: 22% auto 22% 0;
+    width: 2px;
+    height: auto;
+    border-radius: 0;
+  }
+}
+@media (pointer: coarse), (max-width: 1099px), (max-height: 519px) {
+  ui-tool-button[data-variant='1'] ui-button[data-icon='1'] > button {
+    width: 44px;
+    height: 44px;
+  }
+}
+
+ui-toolbar[data-vertical='1'] ui-tool-button[data-variant='1']::after {
+  inset: 22% auto 22% 0;
+}
+
+ui-tool-button[data-disclosure='1'] ui-visual-root[data-root='overlay'] {
+  inset: auto 0.1rem 0.08rem auto;
+  opacity: 0.75;
+}
+
+ui-tool-button[data-disclosure='1'] ui-tool-disclosure {
+  display: block;
+  width: 0.4rem;
+  height: 0.4rem;
+  background: currentColor;
+  clip-path: polygon(100% 0, 100% 100%, 0 100%);
+}
+
+ui-tool-button[data-locked='1'] ui-visual-root[data-root='overlay'] {
+  inset: auto -0.05rem -0.05rem auto;
+  display: grid;
+  place-items: center;
+  width: 1rem;
+  height: 1rem;
+  border: 1px solid var(--color-stroke);
+  border-radius: var(--ui-radius);
+  background: var(--color-surface-raised);
+  color: var(--color-ink);
+  opacity: 1;
+}
+
+ui-tool-button[data-locked='1'] ui-button[data-disabled='1'] > button {
+  opacity: 1;
+}
+
+ui-tool-button[data-locked='1'] ui-visual-root[data-root='content'] {
+  opacity: 0.45;
+}
+
+ui-tool-button[data-muted='1'] {
+  filter: grayscale(1);
+  opacity: 0.65;
+}

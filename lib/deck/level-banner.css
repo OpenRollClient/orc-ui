@@ -1,0 +1,71 @@
+@import './deck-tokens.css';
+
+ui-level-banner {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  min-width: 0;
+  padding: 0.85rem;
+  border-block: 1px solid var(--deck-lit);
+  background: linear-gradient(90deg, color-mix(in srgb, var(--deck-lit) 12%, transparent), transparent);
+  color: var(--color-ink);
+  font-family: var(--font-ui);
+}
+
+ui-level-banner > strong {
+  color: var(--deck-lit-text);
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  font-weight: 600;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+
+ui-level-banner > dl,
+ui-level-banner > ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem 1.2rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+ui-level-banner > dl > div {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  min-width: 0;
+}
+
+ui-level-banner > dl > div > dt {
+  color: var(--color-ink-muted);
+  font-size: 0.6875rem;
+  overflow-wrap: anywhere;
+}
+
+ui-level-banner > dl > div > dd {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 0;
+  font-size: 0.8125rem;
+  font-variant-numeric: tabular-nums;
+}
+
+ui-level-banner > dl > div > dd > :is(span, i) {
+  color: var(--color-ink-muted);
+  font-style: normal;
+}
+
+ui-level-banner > dl > div > dd > strong {
+  color: var(--deck-lit-text);
+  font-weight: 600;
+}
+
+ui-level-banner li {
+  min-width: 0;
+  font-size: 0.75rem;
+  overflow-wrap: anywhere;
+}

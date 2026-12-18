@@ -1,0 +1,118 @@
+@import './deck-tokens.css';
+
+ui-deck-row {
+  display: flex;
+  align-items: stretch;
+  min-width: 0;
+  border-block-end: 1px solid var(--ui-frame-line-soft);
+  color: var(--color-ink);
+  font-family: var(--font-ui);
+}
+
+ui-deck-row > button {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex: 1 1 0;
+  min-width: var(--deck-hit);
+  min-height: var(--deck-hit);
+  padding: 0.45rem 0.4rem;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+
+ui-deck-row > button:focus-visible {
+  outline: 2px solid var(--color-focus-ring);
+  outline-offset: -2px;
+}
+
+ui-deck-row[data-selected='1'] > button {
+  background: color-mix(in srgb, var(--deck-lit) 12%, transparent);
+  box-shadow: inset 2px 0 0 var(--deck-lit);
+}
+
+ui-deck-row-art {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  flex-shrink: 0;
+  overflow: hidden;
+  border: 1px solid var(--ui-frame-line);
+  background: var(--color-void);
+  color: var(--deck-lit-text);
+}
+
+ui-deck-row-art :is(img, video, canvas) {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+ui-deck-row-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+ui-deck-row-body > small {
+  color: var(--color-ink-muted);
+  font-size: 0.625rem;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+
+ui-deck-row-body > strong {
+  color: var(--color-ink);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+
+ui-deck-row-value {
+  color: var(--deck-lit-text);
+  font-size: 0.75rem;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+ui-deck-row > button > ui-state-mark {
+  --mark-size: 1rem;
+  flex-shrink: 0;
+}
+
+ui-deck-row-remove {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  /* The retained button invite root extends beyond its hit target. */
+  padding-inline-end: max(0.6rem, 8px);
+}
+
+ui-deck-row-remove ui-button {
+  --control-h: var(--deck-hit);
+  --control-h-compact: var(--deck-hit);
+}
+
+ui-deck-row-remove ui-button > button {
+  min-width: var(--deck-hit);
+  padding-inline: 0.5rem;
+}
+
+@media (forced-colors: active) {
+  ui-deck-row[data-selected='1'] > button {
+    outline: 2px solid Highlight;
+    outline-offset: -2px;
+    background: Canvas;
+    box-shadow: none;
+  }
+}

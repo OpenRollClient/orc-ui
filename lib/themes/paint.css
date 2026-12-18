@@ -1,0 +1,69 @@
+/* The action and void colors are sampled from ORC's active d20 logo. */
+html[data-theme='orc-dark'] {
+  --orc-font-display: 'Modesto Condensed', 'Modesto', serif;
+  --orc-font-ui: 'Outfit', sans-serif;
+  --orc-font-lore: 'Modesto Text', ui-serif, Georgia, 'Times New Roman', serif;
+  --orc-font-arcane: 'Noto Sans Runic', sans-serif;
+  --orc-font-mark: 'Modesto', ui-serif, Georgia, serif;
+  --orc-font-poster: 'Modesto Poster', 'Modesto', serif;
+  --orc-font-code: ui-monospace, monospace;
+
+  --orc-void: #0c091c;
+  --orc-surface: #141321;
+  --orc-surface-raised: #201d32;
+  --orc-stroke: #504761;
+  --orc-veil: rgb(12 9 28 / 0.74);
+
+  --orc-ink: #f1f0f6;
+  --orc-ink-muted: #b6b1c6;
+  --orc-ink-faint: #928aa5;
+
+  --orc-action: #7538d4;
+  --orc-action-hover: #6335b2;
+  --orc-action-ink: #f1f0f6;
+  --orc-action-text: #bfa4ff;
+
+  --orc-arcane: #8b5cf6;
+  --orc-arcane-hover: #a78bfa;
+  --orc-arcane-ink: #f4f0ff;
+
+  --orc-danger: #b3261e;
+  --orc-danger-hover: #d13a30;
+  --orc-danger-ink: #fbeae7;
+
+  --orc-focus-ring: #bfa4ff;
+
+  --orc-zinc-50: #f8f7fb;
+  --orc-zinc-100: #f1f0f6;
+  --orc-zinc-200: #dfdce8;
+  --orc-zinc-300: #cbc6d8;
+  --orc-zinc-400: #b6b1c6;
+  --orc-zinc-500: #928aa5;
+  --orc-zinc-600: #6f667e;
+  --orc-zinc-700: #504761;
+  --orc-zinc-800: #302b40;
+  --orc-zinc-900: #201d32;
+  --orc-zinc-950: #100e1a;
+}
+
+/* Parchment is a MATERIAL, not a skin: books, sheets and paper windows read
+   the same ink on the same paper whichever skin frames them. `ui-window.parchment`
+   and the grimoire's page overlay remap the role set from these. */
+:root {
+  --orc-campaign-ocean: #45667b;
+  --orc-parchment-void: #e8dcc4;
+  --orc-parchment-surface: #f3ead4;
+  --orc-parchment-surface-raised: #faf3e4;
+  --orc-parchment-stroke: rgb(58 42 24 / 0.22);
+  --orc-parchment-veil: rgb(42 28 14 / 0.18);
+  --orc-parchment-ink: #2a2118;
+  --orc-parchment-ink-muted: #5c4d3d;
+  --orc-parchment-ink-faint: #8a7a68;
+  --orc-parchment-action: #7538d4;
+  --orc-parchment-action-hover: #6335b2;
+  --orc-parchment-action-text: #6335b2;
+  --orc-parchment-action-ink: #faf3e4;
+  --orc-parchment-danger: #b42318;
+  --orc-parchment-arcane: #5b3fa8;
+  --orc-parchment-arcane-hover: #7c5cd6;
+}

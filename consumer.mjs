@@ -6,10 +6,10 @@ import { pathToFileURL } from "node:url";
 import { chromium } from "playwright";
 import assert from "node:assert/strict";
 const dir = mkdtempSync(join(tmpdir(), "orc-svelte-"));
-const name = process.argv[2] || "@openrollclient/ui@0.1.0";
+const name = process.argv[2] || "@openrollclient/ui@0.2.0";
 const spec = name.endsWith(".tgz")
   ? "file:" + resolve(name).replaceAll("\\", "/")
-  : "0.1.0";
+  : "0.2.0";
 const write = (file, data) => writeFileSync(join(dir, file), data);
 write(
   "package.json",
@@ -18,16 +18,16 @@ write(
     type: "module",
     dependencies: {
       "@openrollclient/ui": spec,
-      svelte: "^5.20.0",
+      svelte: "5.57.3",
       vite: "^7.3.8",
       "@sveltejs/vite-plugin-svelte": "^6.2.4",
     },
   }),
 );
-copyFileSync("vite.config.js", join(dir, "vite.config.js"));
+copyFileSync("gallery/vite.config.js", join(dir, "vite.config.js"));
 write(
   "index.html",
-  '<div id="app"></div><script type="module" src="./main.js"></script>',
+  '<html data-theme="orc-dark"><div id="app"></div><script type="module" src="./main.js"></script>',
 );
 write(
   "main.js",

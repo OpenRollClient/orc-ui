@@ -1,0 +1,18 @@
+orc-card-credit {
+  position: absolute;
+  right: 1.5em;
+  bottom: 0.85em;
+  left: 1.5em;
+  display: block;
+  overflow: hidden;
+  color: var(--color-ink);
+  font: 0.6em / 1.2 var(--font-ui);
+  letter-spacing: 0.04em;
+  text-align: center;
+  text-transform: uppercase;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  text-shadow: var(--orc-ability-text-shadow);
+  opacity: 0.7;
+  pointer-events: none;
+}

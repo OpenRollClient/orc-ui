@@ -1,0 +1,120 @@
+@import '../control.css';
+
+ui-menu {
+  --ui-radius: 0.4em;
+  --ui-glow: 0 0 0 0.08em color-mix(in srgb, var(--color-action) 35%, transparent);
+
+  display: inline-flex;
+  position: relative;
+}
+
+ui-context {
+  display: block;
+  position: relative;
+}
+
+/* The list is a forged plate: grain, brass hairline along the top edge,
+   seated by the plate shadow. */
+ui-menu-list {
+  display: flex;
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 31;
+  min-width: 10em;
+  flex-direction: column;
+  gap: 0.15em;
+  overflow: auto;
+  isolation: isolate;
+  border: 1px solid transparent;
+  border-radius: var(--ui-radius);
+  padding: 0.35em;
+}
+
+ui-menu-list > ui-visual-root[data-root='face'] {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  outline: 1px solid var(--color-stroke);
+  background: var(--ui-weave), var(--ui-plate-bg);
+  box-shadow:
+    inset 0 1px 0 var(--ui-frame-line),
+    var(--ui-plate-shadow);
+}
+
+ui-menu[data-side='0'] > ui-menu-list {
+  top: auto;
+  bottom: calc(100% + 0.45em);
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+ui-menu[data-side='1'] > ui-menu-list {
+  top: calc(100% + 0.45em);
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+ui-menu[data-side='2'] > ui-menu-list {
+  top: 50%;
+  left: auto;
+  right: calc(100% + 0.45em);
+  transform: translateY(-50%);
+}
+
+ui-menu[data-side='3'] > ui-menu-list {
+  top: 50%;
+  left: calc(100% + 0.45em);
+  transform: translateY(-50%);
+}
+
+ui-menu > button,
+ui-context > button {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  border: 0;
+  background: transparent;
+  cursor: default;
+}
+
+ui-menu-item > button {
+  display: block;
+  width: 100%;
+  border: 0;
+  border-radius: var(--ui-radius);
+  background: transparent;
+  color: var(--color-ink);
+  font: inherit;
+  text-align: start;
+  padding: 0.4em 0.55em;
+  cursor: pointer;
+  transition:
+    background 120ms ease,
+    color 120ms ease;
+}
+
+ui-menu-item > button:hover {
+  background: color-mix(in srgb, var(--color-action) 14%, transparent);
+  color: var(--color-action-text);
+}
+
+ui-menu-item > button:focus-visible {
+  outline: none;
+  box-shadow: var(--ui-glow);
+}
+
+ui-menu-item > button[aria-disabled='true'] {
+  color: var(--color-ink-faint);
+  cursor: not-allowed;
+}
+
+ui-menu-item > button[aria-disabled='true']:hover {
+  background: transparent;
+  color: var(--color-ink-faint);
+}
+
+ui-menu-list[inert] {
+  pointer-events: none;
+}

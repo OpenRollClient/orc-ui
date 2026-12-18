@@ -1,0 +1,147 @@
+<script>
+import {UICardHandSlideshow,EntryORCard,PublicEntryCard,PublicCreatureEntryCard,UICardTalentTree,UIHolder,UIPresetPicker,UIThemeSelect,UIWindowTabHints,UITabWindow,UITabGroup,BackgroundSlideshow,ORCardBlend,UICardActionPopover,UICardActions,UIInputIcon,UIInputButton,defineCard,ORCard,ORCardSmall,ORCardHorizontal,ORCardTooltip,ORCardContained,ORCardGlossary,ORCardCorner,ORCardThumb,ORCardFeel,ORCardCreature,ORCardCreaturePaper,ORCardCreatureBadges,ORCardAbility,ORCardAbilityPaper,ORCardClass,ORCardObject,ORCardSpell,ORCardItem,ORCardNotation,ORCardIllustration,ORCardTrait,ORCardSpellDamage,ORCGlossaryTip,UIDial,UIPolarInput,UITintWheel,UIColorRail,UIBranchTree,UITreeNode,Logo,ORCardBrand,UISecret,UIQuickMenu,UIItemShelf,UIStepper,UIListItem,UITabButton,UIItemTabButton,ORCardFooter,UIDeckTile,UIIconHolder,UIChip,UIMicroSubmenu,MediaBackground,BlurUpImage,UIButton,UIIconButton,UIToolButton,UITooltip,UIMenu,UIContextMenu,Icon,UIKbd,UIWindow,UIWindowHeader,UIWindowFooter,UIWindowContent,UIWindowAction,UIVeil,UIPanel,UIPanelSection,UIInput,UITextarea,UINumber,UISlider,UIDropdown,UICheck,UIToggle,UIField,UIFieldGroup,UISwatch,UISwatchGrid,UIRadialInput,UIMeter,UIProgressRing,UIBadge,UILockBadge,UIStatusBar,UIStat,UIReadout,UIToast,UINotice,UIContentLoading,UIStateMark,UINewMark,UIBudgetMeter,UILevelBanner,UIHeading,UILabel,UIList,UIListRow,UIAccordion,UIDisclosure,UIPresence,UIVisualRoot,UINineSlice,UIToolbar,UIToolbarGroup,UIToolbarSeparator,UIMicroGroup,UIPaletteBrowser,UIBreadcrumb,UITree,UIPagination,UICarousel,ORCardName,ORCardBanner,ORCardDesc,ORCardIcon,ORCardPalette,ORCardWorldNameplate,ORCardArtFrame,ORCardPaperSurface,CardTypeIcon,UIQuickMenuCards,UISlotCard,UISlot,UITile,UITileGrid,UITileGroup,UIDeckRow,UITalentNameplate,UITalentBubble,UIRequirementChain} from '@openrollclient/ui'
+let {item,props=$bindable(),caption}=$props()
+const entity=$derived(item.card?defineCard({...item.card,view:props}):null)
+</script>
+{#if item.name==='UIButton'}<UIButton {...props}  >{caption}</UIButton>{/if}
+{#if item.name==='UIIconButton'}<UIIconButton {...props}  ></UIIconButton>{/if}
+{#if item.name==='UIToolButton'}<UIToolButton {...props}  ></UIToolButton>{/if}
+{#if item.name==='UITooltip'}<UITooltip {...props}  >{#snippet children({describedBy})}<UIButton {describedBy}>Save</UIButton>{/snippet}</UITooltip>{/if}
+{#if item.name==='UIMenu'}<UIMenu {...props}  >{#snippet trigger()}Actions{/snippet}</UIMenu>{/if}
+{#if item.name==='UIContextMenu'}<UIContextMenu {...props}  >{caption}</UIContextMenu>{/if}
+{#if item.name==='Icon'}<Icon {...props}  ></Icon>{/if}
+{#if item.name==='UIKbd'}<UIKbd {...props}  ></UIKbd>{/if}
+{#if item.name==='UIWindow'}<UIWindow {...props}  >{caption}</UIWindow>{/if}
+{#if item.name==='UIWindowHeader'}<ui-window class="embedded"><UIWindowHeader {...props}  ><h2>Expedition</h2></UIWindowHeader></ui-window>{/if}
+{#if item.name==='UIWindowFooter'}<ui-window class="embedded"><UIWindowFooter {...props}  ><UIButton>Continue</UIButton></UIWindowFooter></ui-window>{/if}
+{#if item.name==='UIWindowContent'}<ui-window class="embedded"><UIWindowContent {...props}  >{caption}</UIWindowContent></ui-window>{/if}
+{#if item.name==='UIWindowAction'}<UIWindowAction {...props} onclick={() => alert("Close")} ></UIWindowAction>{/if}
+{#if item.name==='UIVeil'}<span>Expedition journal</span><UIVeil {...props}  ></UIVeil>{/if}
+{#if item.name==='UIPanel'}<UIPanel {...props}  >{caption}</UIPanel>{/if}
+{#if item.name==='UIPanelSection'}<UIPanelSection {...props}  >{caption}</UIPanelSection>{/if}
+{#if item.name==='UIInput'}<UIInput {...props}  bind:value={props.value}></UIInput>{/if}
+{#if item.name==='UITextarea'}<UITextarea {...props}  ></UITextarea>{/if}
+{#if item.name==='UINumber'}<UINumber {...props}  bind:value={props.value}></UINumber>{/if}
+{#if item.name==='UISlider'}<UISlider {...props}  bind:value={props.value}></UISlider>{/if}
+{#if item.name==='UIDropdown'}<UIDropdown {...props}  bind:value={props.value}></UIDropdown>{/if}
+{#if item.name==='UICheck'}<UICheck {...props}  bind:checked={props.checked}></UICheck>{/if}
+{#if item.name==='UIToggle'}<UIToggle {...props}  bind:checked={props.checked}></UIToggle>{/if}
+{#if item.name==='UIField'}<UIField {...props}  >{#snippet children({id,describedBy})}<UIInput {id} {describedBy} />{/snippet}</UIField>{/if}
+{#if item.name==='UIFieldGroup'}<UIFieldGroup {...props}  ><UICheck label="Leader"/><UICheck label="Guide"/></UIFieldGroup>{/if}
+{#if item.name==='UISwatch'}<UISwatch {...props}  ></UISwatch>{/if}
+{#if item.name==='UISwatchGrid'}<UISwatchGrid {...props}  ><UISwatch label="Amethyst" tint="#783fdd"/><UISwatch label="Gold" tint="#ffbb44"/></UISwatchGrid>{/if}
+{#if item.name==='UIRadialInput'}<UIRadialInput {...props}  ></UIRadialInput>{/if}
+{#if item.name==='UIMeter'}<UIMeter {...props}  ></UIMeter>{/if}
+{#if item.name==='UIProgressRing'}<UIProgressRing {...props}  ></UIProgressRing>{/if}
+{#if item.name==='UIBadge'}<UIBadge {...props}  >{caption}</UIBadge>{/if}
+{#if item.name==='UILockBadge'}<UILockBadge {...props}  ></UILockBadge>{/if}
+{#if item.name==='UIStatusBar'}<UIStatusBar {...props}  >{caption}</UIStatusBar>{/if}
+{#if item.name==='UIStat'}<UIStat {...props}  ></UIStat>{/if}
+{#if item.name==='UIReadout'}<UIReadout {...props}  ></UIReadout>{/if}
+{#if item.name==='UIToast'}<UIToast {...props}  ></UIToast>{/if}
+{#if item.name==='UINotice'}<UINotice {...props}  ></UINotice>{/if}
+{#if item.name==='UIContentLoading'}<UIContentLoading {...props}  ></UIContentLoading>{/if}
+{#if item.name==='UIStateMark'}<UIStateMark {...props}  ></UIStateMark>{/if}
+{#if item.name==='UINewMark'}<UINewMark {...props}  ></UINewMark>{/if}
+{#if item.name==='UIBudgetMeter'}<UIBudgetMeter {...props}  ></UIBudgetMeter>{/if}
+{#if item.name==='UILevelBanner'}<UILevelBanner {...props}  ></UILevelBanner>{/if}
+{#if item.name==='UIHeading'}<UIHeading {...props}  >{caption}</UIHeading>{/if}
+{#if item.name==='UILabel'}<UILabel {...props}  >{caption}</UILabel>{/if}
+{#if item.name==='UIList'}<UIList {...props}  ><UIListRow title="Northern road"/><UIListRow title="River path"/></UIList>{/if}
+{#if item.name==='UIListRow'}<UIListRow {...props}  ></UIListRow>{/if}
+{#if item.name==='UIAccordion'}<UIAccordion {...props}  ><UIDisclosure label="Travel">Follow the river</UIDisclosure><UIDisclosure label="Rest">Camp by the oak</UIDisclosure></UIAccordion>{/if}
+{#if item.name==='UIDisclosure'}<UIDisclosure {...props}  bind:open={props.open}>{caption}</UIDisclosure>{/if}
+{#if item.name==='UIPresence'}<UIPresence {...props}  >{caption}</UIPresence>{/if}
+{#if item.name==='UIVisualRoot'}<UIVisualRoot {...props}  >{caption}</UIVisualRoot>{/if}
+{#if item.name==='UINineSlice'}<UINineSlice {...props}  ></UINineSlice>{/if}
+{#if item.name==='UIToolbar'}<UIToolbar {...props}  ><UIButton>Save</UIButton><UIToolbarSeparator/><UIButton intent={1}>Cancel</UIButton></UIToolbar>{/if}
+{#if item.name==='UIToolbarGroup'}<UIToolbarGroup {...props}  ><UIButton>Read</UIButton><UIButton>Write</UIButton></UIToolbarGroup>{/if}
+{#if item.name==='UIToolbarSeparator'}<UIToolbarSeparator {...props}  ></UIToolbarSeparator>{/if}
+{#if item.name==='UIMicroGroup'}<UIMicroGroup {...props}  ><UIButton>Settings</UIButton></UIMicroGroup>{/if}
+{#if item.name==='UIPaletteBrowser'}<UIPaletteBrowser {...props}  >{#snippet tools()}Tools{/snippet}{#snippet filters()}Filters{/snippet}{#snippet children()}Items{/snippet}</UIPaletteBrowser>{/if}
+{#if item.name==='UIBreadcrumb'}<UIBreadcrumb {...props}  ></UIBreadcrumb>{/if}
+{#if item.name==='UITree'}<UITree {...props}  ></UITree>{/if}
+{#if item.name==='UIPagination'}<UIPagination {...props}  bind:page={props.page}></UIPagination>{/if}
+{#if item.name==='UICarousel'}<UICarousel {...props}  ><UIButton>North</UIButton><UIButton>South</UIButton></UICarousel>{/if}
+{#if item.name==='ORCardName'}<ORCardName {...props}  ></ORCardName>{/if}
+{#if item.name==='ORCardBanner'}<ORCardBanner {...props}  ></ORCardBanner>{/if}
+{#if item.name==='ORCardDesc'}<ORCardDesc {...props}  ></ORCardDesc>{/if}
+{#if item.name==='ORCardIcon'}<ORCardIcon {...props}  ></ORCardIcon>{/if}
+{#if item.name==='ORCardPalette'}<ORCardPalette {...props} onPick={() => alert("Picked")} ></ORCardPalette>{/if}
+{#if item.name==='ORCardWorldNameplate'}<ORCardWorldNameplate {...props}  >{#snippet actions()}<UIButton>Visit</UIButton>{/snippet}</ORCardWorldNameplate>{/if}
+{#if item.name==='ORCardArtFrame'}<ORCardArtFrame {...props}  >{#snippet artwork()}<img alt="ORC" src="./orc.png" />{/snippet}{#snippet children()}<ORCardName name="Riverlands"/>{/snippet}</ORCardArtFrame>{/if}
+{#if item.name==='ORCardPaperSurface'}<ORCardPaperSurface {...props}  ></ORCardPaperSurface>{/if}
+{#if item.name==='CardTypeIcon'}<CardTypeIcon {...props}  ></CardTypeIcon>{/if}
+{#if item.name==='UIQuickMenuCards'}<UIQuickMenuCards {...props} onpick={(id)=>alert(id)} >{#snippet face(card)}{card.label}{/snippet}</UIQuickMenuCards>{/if}
+{#if item.name==='UISlotCard'}<UISlotCard {...props}  >{caption}</UISlotCard>{/if}
+{#if item.name==='UISlot'}<UISlot {...props}  >{caption}</UISlot>{/if}
+{#if item.name==='UITile'}<UITile {...props}  ></UITile>{/if}
+{#if item.name==='UITileGrid'}<UITileGrid {...props}  ><UITile label="Camp"/><UITile label="Town"/></UITileGrid>{/if}
+{#if item.name==='UITileGroup'}<UITileGroup {...props}  ><UITile label="Camp"/></UITileGroup>{/if}
+{#if item.name==='UIDeckRow'}<UIDeckRow {...props}  ></UIDeckRow>{/if}
+{#if item.name==='UITalentNameplate'}<UITalentNameplate {...props}  ></UITalentNameplate>{/if}
+{#if item.name==='UITalentBubble'}<UITalentBubble {...props}  ></UITalentBubble>{/if}
+{#if item.name==='UIRequirementChain'}<UIRequirementChain {...props}  ></UIRequirementChain>{/if}
+
+{#if item.name==='UISecret'}<UISecret {...props} ></UISecret>{/if}
+{#if item.name==='UIQuickMenu'}<UIQuickMenu {...props} onDismiss={()=>props.open=false}><UIButton>Read</UIButton></UIQuickMenu>{/if}
+{#if item.name==='UIItemShelf'}<UIItemShelf {...props} onDismiss={()=>props.open=false}><UIButton>Journal</UIButton></UIItemShelf>{/if}
+{#if item.name==='UIStepper'}<UIStepper {...props}  bind:value={props.value}></UIStepper>{/if}
+{#if item.name==='UIListItem'}<UIListItem {...props} >{caption}</UIListItem>{/if}
+{#if item.name==='UITabButton'}<UITabButton {...props} onSelect={(id)=>props.selected=id}></UITabButton>{/if}
+{#if item.name==='UIItemTabButton'}<UIItemTabButton {...props} onSelect={(id)=>props.selected=id}></UIItemTabButton>{/if}
+{#if item.name==='ORCardFooter'}<ORCardFooter {...props} ></ORCardFooter>{/if}
+{#if item.name==='UIDeckTile'}<UIDeckTile {...props} ></UIDeckTile>{/if}
+{#if item.name==='UIIconHolder'}<UIIconHolder {...props} ></UIIconHolder>{/if}
+{#if item.name==='UIChip'}<UIChip {...props} ></UIChip>{/if}
+{#if item.name==='UIMicroSubmenu'}<UIMicroSubmenu {...props} onopen={()=>props.open=true} onclose={()=>props.open=false} onselect={()=>props.open=false}></UIMicroSubmenu>{/if}
+{#if item.name==='MediaBackground'}<MediaBackground {...props} ></MediaBackground>{/if}
+{#if item.name==='BlurUpImage'}<BlurUpImage {...props} ></BlurUpImage>{/if}
+{#if item.name==='UIDial'}<UIDial {...props} onchange={v=>props.value=v}></UIDial>{/if}
+{#if item.name==='UIPolarInput'}<UIPolarInput {...props} onselect={i=>props.selected=i} onposition={(i,azimuth,elevation)=>Object.assign(props.markers[i],{azimuth,elevation})}></UIPolarInput>{/if}
+{#if item.name==='UITintWheel'}<UITintWheel {...props} onchange={(hue,strength)=>props.point={hue,strength,color:"hsl("+hue*360+" "+strength*100+"% 50%)"}}></UITintWheel>{/if}
+{#if item.name==='UIColorRail'}<UIColorRail {...props} onselect={i=>props.selected=i} onchange={(i,v)=>props.points[i].value=v}></UIColorRail>{/if}
+{#if item.name==='UIBranchTree'}<UIBranchTree {...props} >{caption}</UIBranchTree>{/if}
+{#if item.name==='UITreeNode'}<UITreeNode {...props} onPick={()=>props.selected=1-props.selected}></UITreeNode>{/if}
+{#if item.name==='Logo'}<Logo {...props} ></Logo>{/if}
+{#if item.name==='ORCardBrand'}<ORCardBrand {...props} ></ORCardBrand>{/if}
+{#if item.name==='ORCard'}<ORCard {entity} variant={props.variant} />{/if}
+{#if item.name==='ORCardSmall'}<ORCardSmall {entity} view={entity.view} kind={entity.kind} />{/if}
+{#if item.name==='ORCardHorizontal'}<ORCardHorizontal {entity} view={entity.view} kind={entity.kind} />{/if}
+{#if item.name==='ORCardTooltip'}<ORCardTooltip {entity} view={entity.view} kind={entity.kind} />{/if}
+{#if item.name==='ORCardContained'}<ORCardContained {entity} view={entity.view} kind={entity.kind} />{/if}
+{#if item.name==='ORCardGlossary'}<ORCardGlossary {...props} />{/if}
+{#if item.name==='ORCardCorner'}<ORCardCorner {...props} />{/if}
+{#if item.name==='ORCardThumb'}<ORCardThumb {...props} />{/if}
+{#if item.name==='ORCardFeel'}<ORCardFeel {entity} view={entity.view} />{/if}
+{#if item.name==='ORCardCreature'}<ORCardCreature {entity} view={entity.view} variant={props.variant} />{/if}
+{#if item.name==='ORCardCreaturePaper'}<ORCardCreaturePaper {entity} view={entity.view} />{/if}
+{#if item.name==='ORCardCreatureBadges'}<ORCardCreatureBadges {...props} />{/if}
+{#if item.name==='ORCardAbility'}<ORCardAbility {entity} view={entity.view} kind={0} variant={props.variant} />{/if}
+{#if item.name==='ORCardAbilityPaper'}<ORCardAbilityPaper {entity} view={entity.view} kind={0} variant="horizontal" />{/if}
+{#if item.name==='ORCardClass'}<ORCardClass {entity} view={entity.view} />{/if}
+{#if item.name==='ORCardObject'}<ORCardObject {entity} view={entity.view} kind={entity.kind} variant={props.variant} />{/if}
+{#if item.name==='ORCardSpell'}<ORCardSpell {entity} view={entity.view} variant={props.variant} />{/if}
+{#if item.name==='ORCardItem'}<ORCardItem {entity} view={entity.view} variant={props.variant} />{/if}
+{#if item.name==='ORCardNotation'}<ORCardNotation {...props} />{/if}
+{#if item.name==='ORCardIllustration'}<ORCardIllustration view={entity.view} kind={entity.kind} variant="card" />{/if}
+{#if item.name==='ORCardTrait'}<ORCardTrait {entity} view={entity.view} domain="trait" />{/if}
+{#if item.name==='ORCardSpellDamage'}<ORCardSpellDamage {entity} view={entity.view} rangeLabel="30 ft" />{/if}
+{#if item.name==='ORCGlossaryTip'}<ORCGlossaryTip {...props} />{/if}
+{#if item.name==='UIInputButton'}<UIInputButton {...props} ></UIInputButton>{/if}
+{#if item.name==='UIInputIcon'}<UIInputIcon {...props} ></UIInputIcon>{/if}
+{#if item.name==='UICardActions'}<UICardActions {...props} onaction={id=>props.label=id}></UICardActions>{/if}
+{#if item.name==='UICardActionPopover'}<button popovertarget={props.id}>{props.label}</button><UICardActionPopover {...props} onaction={id=>props.label=id}></UICardActionPopover>{/if}
+{#if item.name==='ORCardBlend'}<ORCardBlend {...props} >{#snippet card()}<ORCardThumb kind="item" />{/snippet}<UILabel>Expedition</UILabel></ORCardBlend>{/if}
+{#if item.name==='BackgroundSlideshow'}<BackgroundSlideshow {...props} ></BackgroundSlideshow>{/if}
+{#if item.name==='UITabGroup'}<UITabGroup {...props} onSelect={id=>props.selected=id}></UITabGroup>{/if}
+{#if item.name==='UITabWindow'}<UITabWindow {...props} onSelect={id=>props.selected=id}><UILabel>{props.selected===1?"Overview":"Details"}</UILabel></UITabWindow>{/if}
+{#if item.name==='UIWindowTabHints'}<UIWindowTabHints {...props} onstep={direction=>props.secondary=direction>0}><UILabel>Journal</UILabel></UIWindowTabHints>{/if}
+{#if item.name==='UIThemeSelect'}<UIThemeSelect {...props} onchange={value=>props.theme=value}></UIThemeSelect>{/if}
+{#if item.name==='UIPresetPicker'}<UIPresetPicker {...props} onpick={id=>props.selected=id}></UIPresetPicker>{/if}
+{#if item.name==='UIHolder'}<UIHolder {...props} ><UILabel>Tools</UILabel></UIHolder>{/if}
+{#if item.name==='UICardTalentTree'}<UICardTalentTree {...props} bind:selected={props.selected}>{#snippet card()}<ORCardThumb kind="item" />{/snippet}{#snippet controls()}<UILabel>Paths</UILabel>{/snippet}</UICardTalentTree>{/if}
+{#if item.name==='PublicCreatureEntryCard'}<PublicCreatureEntryCard profile={entity} variant={props.variant}></PublicCreatureEntryCard>{/if}
+{#if item.name==='PublicEntryCard'}<PublicEntryCard profile={entity} variant={props.variant}></PublicEntryCard>{/if}
+{#if item.name==='EntryORCard'}<EntryORCard {entity} variant={props.variant}></EntryORCard>{/if}
+{#if item.name==='UICardHandSlideshow'}<UICardHandSlideshow items={[{id:"one",label:props.name,entity},{id:"two",label:"Second",entity:{...entity,view:{...entity.view,name:"Second"}}}]} variant={props.variant}></UICardHandSlideshow>{/if}

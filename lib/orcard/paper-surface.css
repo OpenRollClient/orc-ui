@@ -1,0 +1,35 @@
+[data-orc-card-kind='campaign'] {
+  --orc-card-paper-texture: var(--orc-paper-b, none);
+}
+
+[data-orc-card-kind='scenario'] {
+  --orc-card-paper-texture: var(--orc-paper-w2, none);
+}
+
+[data-orc-card-kind='character'] {
+  --orc-card-paper-texture: var(--orc-paper-y, none);
+}
+
+orc-card-paper-surface {
+  --card-paper-tear-width: calc(var(--card-paper-height) * var(--card-paper-tear-ratio, 816 / 1076));
+  --card-paper-join: calc(var(--card-paper-tear-width) * 0.44 + 1em);
+  position: absolute;
+  inset: 0 0 0 calc(var(--card-paper-tear-width) * -0.44);
+  filter: blur(0.035em) var(--orc-ability-paper-contact-shadow);
+  pointer-events: none;
+
+  &::before {
+    position: absolute;
+    inset: 0;
+    content: '';
+    background: var(--orc-card-paper-texture, var(--orc-ability-paper-texture)) left center / var(--card-paper-background-size, auto 100%) repeat-x;
+    mask-image: var(--orc-ability-paper-tear), linear-gradient(black, black);
+    mask-size:
+      var(--card-paper-tear-width) 100%,
+      calc(100% - var(--card-paper-join)) 100%;
+    mask-position:
+      left center,
+      right center;
+    mask-repeat: no-repeat;
+  }
+}

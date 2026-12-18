@@ -1,0 +1,48 @@
+/*
+ * THE ORNAMENT CONTRACT — one vocabulary every plate, window and HUD panel
+ * draws with, so a skin re-forges the whole app from this file.
+ *
+ *   --ui-frame-line       the neutral frame hairline (frames, rules, active marks)
+ *   --ui-frame-line-soft  the same line, receded (inner frames, dividers)
+ *   --ui-plate-bg         the surface a panel/HUD plate is made of
+ *   --ui-plate-shadow     how that plate sits on the board
+ *   --ui-weave            the faint diagonal grain over a plate
+ *   --ui-corners          the four corner brackets (a `background` list)
+ *   --ui-rule             a centred neutral rule with a pip, for headings
+ *
+ * `:root` carries the neutral fallback so the legacy `slop` skin still
+ * draws every component; the designed skin overrides the paint below.
+ */
+
+:root {
+  --ui-frame-line: color-mix(in srgb, var(--color-stroke) 100%, transparent);
+  --ui-frame-line-soft: color-mix(in srgb, var(--color-stroke) 55%, transparent);
+  --ui-plate-bg: linear-gradient(180deg, color-mix(in srgb, white 4%, transparent), transparent 28%), var(--color-surface);
+  --ui-plate-shadow: 0 0 0 1px rgb(0 0 0 / 55%), 0 0.6em 1.6em rgb(0 0 0 / 45%);
+  --ui-plate-veil: color-mix(in srgb, var(--color-void) 86%, transparent);
+  --ui-weave: none;
+  --ui-floating-shadow: 0 0.2rem 0.7rem rgb(0 0 0 / 20%);
+  --ui-corner-size: 0.7rem;
+  --ui-corners: none;
+  --ui-rule: linear-gradient(90deg, transparent, var(--ui-frame-line) 30%, var(--ui-frame-line) 70%, transparent);
+}
+
+html[data-theme='orc-dark'] {
+  --ui-frame-line: var(--color-stroke);
+  --ui-frame-line-soft: color-mix(in srgb, var(--color-stroke) 55%, transparent);
+  --ui-plate-bg: linear-gradient(180deg, color-mix(in srgb, white 4%, transparent), transparent 30%), var(--color-surface);
+  --ui-plate-shadow: inset 0 1px 0 color-mix(in srgb, white 7%, transparent), var(--ui-floating-shadow);
+  --ui-plate-veil: color-mix(in srgb, var(--color-void) 88%, transparent);
+  --ui-weave: none;
+  --ui-corners:
+    linear-gradient(var(--ui-frame-line), var(--ui-frame-line)) left top / var(--ui-corner-size) 1px no-repeat,
+    linear-gradient(var(--ui-frame-line), var(--ui-frame-line)) left top / 1px var(--ui-corner-size) no-repeat,
+    linear-gradient(var(--ui-frame-line), var(--ui-frame-line)) right top / var(--ui-corner-size) 1px no-repeat,
+    linear-gradient(var(--ui-frame-line), var(--ui-frame-line)) right top / 1px var(--ui-corner-size) no-repeat,
+    linear-gradient(var(--ui-frame-line), var(--ui-frame-line)) left bottom / var(--ui-corner-size) 1px no-repeat,
+    linear-gradient(var(--ui-frame-line), var(--ui-frame-line)) left bottom / 1px var(--ui-corner-size) no-repeat,
+    linear-gradient(var(--ui-frame-line), var(--ui-frame-line)) right bottom / var(--ui-corner-size) 1px no-repeat,
+    linear-gradient(var(--ui-frame-line), var(--ui-frame-line)) right bottom / 1px var(--ui-corner-size) no-repeat;
+  --ui-rule:
+    radial-gradient(circle at 50% 50%, var(--color-ink-muted) 0 1.5px, transparent 2.5px), linear-gradient(90deg, transparent, var(--ui-frame-line) 30%, var(--ui-frame-line) 70%, transparent);
+}

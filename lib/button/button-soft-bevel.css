@@ -1,0 +1,154 @@
+ui-button:is([data-appearance='1'], [data-appearance='2']) {
+  --ui-button-slice: 8px;
+  --ui-button-tone: var(--color-action);
+  --ui-button-fill-strength: 35%;
+  --ui-button-fill: color-mix(in srgb, var(--ui-button-tone) var(--ui-button-fill-strength), var(--color-surface));
+  --ui-button-line: color-mix(in srgb, var(--ui-button-tone) 40%, var(--color-stroke));
+  --ui-radius: 0px;
+  --ui-rim: inset 0 0 0 transparent;
+  --ui-face: 0 1px 2px color-mix(in srgb, black 15%, transparent);
+  --ui-well: inset 0 1px 3px color-mix(in srgb, black 15%, transparent);
+}
+ui-button:is([data-appearance='1'], [data-appearance='2'])[data-intent='1'] {
+  --ui-button-tone: var(--color-ink-muted);
+  --ui-button-fill-strength: 8%;
+}
+ui-button:is([data-appearance='1'], [data-appearance='2'])[data-intent='2'] {
+  --ui-button-tone: var(--color-ink-muted);
+  --ui-button-fill-strength: 0%;
+  --ui-button-fill: transparent;
+  --ui-button-line: transparent;
+}
+ui-button:is([data-appearance='1'], [data-appearance='2'])[data-intent='3'] {
+  --ui-button-tone: var(--color-danger);
+  --ui-button-fill-strength: 8%;
+}
+ui-button:is([data-appearance='1'], [data-appearance='2'])[data-intent] > button {
+  min-height: 2.25rem;
+  border-radius: 0;
+  padding: 0.45rem 0.85rem;
+  font: 500 0.875rem / 1.4 var(--font-ui);
+  letter-spacing: 0;
+  text-shadow: none;
+  color: var(--color-ink);
+}
+ui-button:is([data-appearance='1'], [data-appearance='2'])[data-intent='2'] > button {
+  color: var(--color-ink-muted);
+}
+ui-button:is([data-appearance='1'], [data-appearance='2'])[data-intent='3'] > button {
+  color: color-mix(in srgb, var(--color-danger) 55%, var(--color-ink));
+}
+ui-button:is([data-appearance='1'], [data-appearance='2'])[data-density='1'] > button {
+  min-height: 2rem;
+  font-size: 0.8125rem;
+}
+ui-button:is([data-appearance='1'], [data-appearance='2'])[data-icon='1'] > button {
+  width: 2.25rem;
+  height: 2.25rem;
+  padding: 0;
+}
+ui-button:is([data-appearance='1'], [data-appearance='2'])[data-intent] ui-visual-face {
+  --slice-top: transparent;
+  --slice-right: transparent;
+  --slice-bottom: transparent;
+  --slice-left: transparent;
+  grid-template-columns: var(--ui-button-slice) minmax(0, 1fr) var(--ui-button-slice);
+  grid-template-rows: var(--ui-button-slice) minmax(0, 1fr) var(--ui-button-slice);
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: var(--ui-face);
+  overflow: hidden;
+  isolation: isolate;
+}
+ui-button:is([data-appearance='1'], [data-appearance='2'])[data-intent] ui-visual-face > i,
+ui-button:is([data-appearance='1'], [data-appearance='2'])[data-intent]:is(:hover, [data-highlight='1']) ui-visual-face > i {
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+  border: 0;
+  background: var(--ui-button-fill);
+  box-shadow: none;
+}
+ui-button:is([data-appearance='1'], [data-appearance='2']) ui-visual-face > i:nth-child(-n + 3) {
+  --slice-top: var(--ui-button-line);
+}
+ui-button:is([data-appearance='1'], [data-appearance='2']) ui-visual-face > i:nth-child(3n) {
+  --slice-right: var(--ui-button-line);
+}
+ui-button:is([data-appearance='1'], [data-appearance='2']) ui-visual-face > i:nth-child(n + 7) {
+  --slice-bottom: var(--ui-button-line);
+}
+ui-button:is([data-appearance='1'], [data-appearance='2']) ui-visual-face > i:nth-child(3n + 1) {
+  --slice-left: var(--ui-button-line);
+}
+ui-button:is([data-appearance='1'], [data-appearance='2'])[data-intent]:not([data-intent='2']) ui-visual-face > i:nth-child(-n + 3) {
+  background: linear-gradient(to bottom, color-mix(in srgb, white 7%, transparent), transparent), var(--ui-button-fill);
+  --slice-top: color-mix(in srgb, white 16%, var(--ui-button-line));
+}
+ui-button:is([data-appearance='1'], [data-appearance='2'])[data-intent]:not([data-intent='2']) ui-visual-face > i:nth-child(n + 7) {
+  background: linear-gradient(to top, color-mix(in srgb, black 12%, transparent), transparent), var(--ui-button-fill);
+  --slice-bottom: color-mix(in srgb, black 28%, var(--ui-button-line));
+}
+ui-button:is([data-appearance='1'], [data-appearance='2'])[data-intent] ui-visual-face > i::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  box-shadow:
+    inset 0 1px 0 var(--slice-top),
+    inset -1px 0 0 var(--slice-right),
+    inset 0 -1px 0 var(--slice-bottom),
+    inset 1px 0 0 var(--slice-left);
+}
+ui-button:is([data-appearance='1'], [data-appearance='2'])[data-disabled='0']:is(:hover, [data-highlight='1']) {
+  --ui-button-line: color-mix(in srgb, var(--ui-button-tone) 75%, var(--color-ink));
+  --ui-button-fill: color-mix(in srgb, var(--ui-button-tone) calc(var(--ui-button-fill-strength) + 5%), var(--color-surface));
+}
+ui-button:is([data-appearance='1'], [data-appearance='2'])[data-disabled='0']:is(:hover, [data-highlight='1']) ui-visual-face {
+  filter: brightness(1.1);
+  box-shadow:
+    var(--ui-face),
+    0 0 0.7rem color-mix(in srgb, var(--ui-button-tone) 15%, transparent);
+}
+ui-button:is([data-appearance='1'], [data-appearance='2']) > button:focus-visible {
+  outline: 2px solid var(--color-focus-ring);
+  outline-offset: 3px;
+}
+ui-button:is([data-appearance='1'], [data-appearance='2'])[data-disabled='0'] > button:active ui-visual-face {
+  filter: brightness(0.94);
+  box-shadow: var(--ui-well);
+}
+@media (pointer: coarse), (max-width: 1099px), (max-height: 519px) {
+  ui-button:is([data-appearance='1'], [data-appearance='2'])[data-density] > button {
+    min-height: 44px;
+    min-width: 44px;
+  }
+  ui-button:is([data-appearance='1'], [data-appearance='2'])[data-icon='1'] > button {
+    height: 44px;
+  }
+}
+
+ui-button:is([data-appearance='1'], [data-appearance='2'])[data-density='2'] > button {
+  min-height: 3rem;
+  padding: 0.8rem 1.5rem;
+  font-size: 0.9375rem;
+}
+
+ui-button:is([data-appearance='1'], [data-appearance='2'])[data-intent] ui-visual-face::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  border: var(--ui-button-slice) solid transparent;
+  border-image-source: var(--ui-button-ornament-sheet, none);
+  border-image-slice: var(--ui-button-ornament-cut, 16);
+  border-image-width: 1;
+  border-image-repeat: stretch;
+}
+
+ui-button[data-appearance='2'][data-intent='0'] {
+  --ui-button-fill-strength: 90%;
+  --ui-button-line: var(--color-action-text);
+}

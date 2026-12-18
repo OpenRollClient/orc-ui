@@ -1,0 +1,139 @@
+/* Window actions (dismiss today; minimise, collapse, hide next): a bare glyph
+   held by four corner ticks. At rest the ticks are quiet; on hover they close in
+   with a small overshoot, the glyph lights violet and a glow breathes behind it;
+   a dismiss glyph also turns a quarter. One look for every action in
+   `ui-window-actions`, and for a lone `ui-window-dismiss`.
+     --act-turn   the glyph's hover rotation (dismiss sets 90deg, others stay 0) */
+
+@property --act-tick {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #7a7390;
+}
+
+html[data-theme='orc-dark'] {
+  --act-tick: color-mix(in srgb, var(--color-stroke) 40%, var(--color-ink-muted));
+  --act-size: 1.5rem;
+  --act-arm: 0.34rem;
+
+  & ui-window-actions {
+    animation: orc-action-in 460ms 200ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+
+  & ui-window-dismiss button[data-window-action] > ui-visual-root {
+    --act-turn: 90deg;
+  }
+
+  & button[data-window-action] > ui-visual-root {
+    transition:
+      color 320ms ease,
+      text-shadow 380ms ease,
+      --act-tick 380ms ease,
+      rotate 520ms cubic-bezier(0.3, 1.35, 0.5, 1),
+      scale 200ms ease;
+  }
+
+  & :is(ui-window-action > button, ui-window-action > ui-button[data-icon='1'][data-density] > button, button[data-window-action]) {
+    position: relative;
+    display: grid;
+    width: var(--act-size);
+    height: var(--act-size);
+    place-items: center;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+    color: var(--color-ink-faint);
+    font-size: 1.05rem;
+    line-height: 1;
+    transition:
+      color 320ms ease,
+      text-shadow 380ms ease,
+      --act-tick 380ms ease,
+      rotate 520ms cubic-bezier(0.3, 1.35, 0.5, 1),
+      scale 200ms ease;
+  }
+
+  & :is(ui-window-action > button, ui-window-action > ui-button[data-icon='1'][data-density] > button, button[data-window-action] > ui-visual-root)::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(var(--act-tick), var(--act-tick)) left top / var(--act-arm) 1px no-repeat,
+      linear-gradient(var(--act-tick), var(--act-tick)) left top / 1px var(--act-arm) no-repeat,
+      linear-gradient(var(--act-tick), var(--act-tick)) right top / var(--act-arm) 1px no-repeat,
+      linear-gradient(var(--act-tick), var(--act-tick)) right top / 1px var(--act-arm) no-repeat,
+      linear-gradient(var(--act-tick), var(--act-tick)) left bottom / var(--act-arm) 1px no-repeat,
+      linear-gradient(var(--act-tick), var(--act-tick)) left bottom / 1px var(--act-arm) no-repeat,
+      linear-gradient(var(--act-tick), var(--act-tick)) right bottom / var(--act-arm) 1px no-repeat,
+      linear-gradient(var(--act-tick), var(--act-tick)) right bottom / 1px var(--act-arm) no-repeat;
+    opacity: 0.55;
+    transition:
+      scale 560ms cubic-bezier(0.3, 1.5, 0.5, 1),
+      opacity 320ms ease;
+    pointer-events: none;
+  }
+
+  & :is(ui-window-action > button, ui-window-action > ui-button[data-icon='1'][data-density] > button, button[data-window-action] > ui-visual-root)::after {
+    content: '';
+    position: absolute;
+    inset: -30%;
+    background: radial-gradient(circle, color-mix(in srgb, var(--color-action) 55%, transparent), transparent 62%);
+    opacity: 0;
+    scale: 0.5;
+    transition:
+      opacity 420ms ease,
+      scale 520ms cubic-bezier(0.2, 0.7, 0.2, 1);
+    pointer-events: none;
+    z-index: -1;
+  }
+
+  & :is(ui-window-action > button, ui-window-action > ui-button[data-icon='1'][data-density] > button):is(:hover, :focus-visible),
+  & button[data-window-action]:is(:hover, :focus-visible) > ui-visual-root {
+    --act-tick: var(--color-action-text);
+    color: var(--color-action-text);
+    text-shadow: 0 0 10px color-mix(in srgb, var(--color-action) 80%, transparent);
+    rotate: var(--act-turn, 0deg);
+    outline: none;
+  }
+
+  & :is(ui-window-action > button, ui-window-action > ui-button[data-icon='1'][data-density] > button):is(:hover, :focus-visible)::before,
+  & button[data-window-action]:is(:hover, :focus-visible) > ui-visual-root::before {
+    scale: 0.74;
+    opacity: 1;
+  }
+
+  & :is(ui-window-action > button, ui-window-action > ui-button[data-icon='1'][data-density] > button):is(:hover, :focus-visible)::after,
+  & button[data-window-action]:is(:hover, :focus-visible) > ui-visual-root::after {
+    opacity: 1;
+    scale: 1;
+  }
+
+  & :is(ui-window-action > button, ui-window-action > ui-button[data-icon='1'][data-density] > button):active,
+  & button[data-window-action]:active > ui-visual-root {
+    scale: 0.88;
+  }
+
+  & ui-window-actions {
+    isolation: isolate;
+  }
+}
+
+@media (pointer: coarse) {
+  html[data-theme='orc-dark'] {
+    --act-size: 2.75rem;
+  }
+}
+
+@keyframes orc-action-in {
+  from {
+    opacity: 0;
+    translate: 0 -4px;
+  }
+
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}

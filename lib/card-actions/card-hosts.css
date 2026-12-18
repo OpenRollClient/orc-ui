@@ -1,0 +1,84 @@
+ui-slot-card {
+  display: block;
+  position: relative;
+  min-width: 0;
+  isolation: isolate;
+}
+
+ui-slot-card > ui-slot {
+  display: block;
+  width: 100%;
+  aspect-ratio: 2 / 3;
+}
+
+ui-slot-card > ui-slot[data-filled='1'] {
+  aspect-ratio: auto;
+}
+
+ui-slot-card > ui-slot > button {
+  display: block;
+}
+
+ui-slot-card:is([data-selected='1'], :focus-within) > ui-slot {
+  outline: 1px solid var(--color-action-text);
+  outline-offset: 2px;
+}
+
+ui-slot-card-overlay {
+  display: grid;
+  position: absolute;
+  inset: 0;
+  place-items: center;
+  pointer-events: none;
+  --card-action-presence-opacity: 0;
+  --card-action-presence-visibility: hidden;
+  --card-action-presence-scale: 0.93;
+}
+
+ui-slot-card-overlay > ui-card-actions {
+  --card-action-frame-opacity: 0.43;
+  --card-action-highlight-opacity: 0.46;
+
+  filter: none;
+}
+
+ui-slot-card-overlay .card-action-rim :is(.rim-bezel, .rim-facet, .rim-guard) {
+  opacity: 0.6;
+}
+
+ui-slot-card-overlay .card-action-choice {
+  isolation: isolate;
+}
+
+ui-slot-card-overlay .card-action-choice::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: -0.28em -0.65em;
+  background: radial-gradient(ellipse, rgb(8 7 20 / 76%) 13%, rgb(8 7 20 / 45%) 52%, transparent 77%);
+}
+
+ui-slot-card-overlay .card-action-choice ui-icon {
+  --ui-icon-size: clamp(1rem, 18.5cqw, 2.2rem);
+}
+
+ui-slot-card:is(:focus-within, [data-selected='1'], [data-show-actions='1'], :has([data-orc-controller-hover])) > ui-slot-card-overlay {
+  --card-action-presence-opacity: 1;
+  --card-action-presence-visibility: visible;
+  --card-action-presence-scale: 1;
+}
+
+@media (hover: hover) {
+  ui-slot-card:hover > ui-slot-card-overlay {
+    --card-action-presence-opacity: 1;
+    --card-action-presence-visibility: visible;
+    --card-action-presence-scale: 1;
+  }
+}
+
+ui-quick-menu-cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: 0.7rem;
+}

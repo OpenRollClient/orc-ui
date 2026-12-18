@@ -1,0 +1,506 @@
+@import '../control.css';
+
+ui-button {
+  display: inline-flex;
+}
+
+ui-button > button {
+  display: inline-flex;
+  position: relative;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45em;
+  overflow: visible;
+  min-height: var(--control-h);
+  border: 0;
+  background: transparent;
+  color: var(--color-action-ink);
+  box-shadow: none;
+  padding: 0.45em 1.15em;
+  font: inherit;
+  font-family: var(--font-ui);
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: 0.015em;
+  text-shadow: 0 1px 0 rgb(0 0 0 / 30%);
+  cursor: pointer;
+}
+
+ui-button[data-density='1'] > button {
+  min-height: var(--control-h-compact);
+  padding: 0.25em 0.75em;
+  font-size: 0.8125rem;
+}
+
+ui-button[data-density='2'] > button {
+  min-height: 3rem;
+  padding: 0.8rem 1.5rem;
+  font-size: 0.9375rem;
+}
+
+ui-button[data-icon='1'] > button {
+  width: 2.15em;
+  height: 2.15em;
+  min-height: 0;
+  padding: 0;
+}
+
+ui-button[data-density='1'][data-icon='1'] > button {
+  width: 1.75em;
+  height: 1.75em;
+}
+
+@media (pointer: coarse), (max-width: 1099px), (max-height: 519px) {
+  ui-button[data-density] > button {
+    min-width: 44px;
+    min-height: 44px;
+  }
+}
+
+ui-button[data-intent='1'] > button {
+  color: var(--color-ink);
+  text-shadow: 0 1px 0 rgb(0 0 0 / 60%);
+}
+
+ui-button[data-intent='2'] > button {
+  color: var(--color-ink-muted);
+  text-shadow: 0 1px 0 rgb(0 0 0 / 50%);
+}
+
+ui-button[data-intent='3'] > button {
+  color: var(--color-danger-ink);
+  text-shadow: 0 1px 0 rgb(0 0 0 / 45%);
+}
+
+ui-button > button:focus-visible {
+  outline: none;
+}
+
+ui-button > button:focus-visible ui-visual-face {
+  box-shadow: var(--ui-rim), var(--ui-face), var(--ui-focus);
+}
+
+ui-button[data-disabled='1'] > button {
+  cursor: not-allowed;
+  opacity: 0.38;
+}
+
+ui-button[data-loading='1'] ui-visual-root[data-root='content']::before {
+  content: '';
+  width: 0.8em;
+  height: 0.8em;
+  border: 0.12em solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+}
+
+ui-button ui-visual-root[data-root='face'] {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+ui-visual-face {
+  display: grid;
+  width: 100%;
+  height: 100%;
+  grid-template-rows: 0.38em minmax(0, 1fr) 0.38em;
+  grid-template-columns: 0.38em minmax(0, 1fr) 0.38em;
+  border: 1px solid color-mix(in srgb, var(--color-action) 55%, black);
+  border-radius: var(--ui-radius);
+  position: relative;
+  overflow: hidden;
+  box-shadow: var(--ui-rim), var(--ui-face);
+  transition:
+    filter 180ms ease,
+    box-shadow 180ms ease,
+    border-color 180ms ease;
+}
+
+ui-visual-face::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+}
+
+/* COMMIT */
+ui-visual-face > i {
+  display: block;
+  background: var(--color-action);
+}
+
+ui-visual-face > i:nth-child(1),
+ui-visual-face > i:nth-child(2),
+ui-visual-face > i:nth-child(3) {
+  background: color-mix(in srgb, white 26%, var(--color-action));
+}
+
+ui-visual-face > i:nth-child(7),
+ui-visual-face > i:nth-child(8),
+ui-visual-face > i:nth-child(9) {
+  background: color-mix(in srgb, black 28%, var(--color-action));
+}
+
+ui-visual-face > i:nth-child(1),
+ui-visual-face > i:nth-child(4),
+ui-visual-face > i:nth-child(7) {
+  box-shadow: inset 0.08em 0 0 color-mix(in srgb, white 16%, transparent);
+}
+
+ui-visual-face > i:nth-child(3),
+ui-visual-face > i:nth-child(6),
+ui-visual-face > i:nth-child(9) {
+  box-shadow: inset -0.08em 0 0 color-mix(in srgb, black 22%, transparent);
+}
+
+/* QUIET */
+ui-button[data-intent='1'] ui-visual-face {
+  border-color: var(--ui-frame-line);
+}
+
+ui-button[data-intent='1'] ui-visual-face > i {
+  background: var(--color-surface-raised);
+}
+
+ui-button[data-intent='1'] ui-visual-face > i:nth-child(-n + 3) {
+  background: color-mix(in srgb, white 9%, var(--color-surface-raised));
+}
+
+ui-button[data-intent='1'] ui-visual-face > i:nth-child(n + 7) {
+  background: color-mix(in srgb, black 22%, var(--color-surface-raised));
+}
+
+/* GHOST — no plate until hovered. */
+ui-button[data-intent='2'] ui-visual-face {
+  border-color: transparent;
+  box-shadow: none;
+}
+
+ui-button[data-intent='2'] ui-visual-face > i {
+  background: transparent;
+  box-shadow: none;
+}
+
+/* DESTROY — crimson plate. */
+ui-button[data-intent='3'] ui-visual-face {
+  border-color: color-mix(in srgb, var(--color-danger) 55%, black);
+}
+
+ui-button[data-intent='3'] ui-visual-face > i {
+  background: var(--color-danger);
+}
+
+ui-button[data-intent='3'] ui-visual-face > i:nth-child(-n + 3) {
+  background: color-mix(in srgb, white 18%, var(--color-danger));
+}
+
+ui-button[data-intent='3'] ui-visual-face > i:nth-child(n + 7) {
+  background: color-mix(in srgb, black 24%, var(--color-danger));
+}
+
+ui-button ui-visual-root[data-root='content'] {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45em;
+}
+
+ui-button ui-visual-root[data-root='overlay'] {
+  top: -0.15em;
+  right: 0.35em;
+  z-index: 2;
+}
+
+ui-button ui-visual-root[data-root='invite'] {
+  top: -0.45em;
+  right: -0.1em;
+  bottom: auto;
+  left: auto;
+  z-index: 3;
+}
+
+ui-button:hover ui-visual-face,
+ui-button > button:hover ui-visual-face,
+ui-button[data-highlight='1'] ui-visual-face {
+  filter: brightness(1.08);
+  box-shadow:
+    var(--ui-rim),
+    var(--ui-face),
+    0 0 0.6em color-mix(in srgb, var(--color-action) 30%, transparent);
+}
+
+ui-button[data-intent='1']:hover ui-visual-face,
+ui-button[data-intent='1'][data-highlight='1'] ui-visual-face {
+  border-color: var(--color-action);
+}
+
+ui-button[data-intent='1']:hover > button {
+  color: var(--color-action-text);
+}
+
+ui-button > button:active ui-visual-face,
+ui-button:active ui-visual-face {
+  filter: brightness(0.92);
+  box-shadow: var(--ui-rim), var(--ui-well);
+  transition-duration: 80ms;
+}
+
+ui-button[data-disabled='1'] ui-visual-face,
+ui-button[data-disabled='1']:hover ui-visual-face,
+ui-button[data-disabled='1'] > button:active ui-visual-face {
+  filter: none;
+  animation: none;
+}
+
+ui-button[data-clip='1'] ui-visual-face {
+  animation: ui-clip-glow 2.8s ease-in-out infinite;
+}
+
+ui-button[data-clip='2'] ui-visual-face::after {
+  background: linear-gradient(115deg, transparent 35%, color-mix(in srgb, white 26%, transparent) 50%, transparent 65%);
+  opacity: 1;
+  animation: ui-clip-sheen 3.2s ease-in-out infinite;
+}
+
+ui-button[data-clip='3'] ui-visual-root[data-root='face']::after {
+  content: '';
+  position: absolute;
+  inset: -0.16em;
+  pointer-events: none;
+  border: 1px solid color-mix(in srgb, var(--color-action) 55%, transparent);
+  border-radius: calc(var(--ui-radius) + 0.08em);
+  animation: ui-clip-halo 2.6s ease-in-out infinite;
+}
+
+ui-button[data-clip='4'] ui-visual-face::after {
+  background: radial-gradient(120% 80% at 50% 115%, color-mix(in srgb, var(--color-action-hover) 55%, transparent), transparent 62%);
+  animation: ui-clip-ember 2.4s ease-in-out infinite;
+}
+
+ui-button[data-clip='5'] ui-visual-face::after {
+  background: linear-gradient(180deg, transparent 20%, color-mix(in srgb, var(--color-action-hover) 28%, transparent) 50%, transparent 80%);
+  background-size: 100% 220%;
+  animation: ui-clip-tide 3.4s ease-in-out infinite;
+}
+
+ui-button[data-disabled='1'] ui-visual-face::after,
+ui-button[data-disabled='1'] ui-visual-root[data-root='face']::after {
+  animation: none;
+  opacity: 0;
+}
+
+ui-button[data-intent='2'][data-disabled='0']:hover ui-visual-face > i,
+ui-button[data-intent='2'][data-highlight='1'] ui-visual-face > i {
+  background: color-mix(in srgb, var(--color-action) 16%, transparent);
+}
+
+ui-button[data-intent='2'][data-disabled='0']:hover ui-visual-face {
+  border-color: var(--ui-frame-line-soft);
+}
+
+ui-button[data-intent='2']:hover > button {
+  color: var(--color-ink);
+}
+
+ui-button-ribbon,
+ui-button-seal,
+ui-button-invite,
+ui-button-hand {
+  display: block;
+  pointer-events: none;
+}
+
+ui-button-ribbon {
+  display: flex;
+  position: relative;
+  min-width: 1.55em;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  background: linear-gradient(180deg, color-mix(in srgb, white 22%, var(--color-danger)) 0 18%, var(--color-danger) 18% 100%);
+  color: var(--color-danger-ink);
+  box-shadow:
+    0 0.2em 0.35em color-mix(in srgb, black 35%, transparent),
+    inset 0 0.08em 0 color-mix(in srgb, white 20%, transparent);
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 0.5em), 50% 100%, 0 calc(100% - 0.5em));
+  padding: 0.45em 0.38em 0.75em;
+  font-family: var(--font-display);
+  font-size: 0.62em;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+ui-button-ribbon::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 100%;
+  width: 0.28em;
+  height: 0.28em;
+  background: color-mix(in srgb, black 35%, var(--color-danger));
+  clip-path: polygon(100% 0, 100% 100%, 0 100%);
+}
+
+ui-button-seal {
+  display: grid;
+  width: 1.7em;
+  height: 1.7em;
+  place-items: center;
+  border: 0.14em solid color-mix(in srgb, var(--color-action-ink) 55%, var(--color-action));
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, color-mix(in srgb, white 28%, var(--color-action)), var(--color-action) 62%);
+  color: var(--color-action-ink);
+  box-shadow:
+    var(--ui-face),
+    0 0.15em 0.3em color-mix(in srgb, black 35%, transparent);
+}
+
+ui-button-invite,
+ui-button-hand {
+  width: 1.75em;
+  height: 1.75em;
+}
+
+ui-button-hand {
+  background-image: var(--cursor-art-pointer);
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: contain;
+  filter: drop-shadow(0 0.06em 0.1em rgb(0 0 0 / 0.4));
+  opacity: 0.9;
+  transform: rotate(243deg) translateY(0.22em);
+  transform-origin: 50% 50%;
+}
+
+ui-button[data-loading='1'] ui-visual-root[data-root='content']::before {
+  animation: ui-spin 0.7s linear infinite;
+}
+
+ui-button[data-highlight='1'][data-disabled='0'] ui-button-hand {
+  animation: ui-hand-invite 1.6s ease-in-out infinite;
+}
+
+@keyframes ui-spin {
+  to {
+    transform: rotate(1turn);
+  }
+}
+
+@keyframes ui-clip-glow {
+  0%,
+  100% {
+    box-shadow:
+      var(--ui-rim),
+      var(--ui-face),
+      0 0 0.35em color-mix(in srgb, var(--color-action) 18%, transparent);
+  }
+
+  50% {
+    box-shadow:
+      var(--ui-rim),
+      var(--ui-face),
+      0 0 0.8em color-mix(in srgb, var(--color-action-hover) 45%, transparent);
+  }
+}
+
+@keyframes ui-clip-sheen {
+  0% {
+    transform: translateX(-55%);
+    opacity: 0;
+  }
+
+  18% {
+    opacity: 0.7;
+  }
+
+  52% {
+    transform: translateX(55%);
+    opacity: 0;
+  }
+
+  100% {
+    transform: translateX(55%);
+    opacity: 0;
+  }
+}
+
+@keyframes ui-clip-halo {
+  0%,
+  100% {
+    opacity: 0.18;
+  }
+
+  50% {
+    opacity: 0.55;
+  }
+}
+
+@keyframes ui-clip-ember {
+  0%,
+  100% {
+    opacity: 0.2;
+  }
+
+  50% {
+    opacity: 0.55;
+  }
+}
+
+@keyframes ui-clip-tide {
+  0%,
+  100% {
+    background-position: 0 -40%;
+    opacity: 0.2;
+  }
+
+  50% {
+    background-position: 0 40%;
+    opacity: 0.42;
+  }
+}
+
+@keyframes ui-hand-invite {
+  0%,
+  100% {
+    background-image: var(--cursor-art-pointer);
+    transform: rotate(243deg) translateY(0.22em);
+  }
+
+  50% {
+    background-image: var(--cursor-art-click);
+    transform: rotate(251deg) translateY(0.42em);
+  }
+}
+
+ui-input ui-button[data-icon='1'] > button,
+ui-textarea ui-button[data-icon='1'] > button {
+  width: 1.65em;
+  height: 1.65em;
+  color: var(--color-ink-muted);
+}
+
+ui-input ui-button[data-icon='1'] ui-visual-face,
+ui-textarea ui-button[data-icon='1'] ui-visual-face {
+  box-shadow: none;
+}
+
+ui-input ui-button[data-icon='1'] ui-visual-face > i,
+ui-textarea ui-button[data-icon='1'] ui-visual-face > i {
+  background: transparent;
+}
+
+ui-button kbd {
+  border: 1px solid var(--ui-frame-line-soft);
+  border-radius: 0.2em;
+  padding: 0.05em 0.35em;
+  font-family: var(--font-ui);
+  font-size: 0.72em;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--color-ink-faint);
+  background: color-mix(in srgb, var(--color-void) 60%, transparent);
+}

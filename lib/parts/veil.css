@@ -1,0 +1,46 @@
+/*
+ * THE VEIL — one blur backdrop, where there were seventy.
+ *
+ * Scrim colour is the `veil` theme role, so a skin restyles every overlay in the
+ * app at once. That is the whole point: before this, changing the veil meant
+ * finding seventy `bg-zinc-950/80` and `bg-black/85` literals and agreeing on
+ * one of them.
+ *
+ * `pointer-events` is a FLAG rather than a default. A veil that always swallowed
+ * clicks would break the dropdown's scrim, which is a real button the user is
+ * meant to hit; one that never did could not block the board underneath a modal.
+ */
+
+ui-visual-root[data-root='mask']:has(> ui-veil) {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+ui-veil {
+  position: fixed;
+  inset: 0;
+  display: block;
+  background: var(--color-veil);
+  pointer-events: none;
+}
+
+ui-veil[data-contained='1'] {
+  position: absolute;
+}
+
+ui-veil[data-blocking='1'] {
+  pointer-events: auto;
+}
+
+ui-veil[data-blur='0'] {
+  backdrop-filter: blur(2px);
+}
+
+ui-veil[data-blur='1'] {
+  backdrop-filter: blur(4px);
+}
+
+ui-veil[data-blur='2'] {
+  backdrop-filter: blur(12px);
+}

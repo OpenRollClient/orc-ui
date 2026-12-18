@@ -1,0 +1,73 @@
+orc-world-nameplate {
+  display: grid;
+  width: min(22rem, calc(100vw - 2rem));
+  grid-template-columns: 24% 1fr;
+  overflow: hidden;
+  border: 1px solid var(--ui-frame-line);
+  border-radius: 0.45rem;
+  background: var(--color-void);
+  box-shadow: var(--ui-floating-shadow);
+  container-type: inline-size;
+}
+
+orc-world-nameplate-mark {
+  position: relative;
+  display: grid;
+  place-items: center;
+  color: var(--color-action-text);
+  background: radial-gradient(circle, var(--color-surface-raised), transparent 76%);
+}
+
+orc-world-nameplate-paper {
+  position: relative;
+  min-width: 0;
+  background: linear-gradient(90deg, transparent, #e4d6b9 15%);
+}
+
+orc-world-nameplate-ink {
+  position: relative;
+  display: grid;
+  gap: 0.4rem;
+  padding: 0.55rem 0.65rem 0.55rem 1rem;
+  color: #292119;
+}
+
+orc-world-nameplate-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem;
+}
+
+orc-world-nameplate-heading strong {
+  font: 700 1rem/1.1 var(--font-display);
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
+}
+
+orc-world-nameplate-heading strong::after {
+  display: block;
+  width: 2.2rem;
+  height: 2px;
+  margin-top: 0.25rem;
+  background: #9c322b;
+  content: '';
+}
+
+orc-world-nameplate-ink p {
+  margin: 0;
+  font: 400 0.8rem/1.35 var(--font-ui);
+}
+
+orc-world-nameplate-actions {
+  display: flex;
+  max-height: min(30vh, 9rem);
+  flex-wrap: wrap;
+  gap: 0.3rem;
+  overflow: auto;
+}
+
+orc-world-nameplate-actions kbd {
+  padding-inline: 0.3em;
+  font: inherit;
+}

@@ -1,0 +1,226 @@
+orc-ability-paper {
+  display: block;
+  width: 100%;
+  aspect-ratio: 25 / 12;
+  container-type: inline-size;
+  --ability-paper-frame: var(--orc-ability-frame-trait);
+  --ability-paper-art-width: 36%;
+  --ability-paper-font-size: 3.5cqw;
+  --ability-paper-height: 48cqw;
+
+  &[data-variant='tooltip'] {
+    aspect-ratio: 30 / 12;
+    --ability-paper-art-width: 30%;
+    --ability-paper-font-size: calc(3.5cqw / 1.2);
+    --ability-paper-height: 40cqw;
+  }
+
+  &[data-domain='class'] {
+    --ability-paper-frame: var(--orc-ability-frame-class);
+  }
+
+  &[data-domain='background'] {
+    --ability-paper-frame: var(--orc-ability-frame-background);
+  }
+  &[data-domain='race'] {
+    --ability-paper-frame: var(--orc-ability-frame-race);
+  }
+}
+
+orc-ability-paper-face {
+  position: relative;
+  display: grid;
+  grid-template-columns: var(--ability-paper-art-width) minmax(0, 1fr);
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  isolation: isolate;
+  border-radius: 0.5em;
+  background: var(--color-void);
+  font-family: var(--font-ui);
+  font-size: var(--ability-paper-font-size);
+  box-shadow: var(--orc-ability-shadow);
+}
+
+orc-ability-paper-portrait {
+  position: relative;
+  display: block;
+  min-width: 0;
+  height: 100%;
+}
+
+orc-ability-paper-bleed {
+  position: absolute;
+  inset: 0 -1.4em 0 0;
+  display: block;
+  overflow: hidden;
+}
+
+orc-ability-paper-sheet {
+  position: relative;
+  z-index: 1;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  padding: 0.85em 0.9em 0.65em 1.6em;
+  color: var(--orc-ability-paper-ink);
+
+  & > header {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    flex-shrink: 0;
+    align-items: start;
+    gap: 0.45em;
+    min-width: 0;
+
+    &.with-hit-die {
+      grid-template-columns: auto minmax(0, 1fr) auto;
+    }
+  }
+
+  & h3 {
+    overflow: hidden;
+    margin: 0;
+    font-family: var(--orc-ability-name-font);
+    font-size: 1.15em;
+    font-weight: 400;
+    line-height: 1.12;
+    letter-spacing: 0.015em;
+    text-transform: uppercase;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  & > footer {
+    overflow: hidden;
+    flex-shrink: 0;
+    margin-top: auto;
+    padding-top: 0.6em;
+    color: var(--orc-ability-paper-muted);
+    font-size: 0.48em;
+    line-height: 1.2;
+    letter-spacing: 0.07em;
+    text-align: right;
+    text-transform: uppercase;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+}
+
+orc-ability-paper-heading {
+  display: block;
+  align-self: center;
+  min-width: 0;
+}
+
+orc-ability-paper-emblem {
+  display: block;
+
+  & > ui-icon {
+    --ui-icon-size: 2.25em;
+  }
+}
+
+orc-ability-paper-die {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  & > ui-icon {
+    --ui-icon-size: 3em;
+  }
+
+  & > span {
+    margin-top: -0.2em;
+    font-family: var(--font-lore);
+    font-size: 0.75em;
+    line-height: 1;
+  }
+}
+
+orc-ability-paper-texture {
+  --paper-tear-width: calc(var(--ability-paper-height) * 816 / 1076);
+  position: absolute;
+  inset: 0 0 0 calc(var(--paper-tear-width) * -0.44);
+  z-index: -1;
+  filter: blur(0.035em) var(--orc-ability-paper-contact-shadow);
+  pointer-events: none;
+}
+
+orc-ability-paper-texture::before {
+  position: absolute;
+  inset: 0;
+  content: '';
+  background: var(--orc-ability-paper-texture) left center / auto 100% repeat-x;
+  mask-image: var(--orc-ability-paper-tear), linear-gradient(black, black);
+  mask-size:
+    var(--paper-tear-width) 100%,
+    calc(100% - var(--paper-tear-width) * 0.44 - 1em) 100%;
+  mask-position:
+    left center,
+    right center;
+  mask-repeat: no-repeat;
+}
+
+orc-ability-paper-accent {
+  display: block;
+  width: 1.8em;
+  height: 0.15em;
+  margin-block: 0.3em 0.45em;
+  background: var(--orc-ability-accent);
+}
+
+orc-ability-paper-body {
+  display: flex;
+  overflow: hidden;
+  flex: 1;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.35em;
+  min-height: 0;
+  padding-top: 0.2em;
+  mask-image: linear-gradient(black 88%, transparent);
+
+  & > p {
+    margin: 0;
+    font-family: inherit;
+    font-size: 0.9em;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 1.35;
+    overflow-wrap: anywhere;
+  }
+
+  & > .flavor {
+    font-family: var(--orc-ability-flavor-font);
+    font-style: italic;
+  }
+}
+
+orc-ability-paper-symbols {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 0.15em;
+
+  & > ui-icon {
+    --ui-icon-size: 1.75em;
+  }
+}
+
+orc-ability-paper-frame {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  border: var(--orc-card-outline-width) solid var(--ability-paper-frame);
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+orc-ability-paper .masked {
+  color: var(--orc-ability-paper-concealed);
+  font-family: var(--font-arcane);
+  opacity: 0.8;
+}

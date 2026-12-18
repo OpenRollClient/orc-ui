@@ -1,0 +1,21 @@
+/* Apply the palette at the theme root so role aliases, ornaments and portalled controls
+   all resolve from the same paint. Edit Mode selects it for the life of the session. */
+html[data-theme]:is([data-ui-mode-palette='crimson'], [data-ui-palette='crimson']:not([data-ui-mode-palette])),
+[data-ui-mode-preview='crimson'] {
+  --orc-void: #180e15;
+  --orc-surface: #281821;
+  --orc-surface-raised: #39212d;
+  --orc-stroke: #915167;
+  --orc-veil: rgb(24 14 21 / 80%);
+  --orc-ink: #fff3f5;
+  --orc-ink-muted: #dec3cc;
+  --orc-ink-faint: #c19eaa;
+  --orc-action: #99384f;
+  --orc-action-hover: #ad415d;
+  --orc-action-ink: #fff3f5;
+  --orc-action-text: #ffb4c5;
+  --orc-arcane: #d96986;
+  --orc-arcane-hover: #f490a9;
+  --orc-arcane-ink: var(--orc-void);
+  --orc-focus-ring: var(--orc-action-text);
+}

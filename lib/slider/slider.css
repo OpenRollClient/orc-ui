@@ -1,0 +1,267 @@
+@import '../control.css';
+
+ui-slider {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: center;
+  gap: 0.3rem;
+  min-width: 0;
+  --slider-label-font: var(--font-ui);
+  --slider-label-weight: 500;
+  --slider-label-spacing: 0;
+  --slider-label-case: none;
+}
+
+ui-slider[data-label-layout='1'][data-has-label='1'] {
+  grid-template-columns: var(--ui-field-columns, minmax(0, var(--slider-label-width, 6.75rem)) minmax(0, 1fr));
+  column-gap: var(--ui-field-column-gap, 0.65rem);
+}
+
+ui-slider[data-label-font='1'] {
+  --slider-label-font: var(--font-display);
+  --slider-label-weight: 700;
+  --slider-label-spacing: 0.08em;
+  --slider-label-case: uppercase;
+}
+
+ui-slider[data-label-font='2'] {
+  --slider-label-font: var(--font-lore);
+}
+
+ui-slider[data-label-font='3'] {
+  --slider-label-font: var(--font-arcane);
+}
+
+ui-slider-text {
+  min-width: 0;
+  font-family: var(--slider-label-font);
+  font-size: 0.8125rem;
+  font-weight: var(--slider-label-weight);
+  letter-spacing: var(--slider-label-spacing);
+  line-height: 1.35;
+  text-transform: var(--slider-label-case);
+  overflow-wrap: anywhere;
+  color: var(--color-ink-muted);
+}
+
+ui-slider[data-label-font='1'] > ui-slider-text {
+  font-size: var(--control-label);
+}
+
+ui-slider-text > label {
+  display: block;
+  cursor: pointer;
+}
+
+ui-slider-track {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  min-height: 1.75rem;
+  padding-inline: 0.4rem;
+  border: 1px solid var(--ui-frame-line-soft);
+  border-radius: var(--ui-radius);
+  background: color-mix(in srgb, var(--color-void) 55%, var(--color-surface));
+}
+
+ui-slider-track:focus-within {
+  border-color: var(--color-action);
+  outline: 1px solid var(--color-focus-ring);
+  outline-offset: 2px;
+}
+
+ui-slider-value {
+  min-width: 4ch;
+  padding-inline-start: 0.65rem;
+  font-family: var(--font-ui);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  text-align: end;
+  color: var(--color-ink);
+  pointer-events: none;
+}
+
+ui-slider-track[data-has-stops='1'] {
+  & > input[type='range'] {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  & > ui-slider-value {
+    grid-column: 2;
+    grid-row: 1;
+  }
+}
+
+/* Stops are for tracks wider than 16rem; a narrower track shows only the standing stop. */
+ui-slider-track > ui-slider-stops {
+  grid-column: 1;
+  grid-row: 2;
+  position: relative;
+  container-type: inline-size;
+  height: 1.1rem;
+  margin-inline: 0.125rem;
+  pointer-events: none;
+
+  @container (max-width: 16rem) {
+    & > ui-slider-stop:not([data-active='1']) {
+      display: none;
+    }
+  }
+
+  & > ui-slider-stop {
+    position: absolute;
+    left: calc(var(--stop) * 100%);
+    translate: -50% 0;
+    font-family: var(--font-ui);
+    font-size: 0.6875rem;
+    letter-spacing: 0.04em;
+    line-height: 1.1rem;
+    text-transform: uppercase;
+    white-space: nowrap;
+    color: var(--color-ink-muted);
+  }
+
+  & > ui-slider-stop:first-child {
+    translate: 0 0;
+  }
+
+  & > ui-slider-stop:last-child {
+    translate: -100% 0;
+  }
+
+  & > ui-slider-stop[data-active='1'] {
+    font-weight: 700;
+    color: var(--color-action-text);
+  }
+}
+
+ui-slider-track > input[type='range'] {
+  appearance: none;
+  width: 100%;
+  min-width: 0;
+  height: 1.625rem;
+  margin: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+ui-slider-track > input[type='range']:focus-visible {
+  outline: none;
+}
+
+ui-slider-track > input[type='range']::-webkit-slider-runnable-track {
+  height: 1rem;
+  border-radius: 0.125rem;
+  background: linear-gradient(90deg, color-mix(in srgb, var(--color-action) 24%, transparent) 0 var(--slider-fill, 50%), transparent var(--slider-fill, 50%));
+}
+
+ui-slider-track > input[type='range']::-webkit-slider-thumb {
+  appearance: none;
+  width: 0.25rem;
+  height: 0.875rem;
+  margin-top: 0.0625rem;
+  border: 0;
+  border-radius: 0.0625rem;
+  background: var(--color-action-text);
+}
+
+ui-slider-track > input[type='range']::-moz-range-track {
+  height: 1rem;
+  background: transparent;
+}
+
+ui-slider-track > input[type='range']::-moz-range-progress {
+  height: 1rem;
+  border-radius: 0.125rem;
+  background: color-mix(in srgb, var(--color-action) 24%, transparent);
+}
+
+ui-slider-track > input[type='range']::-moz-range-thumb {
+  width: 0.25rem;
+  height: 0.875rem;
+  border: 0;
+  border-radius: 0.0625rem;
+  background: var(--color-action-text);
+}
+
+@media (pointer: coarse) {
+  ui-slider-track,
+  ui-slider-track > input[type='range'] {
+    min-height: 2.75rem;
+  }
+}
+
+/* STEPPER — one well, three equal-height cells. The buttons are square,
+   the value cell is fixed and tabular; a spent side dims, never shrinks. */
+
+ui-stepper {
+  display: inline-flex;
+  align-items: stretch;
+  height: var(--control-h);
+  border: 1px solid var(--ui-frame-line-soft);
+  border-radius: var(--ui-radius);
+  background: color-mix(in srgb, var(--color-void) 55%, var(--color-surface));
+  box-shadow: var(--ui-rim), var(--ui-well);
+  overflow: hidden;
+  transition: border-color 140ms ease;
+
+  &:hover {
+    border-color: var(--ui-frame-line);
+  }
+
+  &:focus-within {
+    border-color: var(--color-action);
+  }
+
+  & > .step {
+    width: var(--control-h);
+    border: 0;
+    padding: 0;
+    background: transparent;
+    color: var(--color-ink);
+    font-size: 1rem;
+    line-height: 1;
+    cursor: pointer;
+  }
+
+  & > .step:hover:not(:disabled) {
+    background: color-mix(in srgb, var(--color-action) 18%, transparent);
+    color: var(--color-action-text);
+  }
+
+  & > .step:focus-visible {
+    outline: none;
+    box-shadow: var(--ui-focus) inset;
+  }
+
+  & > .step:disabled {
+    color: var(--color-ink-faint, var(--color-ink-muted));
+    cursor: not-allowed;
+  }
+
+  & > ui-stepper-value {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 3rem;
+    padding: 0 var(--control-pad-x);
+    border-inline: 1px solid var(--ui-frame-line-soft);
+    font-family: var(--font-ui);
+    font-size: var(--control-font);
+    font-variant-numeric: tabular-nums;
+    color: var(--color-ink);
+  }
+}
+
+@media (pointer: coarse), (max-width: 1099px), (max-height: 519px) {
+  ui-stepper {
+    height: calc(max(2.75rem, 44px) + 2px);
+  }
+
+  ui-stepper > .step {
+    width: max(2.75rem, 44px);
+  }
+}

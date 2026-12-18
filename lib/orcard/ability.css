@@ -1,0 +1,245 @@
+orc-ability-card {
+  display: block;
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  container-type: inline-size;
+  --ability-frame: var(--orc-ability-frame-trait);
+
+  &[data-domain='class'] {
+    --ability-frame: var(--orc-ability-frame-class);
+  }
+
+  &[data-domain='background'] {
+    --ability-frame: var(--orc-ability-frame-background);
+  }
+  &[data-domain='race'] {
+    --ability-frame: var(--orc-ability-frame-race);
+  }
+}
+
+orc-ability-face {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  isolation: isolate;
+  border-radius: 1.15em;
+  background: var(--color-void);
+  color: var(--orc-ability-ink);
+  font-family: var(--font-ui);
+  font-size: 4cqw;
+  box-shadow: var(--orc-ability-shadow);
+}
+
+orc-ability-art,
+orc-ability-shade,
+orc-ability-frame {
+  position: absolute;
+  display: block;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+orc-ability-art {
+  z-index: -2;
+}
+
+orc-ability-shade {
+  z-index: -1;
+  background: var(--orc-ability-shade);
+  box-shadow: var(--orc-ability-vignette);
+}
+
+orc-ability-frame {
+  z-index: 2;
+  border: var(--orc-card-outline-width) solid var(--ability-frame);
+}
+
+orc-ability-emblem {
+  position: absolute;
+  top: 1.05em;
+  right: 1.15em;
+  display: block;
+  filter: var(--orc-ability-icon-shadow);
+
+  & > ui-icon {
+    --ui-icon-size: 4em;
+  }
+}
+
+orc-ability-die {
+  position: absolute;
+  top: 0.65em;
+  left: 0.65em;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  filter: var(--orc-ability-icon-shadow);
+
+  & > ui-icon {
+    --ui-icon-size: 4.8em;
+  }
+
+  & > span {
+    margin-top: -0.35em;
+    font-family: var(--font-lore);
+    font-size: 1.15em;
+    line-height: 1.2;
+    text-shadow: var(--orc-ability-text-shadow);
+  }
+}
+
+orc-ability-name {
+  position: absolute;
+  left: 1.15em;
+  bottom: 3.8em;
+  display: block;
+  max-height: calc(100% - 9em);
+  pointer-events: none;
+
+  & > h3 {
+    overflow: hidden;
+    max-height: inherit;
+    margin: 0;
+    font-family: var(--orc-ability-name-font);
+    font-size: 2em;
+    font-weight: 400;
+    line-height: 1.05;
+    letter-spacing: 0.025em;
+    text-transform: uppercase;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+    text-shadow: var(--orc-ability-text-shadow);
+  }
+}
+
+orc-ability-accent {
+  position: absolute;
+  left: 50%;
+  bottom: -1.2em;
+  display: block;
+  width: 4.4em;
+  height: 0.8em;
+  border-bottom: 0.1em solid var(--orc-ability-accent);
+  border-left: 0.1em solid var(--orc-ability-accent);
+  border-bottom-left-radius: 0.4em;
+}
+
+orc-ability-note {
+  position: absolute;
+  right: 1.15em;
+  bottom: 2.6em;
+  left: 7.7em;
+  display: flex;
+  align-items: center;
+  gap: 0.65em;
+  min-height: 6.5em;
+
+  & > p {
+    display: -webkit-box;
+    overflow: hidden;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 4;
+    line-clamp: 4;
+    margin: 0;
+    font-family: inherit;
+    font-size: 1.04em;
+    font-style: inherit;
+    font-weight: inherit;
+    line-height: 1.35;
+    text-shadow: var(--orc-ability-text-shadow);
+  }
+
+  &.with-dice {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.15em;
+  }
+
+  &.with-icon {
+    left: 7.7em;
+  }
+}
+
+orc-ability-note-icons {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 0.1em;
+  filter: var(--orc-ability-icon-shadow);
+
+  & > ui-icon {
+    --ui-icon-size: 3.9em;
+  }
+}
+
+orc-ability-card[data-domain='class'],
+orc-ability-card[data-domain='race'] {
+  & orc-ability-accent {
+    left: 0.35em;
+    bottom: -0.8em;
+    width: 1.5em;
+    height: 0.25em;
+    border: none;
+    border-radius: 0;
+    background: var(--orc-ability-accent);
+  }
+}
+
+orc-ability-card[data-domain='class'] {
+  & orc-ability-note {
+    display: none;
+    bottom: 2.55em;
+    left: 4.2em;
+    min-height: 0;
+    font-family: var(--orc-ability-flavor-font);
+    font-style: italic;
+    font-weight: 400;
+    text-align: right;
+  }
+}
+
+orc-ability-flavor {
+  position: absolute;
+  right: 1.15em;
+  bottom: 10em;
+  left: 4.2em;
+  display: none;
+  max-height: 12em;
+  overflow: hidden;
+  text-align: right;
+  & > p {
+    margin: 0;
+    font: italic 1.04em / 1.35 var(--orc-ability-flavor-font);
+    text-shadow: var(--orc-ability-text-shadow);
+  }
+}
+
+@container (min-width: 300px) {
+  orc-ability-card[data-domain='class'] orc-ability-note {
+    display: flex;
+    justify-content: flex-end;
+  }
+  orc-ability-flavor {
+    display: block;
+  }
+}
+
+orc-ability-card .masked {
+  font-family: var(--font-arcane);
+  color: var(--orc-ability-concealed);
+  opacity: 0.75;
+}
+
+orc-ability-card[data-variant='large'] orc-ability-flavor {
+  display: block;
+}
+
+orc-ability-card[data-variant='large'][data-domain='class'] orc-ability-note {
+  display: flex;
+  justify-content: flex-end;
+}

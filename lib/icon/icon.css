@@ -1,0 +1,48 @@
+ui-icon {
+  position: relative;
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+}
+
+@layer components {
+  ui-icon {
+    width: var(--ui-icon-size, 1.25em);
+    height: var(--ui-icon-size, 1.25em);
+  }
+}
+
+ui-icon > img,
+ui-icon > ui-icon-sprite {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+ui-icon > ui-icon-sprite {
+  display: block;
+  background-image: var(--ui-icon-atlas, none);
+  background-size: var(--ui-icon-atlas-size);
+  background-position: var(--ui-icon-atlas-position);
+  background-repeat: no-repeat;
+}
+
+ui-icon > svg {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  stroke: currentColor;
+}
+
+ui-icon[data-rotate='90'] {
+  rotate: 90deg;
+}
+
+ui-icon[data-rotate='180'] {
+  rotate: 180deg;
+}
+
+ui-icon[data-rotate='270'] {
+  rotate: 270deg;
+}

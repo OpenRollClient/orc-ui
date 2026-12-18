@@ -1,0 +1,115 @@
+ui-quick-menu {
+  display: flex;
+  position: absolute;
+  top: 0;
+  left: 0;
+  box-sizing: border-box;
+  min-width: 0;
+  min-height: 0;
+  flex-direction: column;
+  isolation: isolate;
+  border: 1px solid transparent;
+  border-radius: 0.65rem;
+  pointer-events: auto;
+}
+
+ui-quick-menu > ui-visual-root[data-root='face'] {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  outline: 1px solid var(--shell-band-line, var(--color-stroke));
+  background: var(--shell-band-bg, var(--color-surface));
+  box-shadow: var(--shell-panel-shadow, var(--ui-floating-shadow));
+  backdrop-filter: var(--shell-band-blur, blur(10px));
+}
+
+ui-quick-menu > ui-visual-root[data-root='overlay'] {
+  inset: 0;
+  z-index: 3;
+}
+
+ui-quick-menu > ui-window,
+ui-shell-rail > ui-quick-menu > ui-window {
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+}
+
+ui-quick-menu > ui-window > ui-window-content,
+ui-shell-rail > ui-quick-menu > ui-window > ui-window-content {
+  flex: 1 1 0;
+  min-height: 3.125rem;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-gutter: stable;
+  padding-block: 0.25rem;
+}
+
+ui-quick-menu > ui-window > ui-window-footer {
+  flex: 0 1 auto;
+  min-height: 0;
+  max-height: 45%;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+ui-quick-menu[inert] {
+  pointer-events: none;
+}
+
+ui-quick-menu > ui-window.static-host.fill > ui-window-header:has(> h2) {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 3.25rem;
+  padding: 0.5rem 0.65rem;
+  border-bottom: 1px solid var(--ui-frame-line-soft);
+}
+
+ui-quick-menu > ui-window.static-host.fill > ui-window-header:has(> h2) > h2 {
+  flex: 1 1 auto;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  font-size: 1.2rem;
+  text-align: start;
+  text-indent: 0;
+  overflow-wrap: anywhere;
+}
+
+ui-quick-menu > ui-window.static-host.fill > ui-window-header:has(> h2) > h2::after {
+  content: none;
+}
+
+ui-quick-menu > ui-window.static-host.fill > ui-window-header:has(> h2) > ui-window-actions {
+  position: static;
+  flex-shrink: 0;
+  margin-inline-start: auto;
+}
+
+.quick-menu-scrim {
+  display: block;
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  border: 0;
+  background: transparent;
+  pointer-events: auto;
+}
+
+@media (min-width: 1100px) and (min-height: 520px) {
+  .quick-menu-scrim {
+    display: none;
+  }
+}
+
+ui-quick-menu-empty {
+  display: block;
+  padding: 1rem;
+  color: var(--color-ink-muted);
+  font-family: var(--font-ui);
+  font-size: 0.85rem;
+}

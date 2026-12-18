@@ -1,0 +1,86 @@
+/* The item-flavored tab cell. Its LOOK lives in base/item-group.css under the
+   shared tabs grammar (`ui-tab-strip > .ui-item`) — this file only makes the
+   inner anchor/button a stretched, invisible control filling the cell. */
+
+.tab-item :is(a, button) {
+  all: unset;
+  /* `all: unset` resolves pointer-events to INHERIT — one inert ancestor and
+     the control goes dead to real pointers. Pin it. */
+  pointer-events: auto;
+  cursor: pointer;
+  color: inherit;
+}
+
+.tab-item :is(a, button)::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+
+.tab-item:has(:is(a, button):focus-visible) {
+  outline: 2px solid var(--color-focus-ring);
+  outline-offset: 2px;
+}
+
+.tab-item[data-disabled='1'] :is(a, button) {
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+/* Put padding on the native control so its measured tap target matches the
+   complete visual cell, including compact/coarse-pointer window headers. */
+ui-tab-strip > .tab-item > ui-visual-root[data-root='content'],
+.ui-list-row > ui-visual-root[data-root='content'] {
+  padding: 0;
+  width: 100%;
+}
+
+.tab-item :is(a, button) {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 0.5rem 0.875rem;
+}
+
+.tab-item :is(button, a):has(> ui-icon:first-child) {
+  gap: 0.3rem;
+}
+
+.tab-item[data-locked='1'] > ui-visual-root[data-root='content'] {
+  opacity: 1;
+}
+
+.tab-item[data-locked='1'] button > span {
+  opacity: 0.5;
+}
+
+.tab-item[data-locked='1'] ui-tooltip {
+  width: 100%;
+}
+
+.tab-item[data-disabled='1'] button[aria-disabled='true'] {
+  pointer-events: auto;
+}
+
+.tab-item[data-locked='1'] button > ui-icon {
+  flex: none;
+  margin-inline-start: 0.4rem;
+  color: var(--color-ink-muted);
+}
+
+.tab-item button > ui-badge {
+  flex: none;
+  margin-inline-start: 0.4rem;
+}
+
+.tab-item button > ui-badge > ui-visual-root[data-root='content'] {
+  pointer-events: none;
+}
+
+@media (pointer: coarse), (max-width: 1099px), (max-height: 519px) {
+  .tab-item :is(a, button) {
+    min-width: 44px;
+    min-height: 44px;
+  }
+}

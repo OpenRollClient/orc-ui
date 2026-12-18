@@ -1,0 +1,55 @@
+/* Paint roots (face/overlay/mask/invite) are inert: they layer over and under
+   the content and must never steal a press. CONTENT is the exception — it
+   carries the component's real DOM, buttons and links included, so it hit-tests
+   by default. A host that stretches a SIBLING hit target under its content
+   (UIChip's .chip-hit) opts its own content back out locally. */
+
+:root {
+  /* Match motion-profile.ts without a computed-style read on the JS paths. */
+  --ui-surface-enter-ms: 180ms;
+  --ui-surface-exit-ms: 150ms;
+  --ui-surface-enter-ease: cubic-bezier(0.333333, 1, 0.666667, 1);
+  --ui-surface-exit-ease: cubic-bezier(0.333333, 0, 0.666667, 0.333333);
+  --ui-geometry-duration: 340ms;
+  --ui-geometry-easing: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+ui-visual-root {
+  display: block;
+  pointer-events: none;
+}
+
+ui-visual-root[data-root='content'] {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45em;
+  pointer-events: auto;
+}
+
+ui-visual-root[data-hidden='1'] {
+  visibility: hidden;
+  opacity: 0;
+}
+
+ui-visual-root[data-root='invite'][data-hidden='1'] {
+  overflow: clip;
+}
+
+ui-visual-root[data-root='overlay'],
+ui-visual-root[data-root='invite'] {
+  position: absolute;
+}
+
+/* Artwork can fade independently; content roots retain their own layout and
+   never inherit a geometry animation from the frame. */
+ui-visual-root:not([data-root='content']) {
+  transition:
+    opacity var(--ui-surface-enter-ms) var(--ui-surface-enter-ease),
+    visibility 0s;
+}
+ui-visual-root:not([data-root='content'])[data-hidden='1'] {
+  transition:
+    opacity var(--ui-surface-exit-ms) var(--ui-surface-exit-ease),
+    visibility 0s var(--ui-surface-exit-ms);
+}

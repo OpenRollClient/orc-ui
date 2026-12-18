@@ -1,0 +1,17 @@
+{
+  "name": "orc-ui-gallery",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "vite build",
+    "dev": "vite"
+  },
+  "dependencies": {
+    "@openrollclient/ui": "0.2.0",
+    "svelte": "5.57.3"
+  },
+  "devDependencies": {
+    "vite": "7.3.8",
+    "@sveltejs/vite-plugin-svelte": "6.2.4"
+  }
+}

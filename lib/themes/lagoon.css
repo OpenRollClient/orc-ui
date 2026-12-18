@@ -1,0 +1,19 @@
+html[data-theme]:is([data-ui-mode-palette='lagoon'], [data-ui-palette='lagoon']:not([data-ui-mode-palette])),
+[data-ui-mode-preview='lagoon'] {
+  --orc-void: #091b1d;
+  --orc-surface: #10292c;
+  --orc-surface-raised: #1b393b;
+  --orc-stroke: #477e7c;
+  --orc-veil: rgb(9 27 29 / 80%);
+  --orc-ink: #effaf7;
+  --orc-ink-muted: #bad6d2;
+  --orc-ink-faint: #93b4b1;
+  --orc-action: #65d5c7;
+  --orc-action-hover: #88e5d9;
+  --orc-action-ink: #092725;
+  --orc-action-text: #8ce6d9;
+  --orc-arcane: #52bba9;
+  --orc-arcane-hover: #90ead9;
+  --orc-arcane-ink: var(--orc-void);
+  --orc-focus-ring: var(--orc-action-text);
+}

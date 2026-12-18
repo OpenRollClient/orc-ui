@@ -1,0 +1,220 @@
+@import '../control.css';
+
+/* A chip is a TOKEN — it IS a small thing: an item, a currency, a condition,
+   a filter. It speaks the same forged language as the badge (tone frame,
+   flat fill, spiked silhouette, the mark face) but it is the interactive
+   sibling: taller so it is a target, a medallion for identity, the whole
+   token picks, the trailing × takes it off. A badge marks something else and
+   never takes input. One --chip-tone drives ink, glow and medallion; the
+   frame is the receded brass hairline until a tone claims it. */
+
+ui-chip {
+  --chip-tone: var(--color-ink-muted);
+  --chip-frame: var(--ui-frame-line-soft);
+  --chip-frame-strong: var(--ui-frame-line);
+  --chip-clip: polygon(0.4rem 0, calc(100% - 0.4rem) 0, 100% 50%, calc(100% - 0.4rem) 100%, 0.4rem 100%, 0 50%);
+
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 1.5rem;
+  padding: 0 0.75rem;
+  color: color-mix(in srgb, var(--chip-tone) 75%, var(--color-ink));
+  font-family: var(--font-mark);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  line-height: 1;
+}
+
+/* The frame is the face's outer layer showing through a one-pixel inset. */
+ui-chip > ui-visual-root[data-root='face'] {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  clip-path: var(--chip-clip);
+  background: var(--chip-frame);
+}
+
+ui-chip > ui-visual-root[data-root='face']::before {
+  content: '';
+  position: absolute;
+  inset: 1px;
+  clip-path: var(--chip-clip);
+  background: color-mix(in srgb, var(--chip-tone) 10%, var(--color-veil));
+  transition: background 140ms ease;
+}
+
+ui-chip > ui-visual-root[data-root='content'] {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  pointer-events: none;
+
+  & b {
+    color: var(--color-ink);
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+ui-chip[data-density='1'] {
+  min-height: 1.25rem;
+  gap: 0.3rem;
+  padding: 0 0.6rem;
+  font-size: var(--control-label);
+}
+
+/* The whole token is the hit; the remove glyph sits above it. */
+ui-chip > .chip-hit {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+ui-chip > .chip-hit:focus-visible {
+  outline: none;
+  box-shadow: var(--ui-focus);
+}
+
+ui-chip:has(> .chip-hit:hover:not(:disabled)) > ui-visual-root[data-root='face'] {
+  background: var(--chip-frame-strong);
+}
+
+ui-chip:has(> .chip-hit:hover:not(:disabled)) > ui-visual-root[data-root='face']::before {
+  background: color-mix(in srgb, var(--chip-tone) 18%, var(--color-veil));
+}
+
+ui-chip > .chip-x {
+  position: relative;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 0.9rem;
+  height: 0.9rem;
+  margin-inline-end: -0.2rem;
+  border: 0;
+  padding: 0;
+  border-radius: 2px;
+  background: transparent;
+  color: color-mix(in srgb, var(--chip-tone) 60%, var(--color-ink));
+  font-size: 0.75rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+ui-chip > .chip-x > ui-icon {
+  --ui-icon-size: 0.9rem;
+}
+
+ui-chip > .chip-x:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--color-danger) 30%, transparent);
+  color: var(--color-ink);
+}
+
+ui-chip > .chip-x:focus-visible {
+  outline: none;
+  box-shadow: var(--ui-focus);
+}
+
+/* The picked token wears its tone: the frame brightens, the fill steps up. */
+ui-chip[data-selected='1'] {
+  color: var(--color-ink);
+}
+
+ui-chip[data-selected='1'] > ui-visual-root[data-root='face'] {
+  background: var(--chip-frame-strong);
+}
+
+ui-chip[data-selected='1'] > ui-visual-root[data-root='face']::before {
+  background: color-mix(in srgb, var(--chip-tone) 26%, var(--color-veil));
+}
+
+ui-chip[data-disabled='1'] {
+  opacity: 0.45;
+}
+
+ui-chip[data-disabled='1'] > .chip-hit,
+ui-chip[data-disabled='1'] > .chip-x {
+  cursor: not-allowed;
+}
+
+/* Breathe: the tone glow follows the cut silhouette. */
+ui-chip[data-breathe='1'] {
+  animation: ui-chip-breathe 2.2s ease-in-out infinite;
+}
+
+@keyframes ui-chip-breathe {
+  0%,
+  100% {
+    filter: drop-shadow(0 0 0 color-mix(in srgb, var(--chip-tone) 0%, transparent));
+  }
+
+  50% {
+    filter: drop-shadow(0 0 0.35rem color-mix(in srgb, var(--chip-tone) 55%, transparent));
+  }
+}
+
+/* Flash: one bright sweep when the shown amount moved. */
+/* The band sweeps INSIDE the fixed clip — animating the host itself would
+   carry the clip along and park a chip-shaped smear beside the chip forever. */
+ui-chip-flash {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  overflow: hidden;
+  clip-path: var(--chip-clip);
+  pointer-events: none;
+}
+
+ui-chip-flash::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(100deg, transparent 25%, color-mix(in srgb, white 40%, transparent) 50%, transparent 75%);
+  animation: ui-chip-sweep 450ms ease-out forwards;
+}
+
+@keyframes ui-chip-sweep {
+  0% {
+    transform: translateX(-100%);
+  }
+
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+ui-chip[data-tone='1'] {
+  --chip-tone: var(--color-action);
+}
+
+ui-chip[data-tone='2'] {
+  --chip-tone: var(--color-rarity-uncommon);
+}
+
+ui-chip[data-tone='3'] {
+  --chip-tone: var(--color-rarity-legendary);
+}
+
+ui-chip[data-tone='4'] {
+  --chip-tone: var(--color-danger);
+}
+
+ui-chip[data-tone='5'] {
+  --chip-tone: var(--color-rarity-veryrare);
+}
+
+/* A toned chip frames itself in its tone; the neutral one keeps the hairline. */
+ui-chip[data-tone]:not([data-tone='0']) {
+  --chip-frame: color-mix(in srgb, var(--chip-tone) 50%, var(--color-stroke));
+  --chip-frame-strong: color-mix(in srgb, var(--chip-tone) 85%, var(--color-stroke));
+}

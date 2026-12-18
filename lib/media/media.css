@@ -1,0 +1,130 @@
+ui-media {
+  display: block;
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  isolation: isolate;
+  border-radius: inherit;
+  background: var(--color-void);
+}
+
+/* The themed placeholder. Never a grey box and never a "Missing" poster: a
+   sigil struck on the skin's own tooth. `.orc-media-sigil` is the same look for
+   BlurUpImage, which is a plain <div> tree rather than a custom element. */
+ui-media-empty,
+.orc-media-sigil {
+  --orc-media-sigil: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64' fill='none' stroke='%23000' stroke-width='2.5' stroke-linejoin='round'><circle cx='32' cy='32' r='22'/><path d='M32 12 52 32 32 52 12 32Z'/><circle cx='32' cy='32' r='4'/></svg>");
+
+  display: grid;
+  position: absolute;
+  inset: 0;
+  place-items: center;
+  border-radius: inherit;
+  box-shadow: inset 0 0 0 1px var(--ui-frame-line-soft);
+  background:
+    radial-gradient(120% 90% at 50% 0%, color-mix(in srgb, var(--color-surface-raised) 85%, transparent), transparent 72%),
+    repeating-linear-gradient(45deg, color-mix(in srgb, var(--color-ink) 5%, transparent) 0 1px, transparent 1px 6px),
+    repeating-linear-gradient(-45deg, color-mix(in srgb, var(--color-void) 55%, transparent) 0 1px, transparent 1px 9px), var(--color-surface);
+}
+
+ui-media-empty::after,
+.orc-media-sigil::after {
+  content: '';
+  width: 46%;
+  max-width: 7rem;
+  aspect-ratio: 1;
+  background: color-mix(in srgb, var(--color-ink-faint) 70%, transparent);
+  mask-image: var(--orc-media-sigil);
+  mask-repeat: no-repeat;
+  mask-position: center;
+  mask-size: contain;
+  -webkit-mask-image: var(--orc-media-sigil);
+  -webkit-mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  -webkit-mask-size: contain;
+}
+
+ui-media-empty[data-kind='creature'],
+.orc-media-sigil[data-kind='creature'] {
+  --orc-media-sigil: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64' fill='none' stroke='%23000' stroke-width='2.5' stroke-linejoin='round'><path d='M14 20h36L32 50Z'/><circle cx='24' cy='29' r='3' fill='%23000' stroke='none'/><circle cx='40' cy='29' r='3' fill='%23000' stroke='none'/></svg>");
+}
+
+ui-media-empty[data-kind='spell'],
+.orc-media-sigil[data-kind='spell'] {
+  --orc-media-sigil: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64' fill='none' stroke='%23000' stroke-width='2.5' stroke-linecap='round'><path d='M32 6v52M6 32h52M15 15 49 49M49 15 15 49'/><circle cx='32' cy='32' r='8'/></svg>");
+}
+
+ui-media-empty[data-kind='item'],
+.orc-media-sigil[data-kind='item'] {
+  --orc-media-sigil: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64' fill='none' stroke='%23000' stroke-width='2.5' stroke-linejoin='round'><path d='M32 8 56 32 32 56 8 32Z'/><path d='M32 20 44 32 32 44 20 32Z'/></svg>");
+}
+
+ui-media-empty[data-kind='class'],
+.orc-media-sigil[data-kind='class'] {
+  --orc-media-sigil: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64' fill='none' stroke='%23000' stroke-width='2.5' stroke-linejoin='round'><path d='M32 7 54 15v18c0 12-10 20-22 24-12-4-22-12-22-24V15Z'/><path d='M32 21v20'/></svg>");
+}
+
+ui-media-empty[data-kind='race'],
+ui-media-empty[data-kind='character'],
+.orc-media-sigil[data-kind='race'],
+.orc-media-sigil[data-kind='character'] {
+  --orc-media-sigil: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64' fill='none' stroke='%23000' stroke-width='2.5' stroke-linecap='round'><circle cx='32' cy='20' r='8'/><path d='M12 50a20 20 0 0 1 40 0'/><path d='M21 50a11 11 0 0 1 22 0'/></svg>");
+}
+
+ui-media-empty[data-kind='background'],
+.orc-media-sigil[data-kind='background'] {
+  --orc-media-sigil: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64' fill='none' stroke='%23000' stroke-width='2.5' stroke-linejoin='round'><path d='M17 8h30v48L32 45 17 56Z'/><path d='M25 22h14'/></svg>");
+}
+
+ui-media-empty[data-kind='trait'],
+.orc-media-sigil[data-kind='trait'] {
+  --orc-media-sigil: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64' fill='none' stroke='%23000' stroke-width='2.5' stroke-linejoin='round'><path d='M32 7 55 20v24L32 57 9 44V20Z'/><path d='M22 32h20'/></svg>");
+}
+
+/* Secret art is a sigil, never the real image dimmed — and never the kind
+   sigil either, or the placeholder leaks the type it is hiding. */
+ui-media-empty[data-kind='secret'],
+.orc-media-sigil[data-kind='secret'] {
+  --orc-media-sigil: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64' fill='none' stroke='%23000' stroke-width='2.5' stroke-linecap='round'><circle cx='32' cy='32' r='22'/><path d='M25 26a7.5 7.5 0 0 1 14 3.2c0 5-7 6.3-7 11.3'/><circle cx='32' cy='46' r='2' fill='%23000' stroke='none'/></svg>");
+}
+
+ui-media > img,
+ui-media > video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+ui-media > img {
+  opacity: 0;
+  transform: scale(1);
+  transition:
+    opacity 700ms ease-out,
+    transform 700ms ease-out;
+}
+
+ui-media[data-image='1'] > img {
+  opacity: 1;
+}
+
+ui-media[data-hover='1'] > img {
+  transform: scale(1.1);
+}
+
+ui-media[data-video='1'] > img {
+  opacity: 0;
+}
+
+ui-media > video {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 500ms ease;
+}
+
+ui-media[data-video='1'] > video {
+  opacity: 1;
+}

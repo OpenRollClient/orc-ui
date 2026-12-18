@@ -1,0 +1,179 @@
+orc-object-card[data-variant='horizontal'],
+orc-object-card[data-variant='tooltip'] {
+  aspect-ratio: 25 / 12;
+
+  & orc-object-face {
+    font-size: calc(100cqw / 800);
+    border-radius: 10em;
+    color: var(--orc-ability-paper-ink);
+  }
+  & orc-object-art {
+    right: auto;
+    width: 324em;
+  }
+  & orc-object-shade {
+    right: auto;
+    width: 324em;
+  }
+  & orc-object-paper {
+    position: absolute;
+    inset: 0 0 0 288em;
+    z-index: -1;
+    display: block;
+    pointer-events: none;
+  }
+  & orc-object-frame {
+    border-width: 1em;
+  }
+  & orc-object-readout {
+    color: var(--orc-object-ink);
+  }
+  & orc-object-name {
+    top: 22em;
+    right: 120em;
+    bottom: auto;
+    left: 336em;
+    min-width: 0;
+    & > h3 {
+      max-width: 100%;
+      max-height: none;
+      font-size: calc(36em * var(--title-fit, 1));
+      writing-mode: horizontal-tb;
+      transform: none;
+      text-shadow: none;
+    }
+  }
+  & orc-object-accent {
+    top: 70em;
+    left: 336em;
+    background: var(--orc-ability-accent);
+  }
+  & orc-object-body {
+    position: absolute;
+    inset: 94em 116em 122em 336em;
+    display: flex;
+    flex-direction: column;
+    gap: 12em;
+    line-height: 25.65em;
+    overflow: hidden;
+  }
+  & orc-object-description,
+  & orc-object-flavor {
+    position: static;
+    display: block;
+    flex-shrink: 0;
+    width: auto;
+    height: auto;
+    max-height: none;
+    overflow: visible;
+    & > p {
+      display: block;
+      height: auto;
+      max-height: none;
+      font-size: 19em;
+      line-height: 1.35;
+      text-align: left;
+      text-shadow: none;
+      line-clamp: unset;
+      -webkit-line-clamp: unset;
+    }
+  }
+  & orc-object-description > p {
+    font-family: var(--font-ui);
+    font-style: normal;
+  }
+  & orc-object-description orc-card-notation {
+    color: var(--orc-object-ink);
+    font-size: 0.0526316em;
+  }
+  & orc-object-flavor > p {
+    font-family: var(--orc-creature-font-stat);
+  }
+  & orc-object-marks {
+    top: 20em;
+    right: 26em;
+    width: 44em;
+    grid-auto-rows: 62em;
+  }
+  & orc-object-mark {
+    width: 44em;
+    grid-template-rows: 44em 18em;
+    & > ui-icon {
+      --ui-icon-size: 44em;
+      filter: var(--orc-object-paper-icon-shadow);
+    }
+    & > span {
+      font-size: 14em;
+      text-shadow: none;
+    }
+  }
+  & orc-object-tags {
+    top: auto;
+    right: 116em;
+    bottom: 76em;
+    left: 336em;
+    flex-wrap: nowrap;
+  }
+  & orc-object-counter {
+    top: auto;
+    right: 26em;
+    bottom: 120em;
+    &[data-placement='row'] {
+      top: auto;
+      bottom: 76em;
+    }
+    & > strong {
+      font-size: 25em;
+    }
+    & > small {
+      font-size: 14em;
+    }
+  }
+  & orc-object-handling,
+  & orc-object-action {
+    color: var(--orc-object-ink);
+  }
+  & orc-object-commerce {
+    top: auto;
+    right: 24em;
+    bottom: 32em;
+    left: 336em;
+    height: 32em;
+    border-color: var(--orc-object-paper-rule);
+  }
+  & orc-object-category,
+  & orc-object-category > span,
+  & orc-object-values > strong small {
+    color: var(--orc-ability-paper-ink);
+  }
+  & orc-card-credit {
+    right: 2.285714em;
+    bottom: 1.142857em;
+    left: 32em;
+    color: var(--orc-ability-paper-muted);
+    text-align: right;
+  }
+  & .masked {
+    color: var(--orc-ability-paper-concealed);
+  }
+  & orc-object-readout .masked,
+  & orc-object-action.masked,
+  & orc-object-handling.masked {
+    color: var(--orc-ability-concealed);
+  }
+  &[data-kind='ability'] {
+    & orc-object-body {
+      bottom: 88em;
+    }
+    & orc-object-tags {
+      bottom: 40em;
+    }
+  }
+}
+
+orc-object-card[data-variant='tooltip'] {
+  aspect-ratio: 30 / 12;
+  & orc-object-face {
+    font-size: calc(100cqw / 960);
+  }
+}

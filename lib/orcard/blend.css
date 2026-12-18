@@ -1,0 +1,66 @@
+orc-card-blend {
+  --orc-blend-vellum: var(--orc-vellum-asset, none);
+  --orc-blend-surface: var(--orc-blend-paper) center / cover var(--orc-parchment-surface);
+  position: relative;
+  display: block;
+  isolation: isolate;
+  container-type: inline-size;
+  min-inline-size: 0;
+  clip-path: inset(0 round var(--orc-blend-radius, 0.5rem));
+  aspect-ratio: 816 / 1076;
+}
+
+orc-blend-backing,
+orc-blend-card,
+orc-blend-paper {
+  position: absolute;
+  display: block;
+  inset: var(--blend-y) auto auto var(--blend-x);
+  inline-size: var(--blend-w);
+}
+
+orc-blend-backing {
+  block-size: var(--blend-h);
+  border: 1px solid var(--orc-parchment-stroke);
+  border-radius: 0.2rem;
+  background: var(--orc-blend-surface);
+  box-shadow: var(--orc-creature-shadow);
+  transform: rotate(-3deg);
+}
+
+orc-blend-card {
+  block-size: var(--blend-h);
+  overflow: clip;
+
+  & > orc-card-illustration {
+    block-size: 100%;
+  }
+}
+
+orc-blend-sheet {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  display: block;
+  background: var(--orc-blend-paper) center / 100% 100% no-repeat;
+  mask: var(--orc-blend-mask) center / 100% 100% no-repeat;
+  pointer-events: none;
+}
+
+orc-blend-paper {
+  z-index: 3;
+  color: var(--orc-parchment-ink);
+  --color-void: var(--orc-parchment-void);
+  --color-surface: var(--orc-parchment-surface);
+  --color-surface-raised: var(--orc-parchment-surface-raised);
+  --color-ink: var(--orc-parchment-ink);
+  --color-ink-muted: var(--orc-parchment-ink-muted);
+  --color-stroke: var(--orc-parchment-stroke);
+  --color-action-text: var(--orc-parchment-action-text);
+}
+
+orc-blend-paper[data-paper] {
+  padding: 0.4em;
+  border-radius: 0.25rem;
+  background: var(--orc-parchment-surface);
+}

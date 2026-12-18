@@ -1,0 +1,70 @@
+@import './deck-tokens.css';
+
+ui-budget-meter {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  min-width: 0;
+  padding-block: 0.45rem;
+  color: var(--color-ink);
+  font-family: var(--font-ui);
+}
+
+ui-budget-heading {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  min-width: 0;
+  font-size: 0.75rem;
+}
+
+ui-budget-heading > span {
+  overflow-wrap: anywhere;
+}
+
+ui-budget-heading > strong {
+  margin-inline-start: auto;
+  color: var(--deck-lit-text);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+ui-budget-track {
+  display: block;
+  height: 0.35rem;
+  overflow: hidden;
+  border: 1px solid var(--ui-frame-line-soft);
+  border-radius: 999px;
+  background: var(--color-void);
+}
+
+ui-budget-fill {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--deck-lit);
+}
+
+ui-budget-meter[data-new='1'] ui-budget-fill {
+  background: var(--deck-new);
+}
+
+ui-budget-meter[data-overflow='1'] :is(ui-budget-fill, ui-budget-heading > strong) {
+  color: var(--color-danger);
+}
+
+ui-budget-meter[data-overflow='1'] ui-budget-fill {
+  background: var(--color-danger);
+}
+
+@media (forced-colors: active) {
+  ui-budget-track {
+    border-color: CanvasText;
+    background: Canvas;
+  }
+
+  ui-budget-fill {
+    background: Highlight;
+  }
+}

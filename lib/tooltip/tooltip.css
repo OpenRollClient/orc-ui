@@ -1,0 +1,100 @@
+@import '../control.css';
+
+ui-tooltip {
+  display: inline-flex;
+  position: relative;
+}
+
+ui-tooltip-tip {
+  display: none;
+  position: absolute;
+  z-index: 40;
+  width: max-content;
+  max-width: var(--ui-tooltip-max-width, 16em);
+  pointer-events: none;
+  border: 1px solid var(--ui-frame-line);
+  background: var(--ui-plate-veil);
+  color: var(--color-ink);
+  box-shadow: var(--ui-floating-shadow);
+  padding: 0.45em 0.7em;
+  font-family: var(--font-ui);
+  font-size: 0.75em;
+  line-height: 1.35;
+  opacity: 0;
+  white-space: nowrap;
+}
+
+ui-tooltip[data-side='0'] > ui-tooltip-tip {
+  bottom: calc(100% + 0.45em);
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+ui-tooltip[data-side='1'] > ui-tooltip-tip {
+  top: calc(100% + 0.45em);
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+ui-tooltip[data-side='2'] > ui-tooltip-tip {
+  top: 50%;
+  right: calc(100% + 0.45em);
+  transform: translateY(-50%);
+}
+
+ui-tooltip[data-side='3'] > ui-tooltip-tip {
+  top: 50%;
+  left: calc(100% + 0.45em);
+  transform: translateY(-50%);
+}
+
+ui-tooltip:hover > ui-tooltip-tip:not([data-interest-invoker='1']),
+ui-tooltip:focus-within > ui-tooltip-tip:not([data-interest-invoker='1']),
+ui-tooltip-tip[data-interest-invoker='1']:popover-open {
+  display: block;
+}
+
+ui-tooltip:hover > ui-tooltip-tip,
+ui-tooltip:focus-within > ui-tooltip-tip,
+ui-tooltip-tip[data-interest-invoker='1']:popover-open {
+  opacity: 1;
+}
+
+ui-tooltip :is(button, a)[interestfor] {
+  interest-delay-start: var(--ui-tooltip-delay-ms, 280ms);
+  interest-delay-end: 0ms;
+}
+
+ui-tooltip-tip {
+  transition:
+    opacity var(--ui-tooltip-fade-ms, 140ms) ease var(--ui-tooltip-delay-ms, 280ms),
+    display var(--ui-tooltip-fade-ms, 140ms) allow-discrete,
+    overlay var(--ui-tooltip-fade-ms, 140ms) allow-discrete;
+}
+
+@starting-style {
+  ui-tooltip-tip:popover-open {
+    opacity: 0;
+  }
+}
+
+ui-tooltip:not(:hover):not(:focus-within) > ui-tooltip-tip {
+  transition-delay: 0ms;
+}
+
+ui-tooltip-tip[data-wrap='1'] {
+  width: max-content;
+  max-width: var(--ui-tooltip-max-width, 18em);
+  white-space: normal;
+}
+
+ui-tooltip[data-content='1'] {
+  --ui-tooltip-max-width: min(32.4rem, calc(100vw - 2rem));
+
+  & > ui-tooltip-tip {
+    padding: 0;
+    border: none;
+    background: none;
+    box-shadow: none;
+  }
+}

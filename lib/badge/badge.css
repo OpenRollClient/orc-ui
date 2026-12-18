@@ -1,0 +1,253 @@
+@import '../control.css';
+
+/* A badge is a MARK, never a control: it annotates something else with a
+   status tone, a live count, or the entity's own domain identity. Every
+   badge is the forged plaque — a tone frame around a flat fill, cut to a
+   silhouette (--badge-clip) that data-cut varies. The label wears the mark
+   face; a leading ornament sigil gives the purpose a shape before the words
+   do. One --badge-tone drives ink, sigil, ping and glow; the frame is the
+   receded brass hairline until a tone or a domain claims it. */
+
+ui-badge {
+  --badge-tone: var(--color-ink-muted);
+  --badge-frame: var(--ui-frame-line-soft);
+  --badge-clip: polygon(0.3rem 0, calc(100% - 0.3rem) 0, 100% 50%, calc(100% - 0.3rem) 100%, 0.3rem 100%, 0 50%);
+
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  min-height: 1.125rem;
+  padding: 0 0.55rem;
+  color: color-mix(in srgb, var(--badge-tone) 78%, var(--color-ink));
+  font-family: var(--font-mark);
+  font-size: var(--control-label);
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  line-height: 1;
+}
+
+/* The frame is the face's outer layer showing through a one-pixel inset. */
+ui-badge > ui-visual-root[data-root='face'] {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  clip-path: var(--badge-clip);
+  background: var(--badge-frame);
+}
+
+ui-badge > ui-visual-root[data-root='face']::before {
+  content: '';
+  position: absolute;
+  inset: 1px;
+  clip-path: var(--badge-clip);
+  background: color-mix(in srgb, var(--badge-tone) 12%, var(--color-surface-raised));
+}
+
+ui-badge > ui-visual-root[data-root='content'] {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+/* Compact narrows the plaque; the label keeps the comfortable size so the
+   mark never loses its air. */
+ui-badge[data-density='1'] {
+  min-height: 1.0625rem;
+  padding: 0 0.5rem;
+}
+
+/* PLAQUE — chamfered octagon, no spikes. */
+ui-badge[data-cut='1'] {
+  --badge-clip: polygon(0.2rem 0, calc(100% - 0.2rem) 0, 100% 0.2rem, 100% calc(100% - 0.2rem), calc(100% - 0.2rem) 100%, 0.2rem 100%, 0 calc(100% - 0.2rem), 0 0.2rem);
+
+  padding: 0 0.5rem;
+}
+
+/* PENNANT — flat lead edge, one trailing spike. */
+ui-badge[data-cut='2'] {
+  --badge-clip: polygon(0 0, calc(100% - 0.55rem) 0, 100% 50%, calc(100% - 0.55rem) 100%, 0 100%);
+
+  padding: 0 0.7rem 0 0.45rem;
+}
+
+ui-badge[data-round='1'] {
+  justify-content: center;
+  min-width: 1.375rem;
+  padding: 0 0.4rem;
+}
+
+ui-badge[data-round='1'][data-density='1'] {
+  min-width: 1.25rem;
+}
+
+ui-badge[data-ornament='1'] > ui-visual-root[data-root='content']::before {
+  content: '';
+  width: 0.35rem;
+  height: 0.35rem;
+  border-radius: 50%;
+  background: var(--badge-tone);
+  box-shadow: 0 0 0.3rem color-mix(in srgb, var(--badge-tone) 60%, transparent);
+}
+
+ui-badge > ui-visual-root[data-root='content'] > ui-icon {
+  --ui-icon-size: 1em;
+}
+
+/* Ping: a solid tone echo of the plaque's own shape, expanding, looping. */
+ui-badge > ui-visual-root[data-root='overlay'] {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+}
+
+ui-badge > ui-visual-root[data-root='overlay'][data-loop='1']::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  clip-path: var(--badge-clip);
+  background: color-mix(in srgb, var(--badge-tone) 35%, transparent);
+  animation: ui-badge-ping 1.6s ease-out infinite;
+}
+
+@keyframes ui-badge-ping {
+  0% {
+    transform: scale(1);
+    opacity: 0.75;
+  }
+
+  100% {
+    transform: scale(1.45);
+    opacity: 0;
+  }
+}
+
+/* Breathe: the tone glow swells while the state is ongoing. */
+ui-badge[data-breathe='1'] {
+  animation: ui-badge-breathe 2.2s ease-in-out infinite;
+}
+
+@keyframes ui-badge-breathe {
+  0%,
+  100% {
+    filter: drop-shadow(0 0 0 color-mix(in srgb, var(--badge-tone) 0%, transparent));
+  }
+
+  50% {
+    filter: drop-shadow(0 0 0.35rem color-mix(in srgb, var(--badge-tone) 60%, transparent));
+  }
+}
+
+/* Flash: one bright sweep when the shown value moved. */
+ui-badge-flash {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  overflow: hidden;
+  clip-path: var(--badge-clip);
+  pointer-events: none;
+  background: linear-gradient(100deg, transparent 25%, color-mix(in srgb, white 35%, transparent) 50%, transparent 75%);
+  animation: ui-badge-sweep 450ms ease-out forwards;
+}
+
+@keyframes ui-badge-sweep {
+  0% {
+    transform: translateX(-100%);
+  }
+
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+/* Tones and domain identity all speak through the one var. `data-rarity`
+   wins over `data-school`; an obscured badge carries neither. */
+ui-badge[data-tone='1'] {
+  --badge-tone: var(--color-action);
+}
+
+ui-badge[data-tone='2'] {
+  --badge-tone: var(--color-rarity-uncommon);
+}
+
+ui-badge[data-tone='3'] {
+  --badge-tone: var(--color-rarity-legendary);
+}
+
+ui-badge[data-tone='4'] {
+  --badge-tone: var(--color-danger);
+}
+
+ui-badge[data-tone='5'] {
+  --badge-tone: var(--color-rarity-veryrare);
+}
+
+ui-badge[data-rarity='common'] {
+  --badge-tone: var(--color-rarity-common);
+}
+
+ui-badge[data-rarity='uncommon'] {
+  --badge-tone: var(--color-rarity-uncommon);
+}
+
+ui-badge[data-rarity='rare'] {
+  --badge-tone: var(--color-rarity-rare);
+}
+
+ui-badge[data-rarity='veryrare'] {
+  --badge-tone: var(--color-rarity-veryrare);
+}
+
+ui-badge[data-rarity='legendary'] {
+  --badge-tone: var(--color-rarity-legendary);
+}
+
+ui-badge[data-rarity='artifact'] {
+  --badge-tone: var(--color-rarity-artifact);
+}
+
+ui-badge[data-school='abjuration'] {
+  --badge-tone: var(--color-school-abjuration);
+}
+
+ui-badge[data-school='conjuration'] {
+  --badge-tone: var(--color-school-conjuration);
+}
+
+ui-badge[data-school='divination'] {
+  --badge-tone: var(--color-school-divination);
+}
+
+ui-badge[data-school='enchantment'] {
+  --badge-tone: var(--color-school-enchantment);
+}
+
+ui-badge[data-school='evocation'] {
+  --badge-tone: var(--color-school-evocation);
+}
+
+ui-badge[data-school='illusion'] {
+  --badge-tone: var(--color-school-illusion);
+}
+
+ui-badge[data-school='necromancy'] {
+  --badge-tone: var(--color-school-necromancy);
+}
+
+ui-badge[data-school='transmutation'] {
+  --badge-tone: var(--color-school-transmutation);
+}
+
+ui-badge[data-school='generic'] {
+  --badge-tone: var(--color-school-generic);
+}
+
+/* A toned or domain-tinted badge frames itself in its tone; the neutral one
+   keeps the hairline. */
+ui-badge:is([data-tone]:not([data-tone='0']), [data-rarity]:not([data-rarity='']), [data-school]:not([data-school=''])) {
+  --badge-frame: color-mix(in srgb, var(--badge-tone) 55%, var(--color-stroke));
+}

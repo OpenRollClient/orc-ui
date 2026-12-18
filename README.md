@@ -1,29 +1,39 @@
 # OpenRollClient UI
 
-Portable Svelte 5 components. [Explore the interactive gallery](https://openrollclient.github.io/orc-ui/).
+Svelte 5 components extracted from OpenRollClient. The package includes controls, composable windows, input prompts, card faces and layout primitives. See the [gallery](https://openrollclient.github.io/orc-ui/) and [migration evidence](COVERAGE.md).
 
-Install with `npm install @openrollclient/ui` in a Svelte 5 project using the Svelte Vite plugin.
+## Install
+
+Use a Svelte-aware bundler such as Vite with the Svelte plugin. The package ships Svelte and TypeScript source.
+
+```sh
+npm install --save-exact @openrollclient/ui@0.2.0
+```
+
+Set `data-theme="orc-dark"` on the document element. Set `data-ui-palette` to `orc-dark`, `crimson` or `lagoon`. The global theme includes Tailwind base styles. Import it once.
 
 ```svelte
 <script>
-  import { UIButton, UIKbd, UILabel } from '@openrollclient/ui'
+  import { UIButton, UIKbd } from '@openrollclient/ui'
   import '@openrollclient/ui/theme.css'
-  let count = $state(0)
+  let saved = $state(false)
 </script>
 
-<div data-orc-skin="night">
-  <UILabel>Count {count}</UILabel>
-  <UIButton onclick={() => count++}>Add</UIButton>
-  <UIKbd keys="Ctrl+K" />
-</div>
+<UIButton onclick={() => saved = true} disabled={saved}>
+  {saved ? 'Saved' : 'Save'}
+</UIButton>
+<UIKbd keys="Ctrl+S" />
 ```
 
-Use night, forest or paper on a container. Override --orc-action, --orc-ink, --orc-surface, --orc-stroke and --orc-bright locally. UIVisualRoot separates the button face, content and overlay. Set EUiButtonFlags.Submit to submit a form. For a focusable unavailable action, set disabled and focusableWhenDisabled and supply describedBy with a help element ID.
+## Host responsibilities
 
-## Compatibility
+- Use `configureUI` during application startup for media, icon URLs, focus and dismissal. Use `configureInputAtlas` for device artwork. Without an atlas, input prompts display their text legend. Use `configureCardAssets` for marks, actions and dice. These configuration functions are process-wide. Keep user-specific data out of them.
+- Import `@openrollclient/ui/window.css` for windows. Use `provideWindowHost` in a parent component for managed windows and `provideTabHost` for navigation, translated hints and key bindings. Unmanaged tabs accept `selected` and `onSelect`.
+- Supply only authorized presentation data to cards. The host must remove withheld data before it reaches the UI. The `masked` option in `defineCard` changes presentation and provides no access control. Pass prepared entity, public profile or loading data to the hand slideshow. The host resolves content and owns permissions, rules and persistence.
+- The host supplies art, paper textures, atlas files and custom fonts. See the CSS variables in `lib/themes/cards.css` and `lib/orcard/paper-surface.css`. Modesto, game illustrations and controller atlases are excluded. Outfit is installed from Fontsource. Lucide attribution is in lucide.txt.
 
-0.1.0 is an initial standalone API. UIKbd and UILabel are extracted components and can also be imported directly from @openrollclient/ui/UIKbd.svelte and @openrollclient/ui/UILabel.svelte. Those two imports include their own styles. Other controls are portable implementations. They do not replace game-specific contracts. ORCard takes title, subtitle and child content. The host resolves entities, permissions, routing, translations and assets.
+## Verification
 
-## Development
+Run `npm ci`, `npm run check`, `npm run styles` and `npm pack`. Pass the resulting archive path to `npm run consumer -- <archive>` to build a clean application. With a published version, run `npm --prefix gallery ci`, `npm run build`, `npm test` and `npm run consumer`. Browser tests require Chromium or Chrome on Windows.
 
-Run `npm ci`, `npm run build` and `npm test`. Tests use Chrome on Windows and Playwright Chromium elsewhere. Use `npm run dev` for the gallery. The public gallery icon is OpenRollClient branding and is excluded from the npm package.
+Set `ORC_FRONT_SRC` to the prepared reference source directory for `npm run parity`. The isolated comparisons share a theme and do not certify complete game screens. Set `ORC_ROOT` to the installed game checkout for `npm run verify:release`. That check requires registry integrity, matching installed sources, exact dependency pins, the gallery inventory and a real game import.

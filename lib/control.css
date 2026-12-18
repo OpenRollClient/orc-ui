@@ -1,0 +1,47 @@
+/* THE CONTROL CONTRACT — one metric scale and one focus law for every
+   control. Metrics are rem so a control is the same physical size in every
+   context; em sizing was why no two controls lined up.
+
+   Faces are FORGED: a dark outer line, a lit top edge, a shaded foot, and a
+   brass rim (`--ui-rim`) for controls that sit on a plate. */
+
+ui-button,
+ui-input,
+ui-textarea,
+ui-toggle,
+ui-badge,
+ui-toast,
+ui-tooltip-tip,
+ui-input-menu,
+ui-check,
+ui-chip,
+ui-slider,
+ui-stepper,
+ui-meter,
+ui-ring,
+ui-player-creature-placement select {
+  --ui-radius: 0.25rem;
+  --control-h: 2.25rem;
+  --control-h-compact: 1.75rem;
+  --control-font: 0.8125rem;
+  --control-label: 0.6875rem;
+  --control-pad-x: 0.625rem;
+  --control-gap: 0.5rem;
+  --ui-face: inset 0 0.07em 0 color-mix(in srgb, white 16%, transparent), inset 0 -0.1em 0.12em color-mix(in srgb, black 40%, transparent);
+  --ui-well: inset 0 0.16em 0.4em color-mix(in srgb, black 55%, transparent);
+  --ui-rim: 0 0 0 1px rgb(0 0 0 / 65%);
+  --ui-glow: 0 0 0 0.08em color-mix(in srgb, var(--color-action) 35%, transparent);
+  --ui-focus: 0 0 0 2px color-mix(in srgb, var(--color-focus-ring) 55%, transparent);
+}
+
+ui-button > button,
+ui-input,
+ui-textarea,
+ui-toast,
+ui-tooltip-tip,
+ui-input-menu,
+ui-toggle > button,
+ui-check-box,
+ui-player-creature-placement select {
+  border-radius: var(--ui-radius);
+}

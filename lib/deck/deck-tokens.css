@@ -1,0 +1,14 @@
+ui-tree,
+ui-deck-tile,
+ui-deck-row,
+ui-state-mark,
+ui-new-mark,
+ui-budget-meter,
+ui-requirement-chain,
+ui-level-banner {
+  --deck-lit: var(--orc-metal, var(--color-action-text));
+  --deck-lit-text: var(--orc-metal-text, var(--color-action-text));
+  --deck-lit-ink: var(--orc-metal-ink, var(--color-void));
+  --deck-new: var(--color-action-text);
+  --deck-hit: max(2.75rem, 44px);
+}

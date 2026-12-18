@@ -1,0 +1,32 @@
+orc-card-flavor {
+  position: absolute;
+  right: 0.8em;
+  bottom: 0.8em;
+  display: none;
+  overflow: hidden;
+  width: 54%;
+  max-height: calc(100% - 7.2em);
+  pointer-events: none;
+
+  & > p {
+    margin: 0;
+    color: var(--orc-ability-ink);
+    font: italic 0.9em / 1.375 var(--font-ui);
+    text-align: right;
+    text-shadow: var(--orc-ability-text-shadow);
+  }
+}
+
+@container (min-width: 300px) {
+  orc-card-flavor {
+    display: block;
+  }
+}
+
+[data-variant='large'] orc-card-flavor {
+  display: block;
+}
+
+[data-orc-card-outline][data-variant='large'] > orc-card-flavor {
+  bottom: 2.2em;
+}

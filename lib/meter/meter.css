@@ -1,0 +1,202 @@
+@import '../control.css';
+
+ui-meter {
+  --meter-gap: 2px;
+  --meter-segments: 1;
+
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  inline-size: 100%;
+  min-inline-size: 8rem;
+}
+
+ui-meter-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--control-gap);
+}
+
+ui-meter-head > .meter-label {
+  font-family: var(--font-display);
+  font-size: var(--control-label);
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-ink-muted);
+  text-shadow: 0 1px 0 color-mix(in srgb, black 60%, transparent);
+}
+
+ui-meter-head > .meter-label:empty {
+  display: none;
+}
+
+/* THE TROUGH — a forged channel, not a web pill: squared bezel with a dark
+   outer edge and the receded brass hairline just inside, brushed floor,
+   sunken well, a light-catch on the lower lip. */
+ui-meter-track {
+  position: relative;
+  display: flex;
+  overflow: hidden;
+  block-size: 0.875rem;
+  border: 1px solid color-mix(in srgb, black 82%, transparent);
+  border-radius: 2px;
+  background:
+    repeating-linear-gradient(90deg, color-mix(in srgb, white 2.5%, transparent) 0 1px, transparent 1px 3px),
+    linear-gradient(180deg, color-mix(in srgb, black 55%, transparent), color-mix(in srgb, white 3%, transparent) 90%), color-mix(in srgb, var(--color-void) 82%, var(--color-surface));
+  box-shadow:
+    inset 0 0 0 1px var(--ui-frame-line-soft),
+    inset 0 3px 6px color-mix(in srgb, black 70%, transparent),
+    0 1px 0 color-mix(in srgb, white 7%, transparent);
+}
+
+ui-meter[data-segmented='1'] ui-meter-track {
+  block-size: 1rem;
+  gap: var(--meter-gap);
+  padding: 2px;
+}
+
+/* REAL STEPS: each cell is its own recessed socket; its inner fill sweeps
+   0..100% of THAT cell only, so boundaries never move and a step lands as a
+   step. */
+ui-meter-cell {
+  position: relative;
+  display: block;
+  flex: 1;
+  overflow: hidden;
+  border-radius: 1px;
+  background: color-mix(in srgb, black 45%, transparent);
+  box-shadow: inset 0 1px 2px color-mix(in srgb, black 65%, transparent);
+}
+
+ui-meter-cell-fill {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 0;
+  width: 0;
+  background:
+    linear-gradient(to left, color-mix(in srgb, var(--bar-tone) 30%, white) 0 1px, transparent 1px),
+    repeating-linear-gradient(135deg, color-mix(in srgb, white 6%, transparent) 0 2px, transparent 2px 5px),
+    linear-gradient(180deg, color-mix(in srgb, var(--bar-tone) 68%, white) 0%, var(--bar-tone) 50%, color-mix(in srgb, var(--bar-tone) 65%, black) 100%);
+  box-shadow: 0 0 6px color-mix(in srgb, var(--bar-tone) 45%, transparent);
+}
+
+ui-meter[data-animate='1'] ui-meter-cell-fill {
+  transition: width calc(var(--meter-ms, 180ms) * 0.6) ease;
+}
+
+ui-meter-cell[data-filled='1'] ui-meter-cell-fill {
+  box-shadow:
+    inset 0 1px 0 color-mix(in srgb, white 30%, transparent),
+    0 0 6px color-mix(in srgb, var(--bar-tone) 45%, transparent);
+}
+
+/* THE FILL — it emits, it is not pressed in: a rich vertical ramp, a faint
+   weave, a bright leading edge, and a soft tone bloom. Painted as background
+   layers so an empty bar paints NOTHING. The trail is the damage chip; the
+   flash is the change sweep. All three stack absolutely inside the trough. */
+ui-meter-fill,
+ui-meter-trail {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 0;
+  width: 0;
+  border-radius: inherit;
+}
+
+ui-meter-fill {
+  z-index: 2;
+  background:
+    linear-gradient(to left, color-mix(in srgb, var(--bar-tone) 25%, white) 0 2px, transparent 2px),
+    linear-gradient(180deg, color-mix(in srgb, white 40%, transparent) 0 1px, color-mix(in srgb, white 10%, transparent) 1px 35%, transparent 35%),
+    repeating-linear-gradient(135deg, color-mix(in srgb, white 6%, transparent) 0 2px, transparent 2px 5px),
+    linear-gradient(180deg, color-mix(in srgb, var(--bar-tone) 68%, white) 0%, var(--bar-tone) 48%, color-mix(in srgb, var(--bar-tone) 62%, black) 100%);
+  box-shadow:
+    inset 0 -1px 2px color-mix(in srgb, black 35%, transparent),
+    0 0 8px color-mix(in srgb, var(--bar-tone) 40%, transparent);
+  transition: width var(--meter-ms, 180ms) ease;
+}
+
+ui-meter-trail {
+  z-index: 1;
+  background: color-mix(in srgb, var(--bar-tone) 30%, white);
+  opacity: 0.55;
+  transition: width calc(var(--meter-ms, 180ms) * 2.2) ease-out;
+}
+
+ui-meter-flash {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  background: linear-gradient(100deg, transparent 25%, color-mix(in srgb, white 45%, transparent) 50%, transparent 75%);
+  animation: ui-meter-sweep 450ms ease-out forwards;
+}
+
+@keyframes ui-meter-sweep {
+  from {
+    transform: translateX(-100%);
+    opacity: 1;
+  }
+
+  70% {
+    opacity: 1;
+  }
+
+  to {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+}
+
+/* The bottom-quarter heartbeat. */
+ui-meter[data-low='1'] ui-meter-fill {
+  animation: ui-meter-pulse 1.5s ease-in-out infinite;
+}
+
+@keyframes ui-meter-pulse {
+  0%,
+  100% {
+    filter: brightness(1);
+  }
+
+  50% {
+    filter: brightness(1.45);
+    box-shadow: 0 0 12px color-mix(in srgb, var(--bar-tone) 60%, transparent);
+  }
+}
+
+ui-meter {
+  --bar-tone: var(--color-ink-muted);
+}
+
+ui-meter[data-tone='1'] {
+  --bar-tone: var(--color-action);
+}
+
+ui-meter[data-tone='2'] {
+  --bar-tone: var(--color-rarity-uncommon);
+}
+
+ui-meter[data-tone='3'] {
+  --bar-tone: var(--color-rarity-legendary);
+}
+
+ui-meter[data-tone='4'] {
+  --bar-tone: var(--color-danger);
+}
+
+ui-meter[data-tone='5'] {
+  --bar-tone: var(--color-rarity-veryrare);
+}
+
+ui-meter-text {
+  display: inline-flex;
+  align-items: baseline;
+  font-family: var(--font-ui);
+  font-size: var(--control-font);
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  color: var(--color-ink);
+}

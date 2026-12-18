@@ -1,0 +1,24 @@
+orc-glossary-term {
+  cursor: help;
+  text-decoration: underline dotted;
+  text-underline-offset: 0.15em;
+}
+
+orc-glossary-term:focus-visible {
+  outline: 2px solid var(--color-focus-ring);
+  outline-offset: 0.15em;
+}
+
+orc-glossary-tip-body {
+  display: block;
+
+  & > strong {
+    display: block;
+    margin-bottom: 0.2em;
+    color: var(--color-ink);
+  }
+
+  & > span {
+    color: var(--color-ink-muted, var(--color-ink));
+  }
+}

@@ -1,0 +1,16 @@
+/* A READOUT — a label at the head of the line, its value at the tail, in
+   tabular figures so a column of them lines up. */
+ui-readout {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem;
+  font-size: 0.6875rem;
+  color: var(--color-ink-muted);
+
+  & > strong {
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    color: var(--color-ink);
+  }
+}

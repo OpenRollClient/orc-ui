@@ -1,0 +1,575 @@
+@import '../deck/deck-tokens.css';
+
+ui-tree[data-presentation='1'] ui-tree-viewport {
+  height: auto;
+  overflow: visible;
+  border: 0;
+  background: none;
+}
+
+ui-tree[data-presentation='1'] ui-tree-stage {
+  width: 100%;
+  min-width: 0;
+}
+
+ui-tree {
+  --tree-plate: 2.75rem;
+  --tree-pitch: 4.5rem;
+  --tree-span: 2;
+  --tree-zoom: 1;
+  --tree-hub: 12;
+  --tree-tone: var(--deck-lit);
+  --tree-min: calc(var(--tree-pitch) * var(--tree-span));
+
+  position: relative;
+  display: block;
+  min-width: 0;
+  container-type: inline-size;
+}
+
+ui-tree[data-tint='1'] [data-branch='1'] {
+  --tree-tone: oklch(from var(--deck-lit) l c calc(h + 60));
+}
+
+ui-tree[data-tint='1'] [data-branch='2'] {
+  --tree-tone: oklch(from var(--deck-lit) l c calc(h + 120));
+}
+
+ui-tree[data-tint='1'] [data-branch='3'] {
+  --tree-tone: oklch(from var(--deck-lit) l c calc(h + 180));
+}
+
+ui-tree[data-tint='1'] [data-branch='4'] {
+  --tree-tone: oklch(from var(--deck-lit) l c calc(h + 240));
+}
+
+ui-tree[data-tint='1'] [data-branch='5'] {
+  --tree-tone: oklch(from var(--deck-lit) l c calc(h + 300));
+}
+
+ui-tree-viewport {
+  position: relative;
+  display: block;
+  overflow: auto;
+  height: var(--tree-height, clamp(22rem, 100cqw, 80vh));
+  border: 1px solid var(--ui-frame-line-soft);
+  background: color-mix(in srgb, var(--color-void) 72%, transparent);
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--ui-frame-line) transparent;
+}
+
+ui-tree-stage {
+  position: relative;
+  display: block;
+  margin-inline: auto;
+  width: calc(max(var(--tree-min), 100%) * var(--tree-zoom));
+  aspect-ratio: 1;
+  background: radial-gradient(circle at 50% 50%, color-mix(in srgb, var(--color-action) 10%, transparent), transparent 64%);
+}
+
+ui-tree .tree-plane {
+  display: contents;
+}
+
+ui-tree-viewport[data-pan='1'] {
+  container-type: size;
+  overflow: hidden;
+  overflow-anchor: none;
+  overscroll-behavior: auto;
+  touch-action: none;
+  user-select: none;
+}
+
+ui-tree-viewport[data-pan='1'] > .tree-plane {
+  --tree-stage-size: calc(max(var(--tree-min), min(100cqw, 100cqh)) * var(--tree-zoom));
+  position: relative;
+  display: grid;
+  place-items: center;
+  inline-size: calc(var(--tree-stage-size) + 100cqw);
+  block-size: calc(var(--tree-stage-size) + 100cqh);
+}
+
+ui-tree-viewport[data-pan='1'] ui-tree-stage {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  translate: -50% -50%;
+  width: calc(max(var(--tree-min), min(100cqw, 100cqh)));
+  transform: scale(var(--tree-zoom));
+  transform-origin: center;
+}
+
+ui-tree-viewport[data-fill='1'] > .tree-plane {
+  --tree-stage-width: calc(100cqw * var(--tree-zoom));
+  --tree-stage-height: calc(100cqh * var(--tree-zoom));
+  inline-size: calc(var(--tree-stage-width) + 100cqw);
+  block-size: calc(var(--tree-stage-height) + 100cqh);
+}
+
+ui-tree-viewport[data-fill='1'] ui-tree-stage {
+  inline-size: 100cqw;
+  block-size: 100cqh;
+  aspect-ratio: auto;
+}
+
+ui-tree-viewport[data-fill='1'] ui-tree-hub {
+  width: min(calc(min(100cqw, 100cqh) * var(--tree-hub) / 50), var(--tree-hub-max, 18rem));
+}
+
+.tree-node-group {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.tree-node-group ui-tree-node {
+  pointer-events: auto;
+}
+
+.tree-group-frame {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  overflow: visible;
+}
+
+.tree-group-frame > path {
+  fill: color-mix(in srgb, var(--color-action) 5%, transparent);
+  stroke: color-mix(in srgb, var(--color-action-text) 19%, transparent);
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+}
+
+.tree-group-label {
+  position: absolute;
+  padding-inline: 0.45rem;
+  translate: -50% -50%;
+  rotate: -90deg;
+  border-radius: var(--ui-radius);
+  background: color-mix(in srgb, var(--color-void) 90%, transparent);
+  color: var(--color-ink-muted);
+  font-size: 0.625rem;
+  letter-spacing: 0.035em;
+  line-height: 1.45;
+  white-space: nowrap;
+}
+
+.tree-node-group[data-active='1'] > .tree-group-frame > path {
+  fill: color-mix(in srgb, var(--color-action) 10%, transparent);
+  stroke: color-mix(in srgb, var(--color-action-text) 45%, transparent);
+}
+
+.tree-node-group[data-active='1'] > .tree-group-label {
+  color: var(--color-action-text);
+}
+
+.tree-node-group ui-tree-caption > small {
+  display: none;
+}
+
+.tree-node-group ui-tree-node[data-caption] ui-tree-caption {
+  left: calc(100% + 0.6rem);
+  top: 50%;
+  bottom: auto;
+  translate: 0 -50%;
+}
+
+ui-tree-stage > svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+ui-tree-stage .ring {
+  fill: none;
+  stroke: var(--ui-frame-line-soft);
+  stroke-width: 1;
+  stroke-dasharray: 2 8;
+  opacity: 0.7;
+  vector-effect: non-scaling-stroke;
+}
+
+ui-tree-stage .tree-link {
+  fill: none;
+  stroke: color-mix(in srgb, var(--color-ink-muted) 29%, transparent);
+  stroke-width: 1.25;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+}
+
+ui-tree-stage .tree-link[data-kind='0'] {
+  stroke: color-mix(in srgb, var(--tree-tone) 37%, transparent);
+}
+
+ui-tree-stage .tree-link[data-kind='2'] {
+  stroke-dasharray: 3 6;
+}
+
+ui-tree-stage .tree-link[data-highlighted='1'] {
+  stroke: color-mix(in srgb, var(--tree-tone) 66%, transparent);
+  stroke-width: 1.8;
+}
+
+ui-tree-hub {
+  position: absolute;
+  z-index: 1;
+  left: 50%;
+  top: 50%;
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  width: min(calc(var(--tree-hub) * 2%), var(--tree-hub-max, 18rem));
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  border: 1px solid var(--ui-frame-line);
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 38%, var(--color-surface), var(--color-void) 92%);
+  box-shadow:
+    0 0 0 0.4rem color-mix(in srgb, var(--color-surface) 70%, transparent),
+    0 0 0 calc(0.4rem + 1px) var(--ui-frame-line-soft);
+}
+
+ui-tree-node {
+  --node: max(var(--tree-plate), var(--deck-hit));
+
+  position: absolute;
+  left: calc(var(--tree-x) * 1%);
+  top: calc(var(--tree-y) * 1%);
+  z-index: 1;
+  display: block;
+  width: var(--node);
+  height: var(--node);
+  translate: -50% -50%;
+}
+
+ui-tree-node[data-depth='1'] {
+  --node: max(calc(var(--tree-plate) * 1.15), var(--deck-hit));
+}
+
+ui-tree-node:is(:hover, :focus-within, [data-selected='1']) {
+  z-index: 3;
+}
+
+ui-tree-node > button {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: var(--color-ink);
+  font: inherit;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 180ms ease;
+}
+
+ui-tree-node > button:hover {
+  transform: scale(1.06);
+}
+
+ui-tree-node > button:focus-visible {
+  outline: 2px solid var(--color-focus-ring);
+  outline-offset: 7px;
+}
+
+ui-tree-node[data-selected='1'] > button {
+  box-shadow:
+    0 0 0 3px var(--color-void),
+    0 0 0 5px var(--color-ink);
+}
+
+ui-tree-node > button > ui-visual-root[data-root='face'] {
+  position: absolute;
+  inset: 0;
+  box-sizing: border-box;
+  border: 2px solid var(--ui-frame-line);
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 24%, var(--color-surface), var(--color-void) 88%);
+}
+
+ui-tree-node > button > ui-visual-root[data-root='content'] {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+}
+
+ui-tree-node ui-icon {
+  --ui-icon-size: calc(var(--node) * 0.56);
+}
+
+ui-tree-node > button > ui-visual-root[data-root='overlay'] {
+  inset: 0;
+}
+
+ui-tree-node > button > ui-visual-root[data-root='overlay'] > ui-state-mark {
+  --mark-size: 1.1rem;
+
+  position: absolute;
+  top: -0.2rem;
+  right: -0.2rem;
+}
+
+ui-tree-node[data-new='1'] {
+  --new-radius: 50%;
+}
+
+ui-tree-node[data-state='0'] > button > ui-visual-root[data-root='face'] {
+  border-color: var(--tree-tone);
+  background: radial-gradient(circle at 50% 24%, color-mix(in srgb, var(--tree-tone) 42%, var(--color-surface-raised)), color-mix(in srgb, var(--tree-tone) 18%, var(--color-void)) 86%);
+  box-shadow:
+    inset 0 0 0 2px var(--color-void),
+    inset 0 0 0 3px color-mix(in srgb, var(--tree-tone) 38%, transparent);
+}
+
+ui-tree-node[data-state='1'] > button > ui-visual-root[data-root='face'] {
+  border-style: dashed;
+  border-color: var(--tree-tone);
+  background: radial-gradient(circle at 50% 24%, color-mix(in srgb, var(--tree-tone) 24%, var(--color-surface)), color-mix(in srgb, var(--tree-tone) 10%, var(--color-void)) 86%);
+}
+
+ui-tree-node[data-state='2'] ui-icon {
+  opacity: 0.82;
+}
+
+ui-tree-node[data-state='3'] > button > ui-visual-root[data-root='face'] {
+  border-style: dashed;
+  border-color: var(--ui-frame-line-soft);
+  background: var(--color-void);
+}
+
+ui-tree-node[data-state='3'] > button > :is(ui-visual-root[data-root='face'], ui-visual-root[data-root='content']) {
+  opacity: 0.55;
+}
+
+ui-tree-node[data-state='4'] > button > ui-visual-root[data-root='face'] {
+  border-style: dashed;
+  border-color: var(--tree-tone);
+  background: color-mix(in srgb, var(--tree-tone) 8%, var(--color-void));
+}
+
+ui-tree-node[data-state='4'] > button:hover > ui-visual-root[data-root='face'] {
+  border-style: solid;
+  background: color-mix(in srgb, var(--tree-tone) 22%, var(--color-void));
+}
+
+ui-tree-plus {
+  position: relative;
+  display: block;
+  width: calc(var(--node) * 0.42);
+  height: calc(var(--node) * 0.42);
+  color: var(--deck-lit-text);
+}
+
+ui-tree-plus::before,
+ui-tree-plus::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  border-radius: 1px;
+  background: currentColor;
+  translate: -50% -50%;
+}
+
+ui-tree-plus::before {
+  width: 100%;
+  height: 2px;
+}
+
+ui-tree-plus::after {
+  width: 2px;
+  height: 100%;
+}
+
+ui-tree-node[data-state='4'] ui-tree-caption,
+ui-tree-node[data-state='5'] ui-tree-caption {
+  top: calc(100% + 0.3rem);
+  display: flex;
+  padding: 0;
+  border-color: transparent;
+  background: transparent;
+}
+
+ui-tree-node:is([data-state='4'], [data-state='5'])[data-caption='up'] ui-tree-caption {
+  top: auto;
+  bottom: calc(100% + 0.3rem);
+}
+
+ui-tree-node[data-state='4'] ui-tree-caption > span {
+  color: var(--deck-lit-text);
+  font-size: 0.75rem;
+}
+
+ui-tree-node[data-state='5'] > button > ui-visual-root[data-root='face'] {
+  border-color: var(--tree-tone);
+  background: radial-gradient(circle at 50% 24%, color-mix(in srgb, var(--tree-tone) 16%, var(--color-surface)), var(--color-void) 88%);
+}
+
+ui-tree-total {
+  color: var(--deck-lit-text);
+  font-family: var(--font-display);
+  font-size: calc(var(--node) * 0.42);
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  line-height: 1;
+}
+
+ui-tree-node > button > .tree-node-badge {
+  position: absolute;
+  z-index: 4;
+  left: 50%;
+  bottom: -0.65rem;
+  translate: -50% 0;
+  display: flex;
+  pointer-events: none;
+}
+
+ui-tree-node > button > .tree-node-badge > ui-badge {
+  min-width: 2.25rem;
+  min-height: 1.4rem;
+  justify-content: center;
+  padding-inline: 0.6rem;
+  font-size: 0.8rem;
+  letter-spacing: 0;
+}
+
+ui-tree-node:has(> button[aria-haspopup='dialog']) > button > ui-tree-caption {
+  display: none;
+}
+
+ui-tree-count {
+  position: absolute;
+  bottom: -0.45rem;
+  left: 50%;
+  z-index: 2;
+  min-width: 1.6rem;
+  padding: 0.05rem 0.4rem;
+  translate: -50% 0;
+  border: 1px solid var(--ui-frame-line);
+  border-radius: 999px;
+  background: var(--color-void);
+  color: var(--color-ink);
+  font-family: var(--font-ui);
+  font-size: 0.6875rem;
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  line-height: 1.25;
+  text-align: center;
+  pointer-events: none;
+}
+
+ui-tree-caption {
+  position: absolute;
+  z-index: 4;
+  top: calc(100% + 0.8rem);
+  left: 50%;
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.05rem;
+  width: max-content;
+  max-width: 11rem;
+  padding: 0.25rem 0.6rem;
+  translate: -50% 0;
+  border: 1px solid var(--ui-frame-line-soft);
+  background: color-mix(in srgb, var(--color-void) 94%, transparent);
+  pointer-events: none;
+}
+
+ui-tree-node[data-caption='up'] ui-tree-caption {
+  top: auto;
+  bottom: calc(100% + 0.8rem);
+}
+
+ui-tree-caption > small {
+  color: var(--deck-lit-text);
+  font-family: var(--font-ui);
+  font-size: 0.625rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+
+ui-tree-caption > span {
+  max-width: 100%;
+  overflow: hidden;
+  color: var(--color-ink);
+  font-family: var(--font-ui);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  line-height: 1.25;
+  text-align: center;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+ui-tree[data-root-captions='1'] ui-tree-node[data-depth='1'] ui-tree-caption,
+ui-tree-node:is(:hover, :focus-within, [data-selected='1']) ui-tree-caption {
+  display: flex;
+}
+
+ui-tree-tools {
+  position: absolute;
+  z-index: 6;
+  right: 0.75rem;
+  bottom: 0.75rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: end;
+  gap: 0.25rem;
+  max-inline-size: calc(100% - 1.5rem);
+  padding: 0.25rem;
+  border: 1px solid var(--ui-frame-line-soft);
+  background: color-mix(in srgb, var(--color-void) 84%, transparent);
+}
+
+ui-tree-tools ui-button > button {
+  min-width: var(--deck-hit);
+  min-height: var(--deck-hit);
+}
+
+@container (max-width: 28rem) {
+  ui-tree-viewport {
+    height: var(--tree-height, clamp(24rem, 120cqw, 80vh));
+  }
+
+  ui-tree-caption {
+    max-width: 8rem;
+  }
+}
+
+@media (forced-colors: active) {
+  ui-tree-node > button > ui-visual-root[data-root='face'] {
+    border-color: CanvasText;
+    background: Canvas;
+  }
+
+  ui-tree-node[data-state='0'] > button > ui-visual-root[data-root='face'] {
+    border-width: 5px;
+  }
+
+  ui-tree-node[data-selected='1'] > button {
+    outline: 3px solid Highlight;
+    outline-offset: 3px;
+    box-shadow: none;
+  }
+
+  ui-tree-stage .tree-link {
+    stroke: CanvasText;
+  }
+
+  ui-tree-stage .tree-link[data-highlighted='1'] {
+    stroke: Highlight;
+  }
+}

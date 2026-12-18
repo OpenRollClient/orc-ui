@@ -1,0 +1,2347 @@
+export const catalog=[
+  {
+    "group": "Actions",
+    "name": "UIButton",
+    "props": {
+      "intent": 0,
+      "density": 0,
+      "appearance": 0,
+      "flags": 0,
+      "clip": 0,
+      "disabled": false,
+      "loading": false,
+      "focusableWhenDisabled": false
+    },
+    "body": "Start adventure",
+    "extra": ""
+  },
+  {
+    "group": "Actions",
+    "name": "UIIconButton",
+    "props": {
+      "name": 1,
+      "iconAppearance": 1,
+      "label": "Search",
+      "disabled": false
+    },
+    "body": "",
+    "extra": ""
+  },
+  {
+    "group": "Actions",
+    "name": "UIToolButton",
+    "props": {
+      "name": 1,
+      "iconAppearance": 1,
+      "label": "Search"
+    },
+    "body": "",
+    "extra": ""
+  },
+  {
+    "group": "Actions",
+    "name": "UITooltip",
+    "props": {
+      "text": "Save your changes",
+      "side": 0,
+      "delayMs": 120
+    },
+    "body": "{#snippet children({describedBy})}<UIButton {describedBy}>Save</UIButton>{/snippet}",
+    "extra": ""
+  },
+  {
+    "group": "Actions",
+    "name": "UIMenu",
+    "props": {
+      "items": [
+        {
+          "id": "save",
+          "label": "Save",
+          "disabled": 0
+        },
+        {
+          "id": "edit",
+          "label": "Edit",
+          "disabled": 1
+        }
+      ]
+    },
+    "body": "{#snippet trigger()}Actions{/snippet}",
+    "extra": ""
+  },
+  {
+    "group": "Actions",
+    "name": "UIContextMenu",
+    "props": {
+      "items": [
+        {
+          "id": "copy",
+          "label": "Copy",
+          "disabled": 0
+        }
+      ]
+    },
+    "body": "Right-click here",
+    "extra": ""
+  },
+  {
+    "group": "Actions",
+    "name": "Icon",
+    "props": {
+      "name": 1,
+      "appearance": 1,
+      "label": "Search",
+      "size": 48,
+      "rotate": 0
+    },
+    "body": "",
+    "extra": ""
+  },
+  {
+    "group": "Actions",
+    "name": "UIKbd",
+    "props": {
+      "keys": "Ctrl+K"
+    },
+    "body": "",
+    "extra": ""
+  },
+  {
+    "group": "Windows",
+    "name": "UIWindow",
+    "props": {
+      "title": "Expedition",
+      "subtitle": "Party journal",
+      "flags": 4,
+      "motion": 0
+    },
+    "body": "Three companions are ready.",
+    "extra": ""
+  },
+  {
+    "group": "Windows",
+    "name": "UIWindowHeader",
+    "props": {
+      "fitTabs": false
+    },
+    "body": "<h2>Expedition</h2>",
+    "extra": ""
+  },
+  {
+    "group": "Windows",
+    "name": "UIWindowFooter",
+    "props": {},
+    "body": "<UIButton>Continue</UIButton>",
+    "extra": ""
+  },
+  {
+    "group": "Windows",
+    "name": "UIWindowContent",
+    "props": {},
+    "body": "Three companions are ready.",
+    "extra": ""
+  },
+  {
+    "group": "Windows",
+    "name": "UIWindowAction",
+    "props": {
+      "name": 2,
+      "label": "Close",
+      "disabled": false
+    },
+    "body": "",
+    "extra": "onclick={() => alert(\"Close\")}"
+  },
+  {
+    "group": "Windows",
+    "name": "UIVeil",
+    "props": {
+      "flags": 1,
+      "blur": 1,
+      "label": "Backdrop"
+    },
+    "body": "",
+    "extra": ""
+  },
+  {
+    "group": "Windows",
+    "name": "UIPanel",
+    "props": {
+      "title": "Expedition"
+    },
+    "body": "Travel notes",
+    "extra": ""
+  },
+  {
+    "group": "Windows",
+    "name": "UIPanelSection",
+    "props": {},
+    "body": "Travel notes",
+    "extra": ""
+  },
+  {
+    "group": "Inputs",
+    "name": "UIInput",
+    "props": {
+      "value": "Rowan",
+      "label": "Name",
+      "placeholder": "Name",
+      "density": 0,
+      "flags": 0
+    },
+    "body": "",
+    "extra": ""
+  },
+  {
+    "group": "Inputs",
+    "name": "UITextarea",
+    "props": {
+      "value": "Follow the river",
+      "placeholder": "Notes"
+    },
+    "body": "",
+    "extra": ""
+  },
+  {
+    "group": "Inputs",
+    "name": "UINumber",
+    "props": {
+      "value": 4,
+      "min": 0,
+      "max": 12,
+      "step": 1
+    },
+    "body": "",
+    "extra": ""
+  },
+  {
+    "group": "Inputs",
+    "name": "UISlider",
+    "props": {
+      "label": "Volume",
+      "value": 64,
+      "min": 0,
+      "max": 100,
+      "step": 1
+    },
+    "body": "",
+    "extra": ""
+  },
+  {
+    "group": "Inputs",
+    "name": "UIDropdown",
+    "props": {
+      "label": "Season",
+      "value": "spring",
+      "options": [
+        {
+          "label": "Spring",
+          "value": "spring"
+        },
+        {
+          "label": "Summer",
+          "value": "summer"
+        }
+      ]
+    },
+    "body": "",
+    "extra": ""
+  },
+  {
+    "group": "Inputs",
+    "name": "UICheck",
+    "props": {
+      "label": "Remember me",
+      "checked": 0,
+      "disabled": 0
+    },
+    "body": "",
+    "extra": ""
+  },
+  {
+    "group": "Inputs",
+    "name": "UIToggle",
+    "props": {
+      "label": "Ambient sound",
+      "checked": 1,
+      "disabled": 0,
+      "density": 0
+    },
+    "body": "",
+    "extra": ""
+  },
+  {
+    "group": "Inputs",
+    "name": "UIField",
+    "props": {
+      "label": "Name",
+      "hint": "Character name",
+      "layout": 0
+    },
+    "body": "{#snippet children({id,describedBy})}<UIInput {id} {describedBy} />{/snippet}",
+    "extra": ""
+  },
+  {
+    "group": "Inputs",
+    "name": "UIFieldGroup",
+    "props": {
+      "label": "Party",
+      "uniform": 0
+    },
+    "body": "<UICheck label=\"Leader\"/><UICheck label=\"Guide\"/>",
+    "extra": ""
+  },
+  {
+    "group": "Inputs",
+    "name": "UISwatch",
+    "props": {
+      "label": "Amethyst",
+      "tint": "#783fdd",
+      "armed": 1
+    },
+    "body": "",
+    "extra": ""
+  },
+  {
+    "group": "Inputs",
+    "name": "UISwatchGrid",
+    "props": {
+      "label": "Color"
+    },
+    "body": "<UISwatch label=\"Amethyst\" tint=\"#783fdd\"/><UISwatch label=\"Gold\" tint=\"#ffbb44\"/>",
+    "extra": ""
+  },
+  {
+    "group": "Inputs",
+    "name": "UIRadialInput",
+    "props": {
+      "label": "Weather",
+      "axes": [
+        {
+          "id": "Rain",
+          "label": "Rain",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "unit": "%",
+          "icon": -1
+        },
+        {
+          "id": "Wind",
+          "label": "Wind",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "unit": "%",
+          "icon": -1
+        },
+        {
+          "id": "Fog",
+          "label": "Fog",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "unit": "%",
+          "icon": -1
+        }
+      ],
+      "series": [
+        {
+          "id": "base",
+          "label": "Weather",
+          "values": {
+            "Rain": 72,
+            "Wind": 44,
+            "Fog": 20
+          },
+          "tone": 0
+        }
+      ],
+      "readOnly": true
+    },
+    "body": "",
+    "extra": ""
+  },
+  {
+    "group": "Indicators",
+    "name": "UIMeter",
+    "props": {
+      "label": "Progress",
+      "value": 65,
+      "max": 100,
+      "segments": 10,
+      "motion": 3,
+      "motionMs": 350,
+      "tone": 0
+    },
+    "body": "",
+    "extra": ""
+  },
+  {
+    "group": "Indicators",
+    "name": "UIProgressRing",
+    "props": {
+      "value": 7,
+      "max": 10,
+      "size": 88,
+      "tone": 0
+    },
+    "body": "",
+    "extra": ""
+  },
+  {
+    "group": "Indicators",
+    "name": "UIBadge",
+    "props": {
+      "tone": 0,
+      "density": 0,
+      "ornament": 0,
+      "cut": 0,
+      "round": 0
+    },
+    "body": "Legendary",
+    "extra": ""
+  },
+  {
+    "group": "Indicators",
+    "name": "UILockBadge",
+    "props": {},
+    "body": "",
+    "extra": ""
+  },
+  {
+    "group": "Indicators",
+    "name": "UIStatusBar",
+    "props": {
+      "label": "Party"
+    },
+    "body": "Online",
+    "extra": ""
+  },
+  {
+    "group": "Indicators",
+    "name": "UIStat",
+    "props": {
+      "label": "Distance",
+      "value": "14 mi"
+    },
+    "body": "",
+    "extra": ""
+  },
+  {
+    "group": "Indicators",
+    "name": "UIReadout",
+    "props": {
+      "label": "Speed",
+      "value": "30 ft"
+    },
+    "body": "",
+    "extra": ""
+  },
+  {
+    "group": "Indicators",
+    "name": "UIToast",
+    "props": {
+      "title": "Journal",
+      "message": "Changes saved",
+      "managed": true
+    },
+    "body": "",
+    "extra": ""
+  },
+  {
+    "group": "Indicators",
+    "name": "UINotice",
+    "props": {
+      "text": "Changes saved",
+      "tone": 0
+    },
+    "body": "",
+    "extra": ""
+  },
+  {
+    "group": "Indicators",
+    "name": "UIContentLoading",
+    "props": {
+      "label": "Loading"
+    },
+    "body": "",
+    "extra": ""
+  },
+  {
+    "group": "Indicators",
+    "name": "UIStateMark",
+    "props": {
+      "state": 1
+    },
+    "body": "",
+    "extra": ""
+  },
+  {
+    "group": "Indicators",
+    "name": "UINewMark",
+    "props": {
+      "label": "New",
+      "flags": 3
+    },
+    "body": "",
+    "extra": ""
+  },
+  {
+    "group": "Indicators",
+    "name": "UIBudgetMeter",
+    "props": {
+      "label": "Capacity",
+      "used": 4,
+      "limit": 8,
+      "valueLabel": "4/8"
+    },
+    "body": "",
+    "extra": ""
+  },
+  {
+    "group": "Indicators",
+    "name": "UILevelBanner",
+    "props": {
+      "title": "Level 3"
+    },
+    "body": "",
+    "extra": ""
+  },
+  {
+    "group": "Layout",
+    "name": "UIHeading",
+    "props": {
+      "level": 2,
+      "rank": 1
+    },
+    "body": "Field notes",
+    "extra": ""
+  },
+  {
+    "group": "Layout",
+    "name": "UILabel",
+    "props": {},
+    "body": "Destination",
+    "extra": ""
+  },
+  {
+    "group": "Layout",
+    "name": "UIList",
+    "props": {
+      "label": "Routes",
+      "semantic": false
+    },
+    "body": "<UIListRow title=\"Northern road\"/><UIListRow title=\"River path\"/>",
+    "extra": ""
+  },
+  {
+    "group": "Layout",
+    "name": "UIListRow",
+    "props": {
+      "title": "Northern road",
+      "meta": "14 miles",
+      "armed": 0
+    },
+    "body": "",
+    "extra": ""
+  },
+  {
+    "group": "Layout",
+    "name": "UIAccordion",
+    "props": {},
+    "body": "<UIDisclosure label=\"Travel\">Follow the river</UIDisclosure><UIDisclosure label=\"Rest\">Camp by the oak</UIDisclosure>",
+    "extra": ""
+  },
+  {
+    "group": "Layout",
+    "name": "UIDisclosure",
+    "props": {
+      "label": "Travel",
+      "open": 0
+    },
+    "body": "Follow the river",
+    "extra": ""
+  },
+  {
+    "group": "Layout",
+    "name": "UIPresence",
+    "props": {
+      "open": true,
+      "prepared": false
+    },
+    "body": "Field notes",
+    "extra": ""
+  },
+  {
+    "group": "Layout",
+    "name": "UIVisualRoot",
+    "props": {
+      "kind": 1,
+      "flags": 0
+    },
+    "body": "Content layer",
+    "extra": ""
+  },
+  {
+    "group": "Layout",
+    "name": "UINineSlice",
+    "props": {
+      "source": "url(data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0OCIgaGVpZ2h0PSI0OCIgdmlld0JveD0iMCAwIDQ4IDQ4Ij48cmVjdCB4PSIxNiIgeT0iMS41IiB3aWR0aD0iMTYiIGhlaWdodD0iMSIgZmlsbD0iIzZmNjc4NCIgZmlsbC1vcGFjaXR5PSIuNDIiLz48cmVjdCB4PSIxNiIgeT0iNDUuNSIgd2lkdGg9IjE2IiBoZWlnaHQ9IjEiIGZpbGw9IiM2ZjY3ODQiIGZpbGwtb3BhY2l0eT0iLjQyIi8+PHJlY3QgeD0iMS41IiB5PSIxNiIgd2lkdGg9IjEiIGhlaWdodD0iMTYiIGZpbGw9IiM2ZjY3ODQiIGZpbGwtb3BhY2l0eT0iLjQyIi8+PHJlY3QgeD0iNDUuNSIgeT0iMTYiIHdpZHRoPSIxIiBoZWlnaHQ9IjE2IiBmaWxsPSIjNmY2Nzg0IiBmaWxsLW9wYWNpdHk9Ii40MiIvPjxnPjxwYXRoIGQ9Ik0xLjUgMTVWMS41SDE1IiBmaWxsPSJub25lIiBzdHJva2U9IiNiNmIxYzYiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9InNxdWFyZSIvPjxjaXJjbGUgY3g9IjYiIGN5PSI2IiByPSIxLjUiIGZpbGw9IiNlNmUyZjAiLz48Y2lyY2xlIGN4PSI2IiBjeT0iNiIgcj0iLjYiIGZpbGw9IiMyYTI1NDAiLz48L2c+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNDggMCkgc2NhbGUoLTEgMSkiPjxwYXRoIGQ9Ik0xLjUgMTVWMS41SDE1IiBmaWxsPSJub25lIiBzdHJva2U9IiNiNmIxYzYiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9InNxdWFyZSIvPjxjaXJjbGUgY3g9IjYiIGN5PSI2IiByPSIxLjUiIGZpbGw9IiNlNmUyZjAiLz48Y2lyY2xlIGN4PSI2IiBjeT0iNiIgcj0iLjYiIGZpbGw9IiMyYTI1NDAiLz48L2c+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMCA0OCkgc2NhbGUoMSAtMSkiPjxwYXRoIGQ9Ik0xLjUgMTVWMS41SDE1IiBmaWxsPSJub25lIiBzdHJva2U9IiNiNmIxYzYiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9InNxdWFyZSIvPjxjaXJjbGUgY3g9IjYiIGN5PSI2IiByPSIxLjUiIGZpbGw9IiNlNmUyZjAiLz48Y2lyY2xlIGN4PSI2IiBjeT0iNiIgcj0iLjYiIGZpbGw9IiMyYTI1NDAiLz48L2c+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNDggNDgpIHNjYWxlKC0xIC0xKSI+PHBhdGggZD0iTTEuNSAxNVYxLjVIMTUiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2I2YjFjNiIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0ic3F1YXJlIi8+PGNpcmNsZSBjeD0iNiIgY3k9IjYiIHI9IjEuNSIgZmlsbD0iI2U2ZTJmMCIvPjxjaXJjbGUgY3g9IjYiIGN5PSI2IiByPSIuNiIgZmlsbD0iIzJhMjU0MCIvPjwvZz48L3N2Zz4K)",
+      "slice": 16,
+      "width": "2em"
+    },
+    "body": "",
+    "extra": ""
+  },
+  {
+    "group": "Layout",
+    "name": "UIToolbar",
+    "props": {
+      "label": "Tools",
+      "vertical": 0
+    },
+    "body": "<UIButton>Save</UIButton><UIToolbarSeparator/><UIButton intent={1}>Cancel</UIButton>",
+    "extra": ""
+  },
+  {
+    "group": "Layout",
+    "name": "UIToolbarGroup",
+    "props": {
+      "label": "Journal"
+    },
+    "body": "<UIButton>Read</UIButton><UIButton>Write</UIButton>",
+    "extra": ""
+  },
+  {
+    "group": "Layout",
+    "name": "UIToolbarSeparator",
+    "props": {},
+    "body": "",
+    "extra": ""
+  },
+  {
+    "group": "Layout",
+    "name": "UIMicroGroup",
+    "props": {
+      "label": "Settings"
+    },
+    "body": "<UIButton>Settings</UIButton>",
+    "extra": ""
+  },
+  {
+    "group": "Layout",
+    "name": "UIPaletteBrowser",
+    "props": {},
+    "body": "{#snippet tools()}Tools{/snippet}{#snippet filters()}Filters{/snippet}{#snippet children()}Items{/snippet}",
+    "extra": ""
+  },
+  {
+    "group": "Navigation",
+    "name": "UIBreadcrumb",
+    "props": {
+      "items": [
+        {
+          "label": "Library",
+          "href": "#UIBreadcrumb"
+        },
+        {
+          "label": "Journal",
+          "href": "#UIBreadcrumb"
+        }
+      ]
+    },
+    "body": "",
+    "extra": ""
+  },
+  {
+    "group": "Navigation",
+    "name": "UITree",
+    "props": {
+      "nodes": [
+        {
+          "label": "Journal",
+          "id": "root",
+          "children": [
+            {
+              "label": "Day one",
+              "id": "day",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    "body": "",
+    "extra": ""
+  },
+  {
+    "group": "Navigation",
+    "name": "UIPagination",
+    "props": {
+      "page": 2,
+      "pages": 8
+    },
+    "body": "",
+    "extra": ""
+  },
+  {
+    "group": "Navigation",
+    "name": "UICarousel",
+    "props": {},
+    "body": "<UIButton>North</UIButton><UIButton>South</UIButton>",
+    "extra": ""
+  },
+  {
+    "group": "Cards",
+    "name": "ORCardName",
+    "props": {
+      "name": "Moonlit crossing",
+      "horizontal": true,
+      "masked": false
+    },
+    "body": "",
+    "extra": ""
+  },
+  {
+    "group": "Cards",
+    "name": "ORCardBanner",
+    "props": {
+      "text": "Arcane",
+      "border": "border-amber-500",
+      "ink": "text-amber-300",
+      "masked": false
+    },
+    "body": "",
+    "extra": ""
+  },
+  {
+    "group": "Cards",
+    "name": "ORCardDesc",
+    "props": {
+      "text": "A silver path reaches the far bank."
+    },
+    "body": "",
+    "extra": ""
+  },
+  {
+    "group": "Cards",
+    "name": "ORCardIcon",
+    "props": {
+      "name": "flame",
+      "size": 42,
+      "label": "Fire"
+    },
+    "body": "",
+    "extra": ""
+  },
+  {
+    "group": "Cards",
+    "name": "ORCardPalette",
+    "props": {
+      "label": "Moonlit crossing",
+      "armed": 1,
+      "tint": "#6847a3"
+    },
+    "body": "",
+    "extra": "onPick={() => alert(\"Picked\")}"
+  },
+  {
+    "group": "Cards",
+    "name": "ORCardWorldNameplate",
+    "props": {
+      "title": "Riverlands",
+      "description": "A silver path"
+    },
+    "body": "{#snippet actions()}<UIButton>Visit</UIButton>{/snippet}",
+    "extra": ""
+  },
+  {
+    "group": "Cards",
+    "name": "ORCardArtFrame",
+    "props": {
+      "variant": "small"
+    },
+    "body": "{#snippet artwork()}<img alt=\"ORC\" src=\"./orc.png\" />{/snippet}{#snippet children()}<ORCardName name=\"Riverlands\"/>{/snippet}",
+    "extra": ""
+  },
+  {
+    "group": "Cards",
+    "name": "ORCardPaperSurface",
+    "props": {
+      "height": 60
+    },
+    "body": "",
+    "extra": ""
+  },
+  {
+    "group": "Cards",
+    "name": "CardTypeIcon",
+    "props": {},
+    "body": "",
+    "extra": ""
+  },
+  {
+    "group": "Cards",
+    "name": "UIQuickMenuCards",
+    "props": {
+      "label": "Journal",
+      "cards": [
+        {
+          "id": "north",
+          "label": "North"
+        }
+      ]
+    },
+    "body": "{#snippet face(card)}{card.label}{/snippet}",
+    "extra": "onpick={(id)=>alert(id)}"
+  },
+  {
+    "group": "Cards",
+    "name": "UISlotCard",
+    "props": {
+      "label": "Open",
+      "selected": false
+    },
+    "body": "Expedition",
+    "extra": ""
+  },
+  {
+    "group": "Cards",
+    "name": "UISlot",
+    "props": {
+      "label": "Slot",
+      "filled": 1
+    },
+    "body": "1",
+    "extra": ""
+  },
+  {
+    "group": "Cards",
+    "name": "UITile",
+    "props": {
+      "label": "Camp",
+      "variant": 0,
+      "armed": 1
+    },
+    "body": "",
+    "extra": ""
+  },
+  {
+    "group": "Cards",
+    "name": "UITileGrid",
+    "props": {
+      "label": "Travel",
+      "variant": 0
+    },
+    "body": "<UITile label=\"Camp\"/><UITile label=\"Town\"/>",
+    "extra": ""
+  },
+  {
+    "group": "Cards",
+    "name": "UITileGroup",
+    "props": {
+      "title": "Travel"
+    },
+    "body": "<UITile label=\"Camp\"/>",
+    "extra": ""
+  },
+  {
+    "group": "Cards",
+    "name": "UIDeckRow",
+    "props": {
+      "name": "Trail",
+      "kind": "Route"
+    },
+    "body": "",
+    "extra": ""
+  },
+  {
+    "group": "Cards",
+    "name": "UITalentNameplate",
+    "props": {
+      "label": "Scout",
+      "tier": 1
+    },
+    "body": "",
+    "extra": ""
+  },
+  {
+    "group": "Cards",
+    "name": "UITalentBubble",
+    "props": {
+      "variant": 0,
+      "tier": 1,
+      "state": 1
+    },
+    "body": "",
+    "extra": ""
+  },
+  {
+    "group": "Cards",
+    "name": "UIRequirementChain",
+    "props": {
+      "label": "Path",
+      "requirements": [
+        {
+          "id": "one",
+          "label": "Scout",
+          "state": 1,
+          "depth": 0,
+          "stateLabel": "Held"
+        }
+      ]
+    },
+    "body": "",
+    "extra": ""
+  },
+  {
+    "group": "Indicators",
+    "name": "UISecret",
+    "props": {
+      "text": "Hidden passage",
+      "revealed": 0,
+      "seed": 1
+    },
+    "body": "",
+    "extra": ""
+  },
+  {
+    "group": "Windows",
+    "name": "UIQuickMenu",
+    "props": {
+      "id": "journal",
+      "label": "Journal",
+      "closeLabel": "Close",
+      "open": true
+    },
+    "body": "<UIButton>Read</UIButton>",
+    "extra": "onDismiss={()=>props.open=false}"
+  },
+  {
+    "group": "Windows",
+    "name": "UIItemShelf",
+    "props": {
+      "id": "shelf",
+      "title": "Library",
+      "open": true
+    },
+    "body": "<UIButton>Journal</UIButton>",
+    "extra": "onDismiss={()=>props.open=false}"
+  },
+  {
+    "group": "Inputs",
+    "name": "UIStepper",
+    "props": {
+      "value": 4,
+      "min": 0,
+      "max": 10,
+      "label": "Count"
+    },
+    "body": "",
+    "extra": ""
+  },
+  {
+    "group": "Layout",
+    "name": "UIListItem",
+    "props": {
+      "label": "Journal",
+      "selected": false,
+      "disabled": false
+    },
+    "body": "Journal",
+    "extra": ""
+  },
+  {
+    "group": "Windows",
+    "name": "UITabButton",
+    "props": {
+      "tab": {
+        "id": 1,
+        "label": "Overview",
+        "href": "",
+        "flags": 0,
+        "icon": 1,
+        "iconAppearance": 1
+      },
+      "selected": 1
+    },
+    "body": "",
+    "extra": "onSelect={(id)=>props.selected=id}"
+  },
+  {
+    "group": "Windows",
+    "name": "UIItemTabButton",
+    "props": {
+      "tab": {
+        "id": 1,
+        "label": "Overview",
+        "href": "",
+        "flags": 0,
+        "icon": 1,
+        "iconAppearance": 1
+      },
+      "selected": 1
+    },
+    "body": "",
+    "extra": "onSelect={(id)=>props.selected=id}"
+  },
+  {
+    "group": "Cards",
+    "name": "ORCardFooter",
+    "props": {
+      "artists": "OpenRollClient",
+      "paper": false
+    },
+    "body": "",
+    "extra": ""
+  },
+  {
+    "group": "Cards",
+    "name": "UIDeckTile",
+    "props": {
+      "name": "Crossroads",
+      "kind": "Location",
+      "selected": 0,
+      "stateLabel": "Available"
+    },
+    "body": "",
+    "extra": ""
+  },
+  {
+    "group": "Actions",
+    "name": "UIIconHolder",
+    "props": {
+      "name": 1,
+      "iconAppearance": 1,
+      "holder": 1,
+      "size": 64,
+      "label": "Search"
+    },
+    "body": "",
+    "extra": ""
+  },
+  {
+    "group": "Indicators",
+    "name": "UIChip",
+    "props": {
+      "label": "Forest",
+      "tone": 1
+    },
+    "body": "",
+    "extra": ""
+  },
+  {
+    "group": "Actions",
+    "name": "UIMicroSubmenu",
+    "props": {
+      "id": "menu",
+      "title": "Journal",
+      "triggerIcon": 1,
+      "triggerAppearance": 1,
+      "optionAppearance": 1,
+      "options": [
+        {
+          "id": "search",
+          "icon": 1,
+          "label": "Search",
+          "shortcut": "Ctrl+K"
+        }
+      ],
+      "open": false
+    },
+    "body": "",
+    "extra": "onopen={()=>props.open=true} onclose={()=>props.open=false} onselect={()=>props.open=false}"
+  },
+  {
+    "group": "Media",
+    "name": "MediaBackground",
+    "props": {
+      "image": {
+        "url": "./orc.png"
+      },
+      "alt": "OpenRollClient",
+      "obscured": false
+    },
+    "body": "",
+    "extra": ""
+  },
+  {
+    "group": "Media",
+    "name": "BlurUpImage",
+    "props": {
+      "src": "./orc.png",
+      "alt": "OpenRollClient",
+      "obscured": false
+    },
+    "body": "",
+    "extra": ""
+  },
+  {
+    "group": "Inputs",
+    "name": "UIDial",
+    "props": {
+      "label": "Volume",
+      "icon": 1,
+      "value": 44,
+      "max": 100
+    },
+    "body": "",
+    "extra": "onchange={v=>props.value=v}"
+  },
+  {
+    "group": "Inputs",
+    "name": "UIPolarInput",
+    "props": {
+      "label": "Sun",
+      "markers": [
+        {
+          "azimuth": 60,
+          "elevation": 30,
+          "color": "#ffd287",
+          "intensity": 1
+        }
+      ],
+      "selected": 0
+    },
+    "body": "",
+    "extra": "onselect={i=>props.selected=i} onposition={(i,azimuth,elevation)=>Object.assign(props.markers[i],{azimuth,elevation})}"
+  },
+  {
+    "group": "Inputs",
+    "name": "UITintWheel",
+    "props": {
+      "label": "Tint",
+      "point": {
+        "hue": 0.3,
+        "strength": 0.6,
+        "color": "#61e235"
+      }
+    },
+    "body": "",
+    "extra": "onchange={(hue,strength)=>props.point={hue,strength,color:\"hsl(\"+hue*360+\" \"+strength*100+\"% 50%)\"}}"
+  },
+  {
+    "group": "Inputs",
+    "name": "UIColorRail",
+    "props": {
+      "label": "Warmth",
+      "startLabel": "Cool",
+      "endLabel": "Warm",
+      "spectrum": "linear-gradient(to right,#546eec,#ffd287)",
+      "points": [
+        {
+          "label": "Tint",
+          "color": "#ffd287",
+          "icon": 1,
+          "value": 0.75
+        }
+      ],
+      "selected": 0
+    },
+    "body": "",
+    "extra": "onselect={i=>props.selected=i} onchange={(i,v)=>props.points[i].value=v}"
+  },
+  {
+    "group": "Navigation",
+    "name": "UIBranchTree",
+    "props": {
+      "label": "Paths",
+      "words": {
+        "held": "Held",
+        "granted": "Granted",
+        "available": "Available",
+        "locked": "Locked",
+        "fresh": "New",
+        "zoomIn": "Zoom in",
+        "zoomOut": "Zoom out",
+        "zoomFit": "Fit"
+      },
+      "nodes": [
+        {
+          "slug": "scout",
+          "parents": [],
+          "label": "Scout",
+          "icon": -1,
+          "state": 2,
+          "badge": "1",
+          "badgeTone": -1,
+          "lockLabel": "",
+          "dialog": {
+            "id": "",
+            "flags": 0
+          },
+          "group": "Skills",
+          "isNew": 0
+        }
+      ]
+    },
+    "body": "{#snippet hub()}Origins{/snippet}",
+    "extra": ""
+  },
+  {
+    "group": "Navigation",
+    "name": "UITreeNode",
+    "props": {
+      "node": {
+        "slug": "scout",
+        "parents": [],
+        "label": "Scout",
+        "icon": -1,
+        "state": 2,
+        "badge": "1",
+        "badgeTone": -1,
+        "lockLabel": "",
+        "dialog": {
+          "id": "",
+          "flags": 0
+        },
+        "group": "Skills",
+        "isNew": 0
+      },
+      "place": {
+        "x": 50,
+        "y": 50,
+        "slug": "scout",
+        "depth": 1,
+        "branch": 0,
+        "angle": 0,
+        "side": 0
+      },
+      "selected": 0,
+      "branchTone": 0,
+      "words": {
+        "held": "Held",
+        "granted": "Granted",
+        "available": "Available",
+        "locked": "Locked",
+        "fresh": "New",
+        "zoomIn": "Zoom in",
+        "zoomOut": "Zoom out",
+        "zoomFit": "Fit"
+      }
+    },
+    "body": "",
+    "extra": "onPick={()=>props.selected=1-props.selected}"
+  },
+  {
+    "group": "Media",
+    "name": "Logo",
+    "props": {
+      "size": 80,
+      "source": "./logonat.webp"
+    },
+    "body": "",
+    "extra": ""
+  },
+  {
+    "group": "Cards",
+    "name": "ORCardBrand",
+    "props": {
+      "path": "",
+      "source": "./logonat.webp"
+    },
+    "body": "",
+    "extra": ""
+  },
+  {
+    "name": "ORCard",
+    "group": "Cards",
+    "body": "",
+    "extra": "{entity} variant={props.variant}",
+    "props": {
+      "name": "Ember",
+      "description": "A light in the dark.",
+      "flavor": "From the old watchtower.",
+      "masked": false,
+      "variant": "card"
+    },
+    "card": {
+      "kind": "item"
+    }
+  },
+  {
+    "name": "ORCardSmall",
+    "group": "Cards",
+    "body": "",
+    "extra": "{entity} view={entity.view} kind={entity.kind}",
+    "props": {
+      "name": "Ember",
+      "description": "A light in the dark.",
+      "flavor": "From the old watchtower.",
+      "masked": false
+    },
+    "card": {
+      "kind": "item",
+      "theme": {
+        "corner": {
+          "bg": "bg-amber-700",
+          "clip": "",
+          "icon": "",
+          "text": "2",
+          "masked": false
+        },
+        "outline": {
+          "border": "border-amber-500",
+          "text": "text-amber-500"
+        },
+        "banner": {
+          "text": "Scout",
+          "masked": false
+        },
+        "chips": []
+      },
+      "glossary": [
+        {
+          "term": "Guard",
+          "value": "12",
+          "meaning": "Protection against a strike",
+          "icon": 1,
+          "dice": [],
+          "flags": 0
+        }
+      ]
+    }
+  },
+  {
+    "name": "ORCardHorizontal",
+    "group": "Cards",
+    "body": "",
+    "extra": "{entity} view={entity.view} kind={entity.kind}",
+    "props": {
+      "name": "Ember",
+      "description": "A light in the dark.",
+      "flavor": "From the old watchtower.",
+      "masked": false
+    },
+    "card": {
+      "kind": "item",
+      "theme": {
+        "corner": {
+          "bg": "bg-amber-700",
+          "clip": "",
+          "icon": "",
+          "text": "2",
+          "masked": false
+        },
+        "outline": {
+          "border": "border-amber-500",
+          "text": "text-amber-500"
+        },
+        "banner": {
+          "text": "Scout",
+          "masked": false
+        },
+        "chips": []
+      },
+      "glossary": [
+        {
+          "term": "Guard",
+          "value": "12",
+          "meaning": "Protection against a strike",
+          "icon": 1,
+          "dice": [],
+          "flags": 0
+        }
+      ]
+    }
+  },
+  {
+    "name": "ORCardTooltip",
+    "group": "Cards",
+    "body": "",
+    "extra": "{entity} view={entity.view} kind={entity.kind}",
+    "props": {
+      "name": "Ember",
+      "description": "A light in the dark.",
+      "flavor": "From the old watchtower.",
+      "masked": false
+    },
+    "card": {
+      "kind": "item",
+      "theme": {
+        "corner": {
+          "bg": "bg-amber-700",
+          "clip": "",
+          "icon": "",
+          "text": "2",
+          "masked": false
+        },
+        "outline": {
+          "border": "border-amber-500",
+          "text": "text-amber-500"
+        },
+        "banner": {
+          "text": "Scout",
+          "masked": false
+        },
+        "chips": []
+      },
+      "glossary": [
+        {
+          "term": "Guard",
+          "value": "12",
+          "meaning": "Protection against a strike",
+          "icon": 1,
+          "dice": [],
+          "flags": 0
+        }
+      ]
+    }
+  },
+  {
+    "name": "ORCardContained",
+    "group": "Cards",
+    "body": "",
+    "extra": "{entity} view={entity.view} kind={entity.kind}",
+    "props": {
+      "name": "Ember",
+      "description": "A light in the dark.",
+      "flavor": "From the old watchtower.",
+      "masked": false
+    },
+    "card": {
+      "kind": "scenario",
+      "theme": {
+        "corner": {
+          "bg": "bg-amber-700",
+          "clip": "",
+          "icon": "",
+          "text": "2",
+          "masked": false
+        },
+        "outline": {
+          "border": "border-amber-500",
+          "text": "text-amber-500"
+        },
+        "banner": {
+          "text": "Scout",
+          "masked": false
+        },
+        "chips": []
+      },
+      "glossary": [
+        {
+          "term": "Guard",
+          "value": "12",
+          "meaning": "Protection against a strike",
+          "icon": 1,
+          "dice": [],
+          "flags": 0
+        }
+      ]
+    }
+  },
+  {
+    "name": "ORCardGlossary",
+    "group": "Cards",
+    "body": "",
+    "extra": "",
+    "props": {
+      "entries": [
+        {
+          "term": "Guard",
+          "value": "12",
+          "meaning": "Protection against a strike",
+          "icon": 1,
+          "dice": [],
+          "flags": 0
+        }
+      ]
+    }
+  },
+  {
+    "name": "ORCardCorner",
+    "group": "Cards",
+    "body": "",
+    "extra": "",
+    "props": {
+      "corner": {
+        "bg": "bg-amber-700",
+        "clip": "",
+        "icon": "",
+        "text": "2",
+        "masked": false
+      }
+    }
+  },
+  {
+    "name": "ORCardThumb",
+    "group": "Cards",
+    "body": "",
+    "extra": "",
+    "props": {
+      "kind": "item",
+      "horizontal": false
+    }
+  },
+  {
+    "name": "ORCardFeel",
+    "group": "Cards",
+    "body": "",
+    "extra": "{entity} view={entity.view}",
+    "props": {
+      "name": "Ember",
+      "description": "A light in the dark.",
+      "flavor": "From the old watchtower.",
+      "masked": false
+    },
+    "card": {
+      "kind": "feel",
+      "theme": {
+        "corner": {
+          "bg": "bg-amber-700",
+          "clip": "",
+          "icon": "",
+          "text": "2",
+          "masked": false
+        },
+        "outline": {
+          "border": "border-amber-500",
+          "text": "text-amber-500"
+        },
+        "banner": {
+          "text": "Scout",
+          "masked": false
+        },
+        "chips": []
+      }
+    }
+  },
+  {
+    "name": "ORCardCreature",
+    "group": "Cards",
+    "body": "",
+    "extra": "{entity} view={entity.view} variant={props.variant}",
+    "props": {
+      "name": "Ember",
+      "description": "A light in the dark.",
+      "flavor": "From the old watchtower.",
+      "masked": false,
+      "variant": "card"
+    },
+    "card": {
+      "kind": "creature",
+      "creature": {
+        "frame": "",
+        "outline": "",
+        "kind": {
+          "key": "guard",
+          "icon": 1,
+          "label": "Scout",
+          "text": "12",
+          "unit": "",
+          "accessible": "Guard 12",
+          "flags": 0,
+          "frame": ""
+        },
+        "size": {
+          "key": "guard",
+          "icon": 1,
+          "label": "Size",
+          "text": "M",
+          "unit": "",
+          "accessible": "Guard 12",
+          "flags": 0
+        },
+        "threat": {
+          "key": "guard",
+          "icon": 1,
+          "label": "Threat",
+          "text": "2",
+          "unit": "",
+          "accessible": "Guard 12",
+          "flags": 0
+        },
+        "showsThreat": true,
+        "classes": [],
+        "defenses": [
+          {
+            "key": "guard",
+            "icon": 1,
+            "label": "Guard",
+            "text": "12",
+            "unit": "",
+            "accessible": "Guard 12",
+            "flags": 0
+          }
+        ],
+        "attributes": []
+      }
+    }
+  },
+  {
+    "name": "ORCardCreaturePaper",
+    "group": "Cards",
+    "body": "",
+    "extra": "{entity} view={entity.view}",
+    "props": {
+      "name": "Ember",
+      "description": "A light in the dark.",
+      "flavor": "From the old watchtower.",
+      "masked": false
+    },
+    "card": {
+      "kind": "creature",
+      "creature": {
+        "frame": "",
+        "outline": "",
+        "kind": {
+          "key": "guard",
+          "icon": 1,
+          "label": "Scout",
+          "text": "12",
+          "unit": "",
+          "accessible": "Guard 12",
+          "flags": 0,
+          "frame": ""
+        },
+        "size": {
+          "key": "guard",
+          "icon": 1,
+          "label": "Size",
+          "text": "M",
+          "unit": "",
+          "accessible": "Guard 12",
+          "flags": 0
+        },
+        "threat": {
+          "key": "guard",
+          "icon": 1,
+          "label": "Threat",
+          "text": "2",
+          "unit": "",
+          "accessible": "Guard 12",
+          "flags": 0
+        },
+        "showsThreat": true,
+        "classes": [],
+        "defenses": [
+          {
+            "key": "guard",
+            "icon": 1,
+            "label": "Guard",
+            "text": "12",
+            "unit": "",
+            "accessible": "Guard 12",
+            "flags": 0
+          }
+        ],
+        "attributes": []
+      }
+    }
+  },
+  {
+    "name": "ORCardCreatureBadges",
+    "group": "Cards",
+    "body": "",
+    "extra": "",
+    "props": {
+      "card": {
+        "frame": "",
+        "outline": "",
+        "kind": {
+          "key": "guard",
+          "icon": 1,
+          "label": "Scout",
+          "text": "12",
+          "unit": "",
+          "accessible": "Guard 12",
+          "flags": 0,
+          "frame": ""
+        },
+        "size": {
+          "key": "guard",
+          "icon": 1,
+          "label": "Size",
+          "text": "M",
+          "unit": "",
+          "accessible": "Guard 12",
+          "flags": 0
+        },
+        "threat": {
+          "key": "guard",
+          "icon": 1,
+          "label": "Threat",
+          "text": "2",
+          "unit": "",
+          "accessible": "Guard 12",
+          "flags": 0
+        },
+        "showsThreat": true,
+        "classes": [],
+        "defenses": [
+          {
+            "key": "guard",
+            "icon": 1,
+            "label": "Guard",
+            "text": "12",
+            "unit": "",
+            "accessible": "Guard 12",
+            "flags": 0
+          }
+        ],
+        "attributes": []
+      }
+    }
+  },
+  {
+    "name": "ORCardAbility",
+    "group": "Cards",
+    "body": "",
+    "extra": "{entity} view={entity.view} kind={0} variant={props.variant}",
+    "props": {
+      "name": "Ember",
+      "description": "A light in the dark.",
+      "flavor": "From the old watchtower.",
+      "masked": false,
+      "variant": "card"
+    },
+    "card": {
+      "kind": "class",
+      "hitDie": 8
+    }
+  },
+  {
+    "name": "ORCardAbilityPaper",
+    "group": "Cards",
+    "body": "",
+    "extra": "{entity} view={entity.view} kind={0} variant=\"horizontal\"",
+    "props": {
+      "name": "Ember",
+      "description": "A light in the dark.",
+      "flavor": "From the old watchtower.",
+      "masked": false
+    },
+    "card": {
+      "kind": "class",
+      "hitDie": 8
+    }
+  },
+  {
+    "name": "ORCardClass",
+    "group": "Cards",
+    "body": "",
+    "extra": "{entity} view={entity.view}",
+    "props": {
+      "name": "Ember",
+      "description": "A light in the dark.",
+      "flavor": "From the old watchtower.",
+      "masked": false
+    },
+    "card": {
+      "kind": "class",
+      "hitDie": 8
+    }
+  },
+  {
+    "name": "ORCardObject",
+    "group": "Cards",
+    "body": "",
+    "extra": "{entity} view={entity.view} kind={entity.kind} variant={props.variant}",
+    "props": {
+      "name": "Ember",
+      "description": "A light in the dark.",
+      "flavor": "From the old watchtower.",
+      "masked": false,
+      "variant": "card"
+    },
+    "card": {
+      "kind": "spell",
+      "damage": [
+        "2d6"
+      ]
+    }
+  },
+  {
+    "name": "ORCardSpell",
+    "group": "Cards",
+    "body": "",
+    "extra": "{entity} view={entity.view} variant={props.variant}",
+    "props": {
+      "name": "Ember",
+      "description": "A light in the dark.",
+      "flavor": "From the old watchtower.",
+      "masked": false,
+      "variant": "card"
+    },
+    "card": {
+      "kind": "spell",
+      "damage": [
+        "2d6"
+      ]
+    }
+  },
+  {
+    "name": "ORCardItem",
+    "group": "Cards",
+    "body": "",
+    "extra": "{entity} view={entity.view} variant={props.variant}",
+    "props": {
+      "name": "Ember",
+      "description": "A light in the dark.",
+      "flavor": "From the old watchtower.",
+      "masked": false,
+      "variant": "card"
+    },
+    "card": {
+      "kind": "item"
+    }
+  },
+  {
+    "name": "ORCardNotation",
+    "group": "Cards",
+    "body": "",
+    "extra": "",
+    "props": {
+      "parts": [
+        {
+          "text": "2d6",
+          "sides": 6
+        }
+      ]
+    }
+  },
+  {
+    "name": "ORCardIllustration",
+    "group": "Cards",
+    "body": "",
+    "extra": "view={entity.view} kind={entity.kind} variant=\"card\"",
+    "props": {
+      "name": "Ember",
+      "description": "A light in the dark.",
+      "flavor": "From the old watchtower.",
+      "masked": false
+    },
+    "card": {
+      "kind": "item"
+    }
+  },
+  {
+    "name": "ORCardTrait",
+    "group": "Cards",
+    "body": "",
+    "extra": "{entity} view={entity.view} domain=\"trait\"",
+    "props": {
+      "name": "Ember",
+      "description": "A light in the dark.",
+      "flavor": "From the old watchtower.",
+      "masked": false
+    },
+    "card": {
+      "kind": "trait"
+    }
+  },
+  {
+    "name": "ORCardSpellDamage",
+    "group": "Cards",
+    "body": "",
+    "extra": "{entity} view={entity.view} rangeLabel=\"30 ft\"",
+    "props": {
+      "name": "Ember",
+      "description": "A light in the dark.",
+      "flavor": "From the old watchtower.",
+      "masked": false
+    },
+    "card": {
+      "kind": "spell",
+      "damage": [
+        "2d6"
+      ]
+    }
+  },
+  {
+    "name": "ORCGlossaryTip",
+    "group": "Cards",
+    "body": "",
+    "extra": "",
+    "props": {
+      "term": "Guard",
+      "meaning": "Protection against a strike"
+    }
+  },
+  {
+    "group": "Composition",
+    "name": "UIInputButton",
+    "props": {
+      "device": 4,
+      "input": "Enter",
+      "label": "Confirm",
+      "size": 48,
+      "disabled": false
+    },
+    "body": "",
+    "extra": "",
+    "before": ""
+  },
+  {
+    "group": "Composition",
+    "name": "UIInputIcon",
+    "props": {
+      "device": 4,
+      "input": "Enter",
+      "label": "Confirm",
+      "size": 48
+    },
+    "body": "",
+    "extra": "",
+    "before": ""
+  },
+  {
+    "group": "Composition",
+    "name": "UICardActions",
+    "props": {
+      "actions": [
+        {
+          "id": "open",
+          "label": "Open"
+        },
+        {
+          "id": "move",
+          "label": "Move"
+        },
+        {
+          "id": "close",
+          "label": "Close"
+        }
+      ],
+      "label": "Actions"
+    },
+    "body": "",
+    "extra": "onaction={id=>props.label=id}",
+    "before": ""
+  },
+  {
+    "group": "Composition",
+    "name": "UICardActionPopover",
+    "props": {
+      "actions": [
+        {
+          "id": "open",
+          "label": "Open"
+        },
+        {
+          "id": "move",
+          "label": "Move"
+        },
+        {
+          "id": "close",
+          "label": "Close"
+        }
+      ],
+      "label": "Actions",
+      "id": "journal",
+      "cancel": "Cancel"
+    },
+    "body": "",
+    "extra": "onaction={id=>props.label=id}",
+    "before": "<button popovertarget={props.id}>{props.label}</button>"
+  },
+  {
+    "group": "Composition",
+    "name": "ORCardBlend",
+    "props": {
+      "paper": {
+        "id": "parchment",
+        "label": "Plain parchment",
+        "texture": "var(--orc-paper-paper-y, none)",
+        "mask": "linear-gradient(to bottom, transparent 27%, black 57%)",
+        "art": [
+          0,
+          0,
+          100,
+          63
+        ],
+        "controls": [
+          13,
+          63,
+          74,
+          34
+        ],
+        "backing": null,
+        "focalPoint": "50% 38%",
+        "controlPaper": false
+      }
+    },
+    "body": "{#snippet card()}<ORCardThumb kind=\"item\" />{/snippet}<UILabel>Expedition</UILabel>",
+    "extra": "",
+    "before": ""
+  },
+  {
+    "group": "Composition",
+    "name": "BackgroundSlideshow",
+    "props": {
+      "videos": [],
+      "overlayOpacity": 0.5,
+      "texture": ""
+    },
+    "body": "",
+    "extra": "",
+    "before": ""
+  },
+  {
+    "group": "Composition",
+    "name": "UITabGroup",
+    "props": {
+      "data": [
+        {
+          "id": 1,
+          "label": "Overview",
+          "href": "",
+          "flags": 0
+        },
+        {
+          "id": 2,
+          "label": "Details",
+          "href": "",
+          "flags": 0
+        }
+      ],
+      "selected": 1,
+      "transitionTabs": true
+    },
+    "body": "",
+    "extra": "onSelect={id=>props.selected=id}",
+    "before": ""
+  },
+  {
+    "group": "Composition",
+    "name": "UITabWindow",
+    "props": {
+      "data": [
+        {
+          "id": 1,
+          "label": "Overview",
+          "href": "",
+          "flags": 0
+        },
+        {
+          "id": 2,
+          "label": "Details",
+          "href": "",
+          "flags": 0
+        }
+      ],
+      "selected": 1,
+      "title": "Journal",
+      "transitionTabs": true
+    },
+    "body": "<UILabel>{props.selected===1?\"Overview\":\"Details\"}</UILabel>",
+    "extra": "onSelect={id=>props.selected=id}",
+    "before": ""
+  },
+  {
+    "group": "Composition",
+    "name": "UIWindowTabHints",
+    "props": {
+      "enabled": true,
+      "bindings": {
+        "previous": {
+          "keys": [
+            "arrowleft"
+          ],
+          "button": -1
+        },
+        "next": {
+          "keys": [
+            "arrowright"
+          ],
+          "button": -1
+        }
+      },
+      "secondary": false
+    },
+    "body": "<UILabel>Journal</UILabel>",
+    "extra": "onstep={direction=>props.secondary=direction>0}",
+    "before": ""
+  },
+  {
+    "group": "Composition",
+    "name": "UIThemeSelect",
+    "props": {
+      "options": [
+        {
+          "label": "Crimson",
+          "value": 1
+        },
+        {
+          "label": "Lagoon",
+          "value": 2
+        }
+      ],
+      "theme": 1
+    },
+    "body": "",
+    "extra": "onchange={value=>props.theme=value}",
+    "before": ""
+  },
+  {
+    "group": "Composition",
+    "name": "UIPresetPicker",
+    "props": {
+      "choices": [
+        {
+          "id": "1",
+          "label": "Overview",
+          "source": 0,
+          "description": "Journal"
+        },
+        {
+          "id": "2",
+          "label": "Details",
+          "source": 1,
+          "description": "Journal"
+        }
+      ],
+      "words": {
+        "filters": "Filter",
+        "all": "All",
+        "favorites": "Favorites",
+        "custom": "Custom",
+        "search": "Search",
+        "empty": "No matches",
+        "current": "Current"
+      },
+      "favorites": [
+        "1"
+      ],
+      "selected": "1"
+    },
+    "body": "",
+    "extra": "onpick={id=>props.selected=id}",
+    "before": ""
+  },
+  {
+    "group": "Composition",
+    "name": "UIHolder",
+    "props": {
+      "id": "tools",
+      "locked": 1,
+      "moveLabel": "Move tools",
+      "view": {
+        "dock": 0,
+        "collapsed": 0
+      }
+    },
+    "body": "<UILabel>Tools</UILabel>",
+    "extra": "",
+    "before": ""
+  },
+  {
+    "group": "Composition",
+    "name": "UICardTalentTree",
+    "props": {
+      "branches": [
+        {
+          "id": "a",
+          "label": "Scout",
+          "icon": 1
+        },
+        {
+          "id": "b",
+          "label": "Hunter",
+          "icon": 2
+        }
+      ],
+      "label": "Paths",
+      "selected": "a"
+    },
+    "body": "{#snippet card()}<ORCardThumb kind=\"item\" />{/snippet}{#snippet controls()}<UILabel>Paths</UILabel>{/snippet}",
+    "extra": "bind:selected={props.selected}",
+    "before": ""
+  },
+  {
+    "group": "Composition",
+    "name": "PublicCreatureEntryCard",
+    "props": {
+      "name": "Ember",
+      "description": "A light in the dark.",
+      "masked": false,
+      "variant": "large"
+    },
+    "body": "",
+    "extra": "profile={entity} variant={props.variant}",
+    "before": "",
+    "card": {
+      "kind": "creature",
+      "creature": {
+        "frame": "",
+        "outline": "",
+        "kind": {
+          "key": "guard",
+          "icon": 1,
+          "label": "Scout",
+          "text": "12",
+          "unit": "",
+          "accessible": "Guard 12",
+          "flags": 0,
+          "frame": ""
+        },
+        "size": {
+          "key": "guard",
+          "icon": 1,
+          "label": "Size",
+          "text": "M",
+          "unit": "",
+          "accessible": "Guard 12",
+          "flags": 0
+        },
+        "threat": {
+          "key": "guard",
+          "icon": 1,
+          "label": "Threat",
+          "text": "2",
+          "unit": "",
+          "accessible": "Guard 12",
+          "flags": 0
+        },
+        "showsThreat": true,
+        "classes": [],
+        "defenses": [
+          {
+            "key": "guard",
+            "icon": 1,
+            "label": "Guard",
+            "text": "12",
+            "unit": "",
+            "accessible": "Guard 12",
+            "flags": 0
+          }
+        ],
+        "attributes": []
+      }
+    }
+  },
+  {
+    "group": "Composition",
+    "name": "PublicEntryCard",
+    "props": {
+      "name": "Ember",
+      "description": "A light in the dark.",
+      "masked": false,
+      "variant": "large"
+    },
+    "body": "",
+    "extra": "profile={entity} variant={props.variant}",
+    "before": "",
+    "card": {
+      "kind": "item",
+      "theme": {
+        "corner": {
+          "bg": "bg-amber-700",
+          "clip": "",
+          "icon": "",
+          "text": "2",
+          "masked": false
+        },
+        "outline": {
+          "border": "border-amber-500",
+          "text": "text-amber-500"
+        },
+        "banner": {
+          "text": "Scout",
+          "masked": false
+        },
+        "chips": []
+      },
+      "glossary": [
+        {
+          "term": "Guard",
+          "value": "12",
+          "meaning": "Protection against a strike",
+          "icon": 1,
+          "dice": [],
+          "flags": 0
+        }
+      ]
+    }
+  },
+  {
+    "group": "Composition",
+    "name": "EntryORCard",
+    "props": {
+      "name": "Ember",
+      "description": "A light in the dark.",
+      "masked": false,
+      "variant": "large"
+    },
+    "body": "",
+    "extra": "{entity} variant={props.variant}",
+    "before": "",
+    "card": {
+      "kind": "item",
+      "theme": {
+        "corner": {
+          "bg": "bg-amber-700",
+          "clip": "",
+          "icon": "",
+          "text": "2",
+          "masked": false
+        },
+        "outline": {
+          "border": "border-amber-500",
+          "text": "text-amber-500"
+        },
+        "banner": {
+          "text": "Scout",
+          "masked": false
+        },
+        "chips": []
+      },
+      "glossary": [
+        {
+          "term": "Guard",
+          "value": "12",
+          "meaning": "Protection against a strike",
+          "icon": 1,
+          "dice": [],
+          "flags": 0
+        }
+      ]
+    }
+  },
+  {
+    "group": "Composition",
+    "name": "UICardHandSlideshow",
+    "props": {
+      "name": "Ember",
+      "description": "A light in the dark.",
+      "masked": false,
+      "variant": "large"
+    },
+    "body": "",
+    "extra": "items={[{id:\"one\",label:props.name,entity},{id:\"two\",label:\"Second\",entity:{...entity,view:{...entity.view,name:\"Second\"}}}]} variant={props.variant}",
+    "before": "",
+    "card": {
+      "kind": "item",
+      "theme": {
+        "corner": {
+          "bg": "bg-amber-700",
+          "clip": "",
+          "icon": "",
+          "text": "2",
+          "masked": false
+        },
+        "outline": {
+          "border": "border-amber-500",
+          "text": "text-amber-500"
+        },
+        "banner": {
+          "text": "Scout",
+          "masked": false
+        },
+        "chips": []
+      },
+      "glossary": [
+        {
+          "term": "Guard",
+          "value": "12",
+          "meaning": "Protection against a strike",
+          "icon": 1,
+          "dice": [],
+          "flags": 0
+        }
+      ]
+    }
+  }
+]

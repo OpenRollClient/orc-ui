@@ -1,0 +1,190 @@
+@import '../control.css';
+
+ui-breadcrumb,
+ui-pagination,
+ui-tree,
+ui-carousel {
+  --ui-radius: 0.4em;
+  --ui-face: inset 0 0.07em 0 color-mix(in srgb, white 16%, transparent), inset 0 -0.1em 0.12em color-mix(in srgb, black 40%, transparent);
+  --ui-well: inset 0 0.16em 0.4em color-mix(in srgb, black 55%, transparent);
+  --ui-rim: 0 0 0 1px color-mix(in srgb, black 65%, transparent);
+  --ui-glow: 0 0 0 0.08em color-mix(in srgb, var(--color-action) 35%, transparent);
+  --ui-focus: 0 0 0 2px color-mix(in srgb, var(--color-focus-ring) 55%, transparent);
+}
+
+ui-breadcrumb {
+  display: block;
+}
+
+ui-breadcrumb > ol {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.55em;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-family: var(--font-display);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  text-shadow: 0 1px 0 color-mix(in srgb, black 60%, transparent);
+}
+
+ui-breadcrumb li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55em;
+}
+
+ui-breadcrumb li + li::before {
+  content: '';
+  width: 0.26em;
+  height: 0.26em;
+  border-inline-end: 0.12em solid var(--color-ink-faint);
+  border-bottom: 0.12em solid var(--color-ink-faint);
+  transform: rotate(-45deg);
+}
+
+ui-breadcrumb :is(a, button) {
+  color: var(--color-ink-muted);
+  text-decoration: none;
+  transition: color 140ms ease;
+}
+
+ui-breadcrumb :is(a, button):hover {
+  color: var(--color-action-text);
+}
+
+ui-breadcrumb button {
+  font: inherit;
+  letter-spacing: inherit;
+  text-transform: inherit;
+  cursor: pointer;
+}
+
+ui-breadcrumb li[data-current='1'] {
+  color: var(--color-ink);
+}
+
+ui-pagination {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25em;
+}
+
+/* Each page is a quiet plate; the current one is lit brass and barred. */
+ui-pagination > button {
+  display: inline-flex;
+  min-width: 2em;
+  height: 2em;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--ui-frame-line-soft);
+  border-radius: var(--ui-radius);
+  background: var(--color-surface-raised);
+  box-shadow: var(--ui-rim), var(--ui-face);
+  color: var(--color-ink-muted);
+  font-family: var(--font-display);
+  font-size: 0.72rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  text-shadow: 0 1px 0 color-mix(in srgb, black 60%, transparent);
+  cursor: pointer;
+  transition:
+    color 140ms ease,
+    border-color 140ms ease,
+    box-shadow 140ms ease;
+}
+
+ui-pagination > button:hover {
+  border-color: var(--color-action);
+  color: var(--color-action-text);
+  box-shadow:
+    var(--ui-rim),
+    var(--ui-face),
+    0 0 0.6em color-mix(in srgb, var(--color-action) 30%, transparent);
+}
+
+ui-pagination > button:focus-visible {
+  outline: none;
+  box-shadow: var(--ui-rim), var(--ui-face), var(--ui-focus);
+}
+
+ui-pagination > button[aria-current='page'] {
+  border-color: var(--color-action);
+  background: linear-gradient(0deg, color-mix(in srgb, var(--color-action) 20%, transparent), transparent 80%), var(--color-surface-raised);
+  box-shadow:
+    var(--ui-rim),
+    var(--ui-face),
+    inset 0 -2px 0 var(--color-action);
+  color: var(--color-action-text);
+  cursor: default;
+}
+
+ui-pagination > span {
+  padding-inline: 0.15em;
+  color: var(--color-ink-faint);
+  letter-spacing: 0.2em;
+}
+
+ui-tree {
+  display: block;
+  font-size: 0.8rem;
+}
+
+ui-tree-node {
+  display: block;
+}
+
+ui-tree-node > button {
+  display: block;
+  width: 100%;
+  border: 0;
+  background: transparent;
+  padding: 0.45em 0.15em;
+  color: var(--color-ink-muted);
+  font-family: inherit;
+  font-size: inherit;
+  font-weight: 600;
+  text-align: start;
+  cursor: pointer;
+  transition: color 140ms ease;
+}
+
+ui-tree-node > button:hover {
+  color: var(--color-action-text);
+}
+
+ui-tree-node > button:focus-visible {
+  outline: none;
+  box-shadow: var(--ui-glow);
+}
+
+ui-tree ui-tree {
+  margin-block: 0.1em 0.35em;
+  margin-inline-start: 0.85em;
+  padding-inline-start: 0.75em;
+  border-inline-start: 1px solid var(--ui-frame-line-soft);
+}
+
+ui-carousel {
+  display: flex;
+  align-items: stretch;
+  gap: 0.4em;
+}
+
+ui-carousel > div {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-color: var(--color-stroke) transparent;
+}
+
+ui-carousel > div > * {
+  flex: 0 0 100%;
+  scroll-snap-align: start;
+}

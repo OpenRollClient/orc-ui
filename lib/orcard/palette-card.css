@@ -1,0 +1,124 @@
+[data-orc-card-outline][data-variant='palette'] {
+  isolation: isolate;
+  justify-content: flex-end;
+  min-block-size: 6.15rem;
+  padding: 3.15rem 0.52rem 0.48rem;
+  border: 1px solid var(--ui-frame-line);
+  border-radius: 0.45rem;
+  background: var(--color-void);
+  box-shadow: var(--orc-creature-shadow);
+  text-align: start;
+  text-shadow: none;
+  --ui-corner-size: 0.48rem;
+
+  &::after {
+    position: absolute;
+    inset: 0.18rem;
+    background: var(--ui-corners);
+    pointer-events: none;
+    content: '';
+  }
+
+  & > [data-orc-card-art] {
+    display: grid;
+    justify-items: center;
+    background: radial-gradient(ellipse at 50% 35%, var(--color-surface-raised), var(--color-void));
+  }
+
+  & ui-tile-art {
+    height: 100%;
+    aspect-ratio: auto;
+    border-radius: 0;
+  }
+
+  & [data-orc-card-art] > ui-icon {
+    --ui-icon-size: 2.45rem;
+    align-self: start;
+    margin-block-start: 0.6rem;
+  }
+}
+
+ui-tile[data-variant='1'] [data-variant='palette'] {
+  min-block-size: 8.75rem;
+  padding-block-start: 6.25rem;
+
+  & ui-tile-art {
+    height: calc(100% - 1.5rem);
+    background: transparent;
+  }
+  & ui-tile-art img {
+    mix-blend-mode: normal;
+    object-fit: contain;
+  }
+  & [data-orc-card-art] > ui-icon {
+    --ui-icon-size: 3.5rem;
+    margin-block-start: 1.35rem;
+  }
+}
+
+.orc-palette-title {
+  position: relative;
+  isolation: isolate;
+  gap: 0.23rem;
+  font-size: 0.56rem;
+  text-shadow: var(--orc-creature-text-shadow);
+
+  &::before {
+    position: absolute;
+    z-index: -1;
+    inset: -1.2rem -0.52rem -0.52rem;
+    background: linear-gradient(transparent, color-mix(in srgb, var(--color-void) 85%, transparent) 64%);
+    content: '';
+  }
+
+  & h3 {
+    font-size: 1rem;
+    line-height: 1.08;
+    letter-spacing: 0.04em;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+}
+
+button:is(:hover, [aria-pressed='true']) [data-variant='palette'] {
+  border-color: var(--color-action-text);
+}
+
+button:focus-visible [data-variant='palette'] {
+  outline: 2px solid var(--color-ink);
+  outline-offset: -0.2rem;
+}
+
+orc-palette-figure,
+orc-palette-ribbon {
+  position: absolute;
+  inset-block-start: 0;
+  display: grid;
+  place-items: center;
+}
+
+orc-palette-figure {
+  inset-inline-start: 0;
+  min-width: 1.4rem;
+  padding: 0.1rem 0.36rem;
+  border: solid var(--orc-object-tab-edge);
+  border-width: 0 1px 1px 0;
+  border-end-end-radius: 0.3rem;
+  background: var(--orc-object-tab-fill);
+  color: var(--orc-object-ink);
+  font: 600 0.72rem/1.25 var(--orc-creature-font-stat);
+
+  & em {
+    font-style: normal;
+  }
+}
+
+orc-palette-ribbon {
+  inset-inline-end: 0.35rem;
+  width: 1.35rem;
+  padding: 0.2rem 0 0.45rem;
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 78%, 0 100%);
+  background: var(--color-action);
+  color: var(--color-action-ink);
+  --ui-icon-size: 0.9rem;
+}

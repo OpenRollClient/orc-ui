@@ -1,0 +1,22 @@
+orc-card-domain {
+  position: absolute;
+  bottom: 0.8em;
+  left: 1.1em;
+  display: flex;
+  align-items: center;
+  gap: 0.5em;
+
+  & > img {
+    display: block;
+    width: 1.5em;
+    height: 1.5em;
+    object-fit: contain;
+  }
+
+  & > span {
+    display: flex;
+    align-items: center;
+    min-height: 2em;
+    line-height: 1;
+  }
+}

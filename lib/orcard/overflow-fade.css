@@ -1,0 +1,3 @@
+[data-overflow-fade] {
+  mask-image: linear-gradient(black max(3lh, calc(100% - 1lh)), transparent);
+}

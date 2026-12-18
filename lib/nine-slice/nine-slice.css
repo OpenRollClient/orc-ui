@@ -1,0 +1,11 @@
+ui-nine-slice {
+  position: absolute;
+  display: block;
+  inset: 0;
+  border: 0 solid transparent;
+  border-image-source: var(--ui-nine-slice-source);
+  border-image-slice: var(--ui-nine-slice-cut);
+  border-image-width: var(--ui-nine-slice-width);
+  border-image-repeat: stretch;
+  pointer-events: none;
+}

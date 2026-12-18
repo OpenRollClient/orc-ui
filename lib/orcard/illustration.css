@@ -1,0 +1,110 @@
+orc-card-illustration {
+  position: relative;
+  display: block;
+  inline-size: 100%;
+  aspect-ratio: var(--orc-illustration-ratio, 3 / 4);
+
+  &[data-variant='horizontal'] {
+    aspect-ratio: var(--orc-illustration-ratio, 25 / 12);
+  }
+
+  &[data-variant='tooltip'] {
+    aspect-ratio: var(--orc-illustration-ratio, 6 / 1.9);
+  }
+
+  & > ui-media > img {
+    object-position: var(--orc-illustration-position, center);
+  }
+}
+
+:is(orc-creature-card, orc-ability-paper, orc-object-card, [data-orc-card-outline])[data-full-art] {
+  & > [data-orc-card-art],
+  & orc-object-art,
+  & orc-object-shade {
+    inset: 0;
+    width: auto;
+  }
+
+  & > :is(orc-creature-face, orc-ability-paper-face) {
+    isolation: isolate;
+    background: var(--color-void);
+
+    &::before {
+      content: '';
+      position: absolute;
+      z-index: -1;
+      inset: 0;
+      background: linear-gradient(to right, transparent 24%, color-mix(in srgb, var(--color-void) 82%, transparent) 52%, var(--color-void));
+    }
+  }
+
+  & :is(orc-creature-paper-art, orc-ability-paper-portrait) {
+    position: static;
+  }
+
+  & :is(orc-creature-paper-bleed, orc-ability-paper-bleed) {
+    z-index: -2;
+    inset: 0;
+  }
+
+  & :is(orc-creature-paper-sheet, orc-ability-paper-sheet, orc-object-face, [data-orc-card-copy]) {
+    --orc-ability-paper-ink: var(--color-ink);
+    --orc-ability-paper-muted: var(--color-ink-muted);
+    color: var(--color-ink);
+  }
+
+  & orc-object-shade {
+    background: linear-gradient(to right, transparent 25%, var(--color-void));
+  }
+
+  & [data-orc-card-copy] {
+    background: linear-gradient(to right, transparent, var(--color-void));
+    & :is(h3, p, [data-orc-card-stat], [data-orc-card-credit]) {
+      color: var(--color-ink);
+    }
+  }
+}
+
+orc-tiny-card,
+orc-tiny-card > ui-tooltip,
+.orc-tiny-face {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+}
+
+orc-card-illustration[data-variant='tiny'] {
+  block-size: 100%;
+  aspect-ratio: var(--orc-illustration-ratio, 1);
+  container-type: inline-size;
+  overflow: hidden;
+  border-radius: inherit;
+}
+
+orc-tiny-corners {
+  position: absolute;
+  inset: 5%;
+  display: grid;
+  grid-template: 1fr 1fr / 1fr 1fr;
+  place-items: start;
+  pointer-events: none;
+}
+
+orc-tiny-corners > ui-icon {
+  inline-size: clamp(0.55rem, 27cqw, 1.25rem);
+  block-size: auto;
+  aspect-ratio: 1;
+  &:nth-child(even) {
+    justify-self: end;
+  }
+  &:nth-child(n + 3) {
+    align-self: end;
+  }
+  filter: drop-shadow(0 1px 2px black);
+}
+
+.orc-tiny-preview {
+  inline-size: min(26rem, calc(100vw - 2rem));
+  min-block-size: 4rem;
+  white-space: normal;
+}

@@ -1,0 +1,91 @@
+import {build,preview} from 'vite'
+import {svelte} from '@sveltejs/vite-plugin-svelte'
+import {chromium} from 'playwright'
+import {PNG} from 'pngjs'
+import assert from 'node:assert/strict'
+import {mkdirSync,readFileSync,writeFileSync,cpSync,mkdtempSync,existsSync} from 'node:fs'
+import {resolve,join} from 'node:path'
+import {createHash} from 'node:crypto'
+import {catalog} from './gallery/catalog.js'
+const root=process.env.ORC_FRONT_SRC
+assert.ok(root,'Set ORC_FRONT_SRC to the original game front/src directory')
+const output=resolve(process.env.EVIDENCE_DIR||'../ui-evidence')
+mkdirSync(output,{recursive:true})
+const pkg=JSON.parse(readFileSync('gallery/node_modules/@openrollclient/ui/package.json'))
+const canonical='lib/orc/components/ui'
+const sha=b=>createHash('sha256').update(b).digest('hex')
+const skip=new Set('UIDial UIPolarInput UITintWheel UIColorRail UIBranchTree UITreeNode Logo ORCardBrand UISecret UIQuickMenu UIItemShelf UIStepper UIListItem UITabButton UIItemTabButton ORCardFooter UIDeckTile UIIconHolder UIChip UIMicroSubmenu MediaBackground BlurUpImage UIWindowAction UIWindow UIIconButton UIToolButton Icon UIMenu UIContextMenu UIPanel UIPanelSection UIStat UIToast UINotice UIBadge UILockBadge UIInput UINumber UITextarea UISlider UIDropdown UIRadialInput UITalentBubble UIDeckRow UIRequirementChain UITile UITileGroup UIListRow UIPagination UICarousel ORCardPalette ORCardWorldNameplate ORCardIcon ORCardName ORCardDesc ORCardBanner CardTypeIcon UIList UITileGrid UIField ORCardPaperSurface'.split(' '))
+const fixtures=catalog.filter(c=>c.group!=='Composition'&&!c.card&&!['ORCardThumb','ORCardGlossary','ORCardCorner','ORCardNotation','ORCGlossaryTip','ORCardCreatureBadges'].includes(c.name)&&!skip.has(c.name))
+const seen=new Set()
+function add(name,props){fixtures.push({...catalog.find(c=>c.name===name),props})}
+for(let appearance=0;appearance<3;appearance++)for(let intent=0;intent<4;intent++)for(let density=0;density<3;density++)add('UIButton',{appearance,intent,density})
+for(let props of [{disabled:true},{disabled:true,focusableWhenDisabled:true},{loading:true},{flags:4}])add('UIButton',props)
+for(let tone=0;tone<6;tone++)for(const segments of [0,8])add('UIMeter',{label:'Health',tone,value:22,max:100,segments})
+const tags=fixtures.map((c,i)=>{
+const {name,body,extra,props}=c
+const slot=body||''
+for(const tag of [name,...Array.from(slot.matchAll(/<([A-Z]\w*)/g),m=>m[1])])seen.add(tag)
+let text='<'+name+' {...'+JSON.stringify(props)+'} '+extra+'>'+slot+'</'+name+'>'
+if(name==='UIVeil')text='<span>Expedition journal</span>'+text
+if(name.startsWith('UIWindow'))text='<ui-window class="embedded">'+text+'</ui-window>'
+return '<section data-case="'+i+'">'+text+'</section>'
+})
+const css='section[data-case]{display:grid;place-items:center;position:relative;isolation:isolate;overflow:hidden;transform:translateZ(0);height:144px;width:100%;background:var(--color-surface);padding:16px;container-type:inline-size}section[data-case]>ui-window{position:relative;width:100%;height:auto}body{margin:0}*{caret-color:transparent!important}'
+const evidence=[]
+const browser=await chromium.launch(process.platform==='win32'?{channel:'chrome'}:{})
+try{
+for(const base of [true,false]){
+ const label=base?'game':'package'
+ const dir=mkdtempSync(resolve('gallery/.parity-'))
+ const imports=[...seen].map(name=>{
+ const path=pkg.exports['./'+name+'.svelte'].slice(6)
+ if(base)assert.ok(existsSync(join(root,canonical,path)),path)
+ return 'import '+name+' from "'+(base?'#lib/orc/components/ui/'+path:'@openrollclient/ui/'+name+'.svelte')+'"'
+ }).join('\n')
+ const windowStyle=base?'#lib/orc/components/ui/window/window.css':'@openrollclient/ui/window.css'
+ writeFileSync(join(dir,'App.svelte'),'<script>\n'+imports+'\nimport "'+windowStyle+'"\n</script>\n'+tags.join('\n'))
+ writeFileSync(join(dir,'index.html'),'<html data-theme="orc-dark"><body><div id="app"></div><script type="module" src="./main.js"></script></body></html>')
+ writeFileSync(join(dir,'main.js'),"import {mount} from 'svelte';import '@openrollclient/ui/theme.css';import App from './App.svelte';mount(App,{target:document.querySelector('#app')})")
+ cpSync('gallery/public/orc.png',join(dir,'orc.png'))
+ const config={root:dir,configFile:false,plugins:[svelte({configFile:false})],logLevel:'error',resolve:{dedupe:['svelte','@openrollclient/flags'],alias:base?{'@openrollclient/flags/core':resolve(root,'flags/core.ts'),'@openrollclient/flags':resolve(root,'flags/flags.ts'),'#lib':resolve(root,'lib').replaceAll('\\','/')}:{}},preview:{host:'127.0.0.1'}}
+ await build(config)
+ const server=await preview(config)
+ try{
+ const page=await browser.newPage()
+ const errors=[]
+ page.on('pageerror',e=>errors.push(e.message))
+ await page.goto(server.resolvedUrls.local[0])
+ await page.addStyleTag({content:css})
+ await page.evaluate(()=>document.fonts.ready)
+ assert.deepEqual(errors,[])
+ assert.equal(await page.locator('section[data-case]').count(),fixtures.length)
+ for(const width of [360,880])for(const palette of ['orc-dark','crimson','lagoon']){
+ await page.setViewportSize({width,height:780})
+ await page.evaluate(value=>{document.documentElement.dataset.uiPalette=value},palette)
+ await page.evaluate(()=>Promise.all([...document.fonts].filter(f=>f.status==='loading').map(f=>f.loaded)))
+ const suffix=palette+'-'+width+'.png'
+ await page.evaluate(()=>Promise.all([...document.images].map(i=>i.decode().catch(()=>{}))))
+ const image=await page.screenshot({fullPage:true,animations:'disabled'})
+ writeFileSync(join(output,label+'-'+suffix),image)
+ if(base)continue
+ const ref=PNG.sync.read(readFileSync(join(output,'game-'+suffix))),actual=PNG.sync.read(image)
+ assert.equal(ref.height,actual.height)
+ assert.equal(ref.height,144*fixtures.length)
+ for(let i=0;i<fixtures.length;i++){
+ const begin=width*144*4*i,end=begin+width*144*4
+ const a=actual.data.subarray(begin,end),b=ref.data.subarray(begin,end)
+ assert.ok(b.some((value,j)=>value!==b[j%4]), fixtures[i].name+' is blank')
+ let changed=0
+ for(let j=0;j<b.length;j+=4)if(a.readUInt32LE(j)!==b.readUInt32LE(j))changed++
+ evidence.push({name:fixtures[i].name,props:fixtures[i].props,width,palette,changed,game:sha(b),package:sha(a)})
+ }
+ }
+ console.log(label,fixtures.length,'cases x 6')
+ await page.close()
+ }finally{await server.close()}
+}
+}finally{await browser.close()}
+writeFileSync(join(output,'parity.json'),JSON.stringify(evidence,null,2))
+const failed=evidence.filter(e=>e.changed)
+console.log(evidence.length,'compared',failed.length,'different',Array.from(new Set(failed.map(e=>e.name))))
+assert.equal(failed.length,0)

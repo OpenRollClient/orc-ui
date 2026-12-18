@@ -1,0 +1,213 @@
+orc-creature-card.horizontal {
+  aspect-ratio: 25 / 12;
+  --orc-card-outline-width: var(--orc-card-landscape-outline-width);
+
+  & > orc-creature-face {
+    display: grid;
+    grid-template-columns: 36% minmax(0, 1fr);
+    border-radius: 0.4em;
+    font-size: 3.5cqw;
+  }
+
+  & orc-creature-name {
+    position: static;
+    display: flex;
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 0.3em;
+    min-width: 0;
+    height: auto;
+    max-height: none;
+
+    & > h3 {
+      max-width: 100%;
+      max-height: none;
+      color: inherit;
+      font-size: 1.35em;
+      line-height: 1.1;
+      writing-mode: horizontal-tb;
+      transform: none;
+      translate: none;
+      text-shadow: none;
+    }
+
+    & > orc-creature-accent {
+      width: 2.8em;
+      height: 0.16em;
+      mask: var(--orc-creature-underline) center / 100% 100% no-repeat;
+    }
+  }
+
+  & orc-creature-emblem {
+    position: static;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: auto;
+    height: auto;
+    max-width: 5em;
+    filter: none;
+
+    & > ui-icon {
+      width: 2.6em;
+      height: 2.6em;
+    }
+
+    & > span {
+      position: static;
+      font-size: 0.6em;
+      text-shadow: none;
+    }
+  }
+
+  & orc-creature-classification {
+    max-width: none;
+    margin-top: 0.4em;
+    font-size: 0.65em;
+    text-shadow: none;
+  }
+
+  & orc-creature-defenses,
+  & orc-creature-attributes {
+    position: static;
+    justify-content: flex-end;
+    gap: 0.6em;
+  }
+
+  & orc-creature-defenses {
+    & orc-creature-stat {
+      font-size: 1em;
+    }
+    & ui-icon {
+      width: 1.6em;
+      height: 1.6em;
+    }
+  }
+
+  & orc-creature-attributes {
+    & orc-creature-stat {
+      font-size: 0.8em;
+    }
+    & ui-icon {
+      width: 1.5em;
+      height: 1.5em;
+    }
+  }
+
+  & orc-creature-stat {
+    text-shadow: none;
+    & > ui-icon {
+      filter: none;
+    }
+  }
+}
+
+orc-creature-paper-art {
+  position: relative;
+  display: block;
+  min-width: 0;
+  height: 100%;
+}
+
+orc-creature-paper-bleed {
+  position: absolute;
+  inset: 0 -1.4em 0 0;
+  display: block;
+  overflow: hidden;
+}
+
+orc-creature-paper-sheet {
+  --orc-creature-concealed: var(--orc-ability-paper-concealed);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  padding: 0.8em 0.75em 0.55em 1.6em;
+  color: var(--orc-ability-paper-ink);
+
+  & > orc-card-paper-surface {
+    z-index: 0;
+  }
+  & > :not(orc-card-paper-surface) {
+    position: relative;
+  }
+  & > header {
+    display: flex;
+    flex-shrink: 0;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 0.5em;
+  }
+  & > footer {
+    flex-shrink: 0;
+    margin-top: 0.55em;
+    color: var(--orc-ability-paper-muted);
+    font: 0.48em / 1.2 var(--font-ui);
+    text-align: right;
+    text-transform: uppercase;
+  }
+}
+
+orc-creature-paper-heading {
+  display: block;
+  min-width: 0;
+}
+
+orc-creature-paper-flavor {
+  display: block;
+  overflow: hidden;
+  flex: 1;
+  min-height: 0;
+  margin-top: 0.4em;
+  font: 0.8em / 1.35 var(--font-ui);
+}
+
+orc-creature-paper-stats {
+  display: grid;
+  flex-shrink: 0;
+  justify-items: end;
+  gap: 0.3em;
+  margin-top: 0.25em;
+}
+
+orc-creature-card.horizontal.tooltip {
+  aspect-ratio: 6 / 1.9;
+
+  & > orc-creature-face {
+    grid-template-columns: 23.75% minmax(0, 1fr);
+    font-size: calc(2.8cqw / 1.2);
+  }
+
+  & orc-creature-name > h3 {
+    font-size: 1.7em;
+  }
+
+  & orc-creature-paper-flavor {
+    font-size: 1.125em;
+    margin-top: 0.2em;
+  }
+
+  & orc-creature-emblem > ui-icon {
+    width: 2.1em;
+    height: 2.1em;
+  }
+
+  & orc-creature-paper-sheet {
+    padding: 0.65em 0.75em 0.4em 1.6em;
+  }
+
+  & orc-creature-classification {
+    margin-top: 0.2em;
+  }
+
+  & orc-creature-paper-stats {
+    gap: 0.2em;
+    margin-top: 0.15em;
+  }
+
+  & orc-creature-paper-sheet > footer {
+    font-size: 0.55em;
+    margin-top: 0.35em;
+  }
+}

@@ -1,0 +1,47 @@
+ui-micro-group[data-micro-motion] {
+  border-color: transparent;
+  background: none;
+}
+
+ui-micro-group[data-micro-motion]:where(:not([data-group='player'])) {
+  position: relative;
+}
+
+ui-micro-group[data-micro-motion] > ui-visual-root[data-root='face'] {
+  position: absolute;
+  inset: var(--micro-plate-inset, -1px);
+  border: 1px solid var(--ui-frame-line-soft);
+  border-radius: inherit;
+  background: var(--ui-plate-veil);
+}
+
+ui-micro-group[data-micro-motion] > ui-visual-root[data-root='content'] {
+  position: relative;
+  grid-column: 1 / -1;
+}
+
+[data-micro-motion] > ui-visual-root,
+[data-micro-motion] ui-button > button > ui-visual-root {
+  pointer-events: none;
+}
+
+ui-micro-group[data-micro-motion][data-micro-exiting] {
+  position: fixed;
+  inset: var(--micro-exit-top) auto auto var(--micro-exit-left);
+  inline-size: var(--micro-exit-width);
+  block-size: var(--micro-exit-height);
+  box-sizing: border-box;
+  margin: 0;
+}
+
+ui-micro-group[data-micro-motion] ui-tool-button[data-variant='1']::after {
+  content: none;
+}
+
+ui-micro-group[data-micro-motion] ui-tool-button[data-variant='1'][data-armed='1'] ui-button > button > ui-visual-root[data-root='face']::before {
+  content: '';
+  position: absolute;
+  inset: 22% auto 22% 0;
+  width: 2px;
+  background: var(--color-action);
+}

@@ -1,0 +1,105 @@
+@import '../control.css';
+
+ui-disclosure,
+ui-accordion {
+  --ui-glow: 0 0 0 0.08em color-mix(in srgb, var(--color-action) 35%, transparent);
+}
+
+ui-disclosure {
+  display: block;
+  color: var(--color-ink);
+}
+
+ui-disclosure-head {
+  display: flex;
+}
+
+ui-disclosure-head > button {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 0.6em;
+  border: 0;
+  background: transparent;
+  padding: 0.55em 0.15em;
+  color: inherit;
+  font-family: inherit;
+  font-size: inherit;
+  font-weight: 600;
+  text-align: start;
+  cursor: pointer;
+  transition: color 140ms ease;
+}
+
+ui-disclosure-head > button::after {
+  content: '';
+  width: 0.32em;
+  height: 0.32em;
+  margin-inline-start: auto;
+  border-inline-end: 0.14em solid currentColor;
+  border-bottom: 0.14em solid currentColor;
+  rotate: -45deg;
+}
+
+ui-disclosure[data-open='1'] ui-disclosure-head > button::after {
+  rotate: 45deg;
+}
+
+/* The opened head is the active word: brass. */
+ui-disclosure[data-open='1'] > ui-disclosure-head > button {
+  color: var(--color-action-text);
+}
+
+ui-disclosure-head > button:hover {
+  color: var(--color-action-text);
+}
+
+ui-disclosure-head > button:focus-visible {
+  outline: none;
+  box-shadow: var(--ui-glow);
+}
+
+@media (pointer: coarse), (max-width: 1099px), (max-height: 519px) {
+  ui-disclosure-head > button {
+    min-height: max(2.75rem, 44px);
+  }
+}
+
+ui-disclosure-body {
+  display: grid;
+  grid-template-rows: 0fr;
+  visibility: hidden;
+  opacity: 0;
+  color: var(--color-ink-muted);
+}
+
+ui-disclosure[data-open='1'] > ui-disclosure-body {
+  grid-template-rows: 1fr;
+  visibility: visible;
+  opacity: 1;
+}
+
+ui-disclosure-body > div {
+  overflow: hidden;
+  min-height: 0;
+}
+
+ui-accordion {
+  display: block;
+  border-block: 1px solid var(--ui-frame-line-soft);
+}
+
+ui-accordion > ui-disclosure + ui-disclosure {
+  border-top: 1px solid var(--ui-frame-line-soft);
+}
+
+ui-disclosure-body {
+  transition:
+    grid-template-rows 180ms ease,
+    opacity 180ms ease,
+    visibility 180ms ease;
+}
+
+ui-disclosure-head > button::after {
+  transition: rotate 160ms ease;
+}

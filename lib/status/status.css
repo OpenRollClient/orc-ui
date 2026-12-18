@@ -1,0 +1,72 @@
+/* THE STATUS BAR — small caps, muted ink, ruled cells, the hint at the tail.
+   The bar is its own container, so the hint drops on a narrow bar wherever
+   the bar is mounted. */
+ui-status-bar {
+  container-type: inline-size;
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 0.6rem;
+  width: 100%;
+  height: 100%;
+  min-height: 1.75rem;
+  overflow: hidden;
+  padding: 0 0.6rem;
+  border: 1px solid var(--color-stroke);
+  background: var(--ui-weave), var(--ui-plate-bg);
+  box-shadow: var(--ui-plate-shadow);
+  font-size: 0.6rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--color-ink-muted);
+}
+
+ui-stat {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 0.35rem;
+  padding-right: 0.6rem;
+  border-right: 1px solid var(--color-stroke);
+
+  & > span {
+    color: var(--color-ink-muted);
+  }
+
+  & > strong {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    font-size: 0.6875rem;
+    font-weight: 700;
+    letter-spacing: 0;
+    text-transform: none;
+    font-variant-numeric: tabular-nums;
+    color: var(--color-ink);
+  }
+
+  & > strong > ui-icon {
+    color: var(--color-action-text);
+  }
+}
+
+ui-status-hint {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  font-size: 0.6875rem;
+  font-style: italic;
+  letter-spacing: 0;
+  text-align: right;
+  text-overflow: ellipsis;
+  text-transform: none;
+  color: var(--color-ink-muted);
+}
+
+/* The hint is the first thing to go: the readouts never wrap. */
+@container (max-width: 44rem) {
+  ui-status-hint {
+    display: none;
+  }
+}

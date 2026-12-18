@@ -1,0 +1,151 @@
+/* OpenRollClient - Dark's container. The kit draws every window from the
+   `--ui-container-*` contract (components/ui/window/window.css); this file is the
+   skin's answer to it, so changing the look of every container is a change here.
+
+   Astral's structure: a glass veil, a centred tracked title over a hairline and a
+   chevron, violet light down the sides. Ironbound's riveted corner brackets.
+   The frame is drawn outside the box with air between, like the menu drawer's:
+   a receded hairline with the brackets standing out of it. Windows that sit in
+   another container are inner: a hairline box, no frame. Parchment is a material
+   and keeps its own plate. */
+
+html[data-theme='orc-dark'] {
+  --ctn-air: 8px;
+  --ctn-veil: 96%;
+  --ctn-line: color-mix(in srgb, var(--color-stroke) 45%, var(--color-ink-muted));
+  --ctn-line-soft: color-mix(in srgb, var(--color-stroke) 70%, transparent);
+  --ctn-light: color-mix(in srgb, var(--color-action-text) 62%, transparent);
+  --ctn-chevron: conic-gradient(from -36.87deg at 50% 100%, var(--color-action-text) 73.74deg, transparent 0);
+
+  --ctn-cs: 16px;
+
+  --ui-container-border: 0;
+  --ui-container-radius: 2px;
+  --ui-container-shadow: var(--ui-floating-shadow);
+  --ui-container-blur: blur(14px) saturate(1.3);
+  --ui-container-frame-anim: orc-dark-container-in 180ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  --ui-container-accent:
+    linear-gradient(180deg, transparent, var(--ctn-light) 50%, transparent) left top / 1px 100% no-repeat,
+    linear-gradient(180deg, transparent, var(--ctn-light) 50%, transparent) right top / 1px 100% no-repeat;
+
+  /* what depends on size is set on the container itself, so a size modifier
+     below changes it */
+  & :is(ui-window, ui-route-panel) {
+    --ui-container-bg: color-mix(in srgb, var(--color-surface) var(--ctn-veil), transparent);
+    --ui-container-frame-inset: calc(var(--ctn-air) * -1);
+    --ui-container-frame-border: var(--ctn-cs) solid transparent;
+    --ui-window-resize-art: url('./frames/window.svg');
+    --ui-window-resize-accent: var(--ui-container-accent);
+    --ui-window-resize-border: 0;
+    --ui-window-resize-inset: var(--ui-container-frame-inset);
+    --ui-container-frame-image: var(--ui-window-resize-art) 16 / var(--ctn-cs) stretch;
+  }
+
+  & ui-window.dense {
+    --ctn-air: 4px;
+    --ctn-cs: 10px;
+  }
+
+  /* ---- windows inside another container: a hairline box, nothing more ---- */
+  & :is(ui-window, ui-route-panel:not(:has(> .scroll > :is(ui-auth, ui-feature-page[data-float])))) ui-window,
+  & ui-shell-rail ui-window {
+    --ui-container-bg: color-mix(in srgb, var(--color-ink) 3%, transparent);
+    --ui-container-border: 1px solid var(--ctn-line-soft);
+    --ui-container-radius: 0;
+    --ui-container-shadow: none;
+    --ui-container-blur: none;
+    --ui-container-frame-inset: 0;
+    --ui-container-frame-border: 0;
+    --ui-container-frame-image: none;
+    --ui-container-frame-anim: none;
+    --ui-container-accent: none;
+  }
+
+  & ui-shell-rail ui-window {
+    --ui-container-bg: none;
+    --ui-container-border: 0;
+  }
+
+  & :is(ui-window, ui-route-panel:not(:has(> .scroll > :is(ui-auth, ui-feature-page[data-float])))) ui-window > ui-window-header {
+    padding-top: 0.7rem;
+  }
+
+  /* ---- the route panel is a container too ---- */
+  & ui-route-panel[data-open]:not(:has(> .scroll > :is(ui-auth, ui-feature-page[data-float]))) {
+    isolation: isolate;
+  }
+
+  & ui-route-panel[data-open]:not(:has(> .scroll > :is(ui-auth, ui-feature-page[data-float]))) > .scroll {
+    background: var(--ui-container-bg);
+    backdrop-filter: var(--ui-container-blur);
+    border: var(--ui-container-border);
+    border-radius: var(--ui-container-radius);
+    box-shadow: var(--ui-container-shadow);
+  }
+
+  & ui-route-panel[data-open]:not(:has(> .scroll > :is(ui-auth, ui-feature-page[data-float])))::before {
+    content: '';
+    position: absolute;
+    inset: var(--ui-container-frame-inset);
+    z-index: -1;
+    border: var(--ui-container-frame-border);
+    border-image: var(--ui-container-frame-image);
+    animation: var(--ui-container-frame-anim);
+    pointer-events: none;
+  }
+
+  & ui-route-panel[data-open]:not(:has(> .scroll > :is(ui-auth, ui-feature-page[data-float])))::after {
+    background: var(--ui-container-accent);
+  }
+
+  /* ---- the title: small, tracked, a hairline and a chevron ---- */
+  & ui-window:not(.parchment) > ui-window-header > h2 {
+    margin: 0 0 0.5rem;
+    padding: 0;
+    font: 400 var(--ui-tab-title-size, 1.5rem) / 1.25 var(--font-display);
+    letter-spacing: 0.24em;
+    text-indent: 0.24em;
+    text-shadow: none;
+  }
+
+  & ui-window:not(.parchment) > ui-window-header > h2::after {
+    width: min(70%, 15rem);
+    height: 8px;
+    margin: 0.4rem auto 0;
+    background:
+      linear-gradient(var(--ctn-line-soft), var(--ctn-line-soft)) left 4px / calc(50% - 7px) 1px no-repeat,
+      linear-gradient(var(--ctn-line-soft), var(--ctn-line-soft)) right 4px / calc(50% - 7px) 1px no-repeat,
+      var(--ctn-chevron) center top / 9px 6px no-repeat;
+  }
+
+  & ui-window:not(.parchment) > ui-window-header > p {
+    margin: 0 0 1rem;
+    font: 400 0.74rem / 1.4 var(--font-display);
+    font-style: normal;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--color-ink-muted);
+  }
+
+  & ui-window:not(.parchment) > ui-window-header > ui-window-kicker {
+    display: block;
+    margin: 0 0 0.35rem;
+    text-align: center;
+    font: 400 0.62rem / 1 var(--font-display);
+    letter-spacing: 0.3em;
+    text-indent: 0.3em;
+    color: var(--color-action-text);
+  }
+}
+
+@keyframes orc-dark-container-in {
+  from {
+    opacity: 0;
+    scale: 1.04;
+  }
+
+  to {
+    opacity: 1;
+    scale: 1;
+  }
+}

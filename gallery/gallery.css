@@ -1,0 +1,243 @@
+.gallery{--orc-gold:var(--orc-action-text);--orc-bright:var(--orc-action-text);--orc-muted:var(--orc-ink-muted)}
+@scope (.gallery) to (.stage > *) {
+* {
+  box-sizing: border-box;
+}
+
+.gallery {
+  min-height: 100vh;
+}
+.bar,
+.shell {
+  max-width: 1440px;
+  margin: auto;
+}
+.bar {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  border-bottom: 1px solid var(--orc-stroke);
+  padding: 15px 4%;
+}
+.bar strong {
+  font:
+    600 1.35rem Georgia,
+    serif;
+}
+.bar b,
+.crumb {
+  color: var(--orc-gold);
+}
+.bar a {
+  margin-left: auto;
+}
+a {
+  color: var(--orc-bright);
+  text-decoration: none;
+}
+.shell {
+  display: grid;
+  grid-template-columns: 260px minmax(0, 1fr);
+}
+.library {
+  padding: 26px 20px;
+  border-right: 1px solid var(--orc-stroke);
+  height: calc(100vh - 76px);
+  overflow: auto;
+  position: sticky;
+  top: 0;
+}
+.library input {
+  width: 100%;
+}
+.library h2,
+.crumb {
+  font: 600 11px system-ui;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+}
+.library h2 {
+  margin: 24px 0 8px;
+  color: var(--orc-muted);
+}
+.library button {
+  display: block;
+  width: 100%;
+  text-align: left;
+  background: transparent;
+  border: 0;
+  color: var(--orc-muted);
+  padding: 8px 12px;
+}
+.library button[aria-current],
+.library button:hover {
+  background: color-mix(in srgb, var(--orc-action) 24%, transparent);
+  color: var(--orc-ink);
+  box-shadow: inset 3px 0 var(--orc-bright);
+}
+main {
+  width: 100%;
+  min-width: 0;
+  max-width: 1050px;
+  padding: clamp(20px, 4vw, 64px);
+  margin: 0 auto;
+}
+h1 {
+  font:
+    normal clamp(32px, 4vw, 54px) Georgia,
+    serif;
+  margin: 12px 0 24px;
+  overflow-wrap: anywhere;
+}
+h2 {
+  font-size: 15px;
+  margin: 0;
+}
+button,
+select,
+input,
+summary {
+  font: inherit;
+}
+button,
+select,
+summary {
+  cursor: pointer;
+}
+input,
+select,
+button {
+  border: 1px solid var(--orc-stroke);
+  color: var(--orc-ink);
+  border-radius: 7px;
+  background: var(--orc-void);
+  padding: 9px 12px;
+  min-width: 0;
+  max-width: 100%;
+}
+input[type="checkbox"] {
+  accent-color: var(--orc-action);
+  width: 18px;
+  height: 18px;
+  vertical-align: middle;
+  margin: 0 8px 0 0;
+}
+button:hover,
+a:hover {
+  color: var(--orc-bright);
+}
+.stage,
+.settings,
+.example,
+.setup {
+  border: 1px solid var(--orc-stroke);
+  background: var(--orc-surface);
+  border-radius: 14px;
+  padding: 22px;
+}
+.stage {
+  display: grid;
+  place-items: center;
+  grid-template-columns: minmax(0, 1fr);
+  min-height: 260px;
+  border-radius: 14px 14px 0 0;
+  background:
+    radial-gradient(
+      ellipse at center,
+      color-mix(in srgb, var(--orc-action) 16%, transparent),
+      transparent 75%
+    ),
+    radial-gradient(var(--orc-stroke) 0.8px, transparent 1px) 0 0/19px 19px,
+    var(--orc-void);
+}
+.settings {
+  border-radius: 0 0 14px 14px;
+  border-top: none;
+}
+.fields,
+.example > div {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.fields {
+  margin-top: 14px;
+}
+.fields label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  max-width: 100%;
+  color: var(--orc-muted);
+  font-size: 14px;
+}
+.fields button {
+  margin-left: auto;
+}
+.example,
+.setup {
+  margin-top: 22px;
+}
+.example > div {
+  justify-content: space-between;
+}
+pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  color: var(--orc-bright);
+  font: 14px/1.65 monospace;
+  margin-bottom: 0;
+}
+.setup pre {
+  margin-bottom: 1em;
+}
+:focus-visible {
+  outline: 3px solid var(--orc-bright);
+  outline-offset: 2px;
+}
+@media (max-width: 760px) {
+  .shell {
+    display: block;
+  }
+  .bar {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .bar strong {
+    font-size: 18px;
+  }
+  .bar label {
+    margin-left: auto;
+  }
+  .library {
+    position: static;
+    height: auto;
+    padding: 14px 20px 0;
+    border: 0;
+  }
+  .library nav {
+    display: flex;
+    gap: 6px;
+    overflow: auto;
+    padding: 10px 3px;
+  }
+  .library h2 {
+    display: none;
+  }
+  .library button {
+    width: auto;
+  }
+
+  .fields {
+    gap: 12px;
+  }
+  .example,
+  .settings {
+    padding: 15px;
+  }
+}
+
+}
+.stage{position:relative;isolation:isolate;container-type:inline-size;overflow:auto;transform:translateZ(0)}
+.stage:is([data-component=UIRadialInput],[data-component=UIWindow],[data-component^=ORCard]){height:420px}

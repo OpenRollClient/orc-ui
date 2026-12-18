@@ -1,0 +1,110 @@
+@import '../control.css';
+
+ui-check {
+  position: relative;
+  display: inline-flex;
+  vertical-align: middle;
+  min-height: 2.75rem;
+  line-height: 1.5;
+  align-items: center;
+  gap: var(--control-gap);
+  cursor: pointer;
+}
+
+/* The native input covers the painted box so both box and label activate it. */
+ui-check-box {
+  position: relative;
+  box-sizing: border-box;
+  display: inline-flex;
+  width: 1.125rem;
+  height: 1.125rem;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--ui-frame-line-soft);
+  background: color-mix(in srgb, var(--color-void) 45%, var(--color-surface));
+  box-shadow: var(--ui-rim), var(--ui-well);
+  transition:
+    border-color 140ms ease,
+    background 140ms ease,
+    box-shadow 140ms ease;
+}
+
+ui-check > label {
+  padding-block: 0.25rem;
+  cursor: pointer;
+}
+
+@media (pointer: coarse), (max-width: 1099px), (max-height: 519px) {
+  ui-check > label {
+    display: inline-flex;
+    align-items: center;
+    min-width: 44px;
+    min-height: 44px;
+  }
+}
+
+ui-check[data-disabled='1'] > label {
+  cursor: not-allowed;
+}
+
+ui-check > input {
+  position: absolute;
+  inset-inline-start: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 1.125rem;
+  height: 2.75rem;
+  margin: 0;
+  opacity: 0;
+  z-index: 1;
+  cursor: inherit;
+}
+
+ui-check:hover:not([data-disabled='1']) ui-check-box {
+  border-color: var(--ui-frame-line);
+}
+
+ui-check:has(input:checked) ui-check-box {
+  border-color: color-mix(in srgb, var(--color-action) 55%, black);
+  background: linear-gradient(180deg, color-mix(in srgb, white 22%, transparent), transparent 55%), var(--color-action);
+  box-shadow: var(--ui-rim), var(--ui-face);
+  color: var(--color-action-ink);
+}
+
+ui-check:has(input:focus-visible) ui-check-box {
+  border-color: var(--color-action);
+  box-shadow: var(--ui-rim), var(--ui-well), var(--ui-focus);
+}
+
+ui-check:has(input:checked:focus-visible) ui-check-box {
+  box-shadow: var(--ui-rim), var(--ui-face), var(--ui-focus);
+}
+
+ui-check[data-disabled='1'] {
+  color: var(--color-ink-muted);
+  cursor: not-allowed;
+}
+
+ui-check[data-disabled='1'] ui-check-box {
+  opacity: 0.55;
+}
+
+ui-check:has(input:checked) ui-check-box::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0.42em;
+  height: 0.22em;
+  border-inline-start: 0.12em solid currentColor;
+  border-bottom: 0.12em solid currentColor;
+  transform: translate(-50%, -65%) rotate(-45deg);
+}
+
+ui-check-lab {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.25rem;
+}

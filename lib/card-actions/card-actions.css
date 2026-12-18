@@ -1,0 +1,627 @@
+ui-card-actions {
+  --card-action-fill: var(--card-action-mode-surface, #13132b);
+  --card-action-text: var(--card-action-mode-ink, #f4edff);
+  --card-action-line: var(--card-action-mode-rim, #9e93cc);
+  --card-action-light: var(--card-action-mode-accent, #8d78db);
+  --card-action-speed: var(--card-action-duration, 310ms);
+  --card-action-orbit-opacity: 0.17;
+  --card-action-presence-duration: 180ms;
+  --card-action-label-gutter: 6cqw;
+
+  display: block;
+  position: relative;
+  isolation: isolate;
+  container-type: inline-size;
+  inline-size: min(100%, var(--card-action-size));
+  aspect-ratio: 1;
+  pointer-events: none;
+  opacity: var(--card-action-presence-opacity, 1);
+  visibility: var(--card-action-presence-visibility, visible);
+  transition:
+    opacity var(--card-action-presence-duration) ease,
+    visibility var(--card-action-presence-duration);
+  font-family: var(--font-ui);
+  color: var(--card-action-text);
+  filter: drop-shadow(0 0.28rem 0.35rem rgb(0 0 0 / 56%));
+}
+
+:where(html[data-ui-mode-palette='crimson'], html[data-ui-mode-palette='lagoon'], [data-ui-mode-preview='crimson'], [data-ui-mode-preview='lagoon']) {
+  --card-action-mode-surface: var(--orc-surface);
+  --card-action-mode-ink: var(--orc-ink);
+  --card-action-mode-rim: color-mix(in srgb, var(--orc-action-text) 52%, var(--orc-stroke));
+  --card-action-mode-accent: var(--orc-arcane);
+}
+
+:where([data-ui-mode-preview='default']) {
+  --card-action-mode-surface: initial;
+  --card-action-mode-ink: initial;
+  --card-action-mode-rim: initial;
+  --card-action-mode-accent: initial;
+}
+
+ui-card-actions[data-appearance='1'] {
+  --card-action-orbit-opacity: 0.08;
+}
+
+ui-card-actions[data-appearance='2'] {
+  --card-action-orbit-opacity: 0.26;
+}
+
+ui-card-actions > ui-visual-root,
+ui-card-action-sector > ui-tooltip,
+ui-card-action-sector button,
+ui-card-action-sector > ui-visual-root:not([data-root='content']) {
+  position: absolute;
+  inset: 0;
+}
+
+ui-card-actions > ui-visual-root[data-root] {
+  pointer-events: none;
+}
+
+ui-card-actions > ui-visual-root:is([data-root='face'], [data-root='overlay']) {
+  scale: var(--card-action-presence-scale, 1);
+  transition: scale var(--card-action-presence-duration) cubic-bezier(0.22, 0.8, 0.24, 1);
+}
+
+@starting-style {
+  ui-card-actions {
+    opacity: 0;
+  }
+
+  ui-card-actions > ui-visual-root:is([data-root='face'], [data-root='overlay']) {
+    scale: 0.93;
+  }
+}
+
+ui-card-actions > ui-visual-root[data-root='face'] {
+  clip-path: var(--card-action-frame);
+  opacity: var(--card-action-frame-opacity, 1);
+  background:
+    linear-gradient(143deg, color-mix(in srgb, var(--card-action-line) 18%, transparent), transparent 33%),
+    radial-gradient(ellipse at 51% 12%, color-mix(in srgb, var(--card-action-light) 26%, var(--card-action-fill)), var(--card-action-fill) 77%);
+}
+
+ui-card-actions > ui-visual-root[data-root='face']::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(124deg, transparent 30%, color-mix(in srgb, var(--card-action-line) 17%, transparent) 49%, transparent 62%);
+  opacity: 0;
+  transform: translateX(-90%);
+}
+
+ui-card-actions:has(> ui-visual-root[data-root='overlay'][data-loop='1']) > ui-visual-root[data-root='face']::after {
+  animation: card-action-surface-sheen 8s ease-in-out infinite;
+}
+
+ui-card-actions > ui-visual-root[data-root='overlay'] {
+  z-index: 2;
+}
+
+ui-card-actions[data-appearance='1'] > ui-visual-root[data-root='face'] {
+  background:
+    conic-gradient(from 285deg, rgb(0 0 0 / 35%), transparent 27%, color-mix(in srgb, var(--card-action-line) 17%, transparent) 52%, transparent 76%),
+    radial-gradient(ellipse at 38% 8%, color-mix(in srgb, var(--card-action-light) 31%, var(--card-action-fill)), var(--card-action-fill) 72%);
+}
+
+ui-card-actions[data-appearance='2'] > ui-visual-root[data-root='face'] {
+  background:
+    linear-gradient(156deg, transparent 35%, color-mix(in srgb, var(--card-action-line) 9%, transparent) 48%, transparent 49%),
+    radial-gradient(ellipse at 50% 20%, color-mix(in srgb, var(--card-action-light) 24%, var(--card-action-fill)), var(--card-action-fill) 71%);
+}
+
+ui-card-action-sector {
+  --card-action-travel: 0cqw;
+  --card-action-scale: 1;
+  --card-action-angle: 0deg;
+  --card-action-displacement: translate(calc(var(--card-action-lift-x) * var(--card-action-travel)), calc(var(--card-action-lift-y) * var(--card-action-travel)));
+
+  position: absolute;
+  pointer-events: none;
+}
+
+ui-card-action-sector button {
+  pointer-events: auto;
+  visibility: var(--card-action-presence-visibility, visible);
+  clip-path: var(--card-action-clip);
+  padding: 0;
+  border: 0;
+  outline: none;
+  background: transparent;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+ui-card-action-sector button[data-card-drag-for] {
+  cursor: grab;
+  touch-action: none;
+}
+
+ui-card-action-sector button:disabled {
+  cursor: not-allowed;
+}
+
+ui-card-action-sector:has(button[aria-pressed='true']:enabled) {
+  --card-action-travel: 2.2cqw;
+  --card-action-scale: 1.018;
+  z-index: 3;
+}
+
+ui-card-action-sector:has(button:is(:hover, :focus-visible, [data-orc-controller-hover]):enabled) {
+  --card-action-travel: 4.1cqw;
+  --card-action-scale: 1.045;
+  --card-action-angle: calc(var(--card-action-lift-x) * 2deg);
+  z-index: 4;
+}
+
+ui-card-action-sector:has(button:active:enabled) {
+  --card-action-travel: 1.25cqw;
+  --card-action-scale: 0.95;
+  --card-action-angle: 0deg;
+  --card-action-speed: 100ms;
+}
+
+ui-card-action-sector > ui-visual-root[data-root] {
+  pointer-events: none;
+  transform-origin: var(--card-action-x) var(--card-action-y);
+  transform: var(--card-action-displacement) rotate(var(--card-action-angle)) scale(var(--card-action-scale));
+  transition:
+    transform var(--card-action-speed) cubic-bezier(0.2, 0.88, 0.42, 1.22),
+    opacity 180ms ease;
+}
+
+ui-card-action-sector > ui-visual-root[data-root='face'] {
+  --sector-light: var(--card-action-light);
+
+  clip-path: var(--card-action-clip);
+  background: radial-gradient(ellipse at var(--card-action-x) var(--card-action-y), color-mix(in srgb, var(--sector-light) 40%, var(--card-action-fill)), var(--card-action-fill) 90%);
+  opacity: 0.11;
+}
+
+ui-card-action-sector[data-intent='0'] > ui-visual-root[data-root='face'] {
+  opacity: 0.3;
+}
+
+ui-card-action-sector[data-intent='3'] > ui-visual-root[data-root='face'] {
+  --sector-light: var(--color-danger);
+
+  opacity: 0.34;
+}
+
+ui-card-action-sector:has(button:is(:hover, :focus-visible, [data-orc-controller-hover], [aria-pressed='true']):enabled) > ui-visual-root[data-root='face'] {
+  opacity: var(--card-action-highlight-opacity, 1);
+}
+
+ui-card-action-sector[data-hover-intent='3']:has(button:is(:hover, :focus-visible, [data-orc-controller-hover]):enabled) > ui-visual-root[data-root='face'] {
+  --sector-light: var(--color-danger);
+}
+
+ui-card-action-sector:is([data-hover-intent='0'], [data-hover-intent='1'], [data-hover-intent='2']):has(button:is(:hover, :focus-visible, [data-orc-controller-hover]):enabled)
+  > ui-visual-root[data-root='face'] {
+  --sector-light: var(--card-action-light);
+}
+
+ui-card-action-sector > ui-visual-root[data-root='content'] {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+.card-action-choice {
+  position: absolute;
+  left: var(--card-action-x);
+  top: var(--card-action-y);
+  translate: -50% -50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.15em;
+  min-width: 0;
+  width: max-content;
+  font-size: clamp(0.72rem, 8.1cqw, 1rem);
+}
+
+.card-action-label {
+  /* Keep the single-line label inside the wheel when an icon sits near an edge. */
+  --card-action-label-x: clamp(calc(var(--card-action-label-gutter) - var(--card-action-anchor-x)), -50%, calc(100cqw - var(--card-action-anchor-x) - var(--card-action-label-gutter) - 100%));
+
+  box-sizing: border-box;
+  inline-size: max-content;
+  padding: 0.12em 0.45em 0.09em;
+  border: 1px solid color-mix(in srgb, var(--card-action-line) 45%, transparent);
+  border-radius: 0.18em;
+  color: color-mix(in srgb, var(--card-action-text) 70%, var(--card-action-line));
+  background: color-mix(in srgb, var(--card-action-fill) 57%, rgb(5 4 12 / 94%));
+  font: 400 1em / 1.04 var(--font-display);
+  letter-spacing: 0.06em;
+  text-align: center;
+  white-space: nowrap;
+  translate: calc(var(--card-action-label-x) + 50%) 0;
+  text-shadow: 0 1px 2px #080714;
+}
+
+.card-action-label.reveal-label {
+  position: absolute;
+  inset: calc(100% + 0.08em) auto auto 50%;
+  translate: var(--card-action-label-x) -0.24em;
+  opacity: 0;
+  transition:
+    opacity 140ms ease,
+    translate 160ms ease-out;
+}
+
+ui-card-action-sector:has(button:is(:hover, :focus-visible, [data-orc-controller-hover])) .reveal-label {
+  translate: var(--card-action-label-x) 0;
+  opacity: 1;
+}
+
+.card-action-label-swap {
+  display: inline-grid;
+  place-items: center;
+}
+
+.card-action-label-swap > .card-action-label-rest,
+.card-action-label-swap > .card-action-label-hover {
+  grid-area: 1 / 1;
+  transition: opacity 150ms ease;
+}
+
+.card-action-label-swap > .card-action-label-rest {
+  opacity: 1;
+}
+
+.card-action-label-swap > .card-action-label-hover {
+  opacity: 0;
+}
+
+ui-card-action-sector:has(button:is(:hover, :focus-visible, [data-orc-controller-hover]):enabled) .card-action-label-rest {
+  opacity: 0;
+}
+
+ui-card-action-sector:has(button:is(:hover, :focus-visible, [data-orc-controller-hover]):enabled) .card-action-label-hover {
+  opacity: 1;
+}
+
+ui-card-actions[data-count='1'] .card-action-choice {
+  font-size: clamp(0.85rem, 10cqw, 1.12rem);
+}
+
+.card-action-icon-swap {
+  display: inline-grid;
+  place-items: center;
+}
+
+.card-action-icon-swap > .card-action-icon-rest,
+.card-action-icon-swap > .card-action-icon-hover {
+  grid-area: 1 / 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition:
+    opacity 150ms ease,
+    transform 160ms cubic-bezier(0.22, 0.8, 0.24, 1);
+}
+
+.card-action-icon-swap > .card-action-icon-rest {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.card-action-icon-swap > .card-action-icon-hover {
+  opacity: 0;
+  transform: scale(0.78);
+}
+
+ui-card-action-sector:has(button:is(:hover, :focus-visible, [data-orc-controller-hover]):enabled) .card-action-icon-rest {
+  opacity: 0;
+  transform: scale(0.78);
+}
+
+ui-card-action-sector:has(button:is(:hover, :focus-visible, [data-orc-controller-hover]):enabled) .card-action-icon-hover {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.card-action-choice ui-icon {
+  --ui-icon-size: clamp(0.9rem, 17cqw, 2.2rem);
+
+  flex: none;
+  filter: drop-shadow(0 0.18em 0.2em rgb(0 0 0 / 64%));
+}
+
+.card-action-card {
+  width: min(var(--card-action-art-width), 4.65rem);
+  filter: drop-shadow(0 0.18rem 0.28rem rgb(0 0 0 / 65%));
+}
+
+ui-card-actions[data-count='1'] .card-action-card {
+  width: min(var(--card-action-art-width), 7rem);
+}
+
+ui-card-action-sector:has(button:disabled) > ui-visual-root[data-root='content'] {
+  opacity: 0.48;
+}
+
+.card-action-edge {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  fill: none;
+  stroke: color-mix(in srgb, var(--card-action-line) 70%, white);
+  stroke-width: 1.35px;
+  opacity: 0;
+  filter: drop-shadow(0 0 2px var(--card-action-light));
+  transition:
+    opacity 150ms ease,
+    stroke 150ms ease;
+}
+
+ui-card-action-sector:has(button:is(:hover, :focus-visible, [data-orc-controller-hover], [aria-pressed='true']):enabled) .card-action-edge {
+  opacity: 1;
+}
+
+ui-card-action-sector[data-hover-intent='3']:has(button:is(:hover, :focus-visible, [data-orc-controller-hover]):enabled) .card-action-edge {
+  stroke: color-mix(in srgb, var(--color-danger) 75%, white);
+  filter: drop-shadow(0 0 2px var(--color-danger));
+}
+
+.card-action-release {
+  position: absolute;
+  left: var(--card-action-x);
+  top: var(--card-action-y);
+  width: 100%;
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  border: 2px solid color-mix(in srgb, var(--card-action-line) 67%, white);
+  border-radius: 50%;
+  background: radial-gradient(circle, color-mix(in srgb, var(--card-action-light) 58%, transparent), transparent 69%);
+  opacity: 0;
+  animation: card-action-sector-release 540ms ease-out both;
+}
+
+ui-card-action-sector > ui-visual-root[data-root='overlay'] {
+  clip-path: var(--card-action-clip);
+}
+
+.card-action-rim {
+  display: block;
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke-linejoin: round;
+}
+
+.card-action-rim .rim-aura {
+  stroke: var(--card-action-light);
+  stroke-width: 2.1;
+  filter: blur(1.4px);
+  opacity: 0.23;
+  transition: opacity var(--card-action-speed) ease;
+}
+
+.card-action-rim .rim-bezel {
+  stroke: color-mix(in srgb, var(--card-action-line) 27%, var(--card-action-fill));
+  stroke-width: 2.8;
+}
+
+.card-action-rim .rim-edge {
+  stroke: var(--card-action-line);
+  stroke-width: 0.66;
+  opacity: 0.83;
+  transition:
+    opacity var(--card-action-speed) ease,
+    stroke var(--card-action-speed) ease;
+}
+
+.card-action-rim :is(.rim-inner, .rim-marks) {
+  transform-box: view-box;
+  transform-origin: center;
+  stroke: var(--card-action-line);
+}
+
+.card-action-rim .rim-inner {
+  transform: scale(0.887);
+  stroke-width: 0.45;
+  opacity: 0.13;
+}
+
+.card-action-rim .rim-marks {
+  transform: scale(0.914);
+  stroke-width: 0.8;
+  opacity: 0;
+}
+
+ui-card-actions[data-appearance='1'] .rim-edge {
+  stroke-width: 0.95;
+}
+
+ui-card-actions[data-appearance='1'] .rim-inner {
+  opacity: 0.58;
+  transform: scale(0.9);
+  stroke-width: 0.65;
+}
+
+.card-action-rim .bevel-light {
+  stop-color: color-mix(in srgb, var(--card-action-line) 72%, var(--card-action-fill));
+}
+
+.card-action-rim .bevel-shadow {
+  stop-color: color-mix(in srgb, var(--card-action-fill) 82%, black);
+}
+
+.card-action-rim .rim-facet {
+  stroke: color-mix(in srgb, var(--card-action-fill) 75%, black);
+  stroke-width: 0.42;
+}
+
+ui-card-actions[data-appearance='1'] .rim-setting {
+  fill: var(--card-action-line);
+  opacity: 0.8;
+}
+
+ui-card-actions[data-appearance='2'] .rim-bezel {
+  stroke-width: 4.2;
+}
+
+ui-card-actions[data-appearance='2'] .rim-inner {
+  opacity: 0.3;
+  transform: scale(0.837);
+}
+
+ui-card-actions[data-appearance='2'] .rim-marks {
+  transform: scale(0.91);
+  stroke-width: 0.63;
+  opacity: 0.43;
+}
+
+.card-action-rim .rim-guard {
+  fill: color-mix(in srgb, var(--card-action-line) 23%, var(--card-action-fill));
+  stroke: color-mix(in srgb, var(--card-action-line) 62%, var(--card-action-fill));
+  stroke-width: 0.62;
+}
+
+.card-action-rim .rim-guard-inlay {
+  stroke: var(--card-action-line);
+  stroke-width: 0.52;
+  opacity: 0.58;
+}
+
+.card-action-rim .rim-seams {
+  stroke: color-mix(in srgb, var(--card-action-line) 64%, transparent);
+  stroke-width: 0.58;
+  transform: scale(0.88);
+  transform-origin: center;
+}
+
+.card-action-rim .rim-orbit {
+  opacity: var(--card-action-orbit-opacity);
+  transition: opacity var(--card-action-speed) ease;
+}
+
+.card-action-rim .rim-orbit-track {
+  stroke: var(--card-action-line);
+  stroke-width: 0.44;
+  stroke-dasharray: 0.22 2.28;
+}
+
+.card-action-rim .rim-orbit-trace {
+  stroke: var(--card-action-line);
+  stroke-width: 0.95;
+  stroke-linecap: round;
+  stroke-dasharray: 0.1 2.25 1.7 45.95;
+  opacity: 0;
+}
+
+.card-action-rim .rim-star {
+  opacity: 0.56;
+  transform-origin: center;
+  transform-box: fill-box;
+}
+
+.card-action-rim .rim-star-tail {
+  fill: var(--card-action-line);
+  opacity: 0.57;
+  transform: scale(0.8);
+}
+
+ui-card-actions[data-appearance='1'] .rim-star-tail {
+  transform: scale(0.59);
+}
+
+ui-card-actions[data-appearance='2'] .rim-star-tail {
+  transform: scale(1.15, 0.73);
+}
+
+.card-action-rim :is(.rim-star-core, .rim-joint) {
+  fill: color-mix(in srgb, var(--card-action-line) 65%, white);
+}
+
+ui-card-actions:has(button:is(:hover, :focus-visible, [data-orc-controller-hover]):enabled) .rim-aura {
+  opacity: 0.69;
+}
+
+ui-card-actions:has(button:is(:hover, :focus-visible, [data-orc-controller-hover]):enabled) .rim-edge {
+  stroke: color-mix(in srgb, var(--card-action-line) 68%, white);
+  opacity: 1;
+}
+
+ui-card-actions:has(button:is(:hover, :focus-visible, [data-orc-controller-hover]):enabled) .rim-orbit {
+  opacity: 0.61;
+}
+
+ui-card-actions > ui-visual-root[data-root='overlay'][data-loop='1'] .rim-orbit-trace {
+  animation: card-action-orbit 11s linear infinite;
+  opacity: 0.63;
+}
+
+ui-card-actions > ui-visual-root[data-root='overlay'][data-loop='1'] .rim-star {
+  animation: card-action-star 5.8s ease-in-out infinite;
+  animation-delay: calc(-0.53s * var(--card-action-star-index));
+}
+
+.card-action-rim .rim-release {
+  stroke: color-mix(in srgb, var(--card-action-line) 64%, white);
+  stroke-width: 1.4;
+  stroke-linecap: round;
+  stroke-dasharray: 17 83;
+  opacity: 0;
+  animation: card-action-rim-release 780ms ease-out both;
+}
+
+@keyframes card-action-surface-sheen {
+  0%,
+  24% {
+    opacity: 0;
+    transform: translateX(-90%);
+  }
+  37% {
+    opacity: 0.42;
+  }
+  58%,
+  100% {
+    opacity: 0;
+    transform: translateX(78%);
+  }
+}
+
+@keyframes card-action-orbit {
+  to {
+    stroke-dashoffset: -100;
+  }
+}
+
+@keyframes card-action-star {
+  0%,
+  100% {
+    opacity: 0.52;
+    transform: scale(0.82);
+  }
+  42% {
+    opacity: 0.86;
+    transform: scale(1.08);
+  }
+}
+
+@keyframes card-action-sector-release {
+  from {
+    opacity: 0.85;
+    transform: scale(0.18);
+  }
+  to {
+    opacity: 0;
+    transform: scale(1.33);
+  }
+}
+
+@keyframes card-action-rim-release {
+  from {
+    opacity: 0.88;
+    stroke-dashoffset: 12;
+  }
+  to {
+    opacity: 0;
+    stroke-dashoffset: -57;
+  }
+}

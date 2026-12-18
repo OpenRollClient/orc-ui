@@ -1,0 +1,267 @@
+.micro-submenu {
+  --socket-size: max(44px, 2.55rem);
+  --socket-rim: var(--orc-metal, var(--color-ink-faint));
+  --socket-lit: var(--color-action-text);
+  position: fixed;
+  inset: auto;
+  z-index: 2;
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 0.22rem;
+  inline-size: max-content;
+  max-inline-size: calc(100dvw - 2rem);
+  box-sizing: border-box;
+  border: 0;
+  margin: 0;
+  padding: 0.18rem 0.46rem;
+  background: transparent;
+  color: var(--color-ink);
+  isolation: isolate;
+  pointer-events: auto;
+}
+
+:is(.micro-submenu, .micro-submenu-groups) > ui-visual-root[data-root='face'] {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+}
+
+.micro-submenu[data-options-open='1'] {
+  z-index: 3;
+}
+
+.micro-submenu[data-micro-exiting] {
+  z-index: 1;
+}
+
+/* The spine has cut ends and a narrow metal lip. Only the icons stand proud of it. */
+:is(.micro-submenu, .micro-submenu-groups) > ui-visual-root[data-root='face']::before,
+:is(.micro-submenu, .micro-submenu-groups) > ui-visual-root[data-root='face']::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 19% 0;
+  pointer-events: none;
+  clip-path: polygon(0 50%, 0.45rem 0, calc(100% - 0.45rem) 0, 100% 50%, calc(100% - 0.45rem) 100%, 0.45rem 100%);
+}
+:is(.micro-submenu, .micro-submenu-groups) > ui-visual-root[data-root='face']::before {
+  background: linear-gradient(var(--socket-rim), var(--color-stroke) 35%, var(--color-void) 65%, var(--socket-rim));
+}
+:is(.micro-submenu, .micro-submenu-groups) > ui-visual-root[data-root='face']::after {
+  inset: calc(19% + 1px) 2px;
+  background: linear-gradient(var(--color-surface-raised), var(--color-void) 65%, var(--color-surface));
+}
+.micro-submenu.vertical {
+  position: absolute;
+  inset-block-end: 100%;
+  left: 50%;
+  translate: -50% 0;
+  flex-flow: column nowrap;
+  padding: 0.46rem 0.18rem;
+  --socket-size: var(--micro-content-socket, max(44px, 2.55rem));
+}
+.micro-submenu.vertical > ui-visual-root[data-root='face']::before,
+.micro-submenu.vertical > ui-visual-root[data-root='face']::after {
+  inset: 0 19%;
+  clip-path: polygon(50% 0, 100% 0.45rem, 100% calc(100% - 0.45rem), 50% 100%, 0 calc(100% - 0.45rem), 0 0.45rem);
+}
+.micro-submenu.vertical > ui-visual-root[data-root='face']::before {
+  background: linear-gradient(90deg, var(--socket-rim), var(--color-stroke) 35%, var(--color-void) 65%, var(--socket-rim));
+}
+.micro-submenu.vertical > ui-visual-root[data-root='face']::after {
+  inset: 2px calc(19% + 1px);
+  background: linear-gradient(90deg, var(--color-surface-raised), var(--color-void) 62%, var(--color-surface));
+}
+.micro-submenu.captioned {
+  --micro-caption-room: 1.28rem;
+  display: block;
+  min-block-size: calc(var(--socket-size) + 0.36rem);
+}
+
+.micro-submenu.captioned:not([data-has-row]) {
+  pointer-events: none;
+}
+
+.micro-submenu-scroll {
+  overflow: auto hidden;
+  scrollbar-width: none;
+  overscroll-behavior-inline: contain;
+  padding-block-end: var(--micro-caption-room);
+  margin-block-end: calc(-1 * var(--micro-caption-room));
+  pointer-events: none;
+}
+
+.micro-submenu-scroll .micro-submenu-row {
+  pointer-events: auto;
+}
+
+.micro-submenu-groups {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  gap: 0.22rem;
+  inline-size: max-content;
+}
+
+.micro-submenu-groups > ui-visual-root[data-root='face'] {
+  block-size: var(--socket-size);
+}
+
+.micro-submenu-caption-group {
+  position: relative;
+  flex: none;
+}
+
+.micro-submenu-row {
+  display: flex;
+  gap: 0.22rem;
+}
+
+.micro-submenu-extras {
+  display: flex;
+  align-items: flex-start;
+  flex: none;
+}
+
+.micro-submenu-extras > ui-toolbar-sep {
+  margin-block-start: calc((var(--socket-size) - 1.2rem) / 2);
+  margin-inline: 0.18rem;
+  block-size: 1.2rem;
+  background: linear-gradient(transparent, var(--color-ink-faint), transparent);
+  opacity: 0.65;
+}
+
+.micro-submenu-caption {
+  position: absolute;
+  inset-block-start: 100%;
+  inset-inline-start: calc(var(--micro-persistent-count, 0) * (var(--socket-size) + 0.22rem));
+  inset-inline-end: 0;
+  display: grid;
+  justify-items: center;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.micro-submenu-caption > ui-visual-root {
+  padding: 0.11rem 0.68rem 0.15rem;
+  background: var(--color-surface);
+  color: var(--color-ink);
+  clip-path: polygon(0 0, 100% 0, calc(100% - 0.32rem) 100%, 0.32rem 100%);
+  font-family: var(--font-display);
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  text-align: center;
+  line-height: 1.1;
+  pointer-events: none;
+}
+
+.micro-submenu-accessory {
+  position: absolute;
+  inset-block-start: calc(100% + 0.18rem);
+  inset-inline-start: 0;
+  inline-size: max-content;
+  max-inline-size: var(--dropdown-side-space, calc(100dvw - 2rem));
+  pointer-events: auto;
+}
+
+.micro-submenu[data-side='left'] > .micro-submenu-accessory {
+  inset-inline-start: auto;
+  inset-inline-end: 0;
+}
+
+.micro-submenu[data-options-open='1'] > .micro-submenu-accessory {
+  inset-block-start: calc(100% + var(--micro-caption-room) + 0.18rem);
+}
+
+.micro-submenu:not([data-has-row]) > .micro-submenu-accessory {
+  inset-block-start: 50%;
+  translate: 0 -50%;
+}
+
+.micro-shortcut-tip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.micro-option-shortcut {
+  position: absolute;
+  inset-block-end: 0.1rem;
+  inset-inline: 0;
+  font-size: 0.57rem;
+  line-height: 1;
+  text-align: center;
+  pointer-events: none;
+}
+
+.micro-option-shortcut ui-kbd {
+  font-size: inherit;
+}
+
+:is(.micro-submenu, .micro-submenu-row) > ui-tooltip {
+  flex: 0 0 auto;
+}
+
+.micro-submenu ui-button[data-icon='1'] > button {
+  inline-size: var(--socket-size);
+  block-size: var(--socket-size);
+  padding: 0;
+  border: 0;
+  box-shadow: none;
+  background: transparent;
+}
+.micro-submenu.vertical ui-button[data-icon='1'] > button {
+  min-inline-size: var(--socket-size);
+  min-block-size: var(--socket-size);
+}
+.micro-submenu button > ui-visual-root[data-root='face'] {
+  display: none;
+}
+.micro-submenu ui-icon-holder {
+  inline-size: var(--socket-size);
+  block-size: var(--socket-size);
+  --icon-air: 10%;
+  transition: transform 120ms ease-out;
+}
+:is(#board-tool-picker, #board-drawing-picker) ui-icon-holder {
+  --icon-air: 25%;
+}
+#board-drawing-picker button[aria-disabled='true'] {
+  opacity: 0.45;
+}
+.micro-submenu ui-icon-face {
+  background: conic-gradient(from -30deg, var(--socket-rim), var(--color-stroke) 16%, var(--color-void) 36%, var(--color-stroke) 56%, var(--socket-rim) 84%, var(--color-stroke));
+}
+.micro-submenu ui-icon-face::after {
+  background: radial-gradient(ellipse at 40% 18%, var(--color-surface-raised), var(--color-void) 84%);
+}
+.micro-submenu ui-icon-holder[data-active='1'] ui-icon-face {
+  background: conic-gradient(from -30deg, var(--color-ink), var(--socket-lit) 13%, var(--color-action) 34%, var(--socket-lit) 60%, var(--color-arcane) 76%, var(--socket-lit));
+}
+.micro-submenu ui-icon-holder[data-active='1'] ui-icon-face::after {
+  inset: 3px;
+  background: radial-gradient(ellipse at 40% 18%, color-mix(in srgb, var(--color-arcane) 48%, var(--color-surface)), var(--color-void) 86%);
+}
+.micro-submenu button:is([aria-pressed='true'], [aria-expanded='true']) > ui-visual-root[data-root='content']::after {
+  content: '';
+  position: absolute;
+  inset-block-end: 0;
+  inline-size: 0.5rem;
+  block-size: 0.5rem;
+  transform: rotate(45deg);
+  border: 1px solid var(--color-void);
+  background: var(--socket-lit);
+  pointer-events: none;
+}
+.micro-submenu button:focus-visible {
+  outline: 2px solid var(--color-focus-ring);
+  outline-offset: -2px;
+  border-radius: 25%;
+}
+@media (hover: hover) {
+  .micro-submenu button:not([aria-disabled='true']):hover ui-icon-holder {
+    transform: translateY(-2px);
+  }
+}

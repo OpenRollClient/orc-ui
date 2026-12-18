@@ -1,0 +1,13 @@
+@import './flavor.css';
+
+[data-orc-card-outline],
+orc-ability-frame,
+orc-ability-paper-frame,
+orc-creature-frame {
+  border-width: var(--orc-card-outline-width);
+}
+
+:is(orc-object-card, orc-creature-card, orc-ability-paper, [data-orc-card-outline]) {
+  -webkit-user-select: none;
+  user-select: none;
+}

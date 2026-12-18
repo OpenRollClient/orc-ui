@@ -1,0 +1,20 @@
+ui-feel-sigil {
+  display: grid;
+  position: absolute;
+  inset: 0;
+  place-items: center;
+  color: var(--color-action-text);
+  background: radial-gradient(ellipse at 50% 40%, color-mix(in srgb, var(--color-action) 18%, transparent), transparent 70%);
+}
+ui-feel-sigil svg {
+  position: absolute;
+  width: 85%;
+  height: 85%;
+  fill: none;
+  stroke: var(--ui-frame-line);
+  stroke-width: 0.45;
+}
+ui-feel-sigil circle {
+  fill: var(--color-action-text);
+  stroke: none;
+}

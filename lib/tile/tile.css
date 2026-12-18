@@ -1,0 +1,128 @@
+/* TILES — a grid of pickable cards: a glyph, a name, a small figure. The
+   armed one wears the Commit face. */
+ui-tile-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(6rem, 1fr));
+  gap: 0.3rem;
+}
+
+ui-tile {
+  display: block;
+  min-width: 0;
+}
+
+ui-tile > ui-button,
+ui-tile > ui-button > button {
+  width: 100%;
+}
+
+ui-tile > ui-button[data-density] > button {
+  height: 100%;
+  min-height: 0;
+  padding: 0.35rem 0.25rem;
+  font-size: 0.625rem;
+  letter-spacing: 0.02em;
+  text-transform: none;
+}
+
+ui-tile-face {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.2rem;
+  width: 100%;
+  min-width: 0;
+
+  & > ui-icon {
+    --ui-icon-size: 1.35rem;
+  }
+
+  & > span {
+    max-width: 100%;
+    font-weight: 600;
+    line-height: 1.15;
+    overflow-wrap: anywhere;
+    text-align: center;
+    white-space: normal;
+  }
+
+  & > em {
+    padding: 0 0.3rem;
+    border-radius: 999px;
+    border: 1px solid var(--color-stroke);
+    font-size: 0.55rem;
+    font-style: normal;
+    font-variant-numeric: tabular-nums;
+    color: var(--color-ink-muted);
+  }
+}
+
+ui-tile[data-armed='1'] ui-tile-face > em {
+  border-color: color-mix(in srgb, var(--color-action-ink) 50%, transparent);
+  color: var(--color-action-ink);
+}
+
+/* Preview cards give catalogue names and artwork space, without changing the
+   compact inventory/count tile. Shared by the editor and the Labs. */
+ui-tile-grid[data-variant='1'] {
+  grid-template-columns: repeat(auto-fill, minmax(8.5rem, 1fr));
+  gap: 0.45rem;
+}
+ui-tile[data-variant='1'] > ui-button[data-density] > button {
+  min-height: 6.5rem;
+  padding: 0.6rem 0.5rem;
+  font-size: 0.75rem;
+}
+ui-tile[data-variant='1'] ui-tile-face {
+  gap: 0.4rem;
+  & > ui-icon {
+    --ui-icon-size: 1.8rem;
+  }
+  & > span {
+    min-height: 2.4em;
+    line-height: 1.2;
+  }
+  & > em {
+    font-size: 0.625rem;
+  }
+}
+
+ui-tile-art {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1.6;
+  overflow: hidden;
+  border-radius: 0.3rem;
+  background: var(--ui-tile-tint, white);
+  isolation: isolate;
+
+  & > img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    mix-blend-mode: multiply;
+  }
+}
+
+ui-tile[data-drag-id] > ui-button > button {
+  touch-action: none;
+  cursor: grab;
+}
+ui-tile[data-drag-id] > ui-button > button:active {
+  cursor: grabbing;
+}
+
+ui-tile[data-custom-face] > ui-button,
+ui-tile[data-custom-face] ui-visual-root[data-root='content'] {
+  width: 100%;
+  height: 100%;
+}
+
+ui-tile[data-custom-face] > ui-button[data-density] > button {
+  padding: 0;
+}
+
+ui-tile[data-custom-face] ui-visual-root[data-root='face'] {
+  display: none;
+}

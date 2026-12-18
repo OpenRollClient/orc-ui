@@ -1,0 +1,91 @@
+@import './deck-tokens.css';
+
+ui-requirement-chain {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  min-width: 0;
+  padding: 0.8rem;
+  border: 1px solid var(--ui-frame-line-soft);
+  background: color-mix(in srgb, var(--color-void) 70%, transparent);
+  color: var(--color-ink);
+  font-family: var(--font-ui);
+}
+
+ui-requirement-chain > strong {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+ui-requirement-chain > ol {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+ui-requirement-chain li {
+  position: relative;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  min-width: 0;
+  min-height: 2rem;
+  padding-block: 0.4rem;
+  padding-inline-start: calc(var(--requirement-depth) * 0.55rem + 0.7rem);
+  border-inline-start: 1px solid var(--ui-frame-line);
+  font-size: 0.75rem;
+}
+
+ui-requirement-chain li::before {
+  content: '';
+  position: absolute;
+  inset-inline-start: 0;
+  top: 50%;
+  width: 0.45rem;
+  border-top: 1px solid var(--ui-frame-line);
+}
+
+ui-requirement-chain ui-state-mark {
+  --mark-size: 1rem;
+  flex-shrink: 0;
+}
+
+ui-requirement-name {
+  flex: 1 1 6rem;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+ui-requirement-chain li > small {
+  color: var(--deck-lit-text);
+  font-size: 0.6875rem;
+  overflow-wrap: anywhere;
+}
+
+ui-requirement-chain li > small[data-blocked='1'] {
+  color: var(--color-ink-muted);
+}
+
+ui-requirement-actions {
+  display: flex;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+ui-requirement-actions ui-button {
+  --control-h: var(--deck-hit);
+  --control-h-compact: var(--deck-hit);
+  max-width: 100%;
+}
+
+ui-requirement-actions ui-button > button {
+  min-width: var(--deck-hit);
+  white-space: normal;
+  overflow-wrap: anywhere;
+}

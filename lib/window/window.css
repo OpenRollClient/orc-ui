@@ -1,0 +1,1046 @@
+/* THE WINDOW — the app's one container. A skin re-forges every window (and the
+   route panel that hosts a page) by setting the `--ui-container-*` contract; the
+   defaults below are the forged-plate look. Children never draw a frame.
+
+     --ui-container-bg            the surface
+     --ui-container-border        the box's own border
+     --ui-container-radius        corner radius
+     --ui-container-shadow        how it sits on the board
+     --ui-container-blur          backdrop-filter (glass)
+     --ui-container-frame-inset   where the frame sits against the box; negative
+                                  puts it outside, leaving air between
+     --ui-container-frame-border  the frame's border (a plain line, or the slice width)
+     --ui-container-frame-image   a nine-slice for the frame (`none` = plain line)
+     --ui-container-frame-anim    how the frame arrives
+     --ui-container-accent        what paints over the box (corner brackets, edge light) */
+
+/* Geometry belongs to one frame; inheritance restyles every child during resize. */
+@property --window-x {
+  syntax: '<length-percentage>';
+  inherits: false;
+  initial-value: 0%;
+}
+@property --window-y {
+  syntax: '<length-percentage>';
+  inherits: false;
+  initial-value: 0%;
+}
+@property --window-w {
+  syntax: '<length-percentage>';
+  inherits: false;
+  initial-value: 0%;
+}
+@property --window-h {
+  syntax: '<length-percentage>';
+  inherits: false;
+  initial-value: 0%;
+}
+
+:root {
+  --ui-container-bg: var(--ui-weave), var(--ui-plate-bg);
+  --ui-container-border: 1px solid var(--color-stroke);
+  --ui-container-radius: 0;
+  --ui-container-shadow: var(--ui-plate-shadow);
+  --ui-container-blur: none;
+  --ui-container-frame-inset: 3px;
+  --ui-container-frame-border: 1px solid var(--ui-frame-line-soft);
+  --ui-container-frame-image: none;
+  --ui-container-frame-anim: none;
+  --ui-container-accent: var(--ui-corners);
+}
+
+ui-window[data-managed='1'][data-ui-only='1'] {
+  position: absolute;
+  inset: 0;
+  translate: none;
+  transform: none;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  box-sizing: border-box;
+  align-items: stretch;
+}
+
+ui-window {
+  --ui-window-chrome-target: 1.6rem;
+  display: flex;
+  /* Positioned so the window paints ABOVE its sibling modal veil — an
+     absolutely-positioned veil otherwise covers the in-flow window and its
+     Blocking flag eats every click. Isolated so the frame (a negative
+     z-index pseudo) stays above this window's own background. */
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  max-height: 100%;
+  min-height: 0;
+  flex-direction: column;
+  align-items: stretch;
+  color: var(--color-ink);
+  border: var(--ui-container-border);
+  border-color: transparent;
+  border-radius: var(--ui-container-radius);
+
+  &[data-managed='1']:focus-visible {
+    outline: 2px solid var(--color-focus-ring);
+    outline-offset: -2px;
+  }
+
+  & > ui-visual-root[data-root='face'] {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    background: var(--ui-container-bg);
+    backdrop-filter: var(--ui-container-blur);
+    box-shadow: var(--ui-container-shadow);
+    outline: var(--ui-container-border);
+    outline-offset: 0;
+  }
+
+  &[data-window-preview] > ui-visual-root[data-root='face'] {
+    opacity: 0.65;
+    backdrop-filter: none;
+  }
+
+  & > ui-visual-root[data-root='face']::before {
+    content: '';
+    position: absolute;
+    inset: var(--ui-container-frame-inset);
+    z-index: -1;
+    border: var(--ui-container-frame-border);
+    border-image: var(--ui-container-frame-image);
+    animation: var(--ui-container-frame-anim);
+    pointer-events: none;
+  }
+
+  & > ui-visual-root[data-root='overlay'] {
+    inset: 0;
+    z-index: 3;
+  }
+
+  & > ui-visual-root[data-root='overlay']::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    background: var(--ui-container-accent);
+    pointer-events: none;
+  }
+
+  &.centered {
+    margin-inline: auto;
+    max-width: 56rem;
+    align-items: center;
+  }
+
+  &.fill {
+    height: 100%;
+    min-height: 0;
+  }
+
+  &.fullscreen {
+    overflow: hidden;
+    box-sizing: border-box;
+    position: fixed;
+    inset: 0;
+    width: auto;
+    height: auto;
+    max-height: none;
+    margin: 0;
+  }
+
+  &.strip-vertical {
+    flex-direction: row;
+    align-items: stretch;
+  }
+
+  & > ui-window-header {
+    display: block;
+    position: relative;
+    flex-shrink: 0;
+    width: 100%;
+  }
+
+  &.strip-vertical > ui-window-header {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    overflow: hidden;
+    width: 11rem;
+    border-inline-end: 1px solid var(--ui-frame-line-soft);
+  }
+
+  & > ui-window-content {
+    display: block;
+    min-width: 0;
+    min-height: 0;
+    flex: 1;
+    width: 100%;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+
+  & > ui-window-footer {
+    display: block;
+    flex-shrink: 0;
+    border-top: 1px solid var(--ui-frame-line-soft);
+  }
+
+  /* The title: display type on a centred brass rule with a pip. */
+  & > ui-window-header > h2 {
+    margin: 0 0 0.5rem;
+    padding-top: 0.35rem;
+    text-align: center;
+    font-family: var(--font-display);
+    font-size: 2.1rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    line-height: 1.05;
+    color: var(--color-ink);
+    text-shadow: 0 2px 0 rgb(0 0 0 / 55%);
+  }
+
+  & > ui-window-header > h2::after {
+    content: '';
+    display: block;
+    width: min(62%, 18rem);
+    height: 3px;
+    margin: 0.55rem auto 0;
+    background: var(--ui-rule);
+    background-repeat: no-repeat;
+    background-size:
+      100% 100%,
+      100% 1px;
+    background-position: center, center;
+  }
+
+  & > ui-window-header > p {
+    margin: 0 0 2rem;
+    text-align: center;
+    font-family: var(--font-lore);
+    font-size: 1.05rem;
+    font-style: italic;
+    color: var(--color-ink-muted);
+  }
+}
+
+ui-window-dismiss {
+  display: block;
+  position: absolute;
+  top: 0.65rem;
+  right: 0.65rem;
+  z-index: 4;
+}
+
+/* The corner cluster: every action a window offers (dismiss, minimise,
+   collapse, hide) sits here, one after another, in the same top-right place. */
+ui-window-actions {
+  display: flex;
+  position: absolute;
+  top: 0.65rem;
+  right: 0.65rem;
+  z-index: 4;
+  align-items: center;
+  gap: 0.2rem;
+}
+
+ui-window-actions > ui-window-dismiss,
+ui-window-actions > ui-window-action {
+  position: static;
+}
+
+ui-window-action {
+  display: block;
+}
+
+@media (pointer: coarse), (max-width: 1099px), (max-height: 519px) {
+  ui-window {
+    --ui-window-chrome-target: 44px;
+  }
+
+  ui-window-action > button,
+  button[data-window-action],
+  ui-window-action > ui-button[data-icon='1'][data-density] > button,
+  ui-tab-button > button,
+  ui-tab-button > a {
+    min-width: 44px;
+    min-height: 44px;
+  }
+}
+
+ui-window-action > button,
+button[data-window-action],
+ui-window-action > ui-button[data-icon='1'][data-density] > button {
+  display: grid;
+  box-sizing: border-box;
+  width: var(--ui-window-chrome-target, 1.6rem);
+  height: var(--ui-window-chrome-target, 1.6rem);
+  place-items: center;
+  border: 1px solid var(--ui-frame-line-soft);
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--color-void) 70%, transparent);
+  padding: 0;
+  color: var(--color-ink-muted);
+  cursor: pointer;
+  font: inherit;
+  font-size: 0.95rem;
+  line-height: 1;
+  transition:
+    color 140ms ease,
+    border-color 140ms ease;
+}
+
+ui-window-dismiss button[data-window-action] {
+  border-color: transparent;
+  border-radius: 0.2rem;
+  background: transparent;
+}
+
+button[data-window-action] {
+  position: relative;
+}
+
+button[data-window-action] > ui-visual-root {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+}
+
+ui-window-dismiss button[data-window-action] > ui-visual-root > ui-icon {
+  --ui-icon-size: 1.25rem;
+}
+
+ui-window-action > ui-button[data-icon='1'] {
+  isolation: isolate;
+}
+
+ui-window-action > ui-button[data-icon='1'] ui-visual-root[data-root='face'] {
+  display: none;
+}
+
+ui-window-action > ui-button[data-icon='1'] ui-visual-root[data-root='content'] {
+  inline-size: 100%;
+  block-size: 100%;
+  justify-content: center;
+}
+
+ui-window-action > button > ui-icon,
+ui-window-actions button[data-window-action] > ui-visual-root > ui-icon,
+ui-window-action > ui-button[data-icon='1'] ui-icon {
+  --ui-icon-size: 65%;
+}
+
+ui-window-action > button:hover,
+button[data-window-action]:hover,
+ui-window-action > ui-button[data-icon='1'][data-density] > button:hover {
+  color: var(--color-action-text);
+  border-color: var(--color-action);
+}
+
+ui-window-kicker {
+  display: block;
+  margin: 0 0 0.65rem;
+  font-family: var(--font-display);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.32em;
+  text-align: center;
+  text-transform: uppercase;
+  color: color-mix(in srgb, var(--color-action-text) 75%, var(--color-ink-muted));
+}
+
+/* A header hosting a tab strip is real chrome: padded, and underlined so the
+   strip reads as tabs sitting ON a line, not floating labels. */
+ui-window > ui-window-header:has(ui-tab-head) {
+  padding: 0.9rem 1.1rem 0;
+}
+
+/* Every window-scoped tab rule walks the CHILD chain (window > header > head >
+   strip > cell). Windows nest — a rail window inside a labs window inside a
+   page — and a descendant combinator would let every ancestor window restyle
+   every inner strip. Each window styles ONLY its own header's strip. */
+ui-window:not(.strip-vertical) > ui-window-header > ui-tab-head {
+  border-bottom: 1px solid var(--ui-frame-line-soft);
+}
+
+ui-tab-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75em;
+}
+
+ui-tab-navigation {
+  display: flex;
+  flex: 1 1 0;
+  min-inline-size: 0;
+  min-block-size: 0;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+ui-tab-navigation[data-vertical='1'] {
+  flex-direction: column;
+}
+
+ui-tab-navigation > ui-tab-strip {
+  flex: 1 1 0;
+  min-inline-size: 0;
+  min-block-size: 0;
+  justify-content: safe center;
+  flex-wrap: nowrap;
+  overflow: auto hidden;
+  scrollbar-width: none;
+}
+
+ui-tab-navigation[data-vertical='1'] > ui-tab-strip {
+  align-self: stretch;
+  justify-content: start;
+  overflow: hidden auto;
+}
+
+ui-tab-navigation > ui-tab-strip[data-overflow] {
+  --tab-fade-size: 1rem;
+  mask-image: linear-gradient(to right, transparent, black var(--tab-fade-size), black calc(100% - var(--tab-fade-size)), transparent);
+  scrollbar-width: none;
+
+  &::before,
+  &::after {
+    content: '';
+  }
+  &::before {
+    flex: 0 0 var(--tab-strip-leading);
+  }
+  &::after {
+    flex: 0 0 var(--tab-strip-trailing);
+  }
+  & > * {
+    flex-shrink: 0;
+  }
+}
+
+ui-tab-navigation[data-vertical='1'] > ui-tab-strip[data-overflow] {
+  mask-image: linear-gradient(to bottom, transparent, black var(--tab-fade-size), black calc(100% - var(--tab-fade-size)), transparent);
+}
+
+ui-window:not(.strip-vertical) > ui-window-header > ui-tab-head > ui-tab-navigation > ui-tab-strip {
+  flex: 1 1 0;
+  min-width: 0;
+  flex-wrap: nowrap;
+  justify-content: safe center;
+  overflow-x: auto;
+  overflow-y: hidden;
+  overscroll-behavior-inline: contain;
+  scrollbar-width: none;
+}
+ui-window:not(.strip-vertical) > ui-window-header > ui-tab-head > ui-tab-navigation > ui-tab-strip > .tab-item {
+  flex-shrink: 0;
+}
+
+ui-tab-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem;
+
+  &.vertical {
+    flex-direction: column;
+    align-items: stretch;
+    padding: 1rem 0.75rem;
+  }
+}
+
+ui-tab-tools {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+}
+
+ui-window.strip-vertical > ui-window-header > ui-tab-head {
+  flex-direction: column;
+  align-items: stretch;
+}
+
+ui-window.strip-vertical > ui-window-header > ui-tab-head > ui-tab-tools {
+  width: 100%;
+  padding: 0 0.75em 0.75em;
+}
+
+ui-tab-button {
+  display: block;
+
+  & > a,
+  & > button {
+    display: block;
+    width: 100%;
+    border-radius: var(--ui-radius, 0.25rem);
+    padding: 0.4rem 0.7rem;
+    border: 0;
+    background: transparent;
+    font: inherit;
+    font-family: var(--font-display);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--color-ink-muted);
+    text-align: inherit;
+    text-decoration: none;
+    cursor: pointer;
+    transition:
+      color 140ms ease,
+      background 140ms ease;
+  }
+
+  & > a:hover,
+  & > button:hover {
+    color: var(--color-ink);
+    background: color-mix(in srgb, var(--color-action) 10%, transparent);
+  }
+
+  &[data-selected='1'] > a,
+  &[data-selected='1'] > button {
+    color: var(--color-action-text);
+    background: linear-gradient(90deg, color-mix(in srgb, var(--color-action) 18%, transparent), transparent 80%);
+    box-shadow: inset 3px 0 0 var(--color-action);
+  }
+
+  /* Disabled means disabled for POINTERS too: without the pin a dimmed href
+     tab still navigates on a real click (aria/tabindex only guard keyboard). */
+  &[data-disabled='1'] > a,
+  &[data-disabled='1'] > button {
+    cursor: not-allowed;
+    opacity: 0.4;
+    pointer-events: none;
+  }
+}
+
+/* Horizontal strips wear the tab shape: squared bottoms flush with the head's
+   underline, the selected one marked by the line itself. Vertical strips (rail
+   navigation) keep the side-bar look above. */
+ui-window:not(.strip-vertical) > ui-window-header > ui-tab-head > ui-tab-navigation > ui-tab-strip > ui-tab-button {
+  & > a,
+  & > button {
+    border-radius: 0;
+    padding: 0.55rem 1rem;
+    text-align: center;
+  }
+
+  &[data-selected='1'] > a,
+  &[data-selected='1'] > button {
+    color: var(--color-action-text);
+    background: linear-gradient(0deg, color-mix(in srgb, var(--color-action) 20%, transparent), transparent 80%);
+    box-shadow: inset 0 -2px 0 var(--color-action);
+  }
+}
+
+ui-shell-rail ui-window {
+  height: 100%;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+ui-shell-rail ui-window::before,
+ui-shell-rail ui-window::after {
+  content: none;
+}
+
+ui-shell-rail ui-window-content {
+  min-height: 0;
+  overflow: auto;
+}
+
+/* DENSE — the same plate at HUD scale: a tight header row, a stacked content
+   column, and a tab strip that stays on ONE scrolling row (five tabs in a
+   300px panel wrapped to two under the default). Every rule walks the child
+   chain so a dense window never restyles a window nested inside it. */
+ui-window.dense > ui-window-header {
+  padding: 0.45rem 0.6rem;
+  border-bottom: 1px solid var(--color-stroke);
+}
+
+ui-window.dense > ui-window-header:has(ui-tab-head) {
+  padding: 0.3rem 0.4rem 0;
+  border-bottom: 0;
+}
+
+ui-window.dense > ui-window-content {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  padding: 0.5rem;
+  overflow-x: hidden;
+}
+
+ui-window.dense > ui-window-header > ui-tab-head {
+  flex-wrap: nowrap;
+}
+
+ui-window.dense > ui-window-header > ui-tab-head > ui-tab-navigation > ui-tab-strip {
+  flex-wrap: nowrap;
+  justify-content: safe center;
+  gap: 0.1rem;
+  min-width: 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: none;
+  white-space: nowrap;
+}
+
+ui-window.dense > ui-window-header > ui-tab-head > ui-tab-navigation > ui-tab-strip::-webkit-scrollbar {
+  display: none;
+}
+
+ui-window.dense > ui-window-header > ui-tab-head > ui-tab-navigation > ui-tab-strip > .tab-item {
+  flex: 0 0 auto;
+}
+
+ui-window.dense > ui-window-header > ui-tab-head > ui-tab-navigation > ui-tab-strip > .tab-item > ui-visual-root[data-root='content'] {
+  font-size: 0.6rem;
+  letter-spacing: 0.05em;
+}
+
+ui-window.dense > ui-window-header > ui-tab-head > ui-tab-navigation > ui-tab-strip > .tab-item :is(a, button) {
+  padding: 0.35rem;
+  font-size: 0.6rem;
+  letter-spacing: 0.05em;
+  white-space: nowrap;
+}
+
+html:is([data-theme='orc-dark'], [data-theme='orc-dark-backup'], [data-theme='orc-gilt']) ui-window.parchment {
+  --color-void: var(--orc-parchment-void);
+  --color-surface: var(--orc-parchment-surface);
+  --color-surface-raised: var(--orc-parchment-surface-raised);
+  --color-stroke: var(--orc-parchment-stroke);
+  --color-veil: var(--orc-parchment-veil);
+  --color-ink: var(--orc-parchment-ink);
+  --color-ink-muted: var(--orc-parchment-ink-muted);
+  --color-ink-faint: var(--orc-parchment-ink-faint);
+  --color-action: var(--orc-parchment-action);
+  --color-action-hover: var(--orc-parchment-action-hover);
+  --color-action-ink: var(--orc-parchment-action-ink);
+  --color-action-text: var(--orc-parchment-action-text);
+  --color-danger: var(--orc-parchment-danger);
+  --color-danger-hover: var(--orc-parchment-danger);
+  --color-danger-ink: var(--orc-parchment-action-ink);
+  --color-focus-ring: var(--orc-parchment-action);
+  --color-arcane: var(--orc-parchment-arcane);
+  --color-arcane-hover: var(--orc-parchment-arcane-hover);
+  --ui-frame-line: rgb(58 42 24 / 0.45);
+  --ui-frame-line-soft: rgb(58 42 24 / 0.2);
+  --ui-weave: none;
+  --ui-container-bg: none;
+  --ui-container-border: 1px solid var(--color-stroke);
+  --ui-container-radius: 0;
+  --ui-container-shadow: var(--ui-plate-shadow);
+  --ui-container-blur: none;
+  --ui-container-frame-inset: 3px;
+  --ui-container-frame-border: 1px solid var(--ui-frame-line-soft);
+  --ui-container-frame-image: none;
+  --ui-container-frame-anim: none;
+  --ui-container-accent: var(--ui-corners);
+  background-color: var(--color-surface);
+  background-image: var(--orc-paper-paper-y, none);
+  background-size: cover;
+  background-position: center;
+  color: var(--color-ink);
+  border-color: var(--color-stroke);
+}
+
+/* Dense tab windows reserve a real column for dismiss. Absolute corner placement
+   overlaps header tools at HUD scale and at 44px touch-target size. */
+ui-window.dense:not(.strip-vertical):not([data-managed='1']) > ui-window-header:has(> ui-tab-head):has(> ui-window-actions) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  column-gap: 0.5rem;
+}
+ui-window.dense:not(.strip-vertical):not([data-managed='1']) > ui-window-header:has(> ui-tab-head):has(> ui-window-actions) > :is(ui-window-kicker, h2.tab-window-title) {
+  grid-column: 1 / -1;
+}
+ui-window.dense:not(.strip-vertical):not([data-managed='1']) > ui-window-header:has(> ui-tab-head) > ui-window-actions {
+  position: static;
+  grid-column: 2;
+}
+
+/* A nested fill window consumes the remaining body, rather than adding its
+   own header height to a 100%-minimum box and scrolling the entire parent. */
+ui-window > ui-window-content:has(> ui-window.fill) {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+ui-window > ui-window-content > ui-window.fill {
+  flex: 1;
+  height: auto;
+  min-height: 0;
+}
+
+/* The side rail scrolls independently. Never wrap long vertical strips into
+   columns, and never let their content determine the window's block size. */
+ui-window.strip-vertical > ui-window-header > :is(ui-window-kicker, h2.tab-window-title) {
+  flex-shrink: 0;
+}
+ui-window.strip-vertical > ui-window-header > ui-tab-head {
+  flex: 1;
+  min-height: 0;
+  flex-wrap: nowrap;
+}
+ui-window.strip-vertical > ui-window-header > ui-tab-head > ui-tab-navigation > ui-tab-strip.vertical {
+  flex: 1;
+  min-height: 0;
+  flex-wrap: nowrap;
+  overflow-y: auto;
+  overflow-x: hidden;
+  overscroll-behavior: contain;
+}
+ui-window.strip-vertical > ui-window-header > ui-tab-head > ui-tab-navigation > ui-tab-strip.vertical > .ui-item {
+  flex-shrink: 0;
+}
+ui-window.fullscreen > ui-window-header > ui-tab-head {
+  flex-wrap: nowrap;
+}
+ui-window.fullscreen > ui-window-header > ui-tab-head > ui-tab-navigation > ui-tab-strip {
+  min-width: 0;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+}
+ui-window.fullscreen > ui-window-header > ui-tab-head > ui-tab-navigation > ui-tab-strip > .ui-item {
+  flex-shrink: 0;
+}
+
+/* Keep fullscreen tools and the close action in separate columns, including
+   the larger touch target. Overflowing top-level tabs remain reachable. */
+ui-window.fullscreen:not(.strip-vertical):not([data-managed='1']) > ui-window-header:has(> ui-tab-head):has(> ui-window-actions) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  column-gap: 0.5rem;
+}
+ui-window.fullscreen > ui-window-header > :is(ui-window-kicker, h2.tab-window-title) {
+  grid-column: 1 / -1;
+}
+ui-window.fullscreen:not([data-managed='1']) > ui-window-header:has(> ui-tab-head) > ui-window-actions {
+  position: static;
+  grid-column: 2;
+}
+ui-window.fullscreen > ui-window-header > ui-tab-head {
+  min-width: 0;
+}
+ui-window.fullscreen > ui-window-header > ui-tab-head > ui-tab-navigation > ui-tab-strip {
+  justify-content: safe center;
+}
+
+/* Only the changing tab window is snapshotted; the board and sibling windows
+   continue rendering. Native groups interpolate their old/new box geometry. */
+html[data-ui-tab-motion='1'] {
+  view-transition-name: none;
+}
+html[data-ui-tab-motion='1']::view-transition {
+  pointer-events: none;
+}
+html[data-ui-tab-motion='1']::view-transition-group(*) {
+  animation-duration: var(--ui-geometry-duration);
+  animation-timing-function: var(--ui-geometry-easing);
+}
+html[data-ui-tab-motion='1']::view-transition-old(*) {
+  animation: ui-tab-out var(--ui-surface-exit-ms) var(--ui-surface-exit-ease) both;
+}
+html[data-ui-tab-motion='1']::view-transition-new(*) {
+  animation: ui-tab-in var(--ui-surface-enter-ms) var(--ui-surface-enter-ease) both;
+}
+@keyframes ui-tab-out {
+  to {
+    opacity: 0;
+  }
+}
+@keyframes ui-tab-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Main tab titles use the window heading hierarchy; compact HUDs retain a
+   smaller title. Tabs keep the skin's display face and shared hover effects. */
+ui-window > ui-window-header > h2.tab-window-title {
+  font-size: var(--ui-tab-title-size, 1.5rem);
+  line-height: 1.25;
+  margin-bottom: 0.65rem;
+}
+ui-window.dense > ui-window-header > h2.tab-window-title {
+  --ui-tab-title-size: 1rem;
+}
+
+/* A nested tab window shares its parent's frame and keeps its tab strip
+   scrolling inside its own width. */
+ui-window.embedded {
+  --ui-container-bg: none;
+  --ui-container-border: 0;
+  --ui-container-shadow: none;
+  --ui-container-frame-border: 0;
+  --ui-container-accent: none;
+  max-width: none;
+  margin: 0;
+}
+ui-window.embedded > ui-window-header > ui-tab-head {
+  flex-wrap: nowrap;
+}
+ui-window.embedded > ui-window-header > ui-tab-head > ui-tab-navigation > ui-tab-strip {
+  justify-content: safe center;
+  flex-wrap: nowrap;
+  min-width: 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: none;
+}
+ui-window.embedded > ui-window-header > ui-tab-head > ui-tab-navigation > ui-tab-strip > .tab-item {
+  flex-shrink: 0;
+}
+ui-window:not(.strip-vertical) > ui-window-header > ui-tab-head > ui-tab-navigation > ui-tab-strip > .tab-item :is(button, a) {
+  font-size: var(--ui-tab-label-size, 0.875rem);
+  line-height: 1.3;
+}
+ui-window[data-managed='1'] {
+  position: absolute;
+  inset: auto;
+  left: var(--window-x);
+  top: var(--window-y);
+  width: var(--window-w);
+  height: var(--window-h);
+  max-width: none;
+  margin: 0;
+  align-items: stretch;
+  pointer-events: auto;
+}
+ui-window[data-managed='1'][data-maximized='1'] {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+ui-window[data-managed='1']:is([data-collapsed='1']:not([data-window-fold='expanded']), [data-window-fold='collapsed']) {
+  inset: auto;
+  left: var(--window-x);
+  top: var(--window-y);
+  width: var(--window-w);
+  height: auto;
+
+  & > :is(ui-window-content, ui-window-footer),
+  & > ui-window-header > ui-tab-head {
+    display: none;
+  }
+}
+ui-window[data-managed='1'][data-minimized='1']:not([data-window-fold]) {
+  display: none;
+}
+ui-window[data-collapsed='1'][data-window-fold='expanded'] {
+  pointer-events: none;
+  & > ui-window-header {
+    pointer-events: auto;
+  }
+}
+ui-window[data-window-fold],
+ui-window[data-window-fold] > ui-visual-root {
+  transform-origin: top left;
+}
+ui-window[data-managed='1'] ui-window-action.fold ui-icon {
+  transition: rotate 180ms ease;
+}
+ui-window[data-managed='1'] > ui-window-header > ui-window-actions {
+  display: flex;
+  position: static;
+  flex: 0 0 auto;
+  align-self: center;
+  align-items: center;
+  flex-wrap: wrap;
+  max-width: 100%;
+  margin-inline-start: auto;
+  gap: 0.25rem;
+}
+ui-window[data-managed='1'] > ui-window-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  cursor: move;
+  touch-action: none;
+  user-select: none;
+  min-height: 3.25rem;
+  padding: 0.5rem 0.35rem 0.5rem 0.65rem;
+}
+ui-window[data-managed='1'] > ui-window-header > h2 {
+  flex: 1 1 8rem;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  font-size: 1.2rem;
+  text-align: start;
+  overflow-wrap: anywhere;
+}
+ui-window[data-managed='1'] > ui-window-header > h2::after {
+  content: none;
+}
+ui-window[data-managed='1'] > ui-window-header > ui-tab-head {
+  order: 1;
+  flex: 1 1 100%;
+  min-width: 0;
+  flex-wrap: nowrap;
+}
+ui-window[data-managed='1'] > ui-window-header[data-tabs-inline='1'] {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) max-content minmax(max-content, 1fr);
+}
+ui-window[data-managed='1'] > ui-window-header[data-tabs-inline='1'] > ui-tab-head {
+  order: 0;
+  grid-column: 2;
+}
+ui-window[data-managed='1'] > ui-window-header[data-tabs-inline='1'] > ui-window-actions {
+  grid-column: 3;
+  align-self: center;
+}
+ui-window[data-managed='1'] > ui-window-header > ui-tab-head > ui-tab-navigation > ui-tab-strip {
+  min-width: 0;
+  justify-content: safe center;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+}
+ui-window[data-managed='1'] > ui-window-header > ui-tab-head > ui-tab-navigation > ui-tab-strip > .tab-item {
+  flex-shrink: 0;
+}
+ui-window[data-managed='1'] > ui-window-header:has(> h2.tab-window-title) {
+  container-type: inline-size;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) min(40%, 22rem) minmax(0, 1fr);
+}
+ui-window[data-managed='1'] > ui-window-header > h2.tab-window-title {
+  grid-area: 1 / 2;
+  text-align: center;
+  font-size: var(--ui-tab-title-size, 1.5rem);
+}
+ui-window[data-managed='1'] > ui-window-header > h2.tab-window-title::after {
+  content: '';
+}
+ui-window[data-managed='1'] > ui-window-header:has(> h2.tab-window-title) > ui-window-actions {
+  grid-area: 1 / 3;
+  justify-self: end;
+}
+ui-window[data-managed='1'] > ui-window-header:has(> h2.tab-window-title) > ui-tab-head {
+  grid-column: 1 / -1;
+}
+@container (max-width: 40rem) {
+  ui-window[data-managed='1'] > ui-window-header > h2.tab-window-title {
+    grid-area: 1 / 1 / 2 / -1;
+  }
+  ui-window[data-managed='1'] > ui-window-header:has(> h2.tab-window-title) > ui-window-actions {
+    grid-area: 2 / 1 / 3 / -1;
+  }
+}
+ui-window.canvas {
+  --ui-window-canvas-chrome-height: calc(var(--ui-window-chrome-target) + 0.7rem);
+  /* Five window actions, four gaps, frame inset, and space to grab the header. */
+  --ui-window-canvas-chrome-width: calc(5 * var(--ui-window-chrome-target) + 2.7rem);
+
+  & > ui-window-content {
+    padding: 0;
+    overflow: hidden;
+    border-radius: inherit;
+  }
+
+  &:is([data-collapsed='0'], [data-window-fold='expanded']):not([data-window-fold='collapsed']) > ui-window-header {
+    position: absolute;
+    z-index: 4;
+    inset-block-start: 0;
+    inset-inline-end: 0;
+    display: flex;
+    box-sizing: border-box;
+    justify-content: flex-end;
+    align-items: center;
+    min-block-size: var(--ui-window-canvas-chrome-height);
+    inline-size: min(100%, var(--ui-window-canvas-chrome-width));
+    padding: 0.35rem;
+
+    & > :not(ui-window-actions) {
+      display: none;
+    }
+
+    & > ui-window-actions {
+      position: static;
+      align-self: center;
+      gap: 0.25rem;
+
+      padding: 0.2rem;
+      border: 1px solid var(--ui-frame-line-soft);
+      border-radius: var(--ui-container-radius);
+      background: var(--color-void);
+      box-shadow: var(--ui-floating-shadow);
+    }
+  }
+}
+
+/* The two handles draw the corners. Keep the straight runs of any nine-slice frame. */
+ui-window[data-resizable='1'] > ui-visual-root[data-root='face']::before {
+  --window-corner-cut: max(var(--ui-corner-size), var(--ctn-cs, 0px));
+  mask:
+    linear-gradient(black, black) center / calc(100% - 2 * var(--window-corner-cut)) 100% no-repeat,
+    linear-gradient(black, black) center / 100% calc(100% - 2 * var(--window-corner-cut)) no-repeat;
+}
+ui-window[data-resizable='1'] > ui-visual-root[data-root='overlay']::after {
+  background: var(--ui-window-resize-accent, none);
+}
+ui-window[data-resizable='1'] > [data-window-resize] {
+  --window-grip-size: var(--ctn-cs, var(--ui-corner-size));
+  position: absolute;
+  width: max(var(--window-grip-size), 1.25rem);
+  height: max(var(--window-grip-size), 1.25rem);
+  z-index: 5;
+  cursor: nwse-resize;
+  touch-action: none;
+}
+ui-window[data-resizable='1'] > [data-window-resize='top-left'] {
+  top: var(--ui-window-resize-inset, 0px);
+  left: var(--ui-window-resize-inset, 0px);
+}
+ui-window[data-resizable='1'] > [data-window-resize='bottom-right'] {
+  right: var(--ui-window-resize-inset, 0px);
+  bottom: var(--ui-window-resize-inset, 0px);
+}
+ui-window[data-resizable='1'] > [data-window-resize]::after {
+  content: '';
+  position: absolute;
+  width: var(--window-grip-size);
+  height: var(--window-grip-size);
+  background: var(--ui-window-resize-art, none) no-repeat;
+  background-size: 300% 300%;
+  pointer-events: none;
+}
+ui-window[data-resizable='1'] > [data-window-resize='top-left']::after {
+  top: 0;
+  left: 0;
+  border-top: var(--ui-window-resize-border, 2px solid var(--ui-frame-line));
+  border-left: var(--ui-window-resize-border, 2px solid var(--ui-frame-line));
+}
+ui-window[data-resizable='1'] > [data-window-resize='bottom-right']::after {
+  right: 0;
+  bottom: 0;
+  background-position: right bottom;
+  border-right: var(--ui-window-resize-border, 2px solid var(--ui-frame-line));
+  border-bottom: var(--ui-window-resize-border, 2px solid var(--ui-frame-line));
+}
+@media (pointer: coarse), (max-width: 1099px), (max-height: 519px) {
+  ui-window[data-resizable='1'] > [data-window-resize] {
+    min-width: 44px;
+    min-height: 44px;
+  }
+}
+ui-window[data-resizable='1']:is([data-maximized='1'], [data-collapsed='1'], [data-minimized='1']) > [data-window-resize] {
+  display: none;
+}

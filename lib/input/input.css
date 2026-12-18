@@ -1,0 +1,242 @@
+@import '../control.css';
+
+ui-input,
+ui-textarea {
+  display: flex;
+  position: relative;
+  width: 100%;
+  min-width: 0;
+  min-height: var(--control-h);
+  align-items: center;
+  gap: var(--control-gap);
+  border: 1px solid var(--ui-frame-line-soft);
+  background: color-mix(in srgb, var(--color-void) 55%, var(--color-surface));
+  color: var(--color-ink);
+  font-size: var(--control-font);
+  box-shadow: var(--ui-rim), var(--ui-well);
+  padding: 0 var(--control-pad-x);
+  transition:
+    border-color 140ms ease,
+    box-shadow 140ms ease;
+}
+
+ui-textarea {
+  display: block;
+  padding: 0.65em 0.8em;
+}
+
+ui-input[data-density='1'] {
+  min-height: var(--control-h-compact);
+  padding: 0 calc(var(--control-pad-x) * 0.75);
+}
+
+ui-textarea[data-density='1'] {
+  padding: 0.4em 0.55em;
+}
+
+ui-input:hover:not([data-disabled='1']),
+ui-textarea:hover:not([data-disabled='1']) {
+  border-color: var(--ui-frame-line);
+}
+
+ui-input:focus-within,
+ui-textarea:focus-within,
+ui-input[data-open='1'] {
+  border-color: var(--color-action);
+  box-shadow: var(--ui-rim), var(--ui-well), var(--ui-focus);
+}
+
+/* The host carries the one focus ring — the inner control never doubles it. */
+ui-input input:focus,
+ui-input input:focus-visible,
+ui-textarea textarea:focus,
+ui-textarea textarea:focus-visible {
+  outline: none;
+  box-shadow: none;
+}
+
+ui-input[data-invalid='1'],
+ui-textarea[data-invalid='1'],
+ui-field[data-invalid='1'] ui-input,
+ui-field[data-invalid='1'] ui-textarea {
+  border-color: var(--color-danger);
+}
+
+ui-input[data-disabled='1'],
+ui-textarea[data-disabled='1'] {
+  opacity: 0.4;
+}
+
+ui-input > input,
+ui-input > .face,
+ui-textarea > textarea {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  padding: 0;
+  font: inherit;
+  font-family: var(--font-ui);
+  font-size: var(--control-font);
+  outline: none;
+}
+
+ui-input > .face {
+  display: block;
+  overflow: hidden;
+  min-height: 1.5em;
+  text-align: start;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+ui-input[data-kind='9'] > input {
+  min-height: 2rem;
+  padding-block: 0.25rem;
+  cursor: pointer;
+}
+
+ui-input[data-empty='1'] > .face {
+  color: var(--color-ink-faint);
+}
+
+ui-input > input::placeholder,
+ui-textarea > textarea::placeholder {
+  color: var(--color-ink-faint);
+}
+
+/* NUMBER — a figure reads right-aligned and tabular so a column of them lines
+   up while it is scrubbed. The native spinners are dropped: UIStepper is the
+   kit's +/- control. */
+ui-input[data-kind='5'] > input {
+  appearance: textfield;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+ui-input[data-kind='5'] > input::-webkit-outer-spin-button,
+ui-input[data-kind='5'] > input::-webkit-inner-spin-button {
+  appearance: none;
+  margin: 0;
+}
+
+/* CODE — syntax reads monospace, so a player lines up flags and dice terms. */
+ui-input[data-kind='6'] > input {
+  font-family: var(--font-code);
+}
+
+ui-input[data-kind='7'] > input,
+ui-input[data-kind='8'] > input {
+  min-height: max(var(--control-h), 44px);
+}
+
+@media (pointer: coarse), (max-width: 480px) {
+  ui-input > input {
+    min-height: max(var(--control-h), 44px);
+  }
+}
+
+/* A Clearable field owns its clear control; the native search glyph would be a second one. */
+ui-input[data-clearable='1'] > input::-webkit-search-cancel-button {
+  appearance: none;
+}
+
+ui-input[data-disabled='1'] > input,
+ui-input[data-disabled='1'] > .face,
+ui-textarea[data-disabled='1'] > textarea {
+  cursor: not-allowed;
+}
+
+ui-textarea > textarea {
+  display: block;
+  width: 100%;
+  min-height: 5em;
+  resize: vertical;
+}
+
+ui-textarea[data-disabled='1'] > textarea {
+  resize: none;
+}
+
+ui-input > .scrim {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  border: 0;
+  background: transparent;
+  cursor: default;
+}
+
+/* The drop menu is a forged plate hung under the well: grain, brass hairline
+   along the top edge, seated by the plate shadow. */
+ui-input-menu {
+  display: flex;
+  isolation: isolate;
+  position: absolute;
+  top: calc(100% + 0.4em);
+  left: 0;
+  z-index: 31;
+  width: 100%;
+  max-height: 16em;
+  flex-direction: column;
+  border: 1px solid transparent;
+  padding: 0;
+  overflow: visible;
+}
+
+ui-input-menu > ui-visual-root[data-root='face'] {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  outline: 1px solid var(--color-stroke);
+  background: var(--ui-weave), var(--ui-plate-bg);
+  box-shadow:
+    inset 0 1px 0 var(--ui-frame-line),
+    var(--ui-plate-shadow);
+}
+
+ui-input-menu > ui-visual-root[data-root='overlay'] {
+  inset: 0;
+}
+
+ui-input-menu-content {
+  display: flex;
+  min-height: 0;
+  flex-direction: column;
+  gap: 0.15em;
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 0.35em;
+}
+
+ui-input[data-up='1'] > ui-input-menu {
+  top: auto;
+  bottom: calc(100% + 0.4em);
+}
+
+ui-input-menu ui-input {
+  margin-bottom: 0.25em;
+}
+
+ui-input-menu ui-button {
+  width: 100%;
+}
+
+ui-input-menu ui-button > button {
+  width: 100%;
+  justify-content: space-between;
+  font-family: var(--font-ui);
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  text-transform: none;
+}
+
+ui-input:has(ui-input-menu) ui-icon[data-name='5'] {
+  transition: transform 160ms ease;
+}
+
+ui-input[data-open='1'] ui-icon[data-name='5'] {
+  transform: rotate(180deg);
+}

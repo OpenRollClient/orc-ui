@@ -1,0 +1,14 @@
+ui-theme-select {
+  display: block;
+  width: min(16rem, 45vw);
+  min-width: 0;
+}
+ui-theme-select > ui-input {
+  width: 100%;
+}
+ui-theme-select > ui-input > button.face {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

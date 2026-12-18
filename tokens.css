@@ -1,0 +1,6 @@
+@import "tailwindcss" source(none);
+@plugin "@tailwindcss/forms";
+@plugin "@tailwindcss/typography";
+@import "./lib/themes/tokens.css";
+@source "./lib/**/*.svelte";
+@source "./lib/**/*.ts";

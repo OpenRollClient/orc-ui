@@ -1,0 +1,40 @@
+/* A reusable browser keeps tool controls and filters visible beside its results. */
+ui-palette-browser {
+  display: grid;
+  grid-template-columns: minmax(11rem, 16rem) minmax(0, 1fr);
+  gap: 1rem;
+  min-height: 0;
+  height: 100%;
+}
+ui-palette-tools,
+ui-palette-library,
+ui-palette-results {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  min-width: 0;
+  min-height: 0;
+}
+ui-palette-tools,
+ui-palette-results {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--ui-frame-line) var(--color-surface);
+  overflow-x: hidden;
+}
+ui-palette-filters {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 8rem), 1fr));
+  gap: 0.5rem;
+  flex: 0 0 auto;
+}
+@media (max-width: 700px) {
+  ui-palette-browser {
+    grid-template-columns: 1fr;
+    height: auto;
+  }
+  ui-palette-filters {
+    grid-template-columns: 1fr;
+  }
+}

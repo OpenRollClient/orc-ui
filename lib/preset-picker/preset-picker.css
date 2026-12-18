@@ -1,0 +1,50 @@
+ui-preset-picker {
+  display: grid;
+  gap: 0.7rem;
+  min-width: 0;
+}
+ui-preset-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.65rem;
+}
+ui-preset-seat {
+  display: block;
+  position: relative;
+  min-width: 0;
+}
+ui-preset-seat ui-slot > button {
+  color: var(--color-ink);
+  text-align: start;
+}
+ui-preset-seat ui-slot > button {
+  min-block-size: 7.5rem;
+}
+ui-preset-seat:not(:hover, :focus-within, [data-selected='1'], :has([data-orc-controller-hover])) > ui-preset-current {
+  visibility: hidden;
+}
+ui-preset-current {
+  position: absolute;
+  pointer-events: none;
+  top: 0.5rem;
+  right: 0.5rem;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  padding: 0.25rem;
+  color: var(--color-ink);
+  background: var(--color-action);
+}
+ui-preset-name {
+  display: grid;
+  min-height: 9rem;
+  padding: 1rem;
+  place-items: center;
+  font-family: var(--font-display);
+}
+ui-preset-empty {
+  grid-column: 1 / -1;
+  padding: 2rem 1rem;
+  text-align: center;
+  color: var(--color-ink-muted);
+}

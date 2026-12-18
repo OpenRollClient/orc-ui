@@ -1,0 +1,365 @@
+@import '../control.css';
+
+ui-card-hand-slideshow {
+  --card-hand-canonical: 260px;
+  --card-hand-zoom: 0.78;
+  --card-hand-width: calc(var(--card-hand-canonical) * var(--card-hand-zoom));
+  --card-hand-spread-1: calc(var(--card-hand-width) * 0.34);
+  --card-hand-spread-2: calc(var(--card-hand-width) * 0.62);
+  --card-hand-drop-1: 0.85rem;
+  --card-hand-drop-2: 1.85rem;
+  --card-hand-deal-ms: 460ms;
+  --card-hand-deal-ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.85rem;
+  width: 100%;
+  min-width: calc(var(--card-hand-width) + var(--card-hand-spread-2) * 1.4);
+  color: var(--color-ink);
+  font-family: var(--font-ui);
+  user-select: none;
+}
+
+ui-card-hand-slideshow[data-compact='1'] {
+  --card-hand-zoom: 0.68;
+  --card-hand-spread-1: calc(var(--card-hand-width) * 0.32);
+  --card-hand-spread-2: calc(var(--card-hand-width) * 0.58);
+  --card-hand-drop-1: 0.68rem;
+  --card-hand-drop-2: 1.5rem;
+
+  gap: 0.65rem;
+}
+
+@media (max-width: 560px) {
+  ui-card-hand-slideshow {
+    --card-hand-zoom: 0.64;
+    --card-hand-spread-1: calc(var(--card-hand-width) * 0.3);
+    --card-hand-spread-2: calc(var(--card-hand-width) * 0.54);
+    --card-hand-drop-1: 0.6rem;
+    --card-hand-drop-2: 1.35rem;
+
+    min-width: 0;
+  }
+}
+
+ui-card-hand-stage {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  min-height: calc(var(--card-hand-width) * 1.52 + 1.45rem);
+  padding: 0.65rem 0 1.35rem;
+  overflow: visible;
+  isolation: isolate;
+}
+
+ui-card-hand-slot {
+  position: absolute;
+  left: 50%;
+  bottom: 1.35rem;
+  width: var(--card-hand-width);
+  margin-left: calc(var(--card-hand-width) * -0.5);
+  contain: layout style;
+  transform-origin: 50% 88%;
+  will-change: transform, opacity;
+  transition:
+    transform var(--card-hand-deal-ms) var(--card-hand-deal-ease),
+    opacity 300ms var(--card-hand-deal-ease);
+}
+
+ui-card-hand-slot[data-slot='0'] {
+  z-index: 50;
+  opacity: 1;
+  transform: translate3d(0, 0, 0) rotate(0deg) scale(1);
+  filter: drop-shadow(0 1.05rem 1.65rem rgb(0 0 0 / 74%));
+}
+
+ui-card-hand-slot[data-slot='0']:is(:hover, :has(.card-hand-hit:focus-visible)) {
+  transform: translate3d(0, -6px, 0) rotate(0deg) scale(1.022);
+  filter: drop-shadow(0 1.25rem 1.9rem color-mix(in srgb, var(--color-arcane-hover) 26%, rgb(0 0 0 / 78%)));
+}
+
+ui-card-hand-slot[data-slot='-1'] {
+  z-index: 32;
+  opacity: 0.78;
+  transform: translate3d(calc(var(--card-hand-spread-1) * -1), var(--card-hand-drop-1), 0) rotate(-7.5deg) scale(0.92);
+}
+
+ui-card-hand-slot[data-slot='1'] {
+  z-index: 32;
+  opacity: 0.78;
+  transform: translate3d(var(--card-hand-spread-1), var(--card-hand-drop-1), 0) rotate(7.5deg) scale(0.92);
+}
+
+ui-card-hand-slot[data-slot='-1']:is(:hover, :has(.card-hand-hit:focus-visible)) {
+  z-index: 38;
+  opacity: 1;
+  transform: translate3d(calc(var(--card-hand-spread-1) * -1.06), calc(var(--card-hand-drop-1) - 0.55rem), 0) rotate(-6deg) scale(0.95);
+}
+
+ui-card-hand-slot[data-slot='1']:is(:hover, :has(.card-hand-hit:focus-visible)) {
+  z-index: 38;
+  opacity: 1;
+  transform: translate3d(calc(var(--card-hand-spread-1) * 1.06), calc(var(--card-hand-drop-1) - 0.55rem), 0) rotate(6deg) scale(0.95);
+}
+
+ui-card-hand-slot[data-slot='-2'] {
+  z-index: 16;
+  opacity: 0.56;
+  transform: translate3d(calc(var(--card-hand-spread-2) * -1), var(--card-hand-drop-2), 0) rotate(-14.5deg) scale(0.84);
+}
+
+ui-card-hand-slot[data-slot='2'] {
+  z-index: 16;
+  opacity: 0.56;
+  transform: translate3d(var(--card-hand-spread-2), var(--card-hand-drop-2), 0) rotate(14.5deg) scale(0.84);
+}
+
+ui-card-hand-slot[data-slot='-2']:is(:hover, :has(.card-hand-hit:focus-visible)) {
+  z-index: 24;
+  opacity: 0.96;
+  transform: translate3d(calc(var(--card-hand-spread-2) * -1.05), calc(var(--card-hand-drop-2) - 0.5rem), 0) rotate(-12.5deg) scale(0.88);
+}
+
+ui-card-hand-slot[data-slot='2']:is(:hover, :has(.card-hand-hit:focus-visible)) {
+  z-index: 24;
+  opacity: 0.96;
+  transform: translate3d(calc(var(--card-hand-spread-2) * 1.05), calc(var(--card-hand-drop-2) - 0.5rem), 0) rotate(12.5deg) scale(0.88);
+}
+
+ui-card-hand-slot[data-slot='hidden'] {
+  z-index: 2;
+  opacity: 0;
+  transform: translate3d(0, 1.9rem, 0) rotate(0deg) scale(0.76);
+  pointer-events: none;
+}
+
+/* Render every ORCard at canonical 260px layout width and miniaturize uniformly via CSS zoom,
+   matching HandHud. Keep overflow visible so each card owns its own exact corner radius & frame. */
+ui-card-hand-face {
+  position: relative;
+  display: block;
+  width: var(--card-hand-canonical);
+  zoom: var(--card-hand-zoom);
+  overflow: visible;
+  pointer-events: none;
+}
+
+/* Prevent sub-pixel border dropout on zoomed/rotated ORCardObject frames while keeping corners intact */
+ui-card-hand-face orc-object-frame {
+  border-width: max(1.5em, 1.8px);
+}
+
+.card-hand-hit {
+  position: absolute;
+  inset: 0;
+  z-index: 25;
+  padding: 0;
+  border: 0;
+  border-radius: 0.65rem;
+  background: transparent;
+  cursor: pointer;
+  outline: none;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.card-hand-hit:focus-visible {
+  box-shadow:
+    0 0 0 2px var(--color-focus-ring),
+    0 0 0.85rem color-mix(in srgb, var(--color-arcane-hover) 55%, transparent);
+}
+
+/* Fallback / loading / artwork card frame matching canonical 260px ORCard aspect ratio */
+ui-card-hand-artwork {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  border-radius: 11px;
+  border: 1.8px solid color-mix(in srgb, var(--color-arcane) 46%, var(--ui-frame-line));
+  background: linear-gradient(165deg, var(--color-surface-raised), var(--color-void));
+  overflow: hidden;
+  box-shadow: inset 0 1px 0 color-mix(in srgb, white 12%, transparent);
+}
+
+ui-card-hand-artwork[data-loading='1']::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(115deg, transparent 25%, color-mix(in srgb, var(--color-arcane-hover) 18%, white) 50%, transparent 75%);
+  animation: card-hand-shimmer 1.7s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.card-hand-artwork-image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+ui-card-hand-artwork-caption {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 0.22rem;
+  padding: 2.8rem 0.9rem 0.85rem;
+  background: linear-gradient(180deg, transparent 0%, color-mix(in srgb, var(--color-void) 86%, transparent) 46%, color-mix(in srgb, var(--color-void) 96%, transparent) 100%);
+  text-align: left;
+}
+
+.card-hand-artwork-title {
+  color: var(--color-ink);
+  font-family: var(--font-display);
+  font-size: 1.18rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  line-height: 1.12;
+  text-shadow: 0 1px 3px rgb(0 0 0 / 84%);
+}
+
+.card-hand-artwork-subtitle {
+  color: var(--color-ink-muted);
+  font-family: var(--font-ui);
+  font-size: 0.84rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  line-height: 1.25;
+}
+
+.card-hand-thumb-layer {
+  position: absolute;
+  inset: 0;
+  opacity: 0.32;
+  pointer-events: none;
+}
+
+/* Hand navigation controls & position pips */
+ui-card-hand-controls {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.24rem 0.42rem;
+  border-radius: 999px;
+  border: 1px solid var(--ui-frame-line-soft);
+  background: color-mix(in srgb, var(--color-surface) 82%, var(--color-void));
+  box-shadow: 0 0.25rem 0.75rem rgb(0 0 0 / 48%);
+}
+
+.card-hand-nav {
+  display: grid;
+  place-items: center;
+  width: 1.7rem;
+  height: 1.7rem;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--color-ink-muted);
+  cursor: pointer;
+  outline: none;
+  transition:
+    color var(--ui-surface-enter-ms) var(--ui-surface-enter-ease),
+    background var(--ui-surface-enter-ms) var(--ui-surface-enter-ease),
+    border-color var(--ui-surface-enter-ms) var(--ui-surface-enter-ease),
+    transform var(--ui-surface-enter-ms) var(--ui-surface-enter-ease);
+}
+
+.card-hand-nav:is(:hover, :focus-visible) {
+  color: var(--color-ink);
+  background: color-mix(in srgb, var(--color-action) 26%, var(--color-surface-raised));
+  border-color: color-mix(in srgb, var(--color-arcane) 56%, var(--ui-frame-line));
+}
+
+.card-hand-nav:focus-visible {
+  box-shadow: 0 0 0 2px var(--color-focus-ring);
+}
+
+.card-hand-nav:active {
+  transform: scale(0.92);
+}
+
+.card-hand-nav[data-dir='prev'] > ui-icon {
+  --ui-icon-size: 0.85rem;
+
+  transform: rotate(90deg);
+}
+
+.card-hand-nav[data-dir='next'] > ui-icon {
+  --ui-icon-size: 0.85rem;
+
+  transform: rotate(-90deg);
+}
+
+ui-card-hand-pips {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.34rem;
+  padding: 0 0.15rem;
+}
+
+.card-hand-pip {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 1rem;
+  height: 1rem;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  outline: none;
+}
+
+.card-hand-pip::before {
+  content: '';
+  display: block;
+  width: 0.42rem;
+  height: 0.42rem;
+  transform: rotate(45deg);
+  border-radius: 1px;
+  border: 1px solid color-mix(in srgb, var(--color-stroke) 85%, transparent);
+  background: color-mix(in srgb, var(--color-surface-raised) 82%, var(--color-void));
+  transition:
+    transform var(--ui-surface-enter-ms) var(--ui-surface-enter-ease),
+    background var(--ui-surface-enter-ms) var(--ui-surface-enter-ease),
+    border-color var(--ui-surface-enter-ms) var(--ui-surface-enter-ease),
+    box-shadow var(--ui-surface-enter-ms) var(--ui-surface-enter-ease);
+}
+
+.card-hand-pip:is(:hover, :focus-visible)::before {
+  border-color: var(--color-arcane-hover);
+  background: color-mix(in srgb, var(--color-arcane) 48%, var(--color-surface-raised));
+  transform: rotate(45deg) scale(1.18);
+}
+
+.card-hand-pip:focus-visible {
+  border-radius: 999px;
+  box-shadow: 0 0 0 2px var(--color-focus-ring);
+}
+
+.card-hand-pip[data-active='1']::before {
+  border-color: color-mix(in srgb, var(--color-arcane-hover) 85%, white);
+  background: var(--color-arcane-hover);
+  transform: rotate(45deg) scale(1.24);
+  box-shadow: 0 0 0.45rem color-mix(in srgb, var(--color-arcane-hover) 72%, transparent);
+}
+
+@keyframes card-hand-shimmer {
+  0% {
+    transform: translateX(-120%);
+  }
+
+  100% {
+    transform: translateX(120%);
+  }
+}
