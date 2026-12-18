@@ -340,7 +340,17 @@ for(const base of [true,false]){
      const visible=box.width>0 && box.height>0 && box.bottom>0 && box.top<innerHeight && box.right>0 && box.left<innerWidth
      return !visible || icon.dataset.atlasReady==='1'
    }),null,{timeout:10000})
-   const strip=PNG.sync.read(await page.screenshot({animations:'disabled'}))
+   // Confirm that lazy layers have finished painting before taking evidence.
+   let strip=PNG.sync.read(await page.screenshot({animations:'disabled'}))
+   if(fixtures.some((item,i)=>item.name==='UICardActions' && offsets[i]<top+stripHeight && offsets[i+1]>top)){
+     let stable=false
+     for(let tries=0;tries<6&&!stable;tries++){
+       const next=PNG.sync.read(await page.screenshot({animations:'disabled'}))
+       stable=strip.data.equals(next.data)
+       strip=next
+     }
+     assert.ok(stable,'Card action strip did not settle')
+   }
    const count=Math.min(stripHeight,offsets[deckStart]-top)
    PNG.bitblt(strip,combined,0,top-offset,width,count,0,top)
  }
