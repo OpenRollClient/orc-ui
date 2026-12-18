@@ -240,7 +240,7 @@ pre {
 
 }
 .stage{position:relative;isolation:isolate;container-type:inline-size;overflow:auto;transform:translateZ(0)}
-.stage:is([data-component=UIRadialInput],[data-component=UIWindow],[data-component^=ORCard]){height:420px}
+.stage:is([data-component=BackgroundSlideshow],[data-component=UIRadialInput],[data-component=UIWindow],[data-component^=ORCard]){height:420px}
 
 .labview{max-width:none;padding:1.4rem;min-width:0}
 .labspace{position:relative;isolation:isolate;transform:translateZ(0);min-width:0;overflow:auto;container-type:inline-size;padding:1rem 0;color:var(--color-ink)}

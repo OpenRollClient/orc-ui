@@ -1,3 +1,4 @@
+import {scenes,stardust} from './backgrounds.js'
 import {ghoul} from './creature.js'
 export const cardIcons=['Swords','Sparkles','Sun','Leaf','Skull','Dna','Wand2','Shield','Book','Eye','Circle']
 export const catalog=[
@@ -2434,9 +2435,9 @@ export const catalog=[
     "group": "Composition",
     "name": "BackgroundSlideshow",
     "props": {
-      "videos": [],
+      "videos": scenes,
       "overlayOpacity": 0.5,
-      "texture": ""
+      "texture": "url("+stardust+")"
     },
     "body": "",
     "extra": "",

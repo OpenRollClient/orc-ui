@@ -1,3 +1,5 @@
+import {verifyBackgroundSources} from './background-sources.mjs'
+import {scenes,stardust} from './gallery/backgrounds.js'
 import {glyphMasks} from './glyphs.mjs'
 import {cardMedia} from './card-media.mjs'
 import assert from 'node:assert/strict'
@@ -12,6 +14,7 @@ const sync=process.argv.includes('--sync')
 const remote=process.argv.includes('--live')
 assert.ok(!sync||input,'Set ORC_FRONT to the generated front directory')
 const output='gallery/public/ui-assets.json'
+if(sync)verifyBackgroundSources(join(input,'src'))
 const prior=existsSync(output)?JSON.parse(read(output)):{}
 const entries={},sources={},missing=[]
 function index(relative,local){
@@ -102,6 +105,7 @@ for(const path of ['spells/fireball','spells/acid-arrow','spells/magic-missile',
  for(const file of ['portrait-thumb.png','portrait.png'])asset(path+'/'+file,cdn+path+'/'+file)
 }
 for(const [,path] of read('gallery/labs/icons.svelte').matchAll(/orcPortrait\('([^']+)',true\)/g))asset(path+'/portrait-thumb.png',cdn+path+'/portrait-thumb.png')
+for(const url of [...scenes,stardust]){assert.ok(url.startsWith(cdn));asset(url.slice(cdn.length),url)}
 glyphMasks({input,sync,pages,writes,staged,asset,prior})
 async function collect(){
  while(queue.length){
@@ -125,7 +129,10 @@ async function collect(){
  data=Buffer.from(await r.arrayBuffer())
  if(key.startsWith('input-masks/')||key.endsWith('.otf')||key.startsWith('card-media/'))assert.ok(['*','https://openrollclient.github.io'].includes(r.headers.get('access-control-allow-origin')))
  }}
- assert.ok(/^(image\/|font\/|application\/vnd.ms-opentype)/.test(mime),mime)
+ if(key.endsWith('.mp4')){
+   assert.equal(mime,'video/mp4')
+   assert.equal(data.toString('ascii',4,8),'ftyp')
+ }else assert.ok(/^(image\/|font\/|application\/vnd.ms-opentype)/.test(mime),mime)
  if(key.startsWith('card-media/')){
    assert.equal(key.split('-').at(-1).split('.')[0],sha(data).slice(0,16))
    if(key.endsWith('.ttf'))assert.equal(data.readUInt32BE(0),65536)

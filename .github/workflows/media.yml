@@ -7,6 +7,8 @@ on:
     paths:
       - '.github/workflows/media.yml'
       - '*assets.mjs'
+      - 'background-sources.mjs'
+      - 'gallery/backgrounds.js'
       - 'card-media.mjs'
       - 'glyphs.mjs'
       - 'gallery/public/**'

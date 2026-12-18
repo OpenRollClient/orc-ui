@@ -1,3 +1,4 @@
+import {verifyBackgroundSources} from './background-sources.mjs'
 import {build,preview} from 'vite'
 import {svelte} from '@sveltejs/vite-plugin-svelte'
 import {chromium} from 'playwright'
@@ -14,6 +15,7 @@ const output=resolve(process.env.EVIDENCE_DIR||'../ui-evidence')
 mkdirSync(output,{recursive:true})
 const pkg=JSON.parse(readFileSync('gallery/node_modules/@openrollclient/ui/package.json'))
 const canonical='lib/orc/components/ui'
+verifyBackgroundSources(root)
 const sha=b=>createHash('sha256').update(b).digest('hex')
 const skip=new Set('UIPanel UIDial UIPolarInput UITintWheel UIColorRail UIBranchTree UITreeNode Logo ORCardBrand UISecret UIQuickMenu UIItemShelf UIStepper UIListItem UITabButton UIItemTabButton UIDeckTile UIMicroSubmenu MediaBackground BlurUpImage UIWindow UIMenu UIContextMenu UIInput UIRadialInput CardTypeIcon'.split(' '))
 const fixtures=catalog.filter(c=>(c.group!=='Composites'||['ORCLog','ORCVitals','ORCTurnOrder','ORCMinimap','ORCResourceCounter','ORCRarityFrame'].includes(c.name))&&c.group!=='Selection'&&c.group!=='Composition'&&!c.card&&!['ORCardThumb','ORCardGlossary','ORCardNotation','ORCGlossaryTip','ORCardCreatureBadges'].includes(c.name)&&!skip.has(c.name))

@@ -63,3 +63,9 @@ Asset sync generates the mask URL map and approved mask copies from the same inp
 The gallery calls installCardArt() from [card-assets.js](gallery/card-assets.js) after configureOrcAssets(). This generated host setup preserves the default mark and action URLs and adds the six painted dice. Version 0.2.2 accepts the URLs through configureCardAssets(). Without a die provider, notation uses the textual fallback. The dice are content-hashed Pages assets and stay outside npm.
 
 Supply the count in text and the die size in sides. For example, {text:'2',sides:6} produces the accessible name 2d6. The cut mode intentionally paints only the die. Tests compare all six sizes across inline, description, cut and counter modes with the original game files.
+
+## Slideshow backgrounds
+
+The gallery passes the game's four scenario videos and stardust texture to BackgroundSlideshow from gallery/backgrounds.js. They stream directly from static.openrollclient.com. Keep the URLs in the original playback order. Asset sync and the parity runner compare this list with the game source. On drift, review the new media and its public use before changing the list and refreshing the inventory.
+
+The live check verifies each MP4 response, container signature, byte count and digest. The browser test checks the overlay texture, playback attributes, cropping and the first crossfade. It also checks playback when the browser supports H.264. The package accepts host-supplied URLs and includes no video files.

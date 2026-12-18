@@ -905,6 +905,36 @@
       "sha256": "c35fef459cb95f0d0be3e3dc0715dbad084d1cc461e933b249d3ca962b12bb18",
       "mime": "image/webp"
     },
+    "pages/textures/stardust.png": {
+      "url": "https://static.openrollclient.com/pages/textures/stardust.png",
+      "bytes": 9145,
+      "sha256": "9ab95f1bbac23474659fafa5fd3c6dcfb30d8ef2fdd30c3e0019821cd44e5edd",
+      "mime": "image/png"
+    },
+    "scenarios/dungeon/landscape.mp4": {
+      "url": "https://static.openrollclient.com/scenarios/dungeon/landscape.mp4",
+      "bytes": 2264481,
+      "sha256": "b372cdc273849ae81bde8529f2bd7302ce5891a73b70642791c0e05da75427f1",
+      "mime": "video/mp4"
+    },
+    "scenarios/graveyard/landscape.mp4": {
+      "url": "https://static.openrollclient.com/scenarios/graveyard/landscape.mp4",
+      "bytes": 2868708,
+      "sha256": "8cbee960944ae706e3c39eff616741af419fe24cdc24a0276245580b918bc0c9",
+      "mime": "video/mp4"
+    },
+    "scenarios/hell/landscape.mp4": {
+      "url": "https://static.openrollclient.com/scenarios/hell/landscape.mp4",
+      "bytes": 3662232,
+      "sha256": "68b2a3ed5bea48776de04bdc6756034c957753e13e4dec21b93452227b4d3cae",
+      "mime": "video/mp4"
+    },
+    "scenarios/tavern/landscape.mp4": {
+      "url": "https://static.openrollclient.com/scenarios/tavern/landscape.mp4",
+      "bytes": 4121273,
+      "sha256": "444e7ec3f8dedd4676a9b67c7c524797f61d1c547f64b169aed878717bbbb506",
+      "mime": "video/mp4"
+    },
     "spells/acid-arrow/portrait-thumb.png": {
       "url": "https://static.openrollclient.com/spells/acid-arrow/portrait-thumb.png",
       "bytes": 82605,
