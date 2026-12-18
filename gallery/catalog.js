@@ -116,8 +116,8 @@ export const catalog=[
       "flags": 4,
       "motion": 0
     },
-    "body": "Three companions are ready.",
-    "extra": ""
+    "body": "<p style=\"padding:1rem\">Three companions are ready.</p>{#snippet footer()}<UIButton onclick={()=>open=false}>Continue</UIButton>{/snippet}",
+    "extra": "onDismiss={()=>open=false}"
   },
   {
     "group": "Windows",
@@ -2442,7 +2442,10 @@ export const catalog=[
       ],
       "selected": 1,
       "title": "Journal",
-      "transitionTabs": true
+      "transitionTabs": true,
+      "flags": 4,
+      "strip": 0,
+      "motion": 0
     },
     "body": "<UILabel>{props.selected===1?\"Overview\":\"Details\"}</UILabel>",
     "extra": "onSelect={id=>props.selected=id}",

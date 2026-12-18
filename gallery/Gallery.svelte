@@ -1,6 +1,6 @@
 <script>
   import { catalog } from "./catalog.js";
-  import {BLEND_PAPERS,UIInput as InputSample, EUiInputKind, EUiInputDensity, EUiInputFlags, EUiButtonFlags} from '@openrollclient/ui'
+  import {EUiWindowFlags,EUiWindowMotion,EUiTabStripFlags,BLEND_PAPERS,UIInput as InputSample, EUiInputKind, EUiInputDensity, EUiInputFlags, EUiButtonFlags} from '@openrollclient/ui'
   const fields = [
     ['Text','Rowan'],['Search','Wizard'],['Email','rowan@example.org'],['Password','Moonstone'],
     ['Number','42'],['Code','1d20 + 3'],['Date','2026-12-18'],['Time','12:30'],['Color','#4b78aa']
@@ -11,6 +11,7 @@
     props.label=name
     props.placeholder=name
   }
+  const layouts=Object.entries(EUiWindowFlags).filter(([name])=>!['Managed','None'].includes(name))
   const inputFlags=['Invalid','Disabled','Clearable','Autofocus','Required'].map(name=>[name,EUiInputFlags[name]])
   const buttonFlags=Object.entries(EUiButtonFlags).filter(([,bit])=>bit!==0)
   import Preview from "./Preview.svelte";
@@ -73,11 +74,12 @@
     const body=iconButton?'<Icon name={EUiIconName.Search}/>':/^[<{]/.test(item.body)?item.body:item.body?'{'+JSON.stringify(caption).replaceAll('<','\\u003c')+'}':''
     const extra=iconButton?' label={'+JSON.stringify(caption||'Search').replaceAll('<','\\u003c')+'}':item.extra?' '+item.extra:''
     let markup=(item.before??'')+'<'+item.name+attrs+extra+'>'+body+'</'+item.name+'>'
+    if(item.name==='UIWindow')markup='{#if open}'+markup+'{:else}<UIButton onclick={()=>open=true}>Reopen window</UIButton>{/if}'
     if(item.width)markup='<div style="width:min(100%,'+cardWidth+'px)">'+markup+'</div>'
     if(['UIWindowContent','UIWindowHeader','UIWindowFooter'].includes(item.name))markup='<ui-window class="embedded">'+markup+'</ui-window>'
     if(item.name==='UIQuickMenu')markup='<ui-shell-rail style="position:relative;display:block;width:20rem;height:22rem">'+markup+'</ui-shell-rail>'
     if(item.name==='UIVeil')markup='<div style="isolation:isolate;position:relative;padding:2rem">Expedition journal'+markup+'</div>'
-    const init=item.card?'let props=$state('+JSON.stringify(props).replaceAll('<','\\u003c')+')\nconst entity=$derived(defineCard({...'+JSON.stringify(item.card)+',view:props}))\n':item.extra.includes('props.')?'let props=$state('+JSON.stringify(props).replaceAll('<','\\u003c')+')\n':''
+    const init=item.name==='UIWindow'?'let open=$state(true)\n':item.card?'let props=$state('+JSON.stringify(props).replaceAll('<','\\u003c')+')\nconst entity=$derived(defineCard({...'+JSON.stringify(item.card)+',view:props}))\n':item.extra.includes('props.')?'let props=$state('+JSON.stringify(props).replaceAll('<','\\u003c')+')\n':''
     return '<script>\n import { '+names.join(', ')+" } from '@openrollclient/ui'\n import {configureOrcAssets} from '@openrollclient/ui/orc'\n import '@openrollclient/ui/orc.css'\n import '@openrollclient/ui/skins.css'\n configureOrcAssets()\n import '@openrollclient/ui/theme.css'\n import '@openrollclient/ui/window.css'\n import {onMount} from 'svelte'\n onMount(()=>{document.documentElement.dataset.theme='"+theme+"';document.documentElement.dataset.uiPalette='"+skin+"'})\n"+init+"<"+'/script>\n'+markup
   }
   $effect(()=>{document.documentElement.dataset.theme=theme;document.documentElement.dataset.uiPalette=skin})
@@ -156,7 +158,21 @@
         <h2>Properties</h2>
         <div class="fields">
           {#each Object.keys(item.props) as k}
-            {#if item.name==='ORCardBlend' && k==='paperId'}
+            {#if ['UIWindow','UITabWindow'].includes(item.name) && k==='flags'}
+              {#each layouts as [name,bit]}
+                {#if name!=='FitHeaderTabs'||item.name==='UITabWindow'}
+                  <label><input type="checkbox" checked={!!(props.flags&bit)} onchange={()=>props.flags^=bit}/>{name}</label>
+                {/if}
+              {/each}
+            {:else if ['UIWindow','UITabWindow'].includes(item.name) && k==='motion'}
+              <label>Motion<select aria-label="Motion" bind:value={props.motion}>
+                {#each Object.entries(EUiWindowMotion) as [name,value]}<option {value}>{name}</option>{/each}
+              </select></label>
+            {:else if item.name==='UITabWindow' && k==='strip'}
+              <label>Tab placement<select aria-label="Tab placement" bind:value={props.strip}>
+                <option value={EUiTabStripFlags.None}>Horizontal</option><option value={EUiTabStripFlags.Vertical}>Vertical</option>
+              </select></label>
+            {:else if item.name==='ORCardBlend' && k==='paperId'}
               <label>Paper<select aria-label="Paper" bind:value={props.paperId}>
                 {#each BLEND_PAPERS as paper}<option value={paper.id}>{paper.label}</option>{/each}
               </select></label>

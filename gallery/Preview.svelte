@@ -2,6 +2,7 @@
 import {BLEND_PAPERS,EOrcCardDisplayFlags,EUiButtonFlags,EUiIconName} from '@openrollclient/ui'
 import {ORCComparisonTip,ORCEntityTip,ORCInventory,ORCLootReveal,ORCLog,ORCMinimap,ORCPortrait,ORCRarityFrame,ORCResourceCounter,ORCRoster,ORCStatusIcons,ORCTimer,ORCTurnOrder,ORCVitals} from '@openrollclient/ui'
 import {UIItemGroup,UIItem,UICardHandSlideshow,EntryORCard,PublicEntryCard,PublicCreatureEntryCard,UICardTalentTree,UIHolder,UIPresetPicker,UIThemeSelect,UIWindowTabHints,UITabWindow,UITabGroup,BackgroundSlideshow,ORCardBlend,UICardActionPopover,UICardActions,UIInputIcon,UIInputButton,defineCard,ORCard,ORCardSmall,ORCardHorizontal,ORCardTooltip,ORCardContained,ORCardGlossary,ORCardCorner,ORCardThumb,ORCardFeel,ORCardCreature,ORCardCreaturePaper,ORCardCreatureBadges,ORCardAbility,ORCardAbilityPaper,ORCardClass,ORCardObject,ORCardSpell,ORCardItem,ORCardNotation,ORCardIllustration,ORCardTrait,ORCardSpellDamage,ORCGlossaryTip,UIDial,UIPolarInput,UITintWheel,UIColorRail,UIBranchTree,UITreeNode,Logo,ORCardBrand,UISecret,UIQuickMenu,UIItemShelf,UIStepper,UIListItem,UITabButton,UIItemTabButton,ORCardFooter,UIDeckTile,UIIconHolder,UIChip,UIMicroSubmenu,MediaBackground,BlurUpImage,UIButton,UIIconButton,UIToolButton,UITooltip,UIMenu,UIContextMenu,Icon,UIKbd,UIWindow,UIWindowHeader,UIWindowFooter,UIWindowContent,UIWindowAction,UIVeil,UIPanel,UIPanelSection,UIInput,UITextarea,UINumber,UISlider,UIDropdown,UICheck,UIToggle,UIField,UIFieldGroup,UISwatch,UISwatchGrid,UIRadialInput,UIMeter,UIProgressRing,UIBadge,UILockBadge,UIStatusBar,UIStat,UIReadout,UIToast,UINotice,UIContentLoading,UIStateMark,UINewMark,UIBudgetMeter,UILevelBanner,UIHeading,UILabel,UIList,UIListRow,UIAccordion,UIDisclosure,UIPresence,UIVisualRoot,UINineSlice,UIToolbar,UIToolbarGroup,UIToolbarSeparator,UIMicroGroup,UIPaletteBrowser,UIBreadcrumb,UITree,UIPagination,UICarousel,ORCardName,ORCardBanner,ORCardDesc,ORCardIcon,ORCardPalette,ORCardWorldNameplate,ORCardArtFrame,ORCardPaperSurface,CardTypeIcon,UIQuickMenuCards,UISlotCard,UISlot,UITile,UITileGrid,UITileGroup,UIDeckRow,UITalentNameplate,UITalentBubble,UIRequirementChain} from '@openrollclient/ui'
+let open=$state(true)
 let {item,props=$bindable(),caption}=$props()
 const entity=$derived(item.card?defineCard({...item.card,view:props}):null)
 </script>
@@ -17,7 +18,13 @@ const entity=$derived(item.card?defineCard({...item.card,view:props}):null)
 {#if item.name==='UIContextMenu'}<UIContextMenu {...props}  >{caption}</UIContextMenu>{/if}
 {#if item.name==='Icon'}<Icon {...props}  ></Icon>{/if}
 {#if item.name==='UIKbd'}<UIKbd {...props}  ></UIKbd>{/if}
-{#if item.name==='UIWindow'}<UIWindow {...props}  >{caption}</UIWindow>{/if}
+{#if item.name==='UIWindow'}
+  {#if open}
+    <UIWindow {...props} onDismiss={()=>open=false}><p style="padding:1rem">Three companions are ready.</p>{#snippet footer()}<UIButton onclick={()=>open=false}>Continue</UIButton>{/snippet}</UIWindow>
+  {:else}
+    <UIButton onclick={()=>open=true}>Reopen window</UIButton>
+  {/if}
+{/if}
 {#if item.name==='UIWindowHeader'}<ui-window class="embedded"><UIWindowHeader {...props}  ><h2>Expedition</h2></UIWindowHeader></ui-window>{/if}
 {#if item.name==='UIWindowFooter'}<ui-window class="embedded"><UIWindowFooter {...props}  ><UIButton>Continue</UIButton></UIWindowFooter></ui-window>{/if}
 {#if item.name==='UIWindowContent'}<ui-window class="embedded"><UIWindowContent {...props}  >{caption}</UIWindowContent></ui-window>{/if}
