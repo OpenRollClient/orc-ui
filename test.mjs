@@ -24,6 +24,24 @@ const code=await p.locator('code').innerText()
 try{compile(code,{filename:'Usage.svelte'})}catch(err){errors.push(c.name+': '+err.message)}
 assert.ok(code.includes('<'+c.name))
 }
+await pick('UITabGroup')
+const details=stage.getByRole('button',{name:'Details'})
+await details.press('Enter')
+await stage.getByRole('button',{name:'Details',pressed:true}).waitFor()
+await pick('UICardHandSlideshow')
+const forward=stage.getByRole('button',{name:'Next card',exact:true})
+await forward.press('Space')
+await stage.getByRole('tab',{name:'Second',selected:true}).waitFor()
+const deals=await stage.evaluate(async container=>{
+ await new Promise(resolve=>requestAnimationFrame(resolve))
+ const animations=Array.from(container.querySelectorAll('ui-card-hand-slot')).flatMap(slot=>slot.getAnimations()).filter(a=>a.effect.getTiming().duration===460 && !(a instanceof CSSTransition))
+ const frames=animations.map(a=>a.effect.getKeyframes().map(f=>f.computedOffset))
+ await Promise.all(animations.map(a=>a.finished))
+ return frames
+})
+assert.deepEqual(deals,[[0,0.36,1],[0,0.56,1]])
+await stage.getByRole('button',{name:'Previous card'}).press('Enter')
+await stage.getByRole('tab',{name:'Ember',selected:true}).waitFor()
 await pick('ORCard')
 await p.getByLabel('variant',{exact:true}).fill('tiny')
 const tiny=stage.locator('.orc-tiny-face')
@@ -58,5 +76,5 @@ await p.setViewportSize({width:360,height:780})
 await p.getByRole('searchbox').fill('')
 for(const c of catalog){await pick(c.name);if(!await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth))errors.push('overflow '+c.name)}
 assert.deepEqual(errors,[])
-console.log(catalog.length,'previews, compiled examples, mobile width, search, copy, palette, keyboard chord, checkbox, meter and disabled passed')
+console.log(catalog.length,'previews, compiled examples, tab activation, card deal motion, tiny card focus, mobile width, search, copy, palette, keyboard chord, checkbox, meter and disabled passed')
 }finally{await browser.close();await server?.close()}
