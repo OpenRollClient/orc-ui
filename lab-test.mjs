@@ -196,6 +196,13 @@ for(id of Object.keys(labs)){
      await lab.getByRole('button',{name:name+' axes'}).click()
      await p.waitForFunction(n=>document.querySelectorAll('[data-lab=radial] input[type=range]').length===n,count)
    }
+   const axis=lab.locator('input[type=range]').first()
+   const before=await axis.evaluate(el=>el.valueAsNumber)
+   const delta=await axis.evaluate(el=>Number(el.step)*(el.valueAsNumber===Number(el.max)?-1:1))
+   await axis.focus()
+   await p.keyboard.press(delta>0?'ArrowRight':'ArrowLeft')
+   assert.equal(await axis.evaluate(el=>el.valueAsNumber),before+delta)
+   assert.ok((await axis.getAttribute('aria-valuetext')).startsWith(String(before+delta)))
    await lab.getByRole('button',{name:'Toggle read only'}).click()
    await lab.locator('[data-readonly="1"]').first().waitFor({state:'attached'})
    assert.equal(await lab.locator('input[type=range]:enabled').count(),0)

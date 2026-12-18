@@ -38,3 +38,14 @@ The Pages workflow requires GitHub Pages configured for GitHub Actions. Only a v
 The optional ORC stylesheet imports card-media.css. The sync reads the approved book cuts and paper textures, creature print edge, two SVG masks and Spectral faces from the producer checkout. These files use immutable hashed URLs on Pages because the ordinary media origins lack the required files or cross-origin support. The font license accompanies the faces at [OFL.txt](https://openrollclient.github.io/orc-ui/card-media/OFL.txt). The package includes the style references only. Retain old files when adding new hashes.
 
 For a release introducing a new asset hash, make the approved static files available before running the browser tests against the registry build. Verify them with `node assets.mjs --live`. The browser suite checks both Spectral weights, the 19 cut masks plus parchment and vellum, and a creature with six attribute icons. Gallery creature numbers are illustrative display values.
+
+## After a content release
+
+Once the publisher has promoted the approved content and checked the origin, trigger the read-only media workflow on the default branch. A publisher with existing Actions write permission on this repository can use the manual dispatch command below. An existing repository dispatch integration can send the event shown on the second line instead. Use one trigger per release.
+
+```sh
+gh workflow run media.yml --repo OpenRollClient/orc-ui --ref main
+gh api --method POST repos/OpenRollClient/orc-ui/dispatches -f event_type=orc-content-published
+```
+
+Dispatch acceptance only queues the check. Confirm the matching workflow run succeeds and retain its inventory digest with the content release evidence. The workflow checks the current UI inventory against live origins. It ignores event payload URLs and cannot upload, promote or roll back content. A new inventory requires a reviewed sync and release. Pull requests check retained Pages files locally so newly generated hashes can be reviewed before publication.
