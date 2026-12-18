@@ -8,7 +8,6 @@
     EUiBadgeMotionFlags, EUiMeterMotionFlags, EUiTileVariant, EUiFieldLayout, EOrcRarity, EOrcInventoryDensity
   } from '@openrollclient/ui'
   import {INPUT_DEVICES, loadInputBundle, EUiInputIconFlags} from '@openrollclient/ui'
-  import promptSetup from './input-masks.js?raw'
   const prompt=$derived(item.name==='UIInputIcon'||item.name==='UIInputButton')
   const bundle=$derived(prompt?loadInputBundle(props.device):null)
   function changeDevice(event){
@@ -114,7 +113,7 @@
     }
     if(item.name==='UITreeNode')markup='<ui-tree style="height:8rem;width:100%">'+markup+'</ui-tree>'
     const init=item.name==='UIWindow'?'let open=$state(true)\n':item.card?'let props=$state('+JSON.stringify(props).replaceAll('<','\\u003c')+')\nconst entity=$derived(defineCard({...'+JSON.stringify(item.card)+',view:props}))\n':item.extra.includes('props.')?'let props=$state('+JSON.stringify(props).replaceAll('<','\\u003c')+')\n':''
-    return '<script>\n import { '+names.join(', ')+" } from '@openrollclient/ui'\n "+(prompt?promptSetup:"import {configureOrcAssets} from '@openrollclient/ui/orc'\n configureOrcAssets()\n")+" import '@openrollclient/ui/orc.css'\n import '@openrollclient/ui/skins.css'\n import '@openrollclient/ui/theme.css'\n import '@openrollclient/ui/window.css'\n import {onMount} from 'svelte'\n onMount(()=>{document.documentElement.dataset.theme='"+theme+"';document.documentElement.dataset.uiPalette='"+skin+"'})\n"+(item.name==='UITreeNode'?"import '@openrollclient/ui/UIBranchTree.svelte'\n":"")+init+"<"+'/script>\n'+markup
+    return '<script>\n import { '+names.join(', ')+" } from '@openrollclient/ui'\n import {configureOrcAssets} from '@openrollclient/ui/orc'\n configureOrcAssets()\n import '@openrollclient/ui/orc.css'\n import '@openrollclient/ui/skins.css'\n import '@openrollclient/ui/theme.css'\n import '@openrollclient/ui/window.css'\n import {onMount} from 'svelte'\n onMount(()=>{document.documentElement.dataset.theme='"+theme+"';document.documentElement.dataset.uiPalette='"+skin+"'})\n"+(item.name==='UITreeNode'?"import '@openrollclient/ui/UIBranchTree.svelte'\n":"")+init+"<"+'/script>\n'+markup
   }
   $effect(()=>{document.documentElement.dataset.theme=theme;document.documentElement.dataset.uiPalette=skin})
   async function copy(text, key) {
@@ -305,7 +304,7 @@
           Use Svelte 5 with Vite and the Svelte plugin. Install the package,
           then paste the example into a .svelte file.
         </p>
-        <pre>npm install @openrollclient/ui@0.2.1</pre>
+        <pre>npm install @openrollclient/ui@0.2.2</pre>
         <a href="./CREDITS.md">Input art credits</a> · <a href="./LICENSE.txt">License</a> · <a href="https://www.npmjs.com/package/@openrollclient/ui">
           View on npm ↗
         </a>

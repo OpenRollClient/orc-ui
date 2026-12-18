@@ -92,7 +92,7 @@ for(const base of [true,false]){
  const windowStyle=base?'#lib/orc/components/ui/window/window.css':'@openrollclient/ui/window.css'
  writeFileSync(join(dir,'App.svelte'),'<script>\n'+imports+'\nimport "'+treeStyle+'"\nimport "'+windowStyle+'"\n</script>\n'+tags.join('\n'))
  writeFileSync(join(dir,'index.html'),'<html data-theme="orc-dark"><body><div id="app"></div><script type="module" src="./main.js"></script></body></html>')
- writeFileSync(join(dir,'main.js'),"import '@openrollclient/ui/orc.css';"+"import {mount} from 'svelte';import '@openrollclient/ui/theme.css';import App from './App.svelte';"+(base?'':"import '../input-masks.js';")+"mount(App,{target:document.querySelector('#app')})")
+ writeFileSync(join(dir,'main.js'),"import '@openrollclient/ui/orc.css';"+"import {mount} from 'svelte';import '@openrollclient/ui/theme.css';import App from './App.svelte';"+(base?'':"import {configureOrcAssets} from '@openrollclient/ui/orc';configureOrcAssets();")+"mount(App,{target:document.querySelector('#app')})")
  cpSync('gallery/public/orc.png',join(dir,'orc.png'))
  if(base){
    const source=process.env.ORC_FRONT_STATIC||resolve(root,'../static')

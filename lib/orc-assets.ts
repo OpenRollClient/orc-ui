@@ -1,5 +1,6 @@
 import { configureBadgeRoles } from './badge/domain'
 import { badgeRarityRole, badgeSchoolRole } from './badge/orc-roles'
+import masks from './input-prompt/masks.json'
 import locations from './icon/locations.json'
 import { configureUI } from './host'
 import { registerIconAtlas } from './icon/atlas'
@@ -34,6 +35,15 @@ export function configureOrcAssets(options:Parameters<typeof configureUI>[0]={})
   iconUrl:id=>PAINTED_ICON_FILES[id]?resolve('game-icons/painted/'+PAINTED_ICON_FILES[id]):placeholder,
   ...options
  })
- configureInputAtlas({load:device=>bundles[device](),url:(bundle,atlas)=>resolve('input-prompts/painted-obsidian/'+bundle.device+'/'+atlas.meta.image)})
+ // CSS masks need CORS. Keep custom origins and same-origin game assets together.
+ const glyphs=new Map(Object.entries(masks))
+ configureInputAtlas({
+  load:device=>bundles[device](),
+  url:(bundle,atlas)=>{
+   const url=resolve('input-prompts/painted-obsidian/'+bundle.device+'/'+atlas.meta.image)
+   if(options.assetBase||atlas!==bundle.glyphs||typeof location==='undefined'||new URL(url).origin===location.origin)return url
+   return glyphs.get(bundle.device)??url
+  }
+ })
  configureCardAssets({mark:key=>resolve(objectMarkAsset(key)),action:key=>resolve(objectActionAsset(key))})
 }

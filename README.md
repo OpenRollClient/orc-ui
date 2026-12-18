@@ -7,7 +7,7 @@ Svelte 5 components extracted from OpenRollClient. The package includes controls
 Use a Svelte-aware bundler such as Vite with the Svelte plugin. The package ships Svelte and TypeScript source.
 
 ```sh
-npm install --save-exact @openrollclient/ui@0.2.1
+npm install --save-exact @openrollclient/ui@0.2.2
 ```
 
 Set `data-theme="orc-dark"` on the document element. Set `data-ui-palette` to `orc-dark`, `crimson` or `lagoon`. The global theme includes Tailwind base styles. Import it once.

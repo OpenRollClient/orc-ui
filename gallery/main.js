@@ -7,6 +7,7 @@ document.documentElement.dataset.uiVersion = metadata.version
 import { mount } from "svelte";
 import Gallery from "./Gallery.svelte";
 import "./gallery.css";
-import './input-masks.js'
+import {configureOrcAssets} from '@openrollclient/ui/orc'
+configureOrcAssets()
 mount(Gallery, { target: document.querySelector("#app") });
 import './labs/general-quick-menu.css'

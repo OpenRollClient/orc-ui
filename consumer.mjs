@@ -6,10 +6,10 @@ import { pathToFileURL } from "node:url";
 import { chromium } from "playwright";
 import assert from "node:assert/strict";
 const dir = mkdtempSync(join(tmpdir(), "orc-svelte-"));
-const name = process.argv[2] || "@openrollclient/ui@0.2.1";
+const name = process.argv[2] || "@openrollclient/ui@0.2.2";
 const spec = name.endsWith(".tgz")
   ? "file:" + resolve(name).replaceAll("\\", "/")
-  : "0.2.1";
+  : "0.2.2";
 const write = (file, data) => writeFileSync(join(dir, file), data);
 write(
   "package.json",
@@ -38,10 +38,13 @@ write(
   `<script>
 import UIKbd from '@openrollclient/ui/UIKbd.svelte'
 import UILabel from '@openrollclient/ui/UILabel.svelte'
-import {UIButton,EUiButtonFlags} from '@openrollclient/ui'
+import {configureOrcAssets} from '@openrollclient/ui/orc'
+configureOrcAssets()
+import {UIInputIcon,UIButton,EUiButtonFlags} from '@openrollclient/ui'
 import '@openrollclient/ui/theme.css'
 let calls=$state(0), submits=$state(0)
 </script>
+<UIInputIcon device={4} input="enter" label="Confirm" />
 <UIKbd keys="Ctrl+K"/><UILabel>Controls</UILabel>
 <form onsubmit={e=>{e.preventDefault();submits++}}>
 <UIButton flags={EUiButtonFlags.Submit} onclick={()=>calls++}>Go</UIButton>
@@ -71,6 +74,18 @@ const browser = await chromium.launch(
 try {
   const page = await browser.newPage();
   await page.goto(server.resolvedUrls.local[0]);
+  const glyph=page.locator('ui-input-icon[data-ready="1"] ui-input-glyph')
+  await glyph.waitFor()
+  const mask=await glyph.evaluate(el=>getComputedStyle(el).maskImage)
+  assert.match(mask,/input-masks\/keyboard-[a-f0-9]{16}\.png/)
+  assert.ok(await glyph.evaluate(async el=>{
+    const url=getComputedStyle(el).maskImage.slice(5,-2)
+    const image=new Image()
+    image.crossOrigin='anonymous'
+    image.src=url
+    await image.decode()
+    return image.naturalWidth>0
+  }))
   await page.locator("ui-label").waitFor();
   assert.equal(await page.locator("ui-label").textContent(), "Controls");
   assert.deepEqual(await page.locator("kbd").allTextContents(), ["Ctrl", "K"]);
