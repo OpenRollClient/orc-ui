@@ -49,3 +49,11 @@ gh api --method POST repos/OpenRollClient/orc-ui/dispatches -f event_type=orc-co
 ```
 
 Dispatch acceptance only queues the check. Confirm the matching workflow run succeeds and retain its inventory digest with the content release evidence. The workflow checks the current UI inventory against live origins. It ignores event payload URLs and cannot upload, promote or roll back content. A new inventory requires a reviewed sync and release. Pull requests check retained Pages files locally so newly generated hashes can be reviewed before publication.
+
+## Controller glyphs on another origin
+
+The default game origin serves input containers as ordinary images. The glyph layer uses a CSS alpha mask, which needs a CORS-enabled response outside the game. A successfully decoded PNG alone can still produce an empty keycap.
+
+The gallery installs [the input adapter](gallery/input-masks.js) before mounting. Copy this setup once for standalone consumers of 0.2.1 using input prompts. It keeps container URLs on the game origin and reads the five mask textures from immutable Pages URLs. An embedded game can instead supply its own same-origin asset base. No PNG is included in the npm archive.
+
+Asset sync generates the adapter and approved mask copies from the same input atlas build. The inventory binds each mask to its original SHA-256 digest. The live check requires CORS and verifies both copies. Keep previous hashes available for existing clients. The parity suite uses the original local game sheets for its baseline and the gallery adapter for the installed package. It compares layers separately as well as pressed, disabled and monochrome states.

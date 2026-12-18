@@ -100,7 +100,7 @@ const entity=$derived(item.card?defineCard({...item.card,view:props}):null)
 {#if item.name==='UIQuickMenu'}<ui-shell-rail><UIQuickMenu {...props} onDismiss={()=>props.open=false}><ui-nav-group><UIList semantic><li class="quick-menu-collection"><UIListItem label="My characters" onClick={()=>props.title="My characters"}>{#snippet icon()}<Icon name={3} label="My characters" />{/snippet}</UIListItem></li><li class="quick-menu-collection"><UIListItem label="My campaigns" onClick={()=>props.title="My campaigns"}>{#snippet icon()}<Icon name={153} label="My campaigns" />{/snippet}</UIListItem></li><li class="quick-menu-collection"><UIListItem label="My scenarios" onClick={()=>props.title="My scenarios"}>{#snippet icon()}<Icon name={75} label="My scenarios" />{/snippet}</UIListItem></li></UIList></ui-nav-group></UIQuickMenu></ui-shell-rail>{/if}
 {#if item.name==='UIItemShelf'}<UIItemShelf {...props} onDismiss={()=>props.open=false}><UIButton>Journal</UIButton></UIItemShelf>{/if}
 {#if item.name==='UIStepper'}<UIStepper {...props}  bind:value={props.value}></UIStepper>{/if}
-{#if item.name==='UIListItem'}<UIListItem {...props} />{/if}
+{#if item.name==='UIListItem'}<UIList semantic><li><UIListItem {...props} /></li></UIList>{/if}
 {#if item.name==='UITabButton'}<UITabButton {...props} onSelect={(id)=>props.selected=id}></UITabButton>{/if}
 {#if item.name==='UIItemTabButton'}<UIItemTabButton {...props} onSelect={(id)=>props.selected=id}></UIItemTabButton>{/if}
 {#if item.name==='ORCardFooter'}<ORCardFooter {...props} ></ORCardFooter>{/if}

@@ -30,8 +30,8 @@ Source paths are relative to the game UI directory. Pixel checks cover isolated 
 | field/UIFieldGroup.svelte | UIFieldGroup | #UIFieldGroup | 6 | — |
 | icon/Icon.svelte | Icon | #Icon | 54 | — |
 | icon/UIIconHolder.svelte | UIIconHolder | #UIIconHolder | 36 | — |
-| input-prompt/UIInputButton.svelte | UIInputButton | #UIInputButton | 0 | — |
-| input-prompt/UIInputIcon.svelte | UIInputIcon | #UIInputIcon | 0 | — |
+| input-prompt/UIInputButton.svelte | UIInputButton | #UIInputButton | 90 | — |
+| input-prompt/UIInputIcon.svelte | UIInputIcon | #UIInputIcon | 180 | — |
 | input/UIDropdown.svelte | UIDropdown | #UIDropdown | 6 | — |
 | input/UIInput.svelte | UIInput | #UIInput | 156 | — |
 | input/UINumber.svelte | UINumber | #UINumber | 6 | — |
@@ -40,7 +40,7 @@ Source paths are relative to the game UI directory. Pixel checks cover isolated 
 | label/UILabel.svelte | UILabel | #UILabel | 6 | — |
 | layout/UIHolder.svelte | UIHolder | #UIHolder | 0 | — |
 | list/UIList.svelte | UIList | #UIList | 6 | — |
-| list/UIListItem.svelte | UIListItem | #UIListItem | 12 | — |
+| list/UIListItem.svelte | UIListItem | #UIListItem | 24 | — |
 | list/UIListRow.svelte | UIListRow | #UIListRow | 6 | — |
 | Logo.svelte | Logo | #Logo | 0 | — |
 | MediaBackground.svelte | MediaBackground | #MediaBackground | 0 | — |
@@ -163,7 +163,7 @@ Source paths are relative to the game UI directory. Pixel checks cover isolated 
 | ../orc/turn-order/ORCTurnOrder.svelte | ORCTurnOrder | #ORCTurnOrder | 6 | — |
 | ../orc/vitals/ORCVitals.svelte | ORCVitals | #ORCVitals | 6 | — |
 
-The local release candidate includes 48 Labs routes and 157 preview examples. The 3D card world uses sample presentation data. Pixel checks compare 273 isolated cases across three palettes and two viewport widths. They cover 89 directly rendered exports. The two renders use the same skin assets. The complete game, remaining studies and actual consumer imports still require verification.
+The local release candidate includes 48 Labs routes and 157 preview examples. The 3D card world uses sample presentation data. Pixel checks compare 320 isolated cases across three palettes and two viewport widths. They cover 91 directly rendered exports. The two renders use the same skin assets. The complete game, remaining studies and actual consumer imports still require verification.
 
 ## Recheck the evidence
 

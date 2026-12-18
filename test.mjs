@@ -59,6 +59,19 @@ await tiny.focus()
 await p.locator('.orc-tiny-preview').first().waitFor({state:'visible'})
 await pick('UIKbd')
 assert.deepEqual(await stage.locator('kbd').allTextContents(),['Ctrl','K'])
+for(const sample of ['UIInputIcon','UIInputButton']){
+  await pick(sample)
+  for(const [device,input] of [['0','face-a'],['1','face-a'],['2','face-a'],['3','face-cross'],['4','enter']]){
+    await p.getByRole('combobox',{name:'Device',exact:true}).selectOption(device)
+    await stage.locator('ui-input-icon[data-device="'+device+'"][data-input="'+input+'"][data-ready="1"]').waitFor()
+    const mask=await stage.locator('ui-input-glyph').evaluate(el=>getComputedStyle(el).maskImage)
+    if(new URL(p.url()).origin==="https://openrollclient.github.io")assert.match(mask,/blob:https:\/\/openrollclient\.github\.io\//)
+    else assert.match(mask,/input-masks\/[a-z0-9-]+-[a-f0-9]{16}\.png/)
+  }
+  await p.getByRole('combobox',{name:'Input',exact:true}).selectOption('esc')
+  await p.getByRole('checkbox',{name:'Monochrome',exact:true}).check()
+  await stage.locator('ui-input-icon[data-input="esc"][data-ready="1"][data-monochrome="1"]').waitFor()
+}
 await pick('UIMeter')
 assert.equal(await stage.locator('ui-meter-cell').count(),10)
 await p.getByLabel('value',{exact:true}).fill('25')

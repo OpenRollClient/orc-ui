@@ -37,6 +37,13 @@ for(const rarity of [1024,2048,4096,8192,16384,32768])for(const obscured of [0,1
 for(const layout of [0,1])add('UIField',{label:'Name',hint:'Character name',layout})
 for(const appearance of [0,1])for(const rotate of [0,90,180,270])add('Icon',{name:1,appearance,rotate,label:'Search',size:48})
 for(const holder of [0,1,2,3,4])add('UIIconHolder',{name:1,holder,size:64,label:'Search'})
+const prompts=['steam','steam-2015','xbox','playstation','keyboard']
+for(const device of prompts.keys()){
+  const input=device===4?'enter':device===3?'face-cross':'face-a'
+  const base={device,input,label:'Confirm',size:48}
+  for(const flags of [1,2,3,7,11,15])add('UIInputIcon',{...base,flags})
+  for(const state of [{disabled:false},{disabled:true},{pressed:true,iconFlags:11}])add('UIInputButton',{...base,...state})
+}
 const instruments=new Set(['UIRadialInput'])
 for(const entry of catalog.filter(c=>instruments.has(c.name))){
   fixtures.push(entry)
@@ -46,6 +53,7 @@ for(const entry of catalog.filter(c=>['UIListItem','UITabButton','UIItemTabButto
   fixtures.push(entry)
   add(entry.name,{...entry.props,selected:entry.name==='UIListItem'?true:entry.props.selected?0:1})
 }
+for(const selected of [false,true])add('UIListItem',{label:'Journal',selected,disabled:false,current:selected})
 const heights=fixtures.map(c=>instruments.has(c.name)?432:c.name==='UITreeNode'?288:144)
 const offsets=[0]
 for(const height of heights)offsets.push(offsets.at(-1)+height)
@@ -59,6 +67,10 @@ if(name==='UIVeil')text='<span>Expedition journal</span>'+text
 if(name.startsWith('UIWindow'))text='<ui-window class="embedded">'+text+'</ui-window>'
 if(instruments.has(name)||extra.includes('props.')){
   text='{#each ['+JSON.stringify(props)+'] as props}<div class="instrument"><'+name+' {...props} '+extra+' /></div>{/each}'
+}
+if(name==='UIListItem'&&props.current!==undefined){
+  seen.add('UIList')
+  text='<UIList semantic><li>'+text+'</li></UIList>'
 }
 if(name==='UITreeNode')text='<ui-tree style="height:8rem;width:100%">'+text+'</ui-tree>'
 return '<section style="height:'+heights[i]+'px" data-case="'+i+'">'+text+'</section>'
@@ -80,10 +92,21 @@ for(const base of [true,false]){
  const windowStyle=base?'#lib/orc/components/ui/window/window.css':'@openrollclient/ui/window.css'
  writeFileSync(join(dir,'App.svelte'),'<script>\n'+imports+'\nimport "'+treeStyle+'"\nimport "'+windowStyle+'"\n</script>\n'+tags.join('\n'))
  writeFileSync(join(dir,'index.html'),'<html data-theme="orc-dark"><body><div id="app"></div><script type="module" src="./main.js"></script></body></html>')
- writeFileSync(join(dir,'main.js'),(base?'':"import {configureOrcAssets} from '@openrollclient/ui/orc';configureOrcAssets();")+"import '@openrollclient/ui/orc.css';"+"import {mount} from 'svelte';import '@openrollclient/ui/theme.css';import App from './App.svelte';mount(App,{target:document.querySelector('#app')})")
+ writeFileSync(join(dir,'main.js'),"import '@openrollclient/ui/orc.css';"+"import {mount} from 'svelte';import '@openrollclient/ui/theme.css';import App from './App.svelte';"+(base?'':"import '../input-masks.js';")+"mount(App,{target:document.querySelector('#app')})")
  cpSync('gallery/public/orc.png',join(dir,'orc.png'))
  if(base){
    const source=process.env.ORC_FRONT_STATIC||resolve(root,'../static')
+   const inventory=JSON.parse(readFileSync('gallery/public/ui-assets.json')).assets
+   for(const slug of prompts){
+     const bundle=JSON.parse(readFileSync(join(root,'lib/generated/input-prompts',slug+'.json')))
+     assert.deepEqual(bundle,JSON.parse(readFileSync('gallery/node_modules/@openrollclient/ui/lib/input-prompt/'+slug+'.json')))
+     for(const layer of [bundle.containers,bundle.glyphs]){
+       const key='input-prompts/painted-obsidian/'+slug+'/'+layer.meta.image
+       const file=join(source,key)
+       assert.equal(sha(readFileSync(file)),inventory[key].sha256,key)
+       cpSync(file,join(dir,'public',key))
+     }
+   }
    const atlasRoot='game-icons/atlases'
    const manifest=JSON.parse(readFileSync(join(root,'lib/generated/game-icons/manifest.json')))
    for(const {variants} of manifest.atlases)for(const {image} of variants){
@@ -101,7 +124,9 @@ for(const base of [true,false]){
  const page=await browser.newPage()
  const errors=[]
  page.on('pageerror',e=>errors.push(e.message))
- await page.goto(server.resolvedUrls.local[0])
+ await page.goto(server.resolvedUrls.local[0],{timeout:60000})
+ const promptCount=fixtures.filter(c=>['UIInputIcon','UIInputButton'].includes(c.name)).length
+ await page.waitForFunction(n=>document.querySelectorAll('section[data-case] ui-input-icon[data-ready="1"][data-failed="0"]').length===n,promptCount,{timeout:20000})
  await page.addStyleTag({content:css})
  await page.evaluate(()=>document.fonts.ready)
  await page.locator('ui-icon[data-atlas]').first().evaluate(el=>el.scrollIntoView()).catch(()=>{})

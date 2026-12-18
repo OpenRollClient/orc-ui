@@ -2253,6 +2253,7 @@ export const catalog=[
       "device": 4,
       "input": "enter",
       "label": "Confirm",
+      "iconFlags": 3,
       "size": 48,
       "disabled": false
     },
@@ -2267,6 +2268,7 @@ export const catalog=[
       "device": 4,
       "input": "enter",
       "label": "Confirm",
+      "flags": 3,
       "size": 48
     },
     "body": "",

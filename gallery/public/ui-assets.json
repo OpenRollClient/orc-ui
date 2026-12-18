@@ -723,6 +723,36 @@
       "sha256": "cfb011961d66f8b2e4765d8f42f39f92945fbae8304c1ce11ff2b52fc1d29947",
       "mime": "image/png"
     },
+    "input-masks/keyboard-78b4bb60a62ffb64.png": {
+      "url": "https://openrollclient.github.io/orc-ui/input-masks/keyboard-78b4bb60a62ffb64.png",
+      "bytes": 110965,
+      "sha256": "78b4bb60a62ffb649024b6a577accb8e3112408d72fea2dbad406fb0af243188",
+      "mime": "image/png"
+    },
+    "input-masks/playstation-f88931731c16eeba.png": {
+      "url": "https://openrollclient.github.io/orc-ui/input-masks/playstation-f88931731c16eeba.png",
+      "bytes": 127455,
+      "sha256": "f88931731c16eeba42eeb71f6f2dc57e252a0c968fe010495ed5e4102feca4f7",
+      "mime": "image/png"
+    },
+    "input-masks/steam-2015-e6fa0676ddd9fa0d.png": {
+      "url": "https://openrollclient.github.io/orc-ui/input-masks/steam-2015-e6fa0676ddd9fa0d.png",
+      "bytes": 95909,
+      "sha256": "e6fa0676ddd9fa0d0cdfc88062aeda4d59f47034c5b25dc19ee135d11daef435",
+      "mime": "image/png"
+    },
+    "input-masks/steam-436c74d5ca582714.png": {
+      "url": "https://openrollclient.github.io/orc-ui/input-masks/steam-436c74d5ca582714.png",
+      "bytes": 103564,
+      "sha256": "436c74d5ca582714e14a0657c4300bd9dc1ba736112b1074993b49244bc2da64",
+      "mime": "image/png"
+    },
+    "input-masks/xbox-a5257d8a8f456556.png": {
+      "url": "https://openrollclient.github.io/orc-ui/input-masks/xbox-a5257d8a8f456556.png",
+      "bytes": 90940,
+      "sha256": "a5257d8a8f4565561fdf9e6fd26d4937a5ac82afdffae9c5d86dbf90d04716a9",
+      "mime": "image/png"
+    },
     "input-prompts/painted-obsidian/keyboard/containers.png": {
       "url": "https://openrollclient.com/input-prompts/painted-obsidian/keyboard/containers.png",
       "bytes": 388664,

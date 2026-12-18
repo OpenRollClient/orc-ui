@@ -1,3 +1,4 @@
+import {glyphMasks} from './glyphs.mjs'
 import {cardMedia} from './card-media.mjs'
 import assert from 'node:assert/strict'
 import {readFileSync,writeFileSync,mkdirSync,existsSync} from 'node:fs'
@@ -87,6 +88,7 @@ for(const path of ['spells/fireball','spells/acid-arrow','spells/magic-missile',
  for(const file of ['portrait-thumb.png','portrait.png'])asset(path+'/'+file,cdn+path+'/'+file)
 }
 for(const [,path] of read('gallery/labs/icons.svelte').matchAll(/orcPortrait\('([^']+)',true\)/g))asset(path+'/portrait-thumb.png',cdn+path+'/portrait-thumb.png')
+glyphMasks({input,sync,pages,writes,staged,asset,prior})
 async function collect(){
  while(queue.length){
  const {key,url,bytes,width,height,atlas}=queue.shift()
@@ -95,7 +97,7 @@ async function collect(){
  const old=prior.assets?.[key]
  let target=!sync&&old?old.url:url
  let data,mime
- if(!remote&&target.startsWith(pages)){data=staged.get(key)?.data??readFileSync('gallery/public/'+key);mime=key.endsWith('.ttf')?'font/ttf':key.endsWith('.svg')?'image/svg+xml':'image/webp'}
+ if(!remote&&target.startsWith(pages)){data=staged.get(key)?.data??readFileSync('gallery/public/'+key);mime=key.endsWith('.png')?'image/png':key.endsWith('.ttf')?'font/ttf':key.endsWith('.svg')?'image/svg+xml':'image/webp'}
  else{
  const r=await fetch(target,{headers:{Origin:'https://openrollclient.github.io'},signal:AbortSignal.timeout(25000)})
  if(sync&&local&&key.startsWith('game-icons/atlases/')&&r.status===404){
@@ -107,7 +109,7 @@ async function collect(){
  assert.equal(r.status,200,target+' HTTP '+r.status)
  mime=r.headers.get('content-type')?.split(';')[0]
  data=Buffer.from(await r.arrayBuffer())
- if(key.endsWith('.otf')||key.startsWith('card-media/'))assert.ok(['*','https://openrollclient.github.io'].includes(r.headers.get('access-control-allow-origin')))
+ if(key.startsWith('input-masks/')||key.endsWith('.otf')||key.startsWith('card-media/'))assert.ok(['*','https://openrollclient.github.io'].includes(r.headers.get('access-control-allow-origin')))
  }}
  assert.ok(/^(image\/|font\/|application\/vnd.ms-opentype)/.test(mime),mime)
  if(key.startsWith('card-media/')){
@@ -143,6 +145,7 @@ console.log(Object.keys(entries).length,'verified assets',missing)
 assert.equal(missing.length,0)
 const sorted=Object.fromEntries(Object.entries(entries).sort(([a],[b])=>a.localeCompare(b)))
 if(sync){
+ mkdirSync('gallery/public/input-masks',{recursive:true})
  mkdirSync('gallery/public/card-media',{recursive:true})
  for(const [path,data] of writes)writeFileSync(path,data)
  writeFileSync(output,JSON.stringify({schema:1,sources,assets:sorted},null,2)+'\n')

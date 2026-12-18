@@ -7,6 +7,16 @@
     EUiItemVariant, EUiItemSelect, EUiItemOrientation, EUiBadgeCut, EUiBadgeOrnament,
     EUiBadgeMotionFlags, EUiMeterMotionFlags, EUiTileVariant, EUiFieldLayout, EOrcRarity, EOrcInventoryDensity
   } from '@openrollclient/ui'
+  import {INPUT_DEVICES, loadInputBundle, EUiInputIconFlags} from '@openrollclient/ui'
+  import promptSetup from './input-masks.js?raw'
+  const prompt=$derived(item.name==='UIInputIcon'||item.name==='UIInputButton')
+  const bundle=$derived(prompt?loadInputBundle(props.device):null)
+  function changeDevice(event){
+    const device=Number(event.currentTarget.value)
+    const slug=INPUT_DEVICES.find(d=>d.id===device).slug
+    props.input=slug==='keyboard'?'enter':slug==='playstation'?'face-cross':'face-a'
+    props.device=device
+  }
   const binary={Off:0,On:1}
   const choices={
     UIBadge:{tone:EUiTone,density:EUiInputDensity,cut:EUiBadgeCut,ornament:EUiBadgeOrnament,
@@ -98,9 +108,13 @@
     if(['UIWindowContent','UIWindowHeader','UIWindowFooter'].includes(item.name))markup='<ui-window class="embedded">'+markup+'</ui-window>'
     if(item.name==='UIQuickMenu')markup='<ui-shell-rail style="position:relative;display:block;width:20rem;height:22rem">'+markup+'</ui-shell-rail>'
     if(item.name==='UIVeil')markup='<div style="isolation:isolate;position:relative;padding:2rem">Expedition journal'+markup+'</div>'
+    if(item.name==='UIListItem'){
+      names.push('UIList')
+      markup='<UIList semantic><li>'+markup+'</li></UIList>'
+    }
     if(item.name==='UITreeNode')markup='<ui-tree style="height:8rem;width:100%">'+markup+'</ui-tree>'
     const init=item.name==='UIWindow'?'let open=$state(true)\n':item.card?'let props=$state('+JSON.stringify(props).replaceAll('<','\\u003c')+')\nconst entity=$derived(defineCard({...'+JSON.stringify(item.card)+',view:props}))\n':item.extra.includes('props.')?'let props=$state('+JSON.stringify(props).replaceAll('<','\\u003c')+')\n':''
-    return '<script>\n import { '+names.join(', ')+" } from '@openrollclient/ui'\n import {configureOrcAssets} from '@openrollclient/ui/orc'\n import '@openrollclient/ui/orc.css'\n import '@openrollclient/ui/skins.css'\n configureOrcAssets()\n import '@openrollclient/ui/theme.css'\n import '@openrollclient/ui/window.css'\n import {onMount} from 'svelte'\n onMount(()=>{document.documentElement.dataset.theme='"+theme+"';document.documentElement.dataset.uiPalette='"+skin+"'})\n"+(item.name==='UITreeNode'?"import '@openrollclient/ui/UIBranchTree.svelte'\n":"")+init+"<"+'/script>\n'+markup
+    return '<script>\n import { '+names.join(', ')+" } from '@openrollclient/ui'\n "+(prompt?promptSetup:"import {configureOrcAssets} from '@openrollclient/ui/orc'\n configureOrcAssets()\n")+" import '@openrollclient/ui/orc.css'\n import '@openrollclient/ui/skins.css'\n import '@openrollclient/ui/theme.css'\n import '@openrollclient/ui/window.css'\n import {onMount} from 'svelte'\n onMount(()=>{document.documentElement.dataset.theme='"+theme+"';document.documentElement.dataset.uiPalette='"+skin+"'})\n"+(item.name==='UITreeNode'?"import '@openrollclient/ui/UIBranchTree.svelte'\n":"")+init+"<"+'/script>\n'+markup
   }
   $effect(()=>{document.documentElement.dataset.theme=theme;document.documentElement.dataset.uiPalette=skin})
   async function copy(text, key) {
@@ -178,7 +192,26 @@
         <h2>Properties</h2>
         <div class="fields">
           {#each Object.keys(item.props) as k}
-            {#if choices[item.name]?.[k]}
+            {#if prompt && k==='device'}
+              <label>Device<select value={props.device} onchange={changeDevice}>
+                {#each INPUT_DEVICES as device}<option value={device.id}>{device.label}</option>{/each}
+              </select></label>
+            {:else if prompt && k==='input'}
+              {#await bundle}
+                <span>Loading inputs…</span>
+              {:then atlas}
+                <label>Input<select bind:value={props.input}>
+                  {#each atlas.inputs as entry}<option value={entry.id}>{entry.id}</option>{/each}
+                </select></label>
+              {:catch}
+                <span role="alert">Could not load device inputs.</span>
+              {/await}
+            {:else if prompt && (k==='flags'||k==='iconFlags')}
+              {#each ['Container','Glyph','Monochrome','Pressed'] as name}
+                {@const bit=EUiInputIconFlags[name]}
+                <label><input type="checkbox" checked={!!(props[k]&bit)} onchange={()=>props[k]^=bit}/>{name}</label>
+              {/each}
+            {:else if choices[item.name]?.[k]}
               <label>{k}<select aria-label={k} bind:value={props[k]}>
                 {#each Object.entries(choices[item.name][k]) as [name,value]}<option {value}>{name}</option>{/each}
               </select></label>

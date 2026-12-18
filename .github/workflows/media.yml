@@ -8,6 +8,8 @@ on:
       - '.github/workflows/media.yml'
       - '*assets.mjs'
       - 'card-media.mjs'
+      - 'glyphs.mjs'
+      - 'gallery/input-masks.js'
       - 'gallery/public/**'
       - 'gallery/labs/icons.svelte'
       - 'lib/**'
