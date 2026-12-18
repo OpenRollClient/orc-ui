@@ -1205,8 +1205,8 @@ export const catalog=[
           "slug": "scout",
           "parents": [],
           "label": "Scout",
-          "icon": -1,
-          "state": 2,
+          "icon": 27,
+          "state": 0,
           "badge": "1",
           "badgeTone": -1,
           "lockLabel": "",
@@ -1216,11 +1216,66 @@ export const catalog=[
           },
           "group": "Skills",
           "isNew": 0
+        },
+        {
+          "slug": "trail",
+          "parents": [
+            "scout"
+          ],
+          "label": "Trailcraft",
+          "icon": 75,
+          "state": 2,
+          "badge": "",
+          "badgeTone": -1,
+          "lockLabel": "",
+          "dialog": {
+            "id": "",
+            "flags": 0
+          },
+          "group": "Skills",
+          "isNew": 1
+        },
+        {
+          "slug": "ambush",
+          "parents": [
+            "trail"
+          ],
+          "label": "Ambush",
+          "icon": 44,
+          "state": 3,
+          "badge": "",
+          "badgeTone": -1,
+          "lockLabel": "Needs Trailcraft",
+          "dialog": {
+            "id": "",
+            "flags": 0
+          },
+          "group": "Skills",
+          "isNew": 0
+        },
+        {
+          "slug": "lore",
+          "parents": [],
+          "label": "Lore",
+          "icon": 121,
+          "state": 1,
+          "badge": "",
+          "badgeTone": -1,
+          "lockLabel": "",
+          "dialog": {
+            "id": "",
+            "flags": 0
+          },
+          "group": "Skills",
+          "isNew": 0
         }
-      ]
+      ],
+      "selected": "scout",
+      "viewportGestures": true,
+      "tint": 1
     },
     "body": "{#snippet hub()}Origins{/snippet}",
-    "extra": ""
+    "extra": "onSelect={slug=>props.selected=slug}"
   },
   {
     "group": "Navigation",

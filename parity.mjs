@@ -114,6 +114,8 @@ const deckStart=fixtures.length
 fixtures.push(...deckCases(catalog.find(c=>c.name==='UIDeckTile')))
 const radialStart=fixtures.length
 fixtures.push(...radialCases(catalog))
+const treeStart=fixtures.length
+fixtures.push({...catalog.find(c=>c.name==='UIBranchTree'),extra:''})
 const sceneStart=fixtures.length
 const slideshow=catalog.find(c=>c.name==='BackgroundSlideshow')
 for(const scene of slideshow.props.videos)fixtures.push({...slideshow,props:{...slideshow.props,scene}})
@@ -126,7 +128,8 @@ const extra=name==='UIInput'?'':c.extra
 const slot=name==='ORCRarityFrame'?'Moonstone':body||''
 for(const tag of [name,...Array.from(slot.matchAll(/<([A-Z]\w*)/g),m=>m[1])])seen.add(tag)
 let text='<'+name+' {...'+JSON.stringify(props)+'} '+extra+'>'+slot+'</'+name+'>'
-if(i>=radialStart&&i<sceneStart)text='<div class="instrument">'+text+'</div>'
+if(name==='UIBranchTree')text='<div style="width:min(100%,48rem);--tree-height:24rem">'+text+'</div>'
+if(i>=radialStart&&i<treeStart)text='<div class="instrument">'+text+'</div>'
 if(name==='UIDeckTile')text='<div style="width:min(100%,18rem)">'+text+'</div>'
 if(name==='ORCardThumb')text='<div style="width:min(100%,'+(props.horizontal?420:240)+'px)">'+text+'</div>'
 if(mediaNames.includes(name))text='<div style="position:relative;isolation:isolate;width:min(100%,240px);aspect-ratio:3/4;overflow:hidden">'+text+'</div>'

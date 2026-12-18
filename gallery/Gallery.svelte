@@ -113,6 +113,7 @@
     let markup=(item.before??'')+'<'+item.name+attrs+extra+'>'+body+'</'+item.name+'>'
     const menu=['UIMenu','UIContextMenu','UIMicroSubmenu'].includes(item.name)
     if(item.name==='UIDeckTile')markup='<div style="display:grid;width:min(100%,18rem);gap:1rem">'+markup+'<output aria-live="polite">{picked}</output></div>'
+    if(item.name==='UIBranchTree')markup='<div style="width:min(100%,48rem);--tree-height:24rem">'+markup+'</div>'
     if(menu)markup='<div style="display:grid;justify-items:center;gap:1rem">'+markup+'<output aria-live="polite">{picked}</output></div>'
     if(item.name==='UIWindow')markup='{#if open}'+markup+'{:else}<UIButton onclick={()=>open=true}>Reopen window</UIButton>{/if}'
     if(item.width)markup='<div style="width:min(100%,'+cardWidth+'px)">'+markup+'</div>'

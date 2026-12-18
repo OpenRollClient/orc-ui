@@ -1,3 +1,5 @@
+import {exerciseTree} from './tree-test.mjs'
+let originalTree
 import {verifyRadial} from './radial-parity.mjs'
 import {PNG} from 'pngjs'
 import assert from 'node:assert/strict'
@@ -82,10 +84,14 @@ export async function captureDeck(browser,url,css,height){
        await document.fonts.ready
      },palette)
      await page.waitForFunction(()=>[...document.querySelectorAll('ui-icon[data-atlas]')].every(n=>n.dataset.atlasReady==='1'),null,{timeout:8000})
+     await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(()=>requestAnimationFrame(resolve)))))
      frames.set([width,palette].join(),PNG.sync.read(await page.screenshot({animations:'disabled'})))
    }
    assert.deepEqual(errors,[])
    await verifyRadial(page)
+   const camera=await exerciseTree(page,page.locator('body'))
+   if(originalTree)assert.deepEqual(camera,originalTree)
+   else originalTree=camera
    assert.deepEqual(errors,[])
    return frames
  }finally{await page.close()}

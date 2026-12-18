@@ -116,7 +116,7 @@ const entity=$derived(item.card?defineCard({...presentation(item,props),view:pro
 {#if item.name==='UIPolarInput'}<UIPolarInput {...props} onselect={i=>props.selected=i} onposition={(i,azimuth,elevation)=>Object.assign(props.markers[i],{azimuth,elevation})}></UIPolarInput>{/if}
 {#if item.name==='UITintWheel'}<UITintWheel {...props} onchange={(hue,strength)=>props.point={hue,strength,color:"hsl("+hue*360+" "+strength*100+"% 50%)"}}></UITintWheel>{/if}
 {#if item.name==='UIColorRail'}<UIColorRail {...props} onselect={i=>props.selected=i} onchange={(i,v)=>props.points[i].value=v}></UIColorRail>{/if}
-{#if item.name==='UIBranchTree'}<UIBranchTree {...props} >{caption}</UIBranchTree>{/if}
+{#if item.name==='UIBranchTree'}<div style="width:min(100%,48rem);--tree-height:24rem"><UIBranchTree {...props} onSelect={slug=>props.selected=slug}>{#snippet hub()}Origins{/snippet}</UIBranchTree></div>{/if}
 {#if item.name==='UITreeNode'}<ui-tree style="height:8rem;width:100%"><UITreeNode {...props} onPick={()=>props.selected=1-props.selected}/></ui-tree>{/if}
 {#if item.name==='Logo'}<Logo {...props} ></Logo>{/if}
 {#if item.name==='ORCardBrand'}<div style="position:relative;width:min(100%,420px);height:5em;font-size:clamp(12px,3.5cqw,16px);background:var(--orc-ability-paper-texture) center/cover"><ORCardBrand {...props} /></div>{/if}
