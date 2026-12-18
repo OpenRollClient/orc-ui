@@ -44,8 +44,8 @@ Source paths are relative to the game UI directory. Pixel checks cover isolated 
 | list/UIListRow.svelte | UIListRow | #UIListRow | 6 | — |
 | Logo.svelte | Logo | #Logo | 12 | — |
 | MediaBackground.svelte | MediaBackground | #MediaBackground | 66 | — |
-| menu/UIContextMenu.svelte | UIContextMenu | #UIContextMenu | 0 | — |
-| menu/UIMenu.svelte | UIMenu | #UIMenu | 0 | — |
+| menu/UIContextMenu.svelte | UIContextMenu | #UIContextMenu | 6 | — |
+| menu/UIMenu.svelte | UIMenu | #UIMenu | 6 | — |
 | meter/UIMeter.svelte | UIMeter | #UIMeter | 78 | — |
 | nine-slice/UINineSlice.svelte | UINineSlice | #UINineSlice | 6 | — |
 | notice/UINotice.svelte | UINotice | #UINotice | 6 | — |
@@ -119,7 +119,7 @@ Source paths are relative to the game UI directory. Pixel checks cover isolated 
 | toast/UIToast.svelte | UIToast | #UIToast | 6 | — |
 | toggle/UIToggle.svelte | UIToggle | #UIToggle | 6 | — |
 | toolbar/UIMicroGroup.svelte | UIMicroGroup | #UIMicroGroup | 6 | — |
-| toolbar/UIMicroSubmenu.svelte | UIMicroSubmenu | #UIMicroSubmenu | 0 | — |
+| toolbar/UIMicroSubmenu.svelte | UIMicroSubmenu | #UIMicroSubmenu | 12 | — |
 | toolbar/UIToolbar.svelte | UIToolbar | #UIToolbar | 6 | — |
 | toolbar/UIToolbarGroup.svelte | UIToolbarGroup | #UIToolbarGroup | 6 | — |
 | toolbar/UIToolbarSeparator.svelte | UIToolbarSeparator | #UIToolbarSeparator | 6 | — |
@@ -163,7 +163,7 @@ Source paths are relative to the game UI directory. Pixel checks cover isolated 
 | ../orc/turn-order/ORCTurnOrder.svelte | ORCTurnOrder | #ORCTurnOrder | 6 | — |
 | ../orc/vitals/ORCVitals.svelte | ORCVitals | #ORCVitals | 6 | — |
 
-The local release candidate includes 48 Labs routes and 157 preview examples. The 3D card world uses sample presentation data. Pixel checks compare 434 isolated cases across three palettes and two viewport widths. They cover 110 directly rendered exports. The two renders use the same skin assets. The complete game, remaining studies and actual consumer imports still require verification.
+The local release candidate includes 48 Labs routes and 157 preview examples. The 3D card world uses sample presentation data. Pixel checks compare 438 isolated cases across three palettes and two viewport widths. They cover 113 directly rendered exports. The two renders use the same skin assets. The complete game, remaining studies and actual consumer imports still require verification.
 
 ## Recheck the evidence
 

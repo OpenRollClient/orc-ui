@@ -68,8 +68,8 @@ export const catalog=[
         }
       ]
     },
-    "body": "{#snippet trigger()}Actions{/snippet}",
-    "extra": ""
+    "body": "{#snippet trigger()}<UIButton>Actions</UIButton>{/snippet}",
+    "extra": "onPick={id=>picked=id}"
   },
   {
     "group": "Actions",
@@ -80,11 +80,16 @@ export const catalog=[
           "id": "copy",
           "label": "Copy",
           "disabled": 0
+        },
+        {
+          "id": "paste",
+          "label": "Paste",
+          "disabled": 1
         }
       ]
     },
-    "body": "Right-click here",
-    "extra": ""
+    "body": "<UIButton onclick={event=>{const el=event.currentTarget;const rect=el.getBoundingClientRect();el.dispatchEvent(new MouseEvent('contextmenu',{bubbles:true,cancelable:true,clientX:rect.left,clientY:rect.bottom}))}}>Open context menu</UIButton>",
+    "extra": "onPick={id=>picked=id}"
   },
   {
     "group": "Actions",
@@ -1060,12 +1065,25 @@ export const catalog=[
           "icon": 1,
           "label": "Search",
           "shortcut": "Ctrl+K"
+        },
+        {
+          "id": "map",
+          "icon": 75,
+          "label": "Map",
+          "lockedHint": "Requires a map"
+        },
+        {
+          "id": "book",
+          "icon": 121,
+          "label": "Notes"
         }
       ],
-      "open": false
+      "open": false,
+      "clickOnly": true,
+      "vertical": false
     },
     "body": "",
-    "extra": "onopen={()=>props.open=true} onclose={()=>props.open=false} onselect={()=>props.open=false}"
+    "extra": "onopen={()=>props.open=true} onclose={()=>props.open=false} onselect={id=>{picked=id;props.current=id;props.open=false}}"
   },
   {
     "group": "Media",

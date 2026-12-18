@@ -82,6 +82,12 @@ for(const expanded of [0,1])for(const selected of ['a','b']){
 fixtures.push({...roster,props:{rows:roster.props.rows},extra:''})
 add('ORCRoster',{rows:[],emptyLabel:'Party is empty'})
 add('ORCStatusIcons',catalog.find(c=>c.name==='ORCStatusIcons').props)
+const menus=['UIMenu','UIContextMenu','UIMicroSubmenu']
+for(const name of menus){
+ const entry=catalog.find(c=>c.name===name)
+ fixtures.push({...entry,extra:name==='UIMicroSubmenu'?entry.extra.replace('picked=id;',''):''})
+ if(name==='UIMicroSubmenu')fixtures.push({...entry,props:{...entry.props,id:'vertical-menu',vertical:true,open:true,pinned:true},extra:entry.extra.replace('picked=id;','')})
+}
 const prompts=['steam','steam-2015','xbox','playstation','keyboard']
 for(const device of prompts.keys()){
   const input=device===4?'enter':device===3?'face-cross':'face-a'
@@ -99,7 +105,7 @@ for(const entry of catalog.filter(c=>['UIListItem','UITabButton','UIItemTabButto
   add(entry.name,{...entry.props,selected:entry.name==='UIListItem'?true:entry.props.selected?0:1})
 }
 for(const selected of [false,true])add('UIListItem',{label:'Journal',selected,disabled:false,current:selected})
-const heights=fixtures.map(c=>(faces.includes(c.name)||instruments.has(c.name)||mediaNames.includes(c.name)||['ORCardThumb','ORCardCreatureBadges'].includes(c.name))?432:['ORCRoster','ORCardGlossary'].includes(c.name)?288:c.name==='UITreeNode'?288:144)
+const heights=fixtures.map(c=>(menus.includes(c.name)||faces.includes(c.name)||instruments.has(c.name)||mediaNames.includes(c.name)||['ORCardThumb','ORCardCreatureBadges'].includes(c.name))?432:['ORCRoster','ORCardGlossary'].includes(c.name)?288:c.name==='UITreeNode'?288:144)
 const offsets=[0]
 for(const height of heights)offsets.push(offsets.at(-1)+height)
 const tags=fixtures.map((c,i)=>{
@@ -209,6 +215,12 @@ for(const base of [true,false]){
  await page.evaluate(()=>document.fonts.ready)
  await page.locator('ui-icon[data-atlas]').first().evaluate(el=>el.scrollIntoView()).catch(()=>{})
  await page.evaluate(async()=>{for(const el of document.querySelectorAll('ui-icon[data-atlas]')){el.scrollIntoView();await new Promise(r=>requestAnimationFrame(r))}window.scrollTo(0,0)})
+ await page.evaluate(()=>{
+   document.querySelector('section[data-case] ui-menu button').click()
+   document.querySelector('section[data-case] ui-context button').click()
+ })
+ await page.waitForFunction(()=>document.querySelectorAll('#vertical-menu button').length===3)
+ await page.waitForFunction(()=>document.querySelectorAll('ui-menu-list [role=menuitem]').length===4)
  assert.deepEqual(errors,[])
  assert.equal(await page.locator('section[data-case]').count(),fixtures.length)
  for(const width of [360,880])for(const palette of ['orc-dark','crimson','lagoon']){

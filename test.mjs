@@ -1,3 +1,4 @@
+import {verifyMenus} from './menu-test.mjs'
 import {verifyMedia} from './media-test.mjs'
 import {preview} from 'vite'
 import {chromium} from 'playwright'
@@ -20,6 +21,7 @@ await p.goto(process.env.GALLERY_URL||server.resolvedUrls.local[0])
 assert.equal(await p.locator('html').getAttribute('data-ui-version'),pkg.version)
 const stage=p.locator('.stage')
 const pick=async name=>{active=name;await p.locator('.library nav').getByRole('button',{name,exact:true}).first().click();await p.locator('h1').getByText(name,{exact:true}).waitFor()}
+await verifyMenus(p,stage,pick)
 for(const c of catalog){
 await pick(c.name)
 if(!await stage.locator('*').count())errors.push('empty '+c.name)
@@ -215,6 +217,7 @@ await p.getByRole('searchbox').fill('Kbd')
 assert.equal(await p.locator('nav button').count(),1)
 await p.setViewportSize({width:360,height:780})
 await p.getByRole('searchbox').fill('')
+await verifyMenus(p,stage,pick)
 for(const c of catalog){await pick(c.name);if(!await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth))errors.push('overflow '+c.name)}
 assert.deepEqual(errors,[])
 console.log(catalog.length,'previews, compiled examples, tab activation, card deal motion, tiny card focus, mobile width, search, copy, palette, keyboard chord, checkbox, meter and disabled passed')

@@ -3,6 +3,7 @@ import {presentation} from './catalog.js'
 import {BLEND_PAPERS,EOrcCardDisplayFlags,EUiButtonFlags,EUiIconName} from '@openrollclient/ui'
 import {ORCComparisonTip,ORCEntityTip,ORCInventory,ORCLootReveal,ORCLog,ORCMinimap,ORCPortrait,ORCRarityFrame,ORCResourceCounter,ORCRoster,ORCStatusIcons,ORCTimer,ORCTurnOrder,ORCVitals} from '@openrollclient/ui'
 import {UIItemGroup,UIItem,UICardHandSlideshow,EntryORCard,PublicEntryCard,PublicCreatureEntryCard,UICardTalentTree,UIHolder,UIPresetPicker,UIThemeSelect,UIWindowTabHints,UITabWindow,UITabGroup,BackgroundSlideshow,ORCardBlend,UICardActionPopover,UICardActions,UIInputIcon,UIInputButton,defineCard,ORCard,ORCardSmall,ORCardHorizontal,ORCardTooltip,ORCardContained,ORCardGlossary,ORCardCorner,ORCardThumb,ORCardFeel,ORCardCreature,ORCardCreaturePaper,ORCardCreatureBadges,ORCardAbility,ORCardAbilityPaper,ORCardClass,ORCardObject,ORCardSpell,ORCardItem,ORCardNotation,ORCardIllustration,ORCardTrait,ORCardSpellDamage,ORCGlossaryTip,UIDial,UIPolarInput,UITintWheel,UIColorRail,UIBranchTree,UITreeNode,Logo,ORCardBrand,UISecret,UIQuickMenu,UIItemShelf,UIStepper,UIListItem,UITabButton,UIItemTabButton,ORCardFooter,UIDeckTile,UIIconHolder,UIChip,UIMicroSubmenu,MediaBackground,BlurUpImage,UIButton,UIIconButton,UIToolButton,UITooltip,UIMenu,UIContextMenu,Icon,UIKbd,UIWindow,UIWindowHeader,UIWindowFooter,UIWindowContent,UIWindowAction,UIVeil,UIPanel,UIPanelSection,UIInput,UITextarea,UINumber,UISlider,UIDropdown,UICheck,UIToggle,UIField,UIFieldGroup,UISwatch,UISwatchGrid,UIRadialInput,UIMeter,UIProgressRing,UIBadge,UILockBadge,UIStatusBar,UIStat,UIReadout,UIToast,UINotice,UIContentLoading,UIStateMark,UINewMark,UIBudgetMeter,UILevelBanner,UIHeading,UILabel,UIList,UIListRow,UIAccordion,UIDisclosure,UIPresence,UIVisualRoot,UINineSlice,UIToolbar,UIToolbarGroup,UIToolbarSeparator,UIMicroGroup,UIPaletteBrowser,UIBreadcrumb,UITree,UIPagination,UICarousel,ORCardName,ORCardBanner,ORCardDesc,ORCardIcon,ORCardPalette,ORCardWorldNameplate,ORCardArtFrame,ORCardPaperSurface,CardTypeIcon,UIQuickMenuCards,UISlotCard,UISlot,UITile,UITileGrid,UITileGroup,UIDeckRow,UITalentNameplate,UITalentBubble,UIRequirementChain} from '@openrollclient/ui'
+let picked=$state('')
 let open=$state(true)
 let {item,props=$bindable(),caption}=$props()
 const entity=$derived(item.card?defineCard({...presentation(item,props),view:props}):null)
@@ -15,8 +16,8 @@ const entity=$derived(item.card?defineCard({...presentation(item,props),view:pro
 {#if item.name==='UIIconButton'}<UIIconButton {...props}  ></UIIconButton>{/if}
 {#if item.name==='UIToolButton'}<UIToolButton {...props}  ></UIToolButton>{/if}
 {#if item.name==='UITooltip'}<UITooltip {...props}  >{#snippet children({describedBy})}<UIButton {describedBy}>Save</UIButton>{/snippet}</UITooltip>{/if}
-{#if item.name==='UIMenu'}<UIMenu {...props}  >{#snippet trigger()}Actions{/snippet}</UIMenu>{/if}
-{#if item.name==='UIContextMenu'}<UIContextMenu {...props}  >{caption}</UIContextMenu>{/if}
+{#if item.name==='UIMenu'}<div style="display:grid;justify-items:center;gap:1rem"><UIMenu {...props} onPick={id=>picked=id}>{#snippet trigger()}<UIButton>Actions</UIButton>{/snippet}</UIMenu><output aria-live="polite">{picked}</output></div>{/if}
+{#if item.name==='UIContextMenu'}<div style="display:grid;justify-items:center;gap:1rem"><UIContextMenu {...props} onPick={id=>picked=id}><UIButton onclick={event=>{const el=event.currentTarget;const rect=el.getBoundingClientRect();el.dispatchEvent(new MouseEvent('contextmenu',{bubbles:true,cancelable:true,clientX:rect.left,clientY:rect.bottom}))}}>Open context menu</UIButton></UIContextMenu><output aria-live="polite">{picked}</output></div>{/if}
 {#if item.name==='Icon'}<Icon {...props}  ></Icon>{/if}
 {#if item.name==='UIKbd'}<UIKbd {...props}  ></UIKbd>{/if}
 {#if item.name==='UIWindow'}
@@ -108,7 +109,7 @@ const entity=$derived(item.card?defineCard({...presentation(item,props),view:pro
 {#if item.name==='UIDeckTile'}<UIDeckTile {...props} ></UIDeckTile>{/if}
 {#if item.name==='UIIconHolder'}<UIIconHolder {...props} ></UIIconHolder>{/if}
 {#if item.name==='UIChip'}<UIChip {...props} ></UIChip>{/if}
-{#if item.name==='UIMicroSubmenu'}<UIMicroSubmenu {...props} onopen={()=>props.open=true} onclose={()=>props.open=false} onselect={()=>props.open=false}></UIMicroSubmenu>{/if}
+{#if item.name==='UIMicroSubmenu'}<div style="display:grid;justify-items:center;gap:1rem"><UIMicroSubmenu {...props} onopen={()=>props.open=true} onclose={()=>props.open=false} onselect={id=>{picked=id;props.current=id;props.open=false}}></UIMicroSubmenu><output aria-live="polite">{picked}</output></div>{/if}
 {#if item.name==='MediaBackground'}<div style="position:relative;isolation:isolate;width:min(100%,240px);aspect-ratio:3/4;overflow:hidden"><MediaBackground {...props} /></div>{/if}
 {#if item.name==='BlurUpImage'}<div style="position:relative;isolation:isolate;width:min(100%,240px);aspect-ratio:3/4;overflow:hidden"><BlurUpImage {...props} /></div>{/if}
 {#if item.name==='UIDial'}<UIDial {...props} onchange={v=>props.value=v}></UIDial>{/if}

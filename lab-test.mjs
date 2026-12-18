@@ -201,6 +201,23 @@ for(id of Object.keys(labs)){
    await lab.getByRole('img',{name:'Strength'}).hover()
    await p.getByText('Physical power used to lift, push and carry.',{exact:true}).first().waitFor()
  }
+ if(id==='menus'){
+   const menu=lab.getByRole('menu')
+   const result=lab.locator('ui-lab-readout')
+   for(const name of ['Top','Bottom','Left','Right']){
+     const trigger=lab.getByRole('button',{name,exact:true})
+     await trigger.click()
+     await menu.waitFor()
+     assert.ok(await menu.getByRole('menuitem',{name:'Sell'}).isDisabled())
+     if(name==='Right')await menu.getByRole('menuitem',{name:'Take'}).click()
+     else await p.keyboard.press('Escape')
+     await menu.waitFor({state:'hidden'})
+   }
+   assert.equal(await result.innerText(),'take')
+   await lab.locator('ui-lab-tile').click({button:'right'})
+   await menu.getByRole('menuitem',{name:'Inspect'}).click()
+   assert.equal(await result.innerText(),'inspect')
+ }
  if(id==='radial'){
 
    for(const [name,count] of [['Three',3],['Eight',8],['Six',6]]){

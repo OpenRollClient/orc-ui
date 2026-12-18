@@ -16,13 +16,22 @@
   ]
 
   let picked = $state('')
+  const example = `<script>
+  import { UIMenu, UIButton } from '@openrollclient/ui'
+  let picked = $state('')
+  const loot = ${JSON.stringify(loot)}
+<\/script>
+<UIMenu items={loot} onPick={id => (picked = id)}>
+  {#snippet trigger()}<UIButton>Open</UIButton>{/snippet}
+</UIMenu>
+<output>{picked}</output>`
 </script>
 
 <ShowcaseSection
   id="menus"
   title="Menus"
-  description="Anchored popover + context menu. Items are real buttons; a dismissed layer rides the one escape stack."
-  code={'<UIMenu items={loot} onPick={(id) => (picked = id)}><UIButton>Open</UIButton></UIMenu>'}
+  description="Open a menu on each side of its trigger or right-click the tile. Press Escape to dismiss."
+  code={example}
 >
   <ui-lab-group-label>Anchor sides</ui-lab-group-label>
   <div class="flex flex-wrap items-center gap-6">
