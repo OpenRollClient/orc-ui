@@ -1,3 +1,4 @@
+import {gameInputHost,deckCases,captureDeck} from './deck-parity.mjs'
 import {captureScenes} from './scene-parity.mjs'
 import {verifyBackgroundSources} from './background-sources.mjs'
 import {build,preview} from 'vite'
@@ -108,10 +109,12 @@ for(const entry of catalog.filter(c=>['UIListItem','UITabButton','UIItemTabButto
   add(entry.name,{...entry.props,selected:entry.name==='UIListItem'?true:entry.props.selected?0:1})
 }
 for(const selected of [false,true])add('UIListItem',{label:'Journal',selected,disabled:false,current:selected})
+const deckStart=fixtures.length
+fixtures.push(...deckCases(catalog.find(c=>c.name==='UIDeckTile')))
 const sceneStart=fixtures.length
 const slideshow=catalog.find(c=>c.name==='BackgroundSlideshow')
 for(const scene of slideshow.props.videos)fixtures.push({...slideshow,props:{...slideshow.props,scene}})
-const heights=fixtures.map(c=>(c.name===slideshow.name||menus.includes(c.name)||faces.includes(c.name)||instruments.has(c.name)||mediaNames.includes(c.name)||['ORCardThumb','ORCardCreatureBadges'].includes(c.name))?432:['ORCRoster','ORCardGlossary'].includes(c.name)?288:c.name==='UITreeNode'?288:144)
+const heights=fixtures.map(c=>(c.name===slideshow.name||menus.includes(c.name)||faces.includes(c.name)||instruments.has(c.name)||mediaNames.includes(c.name)||['ORCardThumb','ORCardCreatureBadges'].includes(c.name))?432:['UIDeckTile','ORCRoster','ORCardGlossary'].includes(c.name)?288:c.name==='UITreeNode'?288:144)
 const offsets=[0]
 for(const height of heights)offsets.push(offsets.at(-1)+height)
 const tags=fixtures.map((c,i)=>{
@@ -120,6 +123,7 @@ const extra=name==='UIInput'?'':c.extra
 const slot=name==='ORCRarityFrame'?'Moonstone':body||''
 for(const tag of [name,...Array.from(slot.matchAll(/<([A-Z]\w*)/g),m=>m[1])])seen.add(tag)
 let text='<'+name+' {...'+JSON.stringify(props)+'} '+extra+'>'+slot+'</'+name+'>'
+if(name==='UIDeckTile')text='<div style="width:min(100%,18rem)">'+text+'</div>'
 if(name==='ORCardThumb')text='<div style="width:min(100%,'+(props.horizontal?420:240)+'px)">'+text+'</div>'
 if(mediaNames.includes(name))text='<div style="position:relative;isolation:isolate;width:min(100%,240px);aspect-ratio:3/4;overflow:hidden">'+text+'</div>'
 if(name==='ORCardCreatureBadges')text='<div style="width:min(100%,280px)"><orc-creature-card><orc-creature-face><orc-creature-art><MediaBackground image={{url:"https://static.openrollclient.com/creatures/ghoul/portrait.png"}} alt="Ghoul" kind={1}/></orc-creature-art><orc-creature-shade aria-hidden="true"></orc-creature-shade><orc-creature-vignette aria-hidden="true"><UINineSlice source="var(--orc-creature-material)" slice={128} width="1.55em"/></orc-creature-vignette>'+text+'</orc-creature-face></orc-creature-card></div>'
@@ -175,9 +179,9 @@ for(const base of [true,false]){
  const objectStyle=base?'#lib/orc/components/ui/orcard/object.css':'../node_modules/@openrollclient/ui/lib/orcard/object.css'
  const treeStyle=base?'#lib/orc/components/ui/tree/tree.css':'../node_modules/@openrollclient/ui/lib/tree/tree.css'
  const windowStyle=base?'#lib/orc/components/ui/window/window.css':'@openrollclient/ui/window.css'
- writeFileSync(join(dir,'App.svelte'),'<script>\n'+imports+'\nimport "./roles.css"\n'+presenter+'\nimport "'+creatureStyle+'"\nimport "'+containedStyle+'"\nimport "'+objectStyle+'"\nimport "'+treeStyle+'"\nimport "'+windowStyle+'"\n</script>\n'+'{#if location.search==="?scenes"}<BackgroundSlideshow {...'+JSON.stringify(base?{overlayOpacity:0.5}:slideshow.props)+'}/>{:else}'+tags.slice(0,sceneStart).join('')+'{/if}')
+ writeFileSync(join(dir,'App.svelte'),'<script>\n'+imports+'\nimport "./roles.css"\n'+presenter+'\nimport "'+creatureStyle+'"\nimport "'+containedStyle+'"\nimport "'+objectStyle+'"\nimport "'+treeStyle+'"\nimport "'+windowStyle+'"\n</script>\n'+'{#if location.search==="?scenes"}<BackgroundSlideshow {...'+JSON.stringify(base?{overlayOpacity:0.5}:slideshow.props)+'}/>{:else if location.search==="?deck"}'+tags.slice(deckStart,sceneStart).join('')+'{:else}'+tags.slice(0,deckStart).join('')+'{/if}')
  writeFileSync(join(dir,'index.html'),'<html data-theme="orc-dark"><body><div id="app"></div><script type="module" src="./main.js"></script></body></html>')
- writeFileSync(join(dir,'main.js'),"import '@openrollclient/ui/orc.css';"+"import {mount} from 'svelte';import '@openrollclient/ui/theme.css';import App from './App.svelte';"+(base?'':"import {configureOrcAssets} from '@openrollclient/ui/orc';import {installCardArt} from '../card-assets.js';configureOrcAssets();installCardArt();")+"mount(App,{target:document.querySelector('#app')})")
+ writeFileSync(join(dir,'main.js'),"import '@openrollclient/ui/orc.css';"+"import {mount} from 'svelte';import '@openrollclient/ui/theme.css';import App from './App.svelte';"+(base?gameInputHost:"import {configureOrcAssets} from '@openrollclient/ui/orc';import {installCardArt} from '../card-assets.js';configureOrcAssets();installCardArt();")+"mount(App,{target:document.querySelector('#app')})")
  cpSync('gallery/public/orc.png',join(dir,'public','orc.png'))
  if(base){
    const source=process.env.ORC_FRONT_STATIC||resolve(root,'../static')
@@ -207,11 +211,12 @@ for(const base of [true,false]){
  }
  writeFileSync(join(dir,'paths.js'),"export const resolve=()=> '/'")
  writeFileSync(join(dir,'environment.js'),"export const PUBLIC_STATIC_BASE_URL='https://static.openrollclient.com'")
- const config={root:dir,configFile:false,plugins:[svelte({configFile:false})],logLevel:'error',resolve:{dedupe:['svelte','animejs','@openrollclient/flags'],alias:base?{'@openrollclient/core/creatures/flags':resolve(root,'core/creatures/flags/index.ts'),'@openrollclient/core/shared/flags':resolve(root,'core/shared/flags/index.ts'),'@openrollclient/core/navigation/types':resolve(root,'core/navigation/types/index.ts'),'@openrollclient/core/input/types':resolve(root,'core/input/types/index.ts'),'@openrollclient/core/input':resolve(root,'core/input/resolve/index.ts'),'$app/env/public':join(dir,'environment.js'),'$app/paths':join(dir,'paths.js'),'@openrollclient/flags/core':resolve(root,'flags/core.ts'),'@openrollclient/flags':resolve(root,'flags/flags.ts'),'@openrollclient/core':resolve(root,'core'),'#lib':resolve(root,'lib').replaceAll('\\','/')}:{}},preview:{host:'127.0.0.1'}}
+ const config={root:dir,configFile:false,plugins:[svelte({configFile:false})],logLevel:'error',resolve:{dedupe:['svelte','animejs','@openrollclient/flags'],alias:base?{'@openrollclient/core/creatures/flags':resolve(root,'core/creatures/flags/index.ts'),'@openrollclient/core/shared/flags':resolve(root,'core/shared/flags/index.ts'),'@openrollclient/core/navigation/types':resolve(root,'core/navigation/types/index.ts'),'@openrollclient/core/input/service/channel':resolve(root,'core/input/service/channel.ts'),'@openrollclient/core/input/machine':resolve(root,'core/input/machine/index.ts'),'@openrollclient/core/input/resolve':resolve(root,'core/input/resolve/index.ts'),'@openrollclient/core/input/types':resolve(root,'core/input/types/index.ts'),'@openrollclient/core/input':resolve(root,'core/input/resolve/index.ts'),'$app/env/public':join(dir,'environment.js'),'$app/paths':join(dir,'paths.js'),'@openrollclient/flags/core':resolve(root,'flags/core.ts'),'@openrollclient/flags':resolve(root,'flags/flags.ts'),'@openrollclient/core':resolve(root,'core'),'#lib':resolve(root,'lib').replaceAll('\\','/')}:{}},preview:{host:'127.0.0.1'}}
  await build(config)
  const server=await preview(config)
  try{
  const frames=await captureScenes(browser,server.resolvedUrls.local[0],root,base,css)
+ const deck=await captureDeck(browser,server.resolvedUrls.local[0],css,heights[deckStart])
  const page=await browser.newPage()
  const errors=[]
  page.on('pageerror',e=>errors.push(e.message))
@@ -229,7 +234,7 @@ for(const base of [true,false]){
  await page.waitForFunction(()=>document.querySelectorAll('#vertical-menu button').length===3)
  await page.waitForFunction(()=>document.querySelectorAll('ui-menu-list [role=menuitem]').length===4)
  assert.deepEqual(errors,[])
- assert.equal(await page.locator('section[data-case]').count(),sceneStart)
+ assert.equal(await page.locator('section[data-case]').count(),deckStart)
  for(const width of [360,880])for(const palette of ['orc-dark','crimson','lagoon']){
  await page.setViewportSize({width,height:780})
  await page.evaluate(value=>{document.documentElement.dataset.uiPalette=value},palette)
@@ -269,7 +274,7 @@ for(const base of [true,false]){
  const stripHeight=144*15
  const combined=new PNG({width,height:offsets.at(-1)})
  await page.setViewportSize({width,height:stripHeight})
- for(let top=0;top<offsets[sceneStart];top+=stripHeight){
+ for(let top=0;top<offsets[deckStart];top+=stripHeight){
    const offset=await page.evaluate(y=>{window.scrollTo(0,y);return window.scrollY},top)
    await page.evaluate(()=>new Promise(done=>requestAnimationFrame(()=>requestAnimationFrame(()=>done()))))
    await page.waitForFunction(()=>[...document.querySelectorAll('ui-icon[data-atlas]')].every(icon=>{
@@ -278,9 +283,10 @@ for(const base of [true,false]){
      return !visible || icon.dataset.atlasReady==='1'
    }),null,{timeout:10000})
    const strip=PNG.sync.read(await page.screenshot({animations:'disabled'}))
-   const count=Math.min(stripHeight,offsets[sceneStart]-top)
+   const count=Math.min(stripHeight,offsets[deckStart]-top)
    PNG.bitblt(strip,combined,0,top-offset,width,count,0,top)
  }
+ PNG.bitblt(deck.get([width,palette].join()),combined,0,0,width,offsets[sceneStart]-offsets[deckStart],0,offsets[deckStart])
  for(let i=sceneStart;i<fixtures.length;i++){
    const frame=frames.get([width,palette,i-sceneStart].join())
    PNG.bitblt(frame,combined,0,0,width,heights[i],0,offsets[i])

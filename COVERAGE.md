@@ -19,7 +19,7 @@ Source paths are relative to the game UI directory. Pixel checks cover isolated 
 | chip/UIChip.svelte | UIChip | #UIChip | 6 | — |
 | deck/UIBudgetMeter.svelte | UIBudgetMeter | #UIBudgetMeter | 6 | — |
 | deck/UIDeckRow.svelte | UIDeckRow | #UIDeckRow | 6 | — |
-| deck/UIDeckTile.svelte | UIDeckTile | #UIDeckTile | 0 | — |
+| deck/UIDeckTile.svelte | UIDeckTile | #UIDeckTile | 48 | — |
 | deck/UILevelBanner.svelte | UILevelBanner | #UILevelBanner | 6 | — |
 | deck/UINewMark.svelte | UINewMark | #UINewMark | 6 | — |
 | deck/UIRequirementChain.svelte | UIRequirementChain | #UIRequirementChain | 6 | — |
@@ -163,7 +163,7 @@ Source paths are relative to the game UI directory. Pixel checks cover isolated 
 | ../orc/turn-order/ORCTurnOrder.svelte | ORCTurnOrder | #ORCTurnOrder | 6 | — |
 | ../orc/vitals/ORCVitals.svelte | ORCVitals | #ORCVitals | 6 | — |
 
-The local release candidate includes 48 Labs routes and 157 preview examples. The 3D card world uses sample presentation data. Pixel checks compare 442 isolated cases across three palettes and two viewport widths. They cover 114 directly rendered exports. The two renders use the same skin assets. The complete game, remaining studies and actual consumer imports still require verification.
+The local release candidate includes 48 Labs routes and 157 preview examples. The 3D card world uses sample presentation data. Pixel checks compare 450 isolated cases across three palettes and two viewport widths. They cover 115 directly rendered exports. The two renders use the same skin assets. The complete game, remaining studies and actual consumer imports still require verification.
 
 ## Recheck the evidence
 

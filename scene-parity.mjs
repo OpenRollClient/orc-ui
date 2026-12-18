@@ -16,6 +16,7 @@ export async function captureScenes(browser,url,root,base,css){
    await page.clock.install({time})
    await page.clock.pauseAt(new Date(+time+10000))
    await page.goto(url+'?scenes',{waitUntil:'domcontentloaded'})
+   assert.deepEqual(errors,[])
    if(base){
      const source=readFileSync(join(root,'lib/orc/components/ui/BackgroundSlideshow.svelte'),'utf8')
      const token=source.match(/bg-\[url\(.*?\)\]/)[0]
