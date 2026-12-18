@@ -5,8 +5,8 @@ Source paths are relative to the game UI directory. Pixel checks cover isolated 
 | Source | Export | Gallery | Matched samples | Game import |
 |---|---|---|---:|---|
 | BackgroundSlideshow.svelte | BackgroundSlideshow | #BackgroundSlideshow | 0 | — |
-| badge/UIBadge.svelte | UIBadge | #UIBadge | 0 | — |
-| badge/UILockBadge.svelte | UILockBadge | #UILockBadge | 0 | — |
+| badge/UIBadge.svelte | UIBadge | #UIBadge | 360 | — |
+| badge/UILockBadge.svelte | UILockBadge | #UILockBadge | 6 | — |
 | BlurUpImage.svelte | BlurUpImage | #BlurUpImage | 0 | — |
 | button/UIButton.svelte | UIButton | #UIButton | 300 | — |
 | button/UIIconButton.svelte | UIIconButton | #UIIconButton | 6 | — |
@@ -18,37 +18,37 @@ Source paths are relative to the game UI directory. Pixel checks cover isolated 
 | check/UICheck.svelte | UICheck | #UICheck | 6 | — |
 | chip/UIChip.svelte | UIChip | #UIChip | 6 | — |
 | deck/UIBudgetMeter.svelte | UIBudgetMeter | #UIBudgetMeter | 6 | — |
-| deck/UIDeckRow.svelte | UIDeckRow | #UIDeckRow | 0 | — |
+| deck/UIDeckRow.svelte | UIDeckRow | #UIDeckRow | 6 | — |
 | deck/UIDeckTile.svelte | UIDeckTile | #UIDeckTile | 0 | — |
 | deck/UILevelBanner.svelte | UILevelBanner | #UILevelBanner | 6 | — |
 | deck/UINewMark.svelte | UINewMark | #UINewMark | 6 | — |
-| deck/UIRequirementChain.svelte | UIRequirementChain | #UIRequirementChain | 0 | — |
+| deck/UIRequirementChain.svelte | UIRequirementChain | #UIRequirementChain | 6 | — |
 | deck/UIStateMark.svelte | UIStateMark | #UIStateMark | 6 | — |
 | disclosure/UIAccordion.svelte | UIAccordion | #UIAccordion | 6 | — |
 | disclosure/UIDisclosure.svelte | UIDisclosure | #UIDisclosure | 6 | — |
-| field/UIField.svelte | UIField | #UIField | 0 | — |
+| field/UIField.svelte | UIField | #UIField | 18 | — |
 | field/UIFieldGroup.svelte | UIFieldGroup | #UIFieldGroup | 6 | — |
-| icon/Icon.svelte | Icon | #Icon | 0 | — |
-| icon/UIIconHolder.svelte | UIIconHolder | #UIIconHolder | 0 | — |
+| icon/Icon.svelte | Icon | #Icon | 54 | — |
+| icon/UIIconHolder.svelte | UIIconHolder | #UIIconHolder | 36 | — |
 | input-prompt/UIInputButton.svelte | UIInputButton | #UIInputButton | 0 | — |
 | input-prompt/UIInputIcon.svelte | UIInputIcon | #UIInputIcon | 0 | — |
-| input/UIDropdown.svelte | UIDropdown | #UIDropdown | 0 | — |
+| input/UIDropdown.svelte | UIDropdown | #UIDropdown | 6 | — |
 | input/UIInput.svelte | UIInput | #UIInput | 156 | — |
-| input/UINumber.svelte | UINumber | #UINumber | 0 | — |
+| input/UINumber.svelte | UINumber | #UINumber | 6 | — |
 | item-shelf/UIItemShelf.svelte | UIItemShelf | #UIItemShelf | 0 | — |
 | kbd/UIKbd.svelte | UIKbd | #UIKbd | 6 | — |
 | label/UILabel.svelte | UILabel | #UILabel | 6 | — |
 | layout/UIHolder.svelte | UIHolder | #UIHolder | 0 | — |
-| list/UIList.svelte | UIList | #UIList | 0 | — |
+| list/UIList.svelte | UIList | #UIList | 6 | — |
 | list/UIListItem.svelte | UIListItem | #UIListItem | 0 | — |
-| list/UIListRow.svelte | UIListRow | #UIListRow | 0 | — |
+| list/UIListRow.svelte | UIListRow | #UIListRow | 6 | — |
 | Logo.svelte | Logo | #Logo | 0 | — |
 | MediaBackground.svelte | MediaBackground | #MediaBackground | 0 | — |
 | menu/UIContextMenu.svelte | UIContextMenu | #UIContextMenu | 0 | — |
 | menu/UIMenu.svelte | UIMenu | #UIMenu | 0 | — |
 | meter/UIMeter.svelte | UIMeter | #UIMeter | 78 | — |
 | nine-slice/UINineSlice.svelte | UINineSlice | #UINineSlice | 6 | — |
-| notice/UINotice.svelte | UINotice | #UINotice | 0 | — |
+| notice/UINotice.svelte | UINotice | #UINotice | 6 | — |
 | orcard/EntryORCard.svelte | EntryORCard | #EntryORCard | 0 | — |
 | orcard/ORCard.svelte | ORCard | #ORCard | 0 | — |
 | orcard/ORCardAbility.svelte | ORCardAbility | #ORCardAbility | 0 | — |
@@ -89,7 +89,7 @@ Source paths are relative to the game UI directory. Pixel checks cover isolated 
 | palette/UIPaletteBrowser.svelte | UIPaletteBrowser | #UIPaletteBrowser | 6 | — |
 | panel/UIContentLoading.svelte | UIContentLoading | #UIContentLoading | 6 | — |
 | panel/UIPanel.svelte | UIPanel | #UIPanel | 0 | — |
-| panel/UIPanelSection.svelte | UIPanelSection | #UIPanelSection | 0 | — |
+| panel/UIPanelSection.svelte | UIPanelSection | #UIPanelSection | 6 | — |
 | parts/UIHeading.svelte | UIHeading | #UIHeading | 6 | — |
 | parts/UIVeil.svelte | UIVeil | #UIVeil | 6 | — |
 | preset-picker/UIPresetPicker.svelte | UIPresetPicker | #UIPresetPicker | 0 | — |
@@ -102,28 +102,28 @@ Source paths are relative to the game UI directory. Pixel checks cover isolated 
 | readout/UIReadout.svelte | UIReadout | #UIReadout | 6 | — |
 | ring/UIProgressRing.svelte | UIProgressRing | #UIProgressRing | 6 | — |
 | secret/UISecret.svelte | UISecret | #UISecret | 0 | — |
-| slider/UISlider.svelte | UISlider | #UISlider | 0 | — |
+| slider/UISlider.svelte | UISlider | #UISlider | 6 | — |
 | slider/UIStepper.svelte | UIStepper | #UIStepper | 0 | — |
 | slot/UISlot.svelte | UISlot | #UISlot | 6 | — |
-| status/UIStat.svelte | UIStat | #UIStat | 0 | — |
+| status/UIStat.svelte | UIStat | #UIStat | 6 | — |
 | status/UIStatusBar.svelte | UIStatusBar | #UIStatusBar | 6 | — |
 | swatch/UISwatch.svelte | UISwatch | #UISwatch | 6 | — |
 | swatch/UISwatchGrid.svelte | UISwatchGrid | #UISwatchGrid | 6 | — |
-| talent-bubble/UITalentBubble.svelte | UITalentBubble | #UITalentBubble | 0 | — |
+| talent-bubble/UITalentBubble.svelte | UITalentBubble | #UITalentBubble | 6 | — |
 | talent-bubble/UITalentNameplate.svelte | UITalentNameplate | #UITalentNameplate | 6 | — |
-| textarea/UITextarea.svelte | UITextarea | #UITextarea | 0 | — |
+| textarea/UITextarea.svelte | UITextarea | #UITextarea | 6 | — |
 | theme/UIThemeSelect.svelte | UIThemeSelect | #UIThemeSelect | 0 | — |
-| tile/UITile.svelte | UITile | #UITile | 0 | — |
-| tile/UITileGrid.svelte | UITileGrid | #UITileGrid | 0 | — |
-| tile/UITileGroup.svelte | UITileGroup | #UITileGroup | 0 | — |
-| toast/UIToast.svelte | UIToast | #UIToast | 0 | — |
+| tile/UITile.svelte | UITile | #UITile | 6 | — |
+| tile/UITileGrid.svelte | UITileGrid | #UITileGrid | 6 | — |
+| tile/UITileGroup.svelte | UITileGroup | #UITileGroup | 6 | — |
+| toast/UIToast.svelte | UIToast | #UIToast | 6 | — |
 | toggle/UIToggle.svelte | UIToggle | #UIToggle | 6 | — |
 | toolbar/UIMicroGroup.svelte | UIMicroGroup | #UIMicroGroup | 6 | — |
 | toolbar/UIMicroSubmenu.svelte | UIMicroSubmenu | #UIMicroSubmenu | 0 | — |
 | toolbar/UIToolbar.svelte | UIToolbar | #UIToolbar | 6 | — |
 | toolbar/UIToolbarGroup.svelte | UIToolbarGroup | #UIToolbarGroup | 6 | — |
 | toolbar/UIToolbarSeparator.svelte | UIToolbarSeparator | #UIToolbarSeparator | 6 | — |
-| toolbar/UIToolButton.svelte | UIToolButton | #UIToolButton | 0 | — |
+| toolbar/UIToolButton.svelte | UIToolButton | #UIToolButton | 6 | — |
 | tooltip/UITooltip.svelte | UITooltip | #UITooltip | 6 | — |
 | tree/UICardTalentTree.svelte | UICardTalentTree | #UICardTalentTree | 0 | — |
 | tree/UITree.svelte | UIBranchTree | #UIBranchTree | 0 | — |
@@ -131,8 +131,8 @@ Source paths are relative to the game UI directory. Pixel checks cover isolated 
 | visual-root/UIPresence.svelte | UIPresence | #UIPresence | 6 | — |
 | visual-root/UIVisualRoot.svelte | UIVisualRoot | #UIVisualRoot | 6 | — |
 | wayfinding/UIBreadcrumb.svelte | UIBreadcrumb | #UIBreadcrumb | 6 | — |
-| wayfinding/UICarousel.svelte | UICarousel | #UICarousel | 0 | — |
-| wayfinding/UIPagination.svelte | UIPagination | #UIPagination | 0 | — |
+| wayfinding/UICarousel.svelte | UICarousel | #UICarousel | 6 | — |
+| wayfinding/UIPagination.svelte | UIPagination | #UIPagination | 6 | — |
 | wayfinding/UITree.svelte | UITree | #UITree | 6 | — |
 | window/UIItemTabButton.svelte | UIItemTabButton | #UIItemTabButton | 0 | — |
 | window/UITabButton.svelte | UITabButton | #UITabButton | 0 | — |
@@ -163,4 +163,10 @@ Source paths are relative to the game UI directory. Pixel checks cover isolated 
 | ../orc/turn-order/ORCTurnOrder.svelte | ORCTurnOrder | #ORCTurnOrder | 6 | — |
 | ../orc/vitals/ORCVitals.svelte | ORCVitals | #ORCVitals | 6 | — |
 
-The local release candidate includes 48 Labs routes and 157 preview examples. The 3D card world uses sample presentation data. Pixel checks compare 165 isolated cases across three palettes and two viewport widths. They cover 60 directly rendered exports. The two renders use the same skin assets. The complete game, remaining studies and actual consumer imports still require verification.
+The local release candidate includes 48 Labs routes and 157 preview examples. The 3D card world uses sample presentation data. Pixel checks compare 263 isolated cases across three palettes and two viewport widths. They cover 84 directly rendered exports. The two renders use the same skin assets. The complete game, remaining studies and actual consumer imports still require verification.
+
+## Recheck the evidence
+
+Set `ORC_FRONT_SRC` to the prepared game reference snapshot and `ORC_FRONT_STATIC` to the game static tree containing the generated atlas pages. The snapshot includes the original front sources plus the matching flags sources under `flags/` and the game input resolver, input types and navigation types under `core/`. Keep this private reference outside the package and public gallery.
+
+Use the same `EVIDENCE_DIR` for `npm run parity` and `node coverage.mjs`. The second command checks the two PNG grids for each palette and width against the recorded pixel hashes, verifies complete sample sets and checks the export and preview lists. After reviewing the images, use `node coverage.mjs --write` to refresh the counts. Game adoption requires separate evidence.

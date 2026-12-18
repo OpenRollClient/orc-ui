@@ -50,10 +50,29 @@ await primary.evaluate(el=>el.click())
 assert.equal(await form.getAttribute('data-count'),'1')
 await form.evaluate(el=>el.remove())
 await settings.getByRole('button',{name:'Reset'}).click()
-for(const name of ['UIQuickMenu','UIInput','UIWindow','UITabWindow','ORCard','ORCardCreature','ORCardBlend']){
+for(const name of ['UIQuickMenu','UIInput','Icon','UIBadge','UIWindow','UITabWindow','ORCard','ORCardCreature','ORCardBlend']){
  await p.locator('.library nav').getByRole('button',{name,exact:true}).click()
  await p.locator('.stage[data-component='+name+']').waitFor()
  await p.evaluate(()=>Promise.all([...document.querySelectorAll('.stage img')].map(img=>img.decode().catch(()=>null))))
+ if(name==='Icon'){
+   await settings.getByLabel('name',{exact:true}).selectOption({label:'Chevron'})
+   await settings.getByLabel('appearance',{exact:true}).selectOption({label:'Plain'})
+   await settings.getByLabel('rotate',{exact:true}).selectOption({label:'90°'})
+   const icon=p.locator('.stage ui-icon')
+   assert.equal(await icon.evaluate(el=>getComputedStyle(el).rotate),'90deg')
+   assert.equal(await icon.getAttribute('data-source'),'glyph')
+ }
+ if(name==='UIBadge'){
+   const badge=p.locator('.stage ui-badge')
+   await settings.getByLabel('rarity',{exact:true}).selectOption({label:'Legendary'})
+   assert.equal(await badge.getAttribute('data-rarity'),'legendary')
+   await settings.getByLabel('obscured',{exact:true}).selectOption({label:'On'})
+   assert.equal(await badge.getAttribute('data-rarity'),'')
+   await settings.getByLabel('ornament',{exact:true}).selectOption({label:'Moon'})
+   assert.equal(await badge.getAttribute('data-ornament'),'8')
+   await settings.getByLabel('Breathe',{exact:true}).check()
+   assert.equal(await badge.getAttribute('data-breathe'),'1')
+ }
  if(name==='UIWindow'){
    await settings.getByLabel('Motion',{exact:true}).selectOption({label:'Rise'})
    await settings.getByLabel('Parchment',{exact:true}).check()

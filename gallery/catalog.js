@@ -399,7 +399,11 @@ export const catalog=[
       "density": 0,
       "ornament": 0,
       "cut": 0,
-      "round": 0
+      "round": 0,
+      "motion": 0,
+      "obscured": 0,
+      "rarity": 0,
+      "flashKey": 0
     },
     "body": "Legendary",
     "extra": ""
@@ -874,6 +878,7 @@ export const catalog=[
     "props": {
       "variant": 0,
       "tier": 1,
+      "shape": 0,
       "state": 1
     },
     "body": "",
@@ -1021,6 +1026,7 @@ export const catalog=[
       "name": 1,
       "iconAppearance": 0,
       "holder": 1,
+      "variant": 0,
       "size": 64,
       "label": "Search"
     },

@@ -1,6 +1,25 @@
 <script>
   import { catalog } from "./catalog.js";
   import {EUiWindowFlags,EUiWindowMotion,EUiTabStripFlags,BLEND_PAPERS,UIInput as InputSample, EUiInputKind, EUiInputDensity, EUiInputFlags, EUiButtonFlags} from '@openrollclient/ui'
+  import {
+    EUiTone, EUiIconName, EUiIconAppearance, EUiIconHolder, EUiIconHolderVariant,
+    EUiTalentBubbleVariant, EUiTalentBubbleTier, EUiTalentBubbleShape, EUiTalentBubbleState,
+    EUiItemVariant, EUiItemSelect, EUiItemOrientation, EUiBadgeCut, EUiBadgeOrnament,
+    EUiBadgeMotionFlags, EUiMeterMotionFlags, EUiTileVariant, EUiFieldLayout, EOrcRarity, EOrcInventoryDensity
+  } from '@openrollclient/ui'
+  const binary={Off:0,On:1}
+  const choices={
+    UIBadge:{tone:EUiTone,density:EUiInputDensity,cut:EUiBadgeCut,ornament:EUiBadgeOrnament,
+      round:binary,rarity:{None:0,...EOrcRarity},obscured:binary},
+    UIChip:{tone:EUiTone},UINotice:{tone:EUiTone},UIMeter:{tone:EUiTone},UIProgressRing:{tone:EUiTone},
+    UIField:{layout:EUiFieldLayout},UIItemGroup:{mode:EUiItemSelect,orientation:EUiItemOrientation,variant:EUiItemVariant},
+    UITile:{variant:EUiTileVariant},UITileGrid:{variant:EUiTileVariant},
+    UITalentBubble:{shape:EUiTalentBubbleShape,state:EUiTalentBubbleState,tier:EUiTalentBubbleTier,variant:EUiTalentBubbleVariant},
+    Icon:{name:EUiIconName,appearance:EUiIconAppearance,rotate:{'0°':0,'90°':90,'180°':180,'270°':270}},
+    UIIconHolder:{name:EUiIconName,iconAppearance:EUiIconAppearance,holder:EUiIconHolder,variant:EUiIconHolderVariant},
+    ORCInventory:{density:EOrcInventoryDensity},ORCRarityFrame:{rarity:{None:0,...EOrcRarity}}
+  }
+  const motions={UIBadge:EUiBadgeMotionFlags,UIMeter:EUiMeterMotionFlags}
   const fields = [
     ['Text','Rowan'],['Search','Wizard'],['Email','rowan@example.org'],['Password','Moonstone'],
     ['Number','42'],['Code','1d20 + 3'],['Date','2026-12-18'],['Time','12:30'],['Color','#4b78aa']
@@ -158,7 +177,15 @@
         <h2>Properties</h2>
         <div class="fields">
           {#each Object.keys(item.props) as k}
-            {#if ['UIWindow','UITabWindow'].includes(item.name) && k==='flags'}
+            {#if choices[item.name]?.[k]}
+              <label>{k}<select aria-label={k} bind:value={props[k]}>
+                {#each Object.entries(choices[item.name][k]) as [name,value]}<option {value}>{name}</option>{/each}
+              </select></label>
+            {:else if k==='motion' && motions[item.name]}
+              {#each Object.entries(motions[item.name]) as [name,bit]}
+                {#if bit!==0}<label><input type="checkbox" checked={!!(props.motion&bit)} onchange={()=>props.motion^=bit}/>{name}</label>{/if}
+              {/each}
+            {:else if ['UIWindow','UITabWindow'].includes(item.name) && k==='flags'}
               {#each layouts as [name,bit]}
                 {#if name!=='FitHeaderTabs'||item.name==='UITabWindow'}
                   <label><input type="checkbox" checked={!!(props.flags&bit)} onchange={()=>props.flags^=bit}/>{name}</label>

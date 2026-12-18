@@ -14,7 +14,7 @@ mkdirSync(output,{recursive:true})
 const pkg=JSON.parse(readFileSync('gallery/node_modules/@openrollclient/ui/package.json'))
 const canonical='lib/orc/components/ui'
 const sha=b=>createHash('sha256').update(b).digest('hex')
-const skip=new Set('UIDial UIPolarInput UITintWheel UIColorRail UIBranchTree UITreeNode Logo ORCardBrand UISecret UIQuickMenu UIItemShelf UIStepper UIListItem UITabButton UIItemTabButton UIDeckTile UIIconHolder UIMicroSubmenu MediaBackground BlurUpImage UIWindow UIToolButton Icon UIMenu UIContextMenu UIPanel UIPanelSection UIStat UIToast UINotice UIBadge UILockBadge UIInput UINumber UITextarea UISlider UIDropdown UIRadialInput UITalentBubble UIDeckRow UIRequirementChain UITile UITileGroup UIListRow UIPagination UICarousel CardTypeIcon UIList UITileGrid UIField'.split(' '))
+const skip=new Set('UIPanel UIDial UIPolarInput UITintWheel UIColorRail UIBranchTree UITreeNode Logo ORCardBrand UISecret UIQuickMenu UIItemShelf UIStepper UIListItem UITabButton UIItemTabButton UIDeckTile UIMicroSubmenu MediaBackground BlurUpImage UIWindow UIMenu UIContextMenu UIInput UIRadialInput CardTypeIcon'.split(' '))
 const fixtures=catalog.filter(c=>(c.group!=='Composites'||['ORCLog','ORCVitals','ORCTurnOrder','ORCMinimap','ORCResourceCounter','ORCRarityFrame'].includes(c.name))&&c.group!=='Selection'&&c.group!=='Composition'&&!c.card&&!['ORCardThumb','ORCardGlossary','ORCardNotation','ORCGlossaryTip','ORCardCreatureBadges'].includes(c.name)&&!skip.has(c.name))
 const seen=new Set()
 for(const rarity of [0,1024,2048,8192,16384,32768,17408,40960])add('ORCRarityFrame',{rarity})
@@ -31,6 +31,12 @@ for(const density of [0,1]){
 }
 for(let tone=0;tone<6;tone++)for(const segments of [0,8])add('UIMeter',{label:'Health',tone,value:22,max:100,segments})
 for(let variant=0;variant<6;variant++)for(let value of [1,2])fixtures.push({name:'UIItemGroup',props:{variant,value},body:'<UIItem data="a" flag={1}>Scout</UIItem><UIItem data="b" flag={2}>Guide</UIItem>',extra:''})
+for(const cut of [0,1,2])for(const density of [0,1])for(const tone of [0,1,2,3,4,5])add('UIBadge',{cut,density,tone})
+for(const ornament of [0,1,2,3,4,5,6,7,8,9,10])add('UIBadge',{ornament,tone:5})
+for(const rarity of [1024,2048,4096,8192,16384,32768])for(const obscured of [0,1])add('UIBadge',{rarity,obscured})
+for(const layout of [0,1])add('UIField',{label:'Name',hint:'Character name',layout})
+for(const appearance of [0,1])for(const rotate of [0,90,180,270])add('Icon',{name:1,appearance,rotate,label:'Search',size:48})
+for(const holder of [0,1,2,3,4])add('UIIconHolder',{name:1,holder,size:64,label:'Search'})
 const tags=fixtures.map((c,i)=>{
 const {name,body,props}=c
 const extra=name==='UIInput'?'':c.extra
@@ -71,7 +77,7 @@ for(const base of [true,false]){
    }
  }
  writeFileSync(join(dir,'paths.js'),"export const resolve=()=> '/'")
- const config={root:dir,configFile:false,plugins:[svelte({configFile:false})],logLevel:'error',resolve:{dedupe:['svelte','animejs','@openrollclient/flags'],alias:base?{'@openrollclient/core/input/types':resolve(root,'core/input/types/index.ts'),'@openrollclient/core/input':resolve(root,'core/input/resolve/index.ts'),'$app/paths':join(dir,'paths.js'),'@openrollclient/flags/core':resolve(root,'flags/core.ts'),'@openrollclient/flags':resolve(root,'flags/flags.ts'),'#lib':resolve(root,'lib').replaceAll('\\','/')}:{}},preview:{host:'127.0.0.1'}}
+ const config={root:dir,configFile:false,plugins:[svelte({configFile:false})],logLevel:'error',resolve:{dedupe:['svelte','animejs','@openrollclient/flags'],alias:base?{'@openrollclient/core/navigation/types':resolve(root,'core/navigation/types/index.ts'),'@openrollclient/core/input/types':resolve(root,'core/input/types/index.ts'),'@openrollclient/core/input':resolve(root,'core/input/resolve/index.ts'),'$app/paths':join(dir,'paths.js'),'@openrollclient/flags/core':resolve(root,'flags/core.ts'),'@openrollclient/flags':resolve(root,'flags/flags.ts'),'#lib':resolve(root,'lib').replaceAll('\\','/')}:{}},preview:{host:'127.0.0.1'}}
  await build(config)
  const server=await preview(config)
  try{
@@ -117,6 +123,11 @@ for(const base of [true,false]){
  for(let top=0;top<combined.height;top+=stripHeight){
    const offset=await page.evaluate(y=>{window.scrollTo(0,y);return window.scrollY},top)
    await page.evaluate(()=>new Promise(done=>requestAnimationFrame(()=>requestAnimationFrame(()=>done()))))
+   await page.waitForFunction(()=>[...document.querySelectorAll('ui-icon[data-atlas]')].every(icon=>{
+     const box=icon.getBoundingClientRect()
+     const visible=box.width>0 && box.height>0 && box.bottom>0 && box.top<innerHeight && box.right>0 && box.left<innerWidth
+     return !visible || icon.dataset.atlasReady==='1'
+   }),null,{timeout:10000})
    const strip=PNG.sync.read(await page.screenshot({animations:'disabled'}))
    const count=Math.min(stripHeight,combined.height-top)
    PNG.bitblt(strip,combined,0,top-offset,width,count,0,top)
