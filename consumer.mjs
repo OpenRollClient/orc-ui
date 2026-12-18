@@ -49,17 +49,10 @@ let calls=$state(0), submits=$state(0)
 <UIButton flags={EUiButtonFlags.Submit} loading onclick={()=>calls++}>Busy</UIButton>
 <span id="why">Unavailable</span><output>{calls}/{submits}</output></form>`,
 );
-execFileSync(
-  process.execPath,
-  [
-    process.env.npm_execpath,
-    "install",
-    "--ignore-scripts",
-    "--no-audit",
-    "--no-fund",
-  ],
-  { cwd: dir, stdio: "inherit" },
-);
+const installArgs = globalThis.Bun
+  ? ["install", "--ignore-scripts"]
+  : [process.env.npm_execpath, "install", "--ignore-scripts", "--no-audit", "--no-fund"];
+execFileSync(process.execPath, installArgs, { cwd: dir, stdio: "inherit" });
 const { build, preview } = await import(
   pathToFileURL(join(dir, "node_modules/vite/dist/node/index.js"))
 );

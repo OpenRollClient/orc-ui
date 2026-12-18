@@ -50,9 +50,8 @@ For the published gallery, run the following from the checkout root.
 ```sh
 bun install --cwd gallery
 bun run --cwd gallery build
-bun consumer.mjs
 ```
 
-Run `bun test.mjs` to check gallery previews, clipboard examples and keyboard navigation. On Linux, prepare the browser first with `bun run --bun playwright install chromium --only-shell`. Windows uses the installed Chrome browser.
+Run `bun test.mjs` to check gallery previews, clipboard examples and keyboard navigation. On Linux, prepare the browser first with `bun run --bun playwright install chromium --only-shell`. Windows uses the installed Chrome browser. Run `bun consumer.mjs` to exercise the published package in a clean Svelte project, or `bun consumer.mjs ./openrollclient-ui-0.2.0.tgz` for a local build.
 
 For isolated comparisons against the game, set `ORC_FRONT_SRC` to the prepared reference source directory and run `bun parity.mjs`. The comparisons share a theme and cover individual components. The release check also uses `ORC_ROOT` to check registry integrity, installed sources, dependency pins, gallery inventory and a game import.
