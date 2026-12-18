@@ -50,10 +50,37 @@ await primary.evaluate(el=>el.click())
 assert.equal(await form.getAttribute('data-count'),'1')
 await form.evaluate(el=>el.remove())
 await settings.getByRole('button',{name:'Reset'}).click()
-for(const name of ['UIQuickMenu','UIInput','ORCard']){
+for(const name of ['UIQuickMenu','UIInput','ORCard','ORCardCreature','ORCardBlend']){
  await p.locator('.library nav').getByRole('button',{name,exact:true}).click()
  await p.locator('.stage[data-component='+name+']').waitFor()
  await p.evaluate(()=>Promise.all([...document.querySelectorAll('.stage img')].map(img=>img.decode().catch(()=>null))))
+ if(name==='ORCardCreature'){
+   const stage=p.locator('.stage')
+   await stage.getByRole('img',{name:'Defense 12',exact:true}).waitFor()
+   assert.equal(await stage.locator('orc-creature-attributes orc-creature-stat').count(),6)
+   assert.ok(await stage.evaluate(el=>el.scrollHeight<=el.clientHeight+1 && el.scrollWidth<=el.clientWidth+1))
+   await p.waitForFunction(()=>{const icons=[...document.querySelectorAll('.stage orc-creature-stat ui-icon')];return icons.length===9 && icons.every(el=>el.dataset.atlasReady==='1')})
+ }
+ if(name==='ORCardBlend'){
+   const select=p.getByLabel('Paper',{exact:true})
+   const options=await select.locator('option').evaluateAll(nodes=>nodes.map(n=>n.value))
+   assert.equal(options.length,21)
+   await p.evaluate(async()=>{
+     for(const weight of [400,600]){
+       const fonts=await document.fonts.load(weight+' 16px "ORC Creature Serif"')
+       if(!fonts.length)throw Error('Missing Spectral '+weight)
+     }
+   })
+   for(const id of options){
+     await select.selectOption(id)
+     const sheet=p.locator('.stage orc-blend-sheet')
+     const [mask,texture]=await sheet.evaluate(el=>[getComputedStyle(el).maskImage,getComputedStyle(el).backgroundImage])
+     if(!['parchment','vellum'].includes(id))assert.ok(mask.includes('mask-'+id+'-'),id+' mask '+mask)
+     assert.notEqual(texture,'none')
+   }
+   await select.selectOption('l-02')
+   await p.waitForFunction(()=>[...document.querySelectorAll('.stage orc-blend-card img')].some(img=>img.naturalWidth>0))
+ }
  if(name==='UIInput'){
    const fields=p.locator('.settings')
    const control=p.locator('.stage input')

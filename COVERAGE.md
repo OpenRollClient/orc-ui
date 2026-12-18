@@ -54,35 +54,35 @@ Source paths are relative to the game UI directory. Pixel checks cover isolated 
 | orcard/ORCardAbility.svelte | ORCardAbility | #ORCardAbility | 0 | — |
 | orcard/ORCardAbilityPaper.svelte | ORCardAbilityPaper | #ORCardAbilityPaper | 0 | — |
 | orcard/ORCardArtFrame.svelte | ORCardArtFrame | #ORCardArtFrame | 6 | — |
-| orcard/ORCardBanner.svelte | ORCardBanner | #ORCardBanner | 0 | — |
+| orcard/ORCardBanner.svelte | ORCardBanner | #ORCardBanner | 6 | — |
 | orcard/ORCardBlend.svelte | ORCardBlend | #ORCardBlend | 0 | — |
 | orcard/ORCardBrand.svelte | ORCardBrand | #ORCardBrand | 0 | — |
 | orcard/ORCardClass.svelte | ORCardClass | #ORCardClass | 0 | — |
 | orcard/ORCardContained.svelte | ORCardContained | #ORCardContained | 0 | — |
-| orcard/ORCardCorner.svelte | ORCardCorner | #ORCardCorner | 0 | — |
+| orcard/ORCardCorner.svelte | ORCardCorner | #ORCardCorner | 6 | — |
 | orcard/ORCardCreature.svelte | ORCardCreature | #ORCardCreature | 0 | — |
 | orcard/ORCardCreatureBadges.svelte | ORCardCreatureBadges | #ORCardCreatureBadges | 0 | — |
 | orcard/ORCardCreaturePaper.svelte | ORCardCreaturePaper | #ORCardCreaturePaper | 0 | — |
-| orcard/ORCardDesc.svelte | ORCardDesc | #ORCardDesc | 0 | — |
+| orcard/ORCardDesc.svelte | ORCardDesc | #ORCardDesc | 6 | — |
 | orcard/ORCardFeel.svelte | ORCardFeel | #ORCardFeel | 0 | — |
-| orcard/ORCardFooter.svelte | ORCardFooter | #ORCardFooter | 0 | — |
+| orcard/ORCardFooter.svelte | ORCardFooter | #ORCardFooter | 6 | — |
 | orcard/ORCardGlossary.svelte | ORCardGlossary | #ORCardGlossary | 0 | — |
 | orcard/ORCardHorizontal.svelte | ORCardHorizontal | #ORCardHorizontal | 0 | — |
-| orcard/ORCardIcon.svelte | ORCardIcon | #ORCardIcon | 0 | — |
+| orcard/ORCardIcon.svelte | ORCardIcon | #ORCardIcon | 6 | — |
 | orcard/ORCardIllustration.svelte | ORCardIllustration | #ORCardIllustration | 0 | — |
 | orcard/ORCardItem.svelte | ORCardItem | #ORCardItem | 0 | — |
-| orcard/ORCardName.svelte | ORCardName | #ORCardName | 0 | — |
+| orcard/ORCardName.svelte | ORCardName | #ORCardName | 6 | — |
 | orcard/ORCardNotation.svelte | ORCardNotation | #ORCardNotation | 0 | — |
 | orcard/ORCardObject.svelte | ORCardObject | #ORCardObject | 0 | — |
-| orcard/ORCardPalette.svelte | ORCardPalette | #ORCardPalette | 0 | — |
-| orcard/ORCardPaperSurface.svelte | ORCardPaperSurface | #ORCardPaperSurface | 0 | — |
+| orcard/ORCardPalette.svelte | ORCardPalette | #ORCardPalette | 6 | — |
+| orcard/ORCardPaperSurface.svelte | ORCardPaperSurface | #ORCardPaperSurface | 6 | — |
 | orcard/ORCardSmall.svelte | ORCardSmall | #ORCardSmall | 0 | — |
 | orcard/ORCardSpell.svelte | ORCardSpell | #ORCardSpell | 0 | — |
 | orcard/ORCardSpellDamage.svelte | ORCardSpellDamage | #ORCardSpellDamage | 0 | — |
 | orcard/ORCardThumb.svelte | ORCardThumb | #ORCardThumb | 0 | — |
 | orcard/ORCardTooltip.svelte | ORCardTooltip | #ORCardTooltip | 0 | — |
 | orcard/ORCardTrait.svelte | ORCardTrait | #ORCardTrait | 0 | — |
-| orcard/ORCardWorldNameplate.svelte | ORCardWorldNameplate | #ORCardWorldNameplate | 0 | — |
+| orcard/ORCardWorldNameplate.svelte | ORCardWorldNameplate | #ORCardWorldNameplate | 6 | — |
 | orcard/PublicCreatureEntryCard.svelte | PublicCreatureEntryCard | #PublicCreatureEntryCard | 0 | — |
 | orcard/PublicEntryCard.svelte | PublicEntryCard | #PublicEntryCard | 0 | — |
 | orcard/UICardHandSlideshow.svelte | UICardHandSlideshow | #UICardHandSlideshow | 0 | — |
@@ -139,7 +139,7 @@ Source paths are relative to the game UI directory. Pixel checks cover isolated 
 | window/UITabGroup.svelte | UITabGroup | #UITabGroup | 0 | — |
 | window/UITabWindow.svelte | UITabWindow | #UITabWindow | 0 | — |
 | window/UIWindow.svelte | UIWindow | #UIWindow | 0 | — |
-| window/UIWindowAction.svelte | UIWindowAction | #UIWindowAction | 0 | — |
+| window/UIWindowAction.svelte | UIWindowAction | #UIWindowAction | 6 | — |
 | window/UIWindowContent.svelte | UIWindowContent | #UIWindowContent | 6 | — |
 | window/UIWindowFooter.svelte | UIWindowFooter | #UIWindowFooter | 6 | — |
 | window/UIWindowHeader.svelte | UIWindowHeader | #UIWindowHeader | 6 | — |
@@ -163,4 +163,4 @@ Source paths are relative to the game UI directory. Pixel checks cover isolated 
 | ../orc/turn-order/ORCTurnOrder.svelte | ORCTurnOrder | #ORCTurnOrder | 6 | — |
 | ../orc/vitals/ORCVitals.svelte | ORCVitals | #ORCVitals | 6 | — |
 
-The local release candidate includes 48 Labs routes and 157 preview examples. The 3D card world uses sample presentation data. Pixel checks compare 155 isolated cases across three palettes and two viewport widths. They cover 50 directly rendered exports. The two renders use the same skin assets. The complete game, remaining studies and actual consumer imports still require verification.
+The local release candidate includes 48 Labs routes and 157 preview examples. The 3D card world uses sample presentation data. Pixel checks compare 165 isolated cases across three palettes and two viewport widths. They cover 60 directly rendered exports. The two renders use the same skin assets. The complete game, remaining studies and actual consumer imports still require verification.

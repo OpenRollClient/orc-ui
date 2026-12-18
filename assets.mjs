@@ -1,3 +1,4 @@
+import {cardMedia} from './card-media.mjs'
 import assert from 'node:assert/strict'
 import {readFileSync,writeFileSync,mkdirSync,existsSync} from 'node:fs'
 import {createHash} from 'node:crypto'
@@ -22,7 +23,18 @@ function bounds(rect,size){
  assert.ok(rect.w>0&&rect.h>0&&rect.x>=0&&rect.y>=0&&rect.x+rect.w<=size.w&&rect.y+rect.h<=size.h,'Out-of-bounds atlas frame')
 }
 const writes=new Map()
+const staged=sync?cardMedia(input,pages,writes):new Map()
+const cardCss=sync?writes.get('lib/card-media.css'):read('lib/card-media.css')
+for(const [,url] of cardCss.matchAll(/url\('([^']+)'\)/g)){
+ assert.ok(url.startsWith(pages+'card-media/'))
+ const key=url.slice(pages.length)
+ assert.match(key,/^card-media\/[a-zA-Z0-9-]+-[0-9a-f]{16}\.(webp|ttf|svg)$/)
+ if(!sync)assert.equal(prior.assets[key]?.url,url)
+}
 const queue=[]
+for(const [,url] of cardCss.matchAll(/url\('([^']+)'\)/g))asset(url.slice(pages.length),url)
+if(!sync)assert.match(read('gallery/public/card-media/OFL.txt'),/Spectral Project Authors/)
+
 function asset(key,url,options={}){
  if(!queue.some(e=>e.key===key))queue.push({key,url,...options})
 }
@@ -83,7 +95,7 @@ async function collect(){
  const old=prior.assets?.[key]
  let target=!sync&&old?old.url:url
  let data,mime
- if(!remote&&target.startsWith(pages)){data=readFileSync('gallery/public/'+key);mime='image/webp'}
+ if(!remote&&target.startsWith(pages)){data=staged.get(key)?.data??readFileSync('gallery/public/'+key);mime=key.endsWith('.ttf')?'font/ttf':key.endsWith('.svg')?'image/svg+xml':'image/webp'}
  else{
  const r=await fetch(target,{headers:{Origin:'https://openrollclient.github.io'},signal:AbortSignal.timeout(25000)})
  if(sync&&local&&key.startsWith('game-icons/atlases/')&&r.status===404){
@@ -95,9 +107,13 @@ async function collect(){
  assert.equal(r.status,200,target+' HTTP '+r.status)
  mime=r.headers.get('content-type')?.split(';')[0]
  data=Buffer.from(await r.arrayBuffer())
- if(key.endsWith('.otf'))assert.ok(['*','https://openrollclient.github.io'].includes(r.headers.get('access-control-allow-origin')))
+ if(key.endsWith('.otf')||key.startsWith('card-media/'))assert.ok(['*','https://openrollclient.github.io'].includes(r.headers.get('access-control-allow-origin')))
  }}
  assert.ok(/^(image\/|font\/|application\/vnd.ms-opentype)/.test(mime),mime)
+ if(key.startsWith('card-media/')){
+   assert.equal(key.split('-').at(-1).split('.')[0],sha(data).slice(0,16))
+   if(key.endsWith('.ttf'))assert.equal(data.readUInt32BE(0),65536)
+ }
  if(bytes)assert.equal(data.length,bytes)
  if(key.endsWith('portrait-thumb.png'))assert.ok(data.readUInt32BE(16)<=144 && data.readUInt32BE(20)>0,'Oversized thumbnail '+key)
  if(local)assert.equal(sha(data),sha(local),'Generator output differs from served atlas')
@@ -127,7 +143,8 @@ console.log(Object.keys(entries).length,'verified assets',missing)
 assert.equal(missing.length,0)
 const sorted=Object.fromEntries(Object.entries(entries).sort(([a],[b])=>a.localeCompare(b)))
 if(sync){
+ mkdirSync('gallery/public/card-media',{recursive:true})
  for(const [path,data] of writes)writeFileSync(path,data)
  writeFileSync(output,JSON.stringify({schema:1,sources,assets:sorted},null,2)+'\n')
- writeFileSync('lib/icon/locations.json',JSON.stringify(Object.keys(sorted).filter(k=>sorted[k].url.startsWith(pages)),null,2)+'\n')
+ writeFileSync('lib/icon/locations.json',JSON.stringify(Object.keys(sorted).filter(k=>k.startsWith('game-icons/')&&sorted[k].url.startsWith(pages)),null,2)+'\n')
 }else{assert.deepEqual(prior.sources,sources);assert.equal(Object.keys(prior.assets).length,Object.keys(entries).length)}

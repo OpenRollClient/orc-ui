@@ -4,3 +4,5 @@
 @import "./lib/themes/tokens.css";
 @source "./lib/**/*.svelte";
 @source "./lib/**/*.ts";
+/* Host-projected card roles from the game variant palette. */
+@source inline("border-action-text/60 border-amber-300/40 border-amber-400/40 border-amber-500/40 border-emerald-500/40 border-red-500/40 border-red-900/60 border-sky-500/40 border-violet-400/40 border-violet-400/60 border-violet-500/40 from-action from-amber-400 from-emerald-400 from-red-400 from-red-500 from-sky-400 from-violet-400 from-zinc-400 from-zinc-400/80 text-action-text text-amber-100 text-red-200 text-violet-200 to-amber-800 to-arcane to-emerald-800 to-red-800 to-red-900 to-sky-800 to-violet-800 to-zinc-700");

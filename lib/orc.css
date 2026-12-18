@@ -1,3 +1,4 @@
+@import './card-media.css';
 @layer base {
   @font-face {
     font-family: 'Modesto Text';
@@ -34,8 +35,6 @@
 @font-face{font-family:'ORC Card Bold';src:url('https://static.openrollclient.com/fonts/Modesto-Bold.otf') format('opentype');font-weight:700;font-display:swap}
 @font-face{font-family:'ORC Object Title';src:url('https://static.openrollclient.com/fonts/Modesto-Condensed.otf') format('opentype');font-weight:400;font-display:swap}
 :root{
---orc-creature-underline-asset:url('https://openrollclient.com/ui/orcard/creatures/threat-underline.svg');
---orc-creature-name-accent-asset:url('https://openrollclient.com/ui/orcard/creatures/name-accent.svg');
 --orc-creature-vignette-asset:url('https://openrollclient.com/ui/orcard/creatures/vignette.9.svg');
 --orc-creature-frame-humanoid-asset:url('https://openrollclient.com/ui/orcard/creatures/frame-humanoid.9.svg');
 --orc-creature-frame-beast-asset:url('https://openrollclient.com/ui/orcard/creatures/frame-beast.9.svg');

@@ -1,5 +1,5 @@
 orc-card-blend {
-  --orc-blend-vellum: var(--orc-vellum-asset, none);
+  --orc-blend-vellum: var(--orc-vellum-asset, url('../skins/orc-gilt/assets/vellum/grain.svg'));
   --orc-blend-surface: var(--orc-blend-paper) center / cover var(--orc-parchment-surface);
   position: relative;
   display: block;

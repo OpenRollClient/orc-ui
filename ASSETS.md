@@ -32,3 +32,9 @@ In a dedicated producer checkout, set ORC_ROOT to the game root. Run `node prepa
 The painted filenames used by Icon are sprite keys. The check resolves them in the frame map, including card marks and the placeholder. Standalone shapes, cursors, card symbols, thumbnails, full portraits, the logo and fonts are verified over HTTPS. Keep new background images in this same inventory.
 
 The Pages workflow requires GitHub Pages configured for GitHub Actions. Only a version tag at the current main commit can deploy. A manual workflow run validates without deploying. The release job uploads the verified gallery and retained immutable pages, then rechecks all live asset URLs. This job has no game or content publishing credentials.
+
+## Card surfaces
+
+The optional ORC stylesheet imports card-media.css. The sync reads the approved book cuts and paper textures, creature print edge, two SVG masks and Spectral faces from the producer checkout. These files use immutable hashed URLs on Pages because the ordinary media origins lack the required files or cross-origin support. The font license accompanies the faces at [OFL.txt](https://openrollclient.github.io/orc-ui/card-media/OFL.txt). The package includes the style references only. Retain old files when adding new hashes.
+
+For a release introducing a new asset hash, make the approved static files available before running the browser tests against the registry build. Verify them with `node assets.mjs --live`. The browser suite checks both Spectral weights, the 19 cut masks plus parchment and vellum, and a creature with six attribute icons. Gallery creature numbers are illustrative display values.

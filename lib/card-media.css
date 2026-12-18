@@ -1,0 +1,32 @@
+@font-face { font-family: 'ORC Creature Serif'; src: url('https://openrollclient.github.io/orc-ui/card-media/Spectral-Regular-c89021dc20720c8d.ttf') format('truetype'); font-weight: 400; font-display: swap; }
+@font-face { font-family: 'ORC Creature Serif'; src: url('https://openrollclient.github.io/orc-ui/card-media/Spectral-SemiBold-5f86915a744832ec.ttf') format('truetype'); font-weight: 600; font-display: swap; }
+:root {
+  --orc-ability-paper-texture-asset: url('https://openrollclient.github.io/orc-ui/card-media/paper-y-e3449bbc438f0d5a.webp');
+  --orc-paper-paper-y: url('https://openrollclient.github.io/orc-ui/card-media/paper-y-e3449bbc438f0d5a.webp');
+  --orc-ability-paper-tear-asset: url('https://openrollclient.github.io/orc-ui/card-media/mask-l-02-185d71ee8d0429cb.webp');
+  --orc-paper-b: url('https://openrollclient.github.io/orc-ui/card-media/b-7007f907622498e1.webp');
+  --orc-paper-w2: url('https://openrollclient.github.io/orc-ui/card-media/w2-7fc0a53335b5e438.webp');
+  --orc-paper-y: url('https://openrollclient.github.io/orc-ui/card-media/y-70de143dc34ecb5e.webp');
+  --orc-mask-l-01: url('https://openrollclient.github.io/orc-ui/card-media/mask-l-01-4d4aed0f3d23221f.webp');
+  --orc-mask-l-02: url('https://openrollclient.github.io/orc-ui/card-media/mask-l-02-185d71ee8d0429cb.webp');
+  --orc-mask-r-01: url('https://openrollclient.github.io/orc-ui/card-media/mask-r-01-2893ab98e24ec90a.webp');
+  --orc-mask-l-03: url('https://openrollclient.github.io/orc-ui/card-media/mask-l-03-a945ba1a84d05960.webp');
+  --orc-mask-r-02: url('https://openrollclient.github.io/orc-ui/card-media/mask-r-02-6f9162ebdcdfa8e0.webp');
+  --orc-mask-r-03: url('https://openrollclient.github.io/orc-ui/card-media/mask-r-03-e3f016246b282f4b.webp');
+  --orc-mask-lr-01: url('https://openrollclient.github.io/orc-ui/card-media/mask-lr-01-9fcb248215a61ebf.webp');
+  --orc-mask-cv-01: url('https://openrollclient.github.io/orc-ui/card-media/mask-cv-01-ab2613bdc0f99236.webp');
+  --orc-mask-cv-02: url('https://openrollclient.github.io/orc-ui/card-media/mask-cv-02-ef6ce1827a1d8312.webp');
+  --orc-mask-cv-03: url('https://openrollclient.github.io/orc-ui/card-media/mask-cv-03-efa557878e4cf73f.webp');
+  --orc-mask-ch-01: url('https://openrollclient.github.io/orc-ui/card-media/mask-ch-01-53ab517868ca780d.webp');
+  --orc-mask-b-02: url('https://openrollclient.github.io/orc-ui/card-media/mask-b-02-a3ecda0d7df809e2.webp');
+  --orc-mask-t-01: url('https://openrollclient.github.io/orc-ui/card-media/mask-t-01-580e3c00760a4e3c.webp');
+  --orc-mask-t-02: url('https://openrollclient.github.io/orc-ui/card-media/mask-t-02-acc68ce939c3b0b7.webp');
+  --orc-mask-b-01: url('https://openrollclient.github.io/orc-ui/card-media/mask-b-01-bcc6bdc3853d3799.webp');
+  --orc-mask-tl-01: url('https://openrollclient.github.io/orc-ui/card-media/mask-tl-01-9d1d9b0bb256c17f.webp');
+  --orc-mask-tr-01: url('https://openrollclient.github.io/orc-ui/card-media/mask-tr-01-9f0be2d280ef0a82.webp');
+  --orc-mask-bl-01: url('https://openrollclient.github.io/orc-ui/card-media/mask-bl-01-03e12bee3777d581.webp');
+  --orc-mask-br-01: url('https://openrollclient.github.io/orc-ui/card-media/mask-br-01-29da3ab1dc998ea7.webp');
+  --orc-creature-material-asset: url('https://openrollclient.github.io/orc-ui/card-media/printed-edge-v2-04c08df58478dc7d.webp');
+  --orc-creature-name-accent-asset: url('https://openrollclient.github.io/orc-ui/card-media/name-accent-6c2f72c34e201622.svg');
+  --orc-creature-underline-asset: url('https://openrollclient.github.io/orc-ui/card-media/threat-underline-109197828b32d078.svg');
+}

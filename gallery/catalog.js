@@ -1,3 +1,4 @@
+import {ghoul} from './creature.js'
 export const catalog=[
   {
     "group": "Actions",
@@ -1314,7 +1315,8 @@ export const catalog=[
         },
         "chips": []
       }
-    }
+    },
+    "width": 260
   },
   {
     "name": "ORCardSmall",
@@ -1389,7 +1391,8 @@ export const catalog=[
         "weightUnit": "lb",
         "counter": null
       }
-    }
+    },
+    "width": 210
   },
   {
     "name": "ORCardHorizontal",
@@ -1464,7 +1467,8 @@ export const catalog=[
         "weightUnit": "lb",
         "counter": null
       }
-    }
+    },
+    "width": 420
   },
   {
     "name": "ORCardTooltip",
@@ -1609,12 +1613,13 @@ export const catalog=[
     "extra": "",
     "props": {
       "corner": {
-        "bg": "bg-amber-700",
+        "bg": "from-red-500 to-red-900",
         "clip": "",
         "icon": "",
         "text": "2",
         "masked": false
-      }
+      },
+      "class": "h-[2.6em] w-[2.4em] shrink-0 shadow-md"
     }
   },
   {
@@ -1625,7 +1630,8 @@ export const catalog=[
     "props": {
       "kind": "item",
       "horizontal": false
-    }
+    },
+    "width": 230
   },
   {
     "name": "ORCardFeel",
@@ -1658,7 +1664,8 @@ export const catalog=[
         },
         "chips": []
       }
-    }
+    },
+    "width": 260
   },
   {
     "name": "ORCardCreature",
@@ -1667,60 +1674,15 @@ export const catalog=[
     "extra": "{entity} view={entity.view} variant={props.variant}",
     "props": {
       "name": "Ghoul",
-      "description": "A light in the dark.",
-      "flavor": "From the old watchtower.",
+      "description": "A restless hunger drives it through the night.",
+      "flavor": "It hunts by scent in the dark.",
       "masked": false,
       "variant": "card",
       "art": "https://static.openrollclient.com/creatures/ghoul/portrait.png"
     },
     "card": {
       "kind": "creature",
-      "creature": {
-        "frame": "",
-        "outline": "",
-        "kind": {
-          "key": "guard",
-          "icon": 1,
-          "label": "Scout",
-          "text": "12",
-          "unit": "",
-          "accessible": "Guard 12",
-          "flags": 0,
-          "frame": ""
-        },
-        "size": {
-          "key": "guard",
-          "icon": 1,
-          "label": "Size",
-          "text": "M",
-          "unit": "",
-          "accessible": "Guard 12",
-          "flags": 0
-        },
-        "threat": {
-          "key": "guard",
-          "icon": 1,
-          "label": "Threat",
-          "text": "2",
-          "unit": "",
-          "accessible": "Guard 12",
-          "flags": 0
-        },
-        "showsThreat": true,
-        "classes": [],
-        "defenses": [
-          {
-            "key": "guard",
-            "icon": 1,
-            "label": "Guard",
-            "text": "12",
-            "unit": "",
-            "accessible": "Guard 12",
-            "flags": 0
-          }
-        ],
-        "attributes": []
-      },
+      "creature": ghoul,
       "theme": {
         "corner": {
           "bg": "bg-amber-700",
@@ -1739,7 +1701,8 @@ export const catalog=[
         },
         "chips": []
       }
-    }
+    },
+    "width": 260
   },
   {
     "name": "ORCardCreaturePaper",
@@ -1748,59 +1711,14 @@ export const catalog=[
     "extra": "{entity} view={entity.view}",
     "props": {
       "name": "Ghoul",
-      "description": "A light in the dark.",
-      "flavor": "From the old watchtower.",
+      "description": "A restless hunger drives it through the night.",
+      "flavor": "It hunts by scent in the dark.",
       "masked": false,
       "art": "https://static.openrollclient.com/creatures/ghoul/portrait.png"
     },
     "card": {
       "kind": "creature",
-      "creature": {
-        "frame": "",
-        "outline": "",
-        "kind": {
-          "key": "guard",
-          "icon": 1,
-          "label": "Scout",
-          "text": "12",
-          "unit": "",
-          "accessible": "Guard 12",
-          "flags": 0,
-          "frame": ""
-        },
-        "size": {
-          "key": "guard",
-          "icon": 1,
-          "label": "Size",
-          "text": "M",
-          "unit": "",
-          "accessible": "Guard 12",
-          "flags": 0
-        },
-        "threat": {
-          "key": "guard",
-          "icon": 1,
-          "label": "Threat",
-          "text": "2",
-          "unit": "",
-          "accessible": "Guard 12",
-          "flags": 0
-        },
-        "showsThreat": true,
-        "classes": [],
-        "defenses": [
-          {
-            "key": "guard",
-            "icon": 1,
-            "label": "Guard",
-            "text": "12",
-            "unit": "",
-            "accessible": "Guard 12",
-            "flags": 0
-          }
-        ],
-        "attributes": []
-      },
+      "creature": ghoul,
       "theme": {
         "corner": {
           "bg": "bg-amber-700",
@@ -1827,52 +1745,7 @@ export const catalog=[
     "body": "",
     "extra": "",
     "props": {
-      "card": {
-        "frame": "",
-        "outline": "",
-        "kind": {
-          "key": "guard",
-          "icon": 1,
-          "label": "Scout",
-          "text": "12",
-          "unit": "",
-          "accessible": "Guard 12",
-          "flags": 0,
-          "frame": ""
-        },
-        "size": {
-          "key": "guard",
-          "icon": 1,
-          "label": "Size",
-          "text": "M",
-          "unit": "",
-          "accessible": "Guard 12",
-          "flags": 0
-        },
-        "threat": {
-          "key": "guard",
-          "icon": 1,
-          "label": "Threat",
-          "text": "2",
-          "unit": "",
-          "accessible": "Guard 12",
-          "flags": 0
-        },
-        "showsThreat": true,
-        "classes": [],
-        "defenses": [
-          {
-            "key": "guard",
-            "icon": 1,
-            "label": "Guard",
-            "text": "12",
-            "unit": "",
-            "accessible": "Guard 12",
-            "flags": 0
-          }
-        ],
-        "attributes": []
-      }
+      "card": ghoul
     }
   },
   {
@@ -1909,7 +1782,8 @@ export const catalog=[
         },
         "chips": []
       }
-    }
+    },
+    "width": 260
   },
   {
     "name": "ORCardAbilityPaper",
@@ -1979,7 +1853,8 @@ export const catalog=[
         },
         "chips": []
       }
-    }
+    },
+    "width": 260
   },
   {
     "name": "ORCardObject",
@@ -2043,7 +1918,8 @@ export const catalog=[
         },
         "chips": []
       }
-    }
+    },
+    "width": 230
   },
   {
     "name": "ORCardSpell",
@@ -2107,7 +1983,8 @@ export const catalog=[
         },
         "chips": []
       }
-    }
+    },
+    "width": 260
   },
   {
     "name": "ORCardItem",
@@ -2173,7 +2050,8 @@ export const catalog=[
         },
         "chips": []
       }
-    }
+    },
+    "width": 230
   },
   {
     "name": "ORCardNotation",
@@ -2252,7 +2130,8 @@ export const catalog=[
         },
         "chips": []
       }
-    }
+    },
+    "width": 260
   },
   {
     "name": "ORCardTrait",
@@ -2285,7 +2164,8 @@ export const catalog=[
         },
         "chips": []
       }
-    }
+    },
+    "width": 260
   },
   {
     "name": "ORCardSpellDamage",
@@ -2441,31 +2321,69 @@ export const catalog=[
     "group": "Composition",
     "name": "ORCardBlend",
     "props": {
-      "paper": {
-        "id": "parchment",
-        "label": "Plain parchment",
-        "texture": "var(--orc-paper-paper-y, none)",
-        "mask": "linear-gradient(to bottom, transparent 27%, black 57%)",
-        "art": [
-          0,
-          0,
-          100,
-          63
+      "name": "Longsword",
+      "description": "A versatile blade with a straight, double-edged point.",
+      "flavor": "From the old watchtower.",
+      "masked": false,
+      "art": "https://static.openrollclient.com/items/longsword/portrait.png",
+      "paperId": "l-02"
+    },
+    "body": "{#snippet card()}<ORCard {entity} flags={EOrcCardDisplayFlags.IllustrationOnly | EOrcCardDisplayFlags.NoHoverVfx} />{/snippet}<p>{props.flavor || props.description}</p>",
+    "extra": "paper={BLEND_PAPERS.find(p => p.id === props.paperId)}",
+    "before": "",
+    "card": {
+      "kind": "item",
+      "facts": {
+        "notation": [
+          {
+            "text": "1d8",
+            "sides": 0
+          }
         ],
-        "controls": [
-          13,
-          63,
-          74,
-          34
+        "defense": "",
+        "school": null,
+        "rarity": {
+          "key": "common",
+          "label": "Common"
+        },
+        "effects": [
+          {
+            "key": "slashing",
+            "label": "Slashing"
+          }
         ],
-        "backing": null,
-        "focalPoint": "50% 38%",
-        "controlPaper": false
+        "equipment": null,
+        "shape": null,
+        "range": "",
+        "handling": [],
+        "action": null,
+        "category": "Weapon",
+        "price": "15",
+        "currency": "gp",
+        "weight": "3",
+        "weightUnit": "lb",
+        "counter": null
+      },
+      "theme": {
+        "corner": {
+          "bg": "bg-amber-700",
+          "clip": "",
+          "icon": "",
+          "text": "2",
+          "masked": false
+        },
+        "outline": {
+          "border": "border-amber-500",
+          "text": "text-amber-500"
+        },
+        "banner": {
+          "text": "Scout",
+          "masked": false
+        },
+        "chips": []
       }
     },
-    "body": "{#snippet card()}<ORCardThumb kind=\"item\" />{/snippet}<UILabel>Expedition</UILabel>",
-    "extra": "",
-    "before": ""
+    "width": 260
   },
   {
     "group": "Composition",
@@ -2655,62 +2573,18 @@ export const catalog=[
     "name": "PublicCreatureEntryCard",
     "props": {
       "name": "Ghoul",
-      "description": "A light in the dark.",
+      "description": "A restless hunger drives it through the night.",
       "masked": false,
       "variant": "large",
-      "art": "https://static.openrollclient.com/creatures/ghoul/portrait.png"
+      "art": "https://static.openrollclient.com/creatures/ghoul/portrait.png",
+      "flavor": "It hunts by scent in the dark."
     },
     "body": "",
     "extra": "profile={entity} variant={props.variant}",
     "before": "",
     "card": {
       "kind": "creature",
-      "creature": {
-        "frame": "",
-        "outline": "",
-        "kind": {
-          "key": "guard",
-          "icon": 1,
-          "label": "Scout",
-          "text": "12",
-          "unit": "",
-          "accessible": "Guard 12",
-          "flags": 0,
-          "frame": ""
-        },
-        "size": {
-          "key": "guard",
-          "icon": 1,
-          "label": "Size",
-          "text": "M",
-          "unit": "",
-          "accessible": "Guard 12",
-          "flags": 0
-        },
-        "threat": {
-          "key": "guard",
-          "icon": 1,
-          "label": "Threat",
-          "text": "2",
-          "unit": "",
-          "accessible": "Guard 12",
-          "flags": 0
-        },
-        "showsThreat": true,
-        "classes": [],
-        "defenses": [
-          {
-            "key": "guard",
-            "icon": 1,
-            "label": "Guard",
-            "text": "12",
-            "unit": "",
-            "accessible": "Guard 12",
-            "flags": 0
-          }
-        ],
-        "attributes": []
-      },
+      "creature": ghoul,
       "theme": {
         "corner": {
           "bg": "bg-amber-700",

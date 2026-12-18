@@ -1,6 +1,6 @@
 <script>
   import { catalog } from "./catalog.js";
-  import {UIInput as InputSample, EUiInputKind, EUiInputDensity, EUiInputFlags, EUiButtonFlags} from '@openrollclient/ui'
+  import {BLEND_PAPERS,UIInput as InputSample, EUiInputKind, EUiInputDensity, EUiInputFlags, EUiButtonFlags} from '@openrollclient/ui'
   const fields = [
     ['Text','Rowan'],['Search','Wizard'],['Email','rowan@example.org'],['Password','Moonstone'],
     ['Number','42'],['Code','1d20 + 3'],['Date','2026-12-18'],['Time','12:30'],['Color','#4b78aa']
@@ -52,6 +52,7 @@
     version++;
     history.replaceState(null, "", "#" + c.name);
   }
+  const cardWidth=$derived(props.horizontal || props.variant?.toString().startsWith('horizontal') ? 420 : item.width)
   function code() {
     const names = [
       ...new Set([
@@ -60,6 +61,7 @@
       ]),
     ];
     if(item.card)names.push("defineCard")
+    if(item.name==='ORCardBlend')names.push('BLEND_PAPERS','EOrcCardDisplayFlags')
     const iconButton=item.name==='UIButton' && (props.flags & EUiButtonFlags.Icon)!==0
     if(iconButton)names.push('Icon','EUiIconName')
     const attrs = item.card?"": item.extra.includes("props.") ? " {...props}" : Object.entries(props)
@@ -71,6 +73,7 @@
     const body=iconButton?'<Icon name={EUiIconName.Search}/>':/^[<{]/.test(item.body)?item.body:item.body?'{'+JSON.stringify(caption).replaceAll('<','\\u003c')+'}':''
     const extra=iconButton?' label={'+JSON.stringify(caption||'Search').replaceAll('<','\\u003c')+'}':item.extra?' '+item.extra:''
     let markup=(item.before??'')+'<'+item.name+attrs+extra+'>'+body+'</'+item.name+'>'
+    if(item.width)markup='<div style="width:min(100%,'+cardWidth+'px)">'+markup+'</div>'
     if(['UIWindowContent','UIWindowHeader','UIWindowFooter'].includes(item.name))markup='<ui-window class="embedded">'+markup+'</ui-window>'
     if(item.name==='UIQuickMenu')markup='<ui-shell-rail style="position:relative;display:block;width:20rem;height:22rem">'+markup+'</ui-shell-rail>'
     if(item.name==='UIVeil')markup='<div style="isolation:isolate;position:relative;padding:2rem">Expedition journal'+markup+'</div>'
@@ -141,13 +144,23 @@
       <div class="crumb">Component library / {item.group}</div>
       <h1>{item.name}</h1>
       <section class="stage" data-component={item.name} aria-label="Preview">
-        {#key version}<Preview {item} bind:props {caption} />{/key}
+        {#key version}
+          {#if item.width}
+            <div style:width={'min(100%,'+cardWidth+'px)'}><Preview {item} bind:props {caption} /></div>
+          {:else}
+            <Preview {item} bind:props {caption} />
+          {/if}
+        {/key}
       </section>
       <section class="settings">
         <h2>Properties</h2>
         <div class="fields">
           {#each Object.keys(item.props) as k}
-            {#if item.name==='UIInput' && k==='kind'}
+            {#if item.name==='ORCardBlend' && k==='paperId'}
+              <label>Paper<select aria-label="Paper" bind:value={props.paperId}>
+                {#each BLEND_PAPERS as paper}<option value={paper.id}>{paper.label}</option>{/each}
+              </select></label>
+            {:else if item.name==='UIInput' && k==='kind'}
               <label>Kind<select aria-label="Kind" value={props.kind} onchange={event=>inputKind(fields[event.currentTarget.selectedIndex][0])}>
                 {#each fields as [key]}<option value={EUiInputKind[key]}>{key}</option>{/each}
               </select></label>

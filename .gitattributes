@@ -1,3 +1,5 @@
 * text=auto eol=lf
 *.png binary
 *.webp binary
+gallery/public/card-media/*.svg -text
+gallery/public/card-media/*.ttf binary

@@ -258,3 +258,5 @@ pre {
 
 .gallery .stage[data-component^=ORCard] > :first-child{max-height:100%}
 .lab-list[open]{max-height:47vh;overflow-y:auto;display:block}.lab-list[open] button{display:block;width:100%;text-align:left}.gallery .lablinks button{font-size:.875rem}.gallery .library{scrollbar-color:var(--color-stroke) transparent}.gallery .lab-list summary{position:sticky;top:0;background:var(--color-void);z-index:3}
+
+.gallery .stage[data-component^=ORCard]{height:auto;min-height:420px}

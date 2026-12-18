@@ -9,6 +9,174 @@
     "lib/input-prompt/keyboard.json": "f85b5f229930e54a96eba9d36584f2764e8b0edf9718ae0211f8bfcba07369ca"
   },
   "assets": {
+    "card-media/b-7007f907622498e1.webp": {
+      "url": "https://openrollclient.github.io/orc-ui/card-media/b-7007f907622498e1.webp",
+      "bytes": 9466,
+      "sha256": "7007f907622498e1a40e6cfd549c40254b5131bdbcea44a87265356ffe8ac9ca",
+      "mime": "image/webp"
+    },
+    "card-media/mask-b-01-bcc6bdc3853d3799.webp": {
+      "url": "https://openrollclient.github.io/orc-ui/card-media/mask-b-01-bcc6bdc3853d3799.webp",
+      "bytes": 26752,
+      "sha256": "bcc6bdc3853d379938edafabb7cb1986724e7a431a6f6871cb9e7a9f2019fe7b",
+      "mime": "image/webp"
+    },
+    "card-media/mask-b-02-a3ecda0d7df809e2.webp": {
+      "url": "https://openrollclient.github.io/orc-ui/card-media/mask-b-02-a3ecda0d7df809e2.webp",
+      "bytes": 74460,
+      "sha256": "a3ecda0d7df809e2584de95a0f909c97484e059cdbe2212c11879ff85457ba5c",
+      "mime": "image/webp"
+    },
+    "card-media/mask-bl-01-03e12bee3777d581.webp": {
+      "url": "https://openrollclient.github.io/orc-ui/card-media/mask-bl-01-03e12bee3777d581.webp",
+      "bytes": 48532,
+      "sha256": "03e12bee3777d581a5bdf1f45125e7628635d0ca2649223da545cb3318b2e542",
+      "mime": "image/webp"
+    },
+    "card-media/mask-br-01-29da3ab1dc998ea7.webp": {
+      "url": "https://openrollclient.github.io/orc-ui/card-media/mask-br-01-29da3ab1dc998ea7.webp",
+      "bytes": 22640,
+      "sha256": "29da3ab1dc998ea73ea9fc46fb6f6bafecf886d88206dc2e4daf990c598dae78",
+      "mime": "image/webp"
+    },
+    "card-media/mask-ch-01-53ab517868ca780d.webp": {
+      "url": "https://openrollclient.github.io/orc-ui/card-media/mask-ch-01-53ab517868ca780d.webp",
+      "bytes": 57976,
+      "sha256": "53ab517868ca780d3e18b5eb68211100269c0711014053f634ddd94fe679589c",
+      "mime": "image/webp"
+    },
+    "card-media/mask-cv-01-ab2613bdc0f99236.webp": {
+      "url": "https://openrollclient.github.io/orc-ui/card-media/mask-cv-01-ab2613bdc0f99236.webp",
+      "bytes": 54728,
+      "sha256": "ab2613bdc0f99236acb71e9d76a38c2ffc13061855dbbde17afbdeceafd094b7",
+      "mime": "image/webp"
+    },
+    "card-media/mask-cv-02-ef6ce1827a1d8312.webp": {
+      "url": "https://openrollclient.github.io/orc-ui/card-media/mask-cv-02-ef6ce1827a1d8312.webp",
+      "bytes": 60648,
+      "sha256": "ef6ce1827a1d831251a1e362e0f7c5e9f5b5bed2c7be00d90fb10f751e7997ab",
+      "mime": "image/webp"
+    },
+    "card-media/mask-cv-03-efa557878e4cf73f.webp": {
+      "url": "https://openrollclient.github.io/orc-ui/card-media/mask-cv-03-efa557878e4cf73f.webp",
+      "bytes": 59436,
+      "sha256": "efa557878e4cf73f9ca51a1798d84badf0d34c0c64360f4df632464a1877bc3d",
+      "mime": "image/webp"
+    },
+    "card-media/mask-l-01-4d4aed0f3d23221f.webp": {
+      "url": "https://openrollclient.github.io/orc-ui/card-media/mask-l-01-4d4aed0f3d23221f.webp",
+      "bytes": 69658,
+      "sha256": "4d4aed0f3d23221ffc1094aa760005e3cd3cda71f7a19ae90ad8297278b036d7",
+      "mime": "image/webp"
+    },
+    "card-media/mask-l-02-185d71ee8d0429cb.webp": {
+      "url": "https://openrollclient.github.io/orc-ui/card-media/mask-l-02-185d71ee8d0429cb.webp",
+      "bytes": 56054,
+      "sha256": "185d71ee8d0429cbfc9cb125876792ca0ba964074fe0595ab88d2395d244f10e",
+      "mime": "image/webp"
+    },
+    "card-media/mask-l-03-a945ba1a84d05960.webp": {
+      "url": "https://openrollclient.github.io/orc-ui/card-media/mask-l-03-a945ba1a84d05960.webp",
+      "bytes": 99074,
+      "sha256": "a945ba1a84d059606ecf8f98578a6175dc32662ea7864502325f30f4fa00eaeb",
+      "mime": "image/webp"
+    },
+    "card-media/mask-lr-01-9fcb248215a61ebf.webp": {
+      "url": "https://openrollclient.github.io/orc-ui/card-media/mask-lr-01-9fcb248215a61ebf.webp",
+      "bytes": 69190,
+      "sha256": "9fcb248215a61ebf2f72b3e5e14d3888ff6f7d1aa6f35d1436163d67cb0b3a6b",
+      "mime": "image/webp"
+    },
+    "card-media/mask-r-01-2893ab98e24ec90a.webp": {
+      "url": "https://openrollclient.github.io/orc-ui/card-media/mask-r-01-2893ab98e24ec90a.webp",
+      "bytes": 50844,
+      "sha256": "2893ab98e24ec90a0634c44a43edb8932f9be05d658a47d1ca7485be654b2c3f",
+      "mime": "image/webp"
+    },
+    "card-media/mask-r-02-6f9162ebdcdfa8e0.webp": {
+      "url": "https://openrollclient.github.io/orc-ui/card-media/mask-r-02-6f9162ebdcdfa8e0.webp",
+      "bytes": 69614,
+      "sha256": "6f9162ebdcdfa8e02c36d7f4d8b8004dc70a84cf40a5cf3f832379fd990a385d",
+      "mime": "image/webp"
+    },
+    "card-media/mask-r-03-e3f016246b282f4b.webp": {
+      "url": "https://openrollclient.github.io/orc-ui/card-media/mask-r-03-e3f016246b282f4b.webp",
+      "bytes": 98876,
+      "sha256": "e3f016246b282f4bf81b987ddc6676a5023f8a547152aab6eccc68e152ad84bf",
+      "mime": "image/webp"
+    },
+    "card-media/mask-t-01-580e3c00760a4e3c.webp": {
+      "url": "https://openrollclient.github.io/orc-ui/card-media/mask-t-01-580e3c00760a4e3c.webp",
+      "bytes": 38050,
+      "sha256": "580e3c00760a4e3cbf78c2e90355c1c2d1b4282d528683f8df4a3534058b6dda",
+      "mime": "image/webp"
+    },
+    "card-media/mask-t-02-acc68ce939c3b0b7.webp": {
+      "url": "https://openrollclient.github.io/orc-ui/card-media/mask-t-02-acc68ce939c3b0b7.webp",
+      "bytes": 66886,
+      "sha256": "acc68ce939c3b0b7350e4be17e7683b5dc6c56283b80e75e72c69c70b669573f",
+      "mime": "image/webp"
+    },
+    "card-media/mask-tl-01-9d1d9b0bb256c17f.webp": {
+      "url": "https://openrollclient.github.io/orc-ui/card-media/mask-tl-01-9d1d9b0bb256c17f.webp",
+      "bytes": 28954,
+      "sha256": "9d1d9b0bb256c17f901da20cd9277cc3414cf9fcd346f83d07b2f4e41a2099c7",
+      "mime": "image/webp"
+    },
+    "card-media/mask-tr-01-9f0be2d280ef0a82.webp": {
+      "url": "https://openrollclient.github.io/orc-ui/card-media/mask-tr-01-9f0be2d280ef0a82.webp",
+      "bytes": 26690,
+      "sha256": "9f0be2d280ef0a829c0f256799b1505c711b96dab593e739e93c72f2688282b9",
+      "mime": "image/webp"
+    },
+    "card-media/name-accent-6c2f72c34e201622.svg": {
+      "url": "https://openrollclient.github.io/orc-ui/card-media/name-accent-6c2f72c34e201622.svg",
+      "bytes": 126,
+      "sha256": "6c2f72c34e201622b028b22a918cbb331a89f36a1de65b93e926434be22f28a8",
+      "mime": "image/svg+xml"
+    },
+    "card-media/paper-y-e3449bbc438f0d5a.webp": {
+      "url": "https://openrollclient.github.io/orc-ui/card-media/paper-y-e3449bbc438f0d5a.webp",
+      "bytes": 15648,
+      "sha256": "e3449bbc438f0d5a2ffb351d68e071a358927ae01c67392e98f6822ee7dd6202",
+      "mime": "image/webp"
+    },
+    "card-media/printed-edge-v2-04c08df58478dc7d.webp": {
+      "url": "https://openrollclient.github.io/orc-ui/card-media/printed-edge-v2-04c08df58478dc7d.webp",
+      "bytes": 301202,
+      "sha256": "04c08df58478dc7de9c5ede022796cf6d3146f378b874feda37b9370b3d575bc",
+      "mime": "image/webp"
+    },
+    "card-media/Spectral-Regular-c89021dc20720c8d.ttf": {
+      "url": "https://openrollclient.github.io/orc-ui/card-media/Spectral-Regular-c89021dc20720c8d.ttf",
+      "bytes": 261088,
+      "sha256": "c89021dc20720c8d0dcf40b0b2f6e00c13665fa8041717f581396f51b8c78f5d",
+      "mime": "font/ttf"
+    },
+    "card-media/Spectral-SemiBold-5f86915a744832ec.ttf": {
+      "url": "https://openrollclient.github.io/orc-ui/card-media/Spectral-SemiBold-5f86915a744832ec.ttf",
+      "bytes": 273068,
+      "sha256": "5f86915a744832ecf6e4a17ab04bea091b9fa992ef5164ff65ae34c1da2fe94b",
+      "mime": "font/ttf"
+    },
+    "card-media/threat-underline-109197828b32d078.svg": {
+      "url": "https://openrollclient.github.io/orc-ui/card-media/threat-underline-109197828b32d078.svg",
+      "bytes": 135,
+      "sha256": "109197828b32d078d06138963d3dc5e6d72d96ff7b4c2b28f7138c575826a1b0",
+      "mime": "image/svg+xml"
+    },
+    "card-media/w2-7fc0a53335b5e438.webp": {
+      "url": "https://openrollclient.github.io/orc-ui/card-media/w2-7fc0a53335b5e438.webp",
+      "bytes": 6404,
+      "sha256": "7fc0a53335b5e4387e07fdb1a2d2b011c5feffbef3911c24d58662ac77fcc2ba",
+      "mime": "image/webp"
+    },
+    "card-media/y-70de143dc34ecb5e.webp": {
+      "url": "https://openrollclient.github.io/orc-ui/card-media/y-70de143dc34ecb5e.webp",
+      "bytes": 5898,
+      "sha256": "70de143dc34ecb5e91e5a1ed522fa6bc8b035f773d84fd9095cc93cf51851125",
+      "mime": "image/webp"
+    },
     "classes/wizard/portrait-thumb.png": {
       "url": "https://static.openrollclient.com/classes/wizard/portrait-thumb.png",
       "bytes": 74567,
@@ -819,18 +987,6 @@
       "url": "https://openrollclient.com/ui/orcard/creatures/frame-unknown.9.svg",
       "bytes": 188,
       "sha256": "fa02f2088decef16fa5b67f8d08f6273c5cb0659dae23e1df1b7df91cab5ccb3",
-      "mime": "image/svg+xml"
-    },
-    "ui/orcard/creatures/name-accent.svg": {
-      "url": "https://openrollclient.com/ui/orcard/creatures/name-accent.svg",
-      "bytes": 126,
-      "sha256": "6c2f72c34e201622b028b22a918cbb331a89f36a1de65b93e926434be22f28a8",
-      "mime": "image/svg+xml"
-    },
-    "ui/orcard/creatures/threat-underline.svg": {
-      "url": "https://openrollclient.com/ui/orcard/creatures/threat-underline.svg",
-      "bytes": 135,
-      "sha256": "109197828b32d078d06138963d3dc5e6d72d96ff7b4c2b28f7138c575826a1b0",
       "mime": "image/svg+xml"
     },
     "ui/orcard/creatures/vignette.9.svg": {
