@@ -1,3 +1,4 @@
+import {captureWheels} from './wheel-parity.mjs'
 import {capturePopovers} from './popover-parity.mjs'
 import {radialCases} from './radial-parity.mjs'
 import {gameInputHost,deckCases,captureDeck} from './deck-parity.mjs'
@@ -111,6 +112,9 @@ for(const entry of catalog.filter(c=>['UIListItem','UITabButton','UIItemTabButto
   add(entry.name,{...entry.props,selected:entry.name==='UIListItem'?true:entry.props.selected?0:1})
 }
 for(const selected of [false,true])add('UIListItem',{label:'Journal',selected,disabled:false,current:selected})
+const panel=catalog.find(c=>c.name==='UIPanel')
+fixtures.push(panel,{...panel,props:{...panel.props,kicker:'3',icon:1},body:'{#snippet action()}<button>Map</button>{/snippet}Travel notes'})
+const wheelStart=fixtures.length
 const wheel=catalog.find(c=>c.name==='UICardActions')
 for(const shape of [6,8])for(const appearance of [0,1,2])fixtures.push({...wheel,props:{...wheel.props,shape,appearance},extra:'onaction={id=>window.lastCardAction=id}'})
 const deckStart=fixtures.length
@@ -136,7 +140,7 @@ for(const actions of [popover.props.actions,popover.props.actions.slice(0,1)]){
 const sceneStart=fixtures.length
 const slideshow=catalog.find(c=>c.name==='BackgroundSlideshow')
 for(const scene of slideshow.props.videos)fixtures.push({...slideshow,props:{...slideshow.props,scene}})
-const heights=fixtures.map((c,index)=>(index>=radialStart||c.name===slideshow.name||menus.includes(c.name)||faces.includes(c.name)||instruments.has(c.name)||mediaNames.includes(c.name)||['ORCardThumb','ORCardCreatureBadges'].includes(c.name))?432:['UICardActions','UIDeckTile','ORCRoster','ORCardGlossary'].includes(c.name)?288:c.name==='UITreeNode'?288:144)
+const heights=fixtures.map((c,index)=>(index>=radialStart||c.name===slideshow.name||menus.includes(c.name)||faces.includes(c.name)||instruments.has(c.name)||mediaNames.includes(c.name)||['ORCardThumb','ORCardCreatureBadges'].includes(c.name))?432:['UIPanel','UICardActions','UIDeckTile','ORCRoster','ORCardGlossary'].includes(c.name)?288:c.name==='UITreeNode'?288:144)
 const offsets=[0]
 for(const height of heights)offsets.push(offsets.at(-1)+height)
 const tags=fixtures.map((c,i)=>{
@@ -172,6 +176,7 @@ if(!faces.includes(name)&&(instruments.has(name)||extra.includes('props.'))){
 if(name==='UICardActionPopover')text='<button type="button" style="anchor-name:--card-actions-'+props.id+'" popovertarget="'+props.id+'">Actions</button>'+text
 if(name==='UITabGroup')text='<div id="tab-group" style="width:min(100%,38rem)"><UITabGroup {...'+JSON.stringify(props)+'} selected={selectedTab} onSelect={id=>selectedTab=id}/></div>'
 if(name==='UIWindowTabHints')text='<div id="tab-hints" style="display:flex;align-items:center;justify-content:center;gap:1rem"><UIWindowTabHints {...'+JSON.stringify(props)+'} '+extra+'>'+slot+'</UIWindowTabHints></div>'
+if(name==='UIPanel')text='<div style="width:min(100%,32rem);height:14rem">'+text+'</div>'
 if(name==='UIWindow'){
   const active='windowsOpen['+props.flags+']'
   const close='()=>'+active+'=false'
@@ -216,7 +221,7 @@ for(const base of [true,false]){
  const objectStyle=base?'#lib/orc/components/ui/orcard/object.css':'../node_modules/@openrollclient/ui/lib/orcard/object.css'
  const treeStyle=base?'#lib/orc/components/ui/tree/tree.css':'../node_modules/@openrollclient/ui/lib/tree/tree.css'
  const windowStyle=base?'#lib/orc/components/ui/window/window.css':'@openrollclient/ui/window.css'
- writeFileSync(join(dir,'App.svelte'),'<script>\n'+imports+'\nlet windowsOpen=$state({4:true,6:true,12:true,68:true})\nlet windowTabs=$state([1,1])\nlet selectedTab=$state(1)\nconst tabs=["Map","Journal","Party"]\nlet tabIndex=$state(1)\nif(location.search==="?deck")window.stepTab=direction=>tabIndex=(tabIndex+direction+tabs.length)%tabs.length\nlet talentProps=$state('+JSON.stringify(talent.props)+')\nimport "./roles.css"\n'+presenter+'\nimport "'+creatureStyle+'"\nimport "'+containedStyle+'"\nimport "'+objectStyle+'"\nimport "'+treeStyle+'"\nimport "'+windowStyle+'"\n</script>\n'+'{#if location.search==="?scenes"}<BackgroundSlideshow {...'+JSON.stringify(base?{overlayOpacity:0.5}:slideshow.props)+'}/>{:else if location.search==="?deck"}'+tags.slice(deckStart,popStart).join('')+'{:else if location.search==="?actions"}'+tags.slice(popStart,sceneStart).join('')+'{:else}'+tags.slice(0,deckStart).join('')+'{/if}')
+ writeFileSync(join(dir,'App.svelte'),'<script>\n'+imports+'\nlet windowsOpen=$state({4:true,6:true,12:true,68:true})\nlet windowTabs=$state([1,1])\nlet selectedTab=$state(1)\nconst tabs=["Map","Journal","Party"]\nlet tabIndex=$state(1)\nif(location.search==="?deck")window.stepTab=direction=>tabIndex=(tabIndex+direction+tabs.length)%tabs.length\nlet talentProps=$state('+JSON.stringify(talent.props)+')\nimport "./roles.css"\n'+presenter+'\nimport "'+creatureStyle+'"\nimport "'+containedStyle+'"\nimport "'+objectStyle+'"\nimport "'+treeStyle+'"\nimport "'+windowStyle+'"\n</script>\n'+'{#if location.search==="?scenes"}<BackgroundSlideshow {...'+JSON.stringify(base?{overlayOpacity:0.5}:slideshow.props)+'}/>{:else if location.search==="?deck"}'+tags.slice(deckStart,popStart).join('')+'{:else if location.search==="?actions"}'+tags.slice(popStart,sceneStart).join('')+'{:else if location.search.startsWith("?wheel=")}'+tags.slice(wheelStart,deckStart).map((tag,i)=>'{#if location.search==="?wheel='+i+'"}'+tag+'{/if}').join('')+'{:else}'+tags.slice(0,wheelStart).join('')+'{/if}')
  writeFileSync(join(dir,'index.html'),'<html data-theme="orc-dark"><body><div id="app"></div><script type="module" src="./main.js"></script></body></html>')
  writeFileSync(join(dir,'main.js'),"import '@openrollclient/ui/orc.css';"+"import {mount} from 'svelte';import '@openrollclient/ui/theme.css';import App from './App.svelte';"+(base?gameInputHost.replace('TAB_BINDINGS',JSON.stringify(tabHints.props.bindings)):"import {configureOrcAssets} from '@openrollclient/ui/orc';import {installCardArt} from '../card-assets.js';configureOrcAssets();installCardArt();")+"mount(App,{target:document.querySelector('#app')})")
  cpSync('gallery/public/orc.png',join(dir,'public','orc.png'))
@@ -267,6 +272,7 @@ for(const base of [true,false]){
  try{
  const popovers=await capturePopovers(browser,server.resolvedUrls.local[0],css,sceneStart-popStart)
  const frames=await captureScenes(browser,server.resolvedUrls.local[0],root,base,css)
+ const wheels=await captureWheels(browser,server.resolvedUrls.local[0],css,deckStart-wheelStart)
  const deck=await captureDeck(browser,server.resolvedUrls.local[0],css,offsets[popStart]-offsets[deckStart])
  const page=await browser.newPage()
  const errors=[]
@@ -292,7 +298,7 @@ for(const base of [true,false]){
  await page.waitForFunction(()=>document.querySelectorAll('#vertical-menu button').length===3)
  await page.waitForFunction(()=>document.querySelectorAll('ui-menu-list [role=menuitem]').length===4)
  assert.deepEqual(errors,[])
- assert.equal(await page.locator('section[data-case]').count(),deckStart)
+ assert.equal(await page.locator('section[data-case]').count(),wheelStart)
  for(const width of [360,880])for(const palette of ['orc-dark','crimson','lagoon']){
  await page.setViewportSize({width,height:780})
  await page.evaluate(value=>{document.documentElement.dataset.uiPalette=value},palette)
@@ -332,7 +338,7 @@ for(const base of [true,false]){
  const stripHeight=144*15
  const combined=new PNG({width,height:offsets.at(-1)})
  await page.setViewportSize({width,height:stripHeight})
- for(let top=0;top<offsets[deckStart];top+=stripHeight){
+ for(let top=0;top<offsets[wheelStart];top+=stripHeight){
    const offset=await page.evaluate(y=>{window.scrollTo(0,y);return window.scrollY},top)
    await page.evaluate(()=>new Promise(done=>requestAnimationFrame(()=>requestAnimationFrame(()=>done()))))
    await page.waitForFunction(()=>[...document.querySelectorAll('ui-icon[data-atlas]')].every(icon=>{
@@ -340,19 +346,14 @@ for(const base of [true,false]){
      const visible=box.width>0 && box.height>0 && box.bottom>0 && box.top<innerHeight && box.right>0 && box.left<innerWidth
      return !visible || icon.dataset.atlasReady==='1'
    }),null,{timeout:10000})
-   // Confirm that lazy layers have finished painting before taking evidence.
-   let strip=PNG.sync.read(await page.screenshot({animations:'disabled'}))
-   if(fixtures.some((item,i)=>item.name==='UICardActions' && offsets[i]<top+stripHeight && offsets[i+1]>top)){
-     let stable=false
-     for(let tries=0;tries<6&&!stable;tries++){
-       const next=PNG.sync.read(await page.screenshot({animations:'disabled'}))
-       stable=strip.data.equals(next.data)
-       strip=next
-     }
-     assert.ok(stable,'Card action strip did not settle')
-   }
-   const count=Math.min(stripHeight,offsets[deckStart]-top)
+   const strip=PNG.sync.read(await page.screenshot({animations:'disabled'}))
+   const count=Math.min(stripHeight,offsets[wheelStart]-top)
    PNG.bitblt(strip,combined,0,top-offset,width,count,0,top)
+ }
+ for(let i=wheelStart;i<deckStart;i++){
+   const frame=wheels.get([width,palette,i-wheelStart].join())
+   assert.equal(frame.height,heights[i])
+   PNG.bitblt(frame,combined,0,0,width,heights[i],0,offsets[i])
  }
  PNG.bitblt(deck.get([width,palette].join()),combined,0,0,width,offsets[popStart]-offsets[deckStart],0,offsets[deckStart])
  for(let i=popStart;i<sceneStart;i++){
