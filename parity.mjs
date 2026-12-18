@@ -48,6 +48,15 @@ const glossary=catalog.find(c=>c.name==='ORCardGlossary').props.entries
 for(const flags of [0,1])add('ORCardGlossary',{entries:glossary.map(entry=>({...entry,flags}))})
 for(const size of [32,80])add('Logo',{size,source:'https://static.openrollclient.com/logonat.webp'})
 for(const path of ['','journal'])add('ORCardBrand',{path,source:'https://static.openrollclient.com/logonat.png'})
+const mediaNames=['BlurUpImage','MediaBackground']
+for(const name of mediaNames){
+ const {props}=catalog.find(c=>c.name===name)
+ for(const obscured of [false,true])add(name,{...props,obscured})
+ for(const kind of [0,1,2,3,4,5,6,7,8])add(name,name==='BlurUpImage'?{src:'',class:props.class,kind}:{image:null,kind})
+}
+const creature=catalog.find(c=>c.name==='ORCardCreatureBadges').props.card
+add('ORCardCreatureBadges',{card:creature})
+add('ORCardCreatureBadges',{card:{...creature,showsThreat:false,classes:[{slug:'wizard',label:'Wizard',image:{url:'https://static.openrollclient.com/classes/wizard/portrait-thumb.png'}}]}})
 const prompts=['steam','steam-2015','xbox','playstation','keyboard']
 for(const device of prompts.keys()){
   const input=device===4?'enter':device===3?'face-cross':'face-a'
@@ -65,7 +74,7 @@ for(const entry of catalog.filter(c=>['UIListItem','UITabButton','UIItemTabButto
   add(entry.name,{...entry.props,selected:entry.name==='UIListItem'?true:entry.props.selected?0:1})
 }
 for(const selected of [false,true])add('UIListItem',{label:'Journal',selected,disabled:false,current:selected})
-const heights=fixtures.map(c=>(instruments.has(c.name)||c.name==='ORCardThumb')?432:c.name==='ORCardGlossary'?288:c.name==='UITreeNode'?288:144)
+const heights=fixtures.map(c=>(instruments.has(c.name)||mediaNames.includes(c.name)||['ORCardThumb','ORCardCreatureBadges'].includes(c.name))?432:c.name==='ORCardGlossary'?288:c.name==='UITreeNode'?288:144)
 const offsets=[0]
 for(const height of heights)offsets.push(offsets.at(-1)+height)
 const tags=fixtures.map((c,i)=>{
@@ -75,6 +84,8 @@ const slot=name==='ORCRarityFrame'?'Moonstone':body||''
 for(const tag of [name,...Array.from(slot.matchAll(/<([A-Z]\w*)/g),m=>m[1])])seen.add(tag)
 let text='<'+name+' {...'+JSON.stringify(props)+'} '+extra+'>'+slot+'</'+name+'>'
 if(name==='ORCardThumb')text='<div style="width:min(100%,'+(props.horizontal?420:240)+'px)">'+text+'</div>'
+if(mediaNames.includes(name))text='<div style="position:relative;isolation:isolate;width:min(100%,240px);aspect-ratio:3/4;overflow:hidden">'+text+'</div>'
+if(name==='ORCardCreatureBadges')text='<div style="width:min(100%,280px)"><orc-creature-card><orc-creature-face><orc-creature-art><MediaBackground image={{url:"https://static.openrollclient.com/creatures/ghoul/portrait.png"}} alt="Ghoul" kind={1}/></orc-creature-art><orc-creature-shade aria-hidden="true"></orc-creature-shade><orc-creature-vignette aria-hidden="true"><UINineSlice source="var(--orc-creature-material)" slice={128} width="1.55em"/></orc-creature-vignette>'+text+'</orc-creature-face></orc-creature-card></div>'
 if(name==='ORCardBrand')text='<div style="position:relative;width:min(100%,420px);height:5em;font-size:clamp(12px,3.5cqw,16px);background:var(--orc-ability-paper-texture) center/cover">'+text+'</div>'
 if(name==='ORCardGlossary')text='<div style="width:min(100%,600px);padding:1em;font-size:clamp(12px,3.5cqw,18px);background:var(--orc-ability-paper-texture) center/cover">'+text+'</div>'
 if(name==='ORCardNotation')text='<div style="font-size:1px;width:280px">'+text+'</div>'
@@ -103,11 +114,12 @@ for(const base of [true,false]){
  if(base)assert.ok(existsSync(join(root,prefix,path)),path)
  return 'import '+name+' from "'+(base?'#'+prefix+path:'@openrollclient/ui/'+name+'.svelte')+'"'
  }).join('\n')
+ const creatureStyle=base?'#lib/orc/components/ui/orcard/creature.css':'../node_modules/@openrollclient/ui/lib/orcard/creature.css'
  const containedStyle=base?'#lib/orc/components/ui/orcard/contained.css':'../node_modules/@openrollclient/ui/lib/orcard/contained.css'
  const objectStyle=base?'#lib/orc/components/ui/orcard/object.css':'../node_modules/@openrollclient/ui/lib/orcard/object.css'
  const treeStyle=base?'#lib/orc/components/ui/tree/tree.css':'../node_modules/@openrollclient/ui/lib/tree/tree.css'
  const windowStyle=base?'#lib/orc/components/ui/window/window.css':'@openrollclient/ui/window.css'
- writeFileSync(join(dir,'App.svelte'),'<script>\n'+imports+'\nimport "'+containedStyle+'"\nimport "'+objectStyle+'"\nimport "'+treeStyle+'"\nimport "'+windowStyle+'"\n</script>\n'+tags.join('\n'))
+ writeFileSync(join(dir,'App.svelte'),'<script>\n'+imports+'\nimport "'+creatureStyle+'"\nimport "'+containedStyle+'"\nimport "'+objectStyle+'"\nimport "'+treeStyle+'"\nimport "'+windowStyle+'"\n</script>\n'+tags.join('\n'))
  writeFileSync(join(dir,'index.html'),'<html data-theme="orc-dark"><body><div id="app"></div><script type="module" src="./main.js"></script></body></html>')
  writeFileSync(join(dir,'main.js'),"import '@openrollclient/ui/orc.css';"+"import {mount} from 'svelte';import '@openrollclient/ui/theme.css';import App from './App.svelte';"+(base?'':"import {configureOrcAssets} from '@openrollclient/ui/orc';import {installCardArt} from '../card-assets.js';configureOrcAssets();installCardArt();")+"mount(App,{target:document.querySelector('#app')})")
  cpSync('gallery/public/orc.png',join(dir,'public','orc.png'))
@@ -170,6 +182,8 @@ for(const base of [true,false]){
      await image.decode()
    }))
  })
+ await page.evaluate(()=>{for(const img of document.images)img.loading='eager'})
+ await page.waitForFunction(()=>[...document.querySelectorAll('ui-media img')].every(el=>el.closest('ui-media').dataset.image==='1')&&document.querySelector('img[alt="OpenRollClient"].opacity-100'),null,{timeout:15000})
  const marker=page.locator('orc-world-nameplate ui-icon')
  await marker.scrollIntoViewIfNeeded()
  await page.waitForFunction(el=>el.dataset.atlasReady==='1',await marker.elementHandle(),{timeout:7000})

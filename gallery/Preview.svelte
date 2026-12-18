@@ -108,8 +108,8 @@ const entity=$derived(item.card?defineCard({...item.card,view:props}):null)
 {#if item.name==='UIIconHolder'}<UIIconHolder {...props} ></UIIconHolder>{/if}
 {#if item.name==='UIChip'}<UIChip {...props} ></UIChip>{/if}
 {#if item.name==='UIMicroSubmenu'}<UIMicroSubmenu {...props} onopen={()=>props.open=true} onclose={()=>props.open=false} onselect={()=>props.open=false}></UIMicroSubmenu>{/if}
-{#if item.name==='MediaBackground'}<MediaBackground {...props} ></MediaBackground>{/if}
-{#if item.name==='BlurUpImage'}<BlurUpImage {...props} ></BlurUpImage>{/if}
+{#if item.name==='MediaBackground'}<div style="position:relative;isolation:isolate;width:min(100%,240px);aspect-ratio:3/4;overflow:hidden"><MediaBackground {...props} /></div>{/if}
+{#if item.name==='BlurUpImage'}<div style="position:relative;isolation:isolate;width:min(100%,240px);aspect-ratio:3/4;overflow:hidden"><BlurUpImage {...props} /></div>{/if}
 {#if item.name==='UIDial'}<UIDial {...props} onchange={v=>props.value=v}></UIDial>{/if}
 {#if item.name==='UIPolarInput'}<UIPolarInput {...props} onselect={i=>props.selected=i} onposition={(i,azimuth,elevation)=>Object.assign(props.markers[i],{azimuth,elevation})}></UIPolarInput>{/if}
 {#if item.name==='UITintWheel'}<UITintWheel {...props} onchange={(hue,strength)=>props.point={hue,strength,color:"hsl("+hue*360+" "+strength*100+"% 50%)"}}></UITintWheel>{/if}
@@ -129,7 +129,7 @@ const entity=$derived(item.card?defineCard({...item.card,view:props}):null)
 {#if item.name==='ORCardFeel'}<ORCardFeel {entity} view={entity.view} />{/if}
 {#if item.name==='ORCardCreature'}<ORCardCreature {entity} view={entity.view} variant={props.variant} />{/if}
 {#if item.name==='ORCardCreaturePaper'}<ORCardCreaturePaper {entity} view={entity.view} />{/if}
-{#if item.name==='ORCardCreatureBadges'}<ORCardCreatureBadges {...props} />{/if}
+{#if item.name==='ORCardCreatureBadges'}<div style="width:min(100%,280px)"><orc-creature-card><orc-creature-face><orc-creature-art><MediaBackground image={{url:"https://static.openrollclient.com/creatures/ghoul/portrait.png"}} alt="Ghoul" kind={1}/></orc-creature-art><orc-creature-shade aria-hidden="true"></orc-creature-shade><orc-creature-vignette aria-hidden="true"><UINineSlice source="var(--orc-creature-material)" slice={128} width="1.55em"/></orc-creature-vignette><ORCardCreatureBadges {...props} /></orc-creature-face></orc-creature-card></div>{/if}
 {#if item.name==='ORCardAbility'}<ORCardAbility {entity} view={entity.view} kind={0} variant={props.variant} />{/if}
 {#if item.name==='ORCardAbilityPaper'}<ORCardAbilityPaper {entity} view={entity.view} kind={0} variant="horizontal" />{/if}
 {#if item.name==='ORCardClass'}<ORCardClass {entity} view={entity.view} />{/if}

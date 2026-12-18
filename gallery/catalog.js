@@ -1069,6 +1069,7 @@ export const catalog=[
     "group": "Media",
     "name": "MediaBackground",
     "props": {
+      "eager": false,
       "image": {
         "url": "https://static.openrollclient.com/creatures/ghoul/portrait.png"
       },
@@ -1082,6 +1083,7 @@ export const catalog=[
     "group": "Media",
     "name": "BlurUpImage",
     "props": {
+      "class": "h-full w-full",
       "src": "https://static.openrollclient.com/creatures/ghoul/portrait.png",
       "alt": "OpenRollClient",
       "obscured": false,

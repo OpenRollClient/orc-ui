@@ -7,7 +7,7 @@ Source paths are relative to the game UI directory. Pixel checks cover isolated 
 | BackgroundSlideshow.svelte | BackgroundSlideshow | #BackgroundSlideshow | 0 | — |
 | badge/UIBadge.svelte | UIBadge | #UIBadge | 360 | — |
 | badge/UILockBadge.svelte | UILockBadge | #UILockBadge | 6 | — |
-| BlurUpImage.svelte | BlurUpImage | #BlurUpImage | 0 | — |
+| BlurUpImage.svelte | BlurUpImage | #BlurUpImage | 66 | — |
 | button/UIButton.svelte | UIButton | #UIButton | 300 | — |
 | button/UIIconButton.svelte | UIIconButton | #UIIconButton | 6 | — |
 | card-actions/UICardActionPopover.svelte | UICardActionPopover | #UICardActionPopover | 0 | — |
@@ -43,7 +43,7 @@ Source paths are relative to the game UI directory. Pixel checks cover isolated 
 | list/UIListItem.svelte | UIListItem | #UIListItem | 24 | — |
 | list/UIListRow.svelte | UIListRow | #UIListRow | 6 | — |
 | Logo.svelte | Logo | #Logo | 12 | — |
-| MediaBackground.svelte | MediaBackground | #MediaBackground | 0 | — |
+| MediaBackground.svelte | MediaBackground | #MediaBackground | 66 | — |
 | menu/UIContextMenu.svelte | UIContextMenu | #UIContextMenu | 0 | — |
 | menu/UIMenu.svelte | UIMenu | #UIMenu | 0 | — |
 | meter/UIMeter.svelte | UIMeter | #UIMeter | 78 | — |
@@ -61,7 +61,7 @@ Source paths are relative to the game UI directory. Pixel checks cover isolated 
 | orcard/ORCardContained.svelte | ORCardContained | #ORCardContained | 0 | — |
 | orcard/ORCardCorner.svelte | ORCardCorner | #ORCardCorner | 6 | — |
 | orcard/ORCardCreature.svelte | ORCardCreature | #ORCardCreature | 0 | — |
-| orcard/ORCardCreatureBadges.svelte | ORCardCreatureBadges | #ORCardCreatureBadges | 0 | — |
+| orcard/ORCardCreatureBadges.svelte | ORCardCreatureBadges | #ORCardCreatureBadges | 12 | — |
 | orcard/ORCardCreaturePaper.svelte | ORCardCreaturePaper | #ORCardCreaturePaper | 0 | — |
 | orcard/ORCardDesc.svelte | ORCardDesc | #ORCardDesc | 6 | — |
 | orcard/ORCardFeel.svelte | ORCardFeel | #ORCardFeel | 0 | — |
@@ -163,7 +163,7 @@ Source paths are relative to the game UI directory. Pixel checks cover isolated 
 | ../orc/turn-order/ORCTurnOrder.svelte | ORCTurnOrder | #ORCTurnOrder | 6 | — |
 | ../orc/vitals/ORCVitals.svelte | ORCVitals | #ORCVitals | 6 | — |
 
-The local release candidate includes 48 Labs routes and 157 preview examples. The 3D card world uses sample presentation data. Pixel checks compare 365 isolated cases across three palettes and two viewport widths. They cover 97 directly rendered exports. The two renders use the same skin assets. The complete game, remaining studies and actual consumer imports still require verification.
+The local release candidate includes 48 Labs routes and 157 preview examples. The 3D card world uses sample presentation data. Pixel checks compare 389 isolated cases across three palettes and two viewport widths. They cover 100 directly rendered exports. The two renders use the same skin assets. The complete game, remaining studies and actual consumer imports still require verification.
 
 ## Recheck the evidence
 

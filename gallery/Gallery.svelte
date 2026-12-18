@@ -109,6 +109,9 @@
     if(['UIWindowContent','UIWindowHeader','UIWindowFooter'].includes(item.name))markup='<ui-window class="embedded">'+markup+'</ui-window>'
     if(item.name==='UIQuickMenu')markup='<ui-shell-rail style="position:relative;display:block;width:20rem;height:22rem">'+markup+'</ui-shell-rail>'
     if(item.name==='UIVeil')markup='<div style="isolation:isolate;position:relative;padding:2rem">Expedition journal'+markup+'</div>'
+    if(['BlurUpImage','MediaBackground'].includes(item.name))markup='<div style="position:relative;isolation:isolate;width:min(100%,240px);aspect-ratio:3/4;overflow:hidden">'+markup+'</div>'
+    if(item.name==='ORCardCreatureBadges')names.push('MediaBackground','UINineSlice')
+    if(item.name==='ORCardCreatureBadges')markup='<div style="width:min(100%,280px)"><orc-creature-card><orc-creature-face><orc-creature-art><MediaBackground image={{url:"https://static.openrollclient.com/creatures/ghoul/portrait.png"}} alt="Ghoul" kind={1}/></orc-creature-art><orc-creature-shade aria-hidden="true"></orc-creature-shade><orc-creature-vignette aria-hidden="true"><UINineSlice source="var(--orc-creature-material)" slice={128} width="1.55em"/></orc-creature-vignette>'+markup+'</orc-creature-face></orc-creature-card></div>'
     if(item.name==='ORCardBrand')markup='<div style="position:relative;width:min(100%,420px);height:5em;font-size:clamp(12px,3.5cqw,16px);background:var(--orc-ability-paper-texture) center/cover">'+markup+'</div>'
     if(item.name==='ORCardGlossary')markup='<div style="width:min(100%,600px);padding:1em;font-size:clamp(12px,3.5cqw,18px);background:var(--orc-ability-paper-texture) center/cover">'+markup+'</div>'
     if(item.name==='ORCardNotation')markup='<div style="font-size:1px;width:280px">'+markup+'</div>'
@@ -196,7 +199,12 @@
         <h2>Properties</h2>
         <div class="fields">
           {#each Object.keys(item.props) as k}
-            {#if item.name==='ORCardNotation' && k==='parts'}
+            {#if item.name==='ORCardCreatureBadges' && k==='card'}
+              <label>Badge<select value={props.card.showsThreat?'threat':'class'} onchange={event=>props.card=event.currentTarget.value==='threat'?item.props.card:{...item.props.card,showsThreat:false,classes:[{slug:'wizard',label:'Wizard',image:{url:'https://static.openrollclient.com/classes/wizard/portrait-thumb.png'}}]}}>
+                <option value="threat">Threat</option>
+                <option value="class">Class</option>
+              </select></label>
+            {:else if item.name==='ORCardNotation' && k==='parts'}
               <label>Die<select value={props.parts[0].sides} onchange={e=>props.parts=[{...props.parts[0],sides:Number(e.currentTarget.value)}]}>
                 {#each [4,6,8,10,12,20] as sides}<option value={sides}>d{sides}</option>{/each}
               </select></label>

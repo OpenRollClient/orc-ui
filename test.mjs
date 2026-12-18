@@ -1,3 +1,4 @@
+import {verifyMedia} from './media-test.mjs'
 import {preview} from 'vite'
 import {chromium} from 'playwright'
 import {compile} from 'svelte/compiler'
@@ -9,6 +10,7 @@ assert.deepEqual(catalog.map(c=>c.name).sort(),Object.keys(pkg.exports).filter(f
 const server=process.env.GALLERY_URL?null:await preview({root:'gallery',preview:{host:'127.0.0.1'}})
 const browser=await chromium.launch(process.platform==='win32'?{channel:'chrome'}:{})
 try{
+await verifyMedia(browser,process.env.GALLERY_URL||server.resolvedUrls.local[0])
 const p=await browser.newPage({permissions:['clipboard-read','clipboard-write']})
 p.setDefaultTimeout(3400)
 const errors=[]
@@ -78,6 +80,13 @@ for(const [name,file] of [['Logo','logonat.webp'],['ORCardBrand','logonat.png']]
   await image.evaluate(el=>el.decode())
   assert.equal(await image.getAttribute('src'),'https://static.openrollclient.com/'+file)
 }
+await pick('ORCardCreatureBadges')
+await stage.locator('orc-creature-threat strong[aria-label="Threat 1"]').waitFor()
+await p.getByRole('combobox',{name:'Badge',exact:true}).selectOption('class')
+await stage.getByRole('img',{name:'Wizard'}).locator('img').evaluate(el=>el.decode())
+assert.equal(await stage.locator('orc-creature-threat').count(),0)
+await p.getByRole('combobox',{name:'Badge',exact:true}).selectOption('threat')
+assert.equal(await stage.locator('orc-creature-classes').count(),0)
 await pick('ORCardGlossary')
 assert.equal(await stage.locator('orc-card-reference dt').count(),2)
 assert.equal(await stage.locator('orc-card-reference ui-icon img[src*="/d6-"]').count(),2)
