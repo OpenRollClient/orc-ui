@@ -67,21 +67,21 @@ Source paths are relative to the game UI directory. Pixel checks cover isolated 
 | orcard/ORCardFeel.svelte | ORCardFeel | #ORCardFeel | 0 | — |
 | orcard/ORCardFooter.svelte | ORCardFooter | #ORCardFooter | 6 | — |
 | orcard/ORCardGlossary.svelte | ORCardGlossary | #ORCardGlossary | 12 | — |
-| orcard/ORCardHorizontal.svelte | ORCardHorizontal | #ORCardHorizontal | 0 | — |
+| orcard/ORCardHorizontal.svelte | ORCardHorizontal | #ORCardHorizontal | 12 | — |
 | orcard/ORCardIcon.svelte | ORCardIcon | #ORCardIcon | 6 | — |
-| orcard/ORCardIllustration.svelte | ORCardIllustration | #ORCardIllustration | 0 | — |
+| orcard/ORCardIllustration.svelte | ORCardIllustration | #ORCardIllustration | 24 | — |
 | orcard/ORCardItem.svelte | ORCardItem | #ORCardItem | 0 | — |
 | orcard/ORCardName.svelte | ORCardName | #ORCardName | 6 | — |
 | orcard/ORCardNotation.svelte | ORCardNotation | #ORCardNotation | 144 | — |
 | orcard/ORCardObject.svelte | ORCardObject | #ORCardObject | 0 | — |
 | orcard/ORCardPalette.svelte | ORCardPalette | #ORCardPalette | 6 | — |
 | orcard/ORCardPaperSurface.svelte | ORCardPaperSurface | #ORCardPaperSurface | 6 | — |
-| orcard/ORCardSmall.svelte | ORCardSmall | #ORCardSmall | 0 | — |
+| orcard/ORCardSmall.svelte | ORCardSmall | #ORCardSmall | 12 | — |
 | orcard/ORCardSpell.svelte | ORCardSpell | #ORCardSpell | 0 | — |
 | orcard/ORCardSpellDamage.svelte | ORCardSpellDamage | #ORCardSpellDamage | 0 | — |
 | orcard/ORCardThumb.svelte | ORCardThumb | #ORCardThumb | 84 | — |
-| orcard/ORCardTooltip.svelte | ORCardTooltip | #ORCardTooltip | 0 | — |
-| orcard/ORCardTrait.svelte | ORCardTrait | #ORCardTrait | 0 | — |
+| orcard/ORCardTooltip.svelte | ORCardTooltip | #ORCardTooltip | 12 | — |
+| orcard/ORCardTrait.svelte | ORCardTrait | #ORCardTrait | 36 | — |
 | orcard/ORCardWorldNameplate.svelte | ORCardWorldNameplate | #ORCardWorldNameplate | 6 | — |
 | orcard/PublicCreatureEntryCard.svelte | PublicCreatureEntryCard | #PublicCreatureEntryCard | 0 | — |
 | orcard/PublicEntryCard.svelte | PublicEntryCard | #PublicEntryCard | 0 | — |
@@ -163,10 +163,17 @@ Source paths are relative to the game UI directory. Pixel checks cover isolated 
 | ../orc/turn-order/ORCTurnOrder.svelte | ORCTurnOrder | #ORCTurnOrder | 6 | — |
 | ../orc/vitals/ORCVitals.svelte | ORCVitals | #ORCVitals | 6 | — |
 
-The local release candidate includes 48 Labs routes and 157 preview examples. The 3D card world uses sample presentation data. Pixel checks compare 389 isolated cases across three palettes and two viewport widths. They cover 100 directly rendered exports. The two renders use the same skin assets. The complete game, remaining studies and actual consumer imports still require verification.
+The local release candidate includes 48 Labs routes and 157 preview examples. The 3D card world uses sample presentation data. Pixel checks compare 405 isolated cases across three palettes and two viewport widths. They cover 105 directly rendered exports. The two renders use the same skin assets. The complete game, remaining studies and actual consumer imports still require verification.
 
 ## Recheck the evidence
 
-Set `ORC_FRONT_SRC` to the prepared game reference snapshot and `ORC_FRONT_STATIC` to the game static tree containing the generated atlas pages. The snapshot includes the original front sources plus the matching flags sources under `flags/` and the game input resolver, input types and navigation types under `core/`. Keep this private reference outside the package and public gallery.
+Set `ORC_FRONT_SRC` to the prepared game reference snapshot and `ORC_FRONT_STATIC` to the game static tree containing the generated atlas pages. The snapshot includes the original front sources plus the matching flags sources under `flags/` and the game input resolver, input types and navigation types under `core/`. Include the matching core ability, creature and item flags, localization modules and shared dependencies used by the original card renderers. Keep this private reference outside the package and public gallery.
 
 Use the same `EVIDENCE_DIR` for `npm run parity` and `node coverage.mjs`. The second command checks the two PNG grids for each palette and width against the recorded pixel hashes, verifies complete sample sets and checks the export and preview lists. After reviewing the images, use `node coverage.mjs --write` to refresh the counts. Game adoption requires separate evidence.
+
+## Card comparisons
+
+The game computes the Longsword theme from weapon and main-hand flags and a sample price of 15. The package receives the resolved labels, corner shape, colors and chips. These are illustrative inputs for presentation checks. The comparison does not exercise inventory or reveal logic in the game.
+
+The trait, race and background samples use the original game domain outlines. The reference build derives its Tailwind color utilities from the private game metadata. The gallery derives them independently from its public role list. Run `node card-roles.mjs --write` after changing that list. The release check rejects stale CSS, and the browser check requires three distinct border colors. The gallery supplies these host styles alongside version 0.2.2. Its copied trait example includes them.
+Still captures use Chromium software rendering in sRGB with CSS transitions and animations disabled before skin changes. The live preview and Labs suites exercise motion separately.

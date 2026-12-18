@@ -1330,8 +1330,9 @@ export const catalog=[
     "name": "ORCardSmall",
     "group": "Cards",
     "body": "",
-    "extra": "{entity} view={entity.view} kind={entity.kind}",
+    "extra": "{entity} view={entity.view} kind={entity.kind} large={props.large}",
     "props": {
+      "large": false,
       "name": "Longsword",
       "description": "A versatile blade with a straight, double-edged point.",
       "flavor": "From the old watchtower.",
@@ -1406,8 +1407,9 @@ export const catalog=[
     "name": "ORCardHorizontal",
     "group": "Cards",
     "body": "",
-    "extra": "{entity} view={entity.view} kind={entity.kind}",
+    "extra": "{entity} view={entity.view} kind={entity.kind} compact={props.compact}",
     "props": {
+      "compact": false,
       "name": "Longsword",
       "description": "A versatile blade with a straight, double-edged point.",
       "flavor": "From the old watchtower.",
@@ -1480,6 +1482,7 @@ export const catalog=[
   },
   {
     "name": "ORCardTooltip",
+    "width": 480,
     "group": "Cards",
     "body": "",
     "extra": "{entity} view={entity.view} kind={entity.kind}",
@@ -2087,8 +2090,9 @@ export const catalog=[
     "name": "ORCardIllustration",
     "group": "Cards",
     "body": "",
-    "extra": "view={entity.view} kind={entity.kind} variant=\"card\"",
+    "extra": "view={entity.view} kind={entity.kind} variant={props.variant}",
     "props": {
+      "variant": "card",
       "name": "Longsword",
       "description": "A versatile blade with a straight, double-edged point.",
       "flavor": "From the old watchtower.",
@@ -2153,8 +2157,11 @@ export const catalog=[
     "name": "ORCardTrait",
     "group": "Cards",
     "body": "",
-    "extra": "{entity} view={entity.view} domain=\"trait\"",
+    "extra": "{entity} view={entity.view} domain={props.domain}",
     "props": {
+      "domain": "trait",
+      "prestige": false,
+      "requirements": false,
       "name": "Ember",
       "description": "A light in the dark.",
       "flavor": "From the old watchtower.",
@@ -3254,3 +3261,26 @@ export const catalog=[
     "extra": ""
   }
 ]
+
+// A host supplies the resolved appearance. This example represents a main-hand weapon.
+const longswordTheme={
+  outline:{border:'border-amber-300/40',text:'text-amber-100'},
+  corner:{bg:'from-red-400 to-red-800',clip:'polygon(50% 0, 100% 50%, 50% 100%, 0 50%)',icon:'',text:'Weap',masked:false},
+  banner:{text:'Main Hand',masked:false},
+  chips:['Weapon','Main Hand','15g'].map(text=>({text,masked:false}))
+}
+for(const example of catalog){
+  if(example.card?.kind==='item'&&example.props.name==='Longsword')example.card.theme=longswordTheme
+}
+
+export const outlines={
+  class:{border:'border-amber-400/60',text:'text-amber-200'},
+  race:{border:'border-emerald-400/60',text:'text-emerald-200'},
+  background:{border:'border-sky-400/60',text:'text-sky-200'},
+  trait:{border:'border-violet-400/60',text:'text-violet-200'}
+}
+export function presentation(item,props){
+  if(item.name!=='ORCardTrait')return item.card
+  return {...item.card,kind:props.domain,theme:{...item.card.theme,outline:outlines[props.domain]},
+    prestige:props.prestige,requirements:props.requirements}
+}

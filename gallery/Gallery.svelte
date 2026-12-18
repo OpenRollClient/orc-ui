@@ -1,5 +1,5 @@
 <script>
-  import { catalog } from "./catalog.js";
+  import { catalog, presentation } from "./catalog.js";
   import {EUiWindowFlags,EUiWindowMotion,EUiTabStripFlags,BLEND_PAPERS,UIInput as InputSample, EUiInputKind, EUiInputDensity, EUiInputFlags, EUiButtonFlags} from '@openrollclient/ui'
   import {
     EUiTone, EUiIconName, EUiIconAppearance, EUiIconHolder, EUiIconHolderVariant,
@@ -8,6 +8,8 @@
     EUiBadgeMotionFlags, EUiMeterMotionFlags, EUiTileVariant, EUiFieldLayout, EOrcRarity, EOrcInventoryDensity
   } from '@openrollclient/ui'
   import {INPUT_DEVICES, loadInputBundle, EUiInputIconFlags} from '@openrollclient/ui'
+  import './card-roles.css'
+  import roleStyles from './card-roles.css?raw'
   import cardSetup from './card-assets.js?raw'
   const prompt=$derived(item.name==='UIInputIcon'||item.name==='UIInputButton')
   const bundle=$derived(prompt?loadInputBundle(props.device):null)
@@ -19,6 +21,8 @@
   }
   const binary={Off:0,On:1}
   const choices={
+    ORCardTrait:{domain:{Trait:'trait',Race:'race',Background:'background'}},
+    ORCardIllustration:{variant:{Card:'card',Tiny:'tiny',Horizontal:'horizontal',Tooltip:'tooltip'}},
     ORCardThumb:{kind:{Spell:'spell',Creature:'creature',Item:'item',Class:'class',Race:'race',Background:'background',Trait:'trait'}},
     UIBadge:{tone:EUiTone,density:EUiInputDensity,cut:EUiBadgeCut,ornament:EUiBadgeOrnament,
       round:binary,rarity:{None:0,...EOrcRarity},obscured:binary},
@@ -120,8 +124,8 @@
       markup='<UIList semantic><li>'+markup+'</li></UIList>'
     }
     if(item.name==='UITreeNode')markup='<ui-tree style="height:8rem;width:100%">'+markup+'</ui-tree>'
-    const init=item.name==='UIWindow'?'let open=$state(true)\n':item.card?'let props=$state('+JSON.stringify(props).replaceAll('<','\\u003c')+')\nconst entity=$derived(defineCard({...'+JSON.stringify(item.card)+',view:props}))\n':item.extra.includes('props.')?'let props=$state('+JSON.stringify(props).replaceAll('<','\\u003c')+')\n':''
-    return '<script>\n import { '+names.join(', ')+" } from '@openrollclient/ui'\n import {configureOrcAssets} from '@openrollclient/ui/orc'\n configureOrcAssets()\n"+(item.group==='Cards'?cardSetup.replace('export function','function')+'\ninstallCardArt()\n':'')+" import '@openrollclient/ui/orc.css'\n import '@openrollclient/ui/skins.css'\n import '@openrollclient/ui/theme.css'\n import '@openrollclient/ui/window.css'\n import {onMount} from 'svelte'\n onMount(()=>{document.documentElement.dataset.theme='"+theme+"';document.documentElement.dataset.uiPalette='"+skin+"'})\n"+(item.name==='UITreeNode'?"import '@openrollclient/ui/UIBranchTree.svelte'\n":"")+init+"<"+'/script>\n'+markup
+    const init=item.name==='UIWindow'?'let open=$state(true)\n':item.card?'let props=$state('+JSON.stringify(props).replaceAll('<','\\u003c')+')\nconst entity=$derived(defineCard({...'+JSON.stringify(presentation(item,props))+',view:props}))\n':item.extra.includes('props.')?'let props=$state('+JSON.stringify(props).replaceAll('<','\\u003c')+')\n':''
+    return '<script>\n import { '+names.join(', ')+" } from '@openrollclient/ui'\n import {configureOrcAssets} from '@openrollclient/ui/orc'\n configureOrcAssets()\n"+(item.group==='Cards'?cardSetup.replace('export function','function')+'\ninstallCardArt()\n':'')+" import '@openrollclient/ui/orc.css'\n import '@openrollclient/ui/skins.css'\n import '@openrollclient/ui/theme.css'\n import '@openrollclient/ui/window.css'\n import {onMount} from 'svelte'\n onMount(()=>{document.documentElement.dataset.theme='"+theme+"';document.documentElement.dataset.uiPalette='"+skin+"'})\n"+(item.name==='UITreeNode'?"import '@openrollclient/ui/UIBranchTree.svelte'\n":"")+init+"<"+'/script>\n'+markup+(item.name==='ORCardTrait'?'\n<style>:global {'+roleStyles+'}</style>':'')
   }
   $effect(()=>{document.documentElement.dataset.theme=theme;document.documentElement.dataset.uiPalette=skin})
   async function copy(text, key) {

@@ -1,10 +1,11 @@
 <script>
+import {presentation} from './catalog.js'
 import {BLEND_PAPERS,EOrcCardDisplayFlags,EUiButtonFlags,EUiIconName} from '@openrollclient/ui'
 import {ORCComparisonTip,ORCEntityTip,ORCInventory,ORCLootReveal,ORCLog,ORCMinimap,ORCPortrait,ORCRarityFrame,ORCResourceCounter,ORCRoster,ORCStatusIcons,ORCTimer,ORCTurnOrder,ORCVitals} from '@openrollclient/ui'
 import {UIItemGroup,UIItem,UICardHandSlideshow,EntryORCard,PublicEntryCard,PublicCreatureEntryCard,UICardTalentTree,UIHolder,UIPresetPicker,UIThemeSelect,UIWindowTabHints,UITabWindow,UITabGroup,BackgroundSlideshow,ORCardBlend,UICardActionPopover,UICardActions,UIInputIcon,UIInputButton,defineCard,ORCard,ORCardSmall,ORCardHorizontal,ORCardTooltip,ORCardContained,ORCardGlossary,ORCardCorner,ORCardThumb,ORCardFeel,ORCardCreature,ORCardCreaturePaper,ORCardCreatureBadges,ORCardAbility,ORCardAbilityPaper,ORCardClass,ORCardObject,ORCardSpell,ORCardItem,ORCardNotation,ORCardIllustration,ORCardTrait,ORCardSpellDamage,ORCGlossaryTip,UIDial,UIPolarInput,UITintWheel,UIColorRail,UIBranchTree,UITreeNode,Logo,ORCardBrand,UISecret,UIQuickMenu,UIItemShelf,UIStepper,UIListItem,UITabButton,UIItemTabButton,ORCardFooter,UIDeckTile,UIIconHolder,UIChip,UIMicroSubmenu,MediaBackground,BlurUpImage,UIButton,UIIconButton,UIToolButton,UITooltip,UIMenu,UIContextMenu,Icon,UIKbd,UIWindow,UIWindowHeader,UIWindowFooter,UIWindowContent,UIWindowAction,UIVeil,UIPanel,UIPanelSection,UIInput,UITextarea,UINumber,UISlider,UIDropdown,UICheck,UIToggle,UIField,UIFieldGroup,UISwatch,UISwatchGrid,UIRadialInput,UIMeter,UIProgressRing,UIBadge,UILockBadge,UIStatusBar,UIStat,UIReadout,UIToast,UINotice,UIContentLoading,UIStateMark,UINewMark,UIBudgetMeter,UILevelBanner,UIHeading,UILabel,UIList,UIListRow,UIAccordion,UIDisclosure,UIPresence,UIVisualRoot,UINineSlice,UIToolbar,UIToolbarGroup,UIToolbarSeparator,UIMicroGroup,UIPaletteBrowser,UIBreadcrumb,UITree,UIPagination,UICarousel,ORCardName,ORCardBanner,ORCardDesc,ORCardIcon,ORCardPalette,ORCardWorldNameplate,ORCardArtFrame,ORCardPaperSurface,CardTypeIcon,UIQuickMenuCards,UISlotCard,UISlot,UITile,UITileGrid,UITileGroup,UIDeckRow,UITalentNameplate,UITalentBubble,UIRequirementChain} from '@openrollclient/ui'
 let open=$state(true)
 let {item,props=$bindable(),caption}=$props()
-const entity=$derived(item.card?defineCard({...item.card,view:props}):null)
+const entity=$derived(item.card?defineCard({...presentation(item,props),view:props}):null)
 </script>
 {#if item.name==='UIButton'}{#if props.flags & EUiButtonFlags.Icon}
   <UIButton {...props} label={caption || 'Search'}><Icon name={EUiIconName.Search}/></UIButton>
@@ -119,8 +120,8 @@ const entity=$derived(item.card?defineCard({...item.card,view:props}):null)
 {#if item.name==='Logo'}<Logo {...props} ></Logo>{/if}
 {#if item.name==='ORCardBrand'}<div style="position:relative;width:min(100%,420px);height:5em;font-size:clamp(12px,3.5cqw,16px);background:var(--orc-ability-paper-texture) center/cover"><ORCardBrand {...props} /></div>{/if}
 {#if item.name==='ORCard'}<ORCard {entity} variant={props.variant} />{/if}
-{#if item.name==='ORCardSmall'}<ORCardSmall {entity} view={entity.view} kind={entity.kind} />{/if}
-{#if item.name==='ORCardHorizontal'}<ORCardHorizontal {entity} view={entity.view} kind={entity.kind} />{/if}
+{#if item.name==='ORCardSmall'}<ORCardSmall {entity} view={entity.view} kind={entity.kind} large={props.large} />{/if}
+{#if item.name==='ORCardHorizontal'}<ORCardHorizontal {entity} view={entity.view} kind={entity.kind} compact={props.compact} />{/if}
 {#if item.name==='ORCardTooltip'}<ORCardTooltip {entity} view={entity.view} kind={entity.kind} />{/if}
 {#if item.name==='ORCardContained'}<ORCardContained {entity} view={entity.view} kind={entity.kind} />{/if}
 {#if item.name==='ORCardGlossary'}<div style="width:min(100%,600px);padding:1em;font-size:clamp(12px,3.5cqw,18px);background:var(--orc-ability-paper-texture) center/cover"><ORCardGlossary {...props} /></div>{/if}
@@ -137,8 +138,8 @@ const entity=$derived(item.card?defineCard({...item.card,view:props}):null)
 {#if item.name==='ORCardSpell'}<ORCardSpell {entity} view={entity.view} variant={props.variant} />{/if}
 {#if item.name==='ORCardItem'}<ORCardItem {entity} view={entity.view} variant={props.variant} />{/if}
 {#if item.name==='ORCardNotation'}<div style="font-size:1px;width:280px"><ORCardNotation {...props} /></div>{/if}
-{#if item.name==='ORCardIllustration'}<ORCardIllustration view={entity.view} kind={entity.kind} variant="card" />{/if}
-{#if item.name==='ORCardTrait'}<ORCardTrait {entity} view={entity.view} domain="trait" />{/if}
+{#if item.name==='ORCardIllustration'}<ORCardIllustration view={entity.view} kind={entity.kind} variant={props.variant} />{/if}
+{#if item.name==='ORCardTrait'}<ORCardTrait {entity} view={entity.view} domain={props.domain} />{/if}
 {#if item.name==='ORCardSpellDamage'}<ORCardSpellDamage {entity} view={entity.view} rangeLabel="30 ft" />{/if}
 {#if item.name==='ORCGlossaryTip'}<ORCGlossaryTip {...props} />{/if}
 {#if item.name==='UIInputButton'}<UIInputButton {...props} ></UIInputButton>{/if}

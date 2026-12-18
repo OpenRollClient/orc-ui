@@ -80,6 +80,44 @@ for(const [name,file] of [['Logo','logonat.webp'],['ORCardBrand','logonat.png']]
   await image.evaluate(el=>el.decode())
   assert.equal(await image.getAttribute('src'),'https://static.openrollclient.com/'+file)
 }
+await pick('ORCardSmall')
+await stage.getByText('Main Hand',{exact:true}).waitFor()
+assert.equal(await stage.locator('orc-card-flavor').count(),0)
+await p.getByRole('checkbox',{name:'large',exact:true}).check()
+await stage.getByText('From the old watchtower.',{exact:true}).waitFor()
+assert.ok((await p.locator('code').innerText()).includes('large={props.large}'))
+await pick('ORCardHorizontal')
+await stage.getByText('15g',{exact:true}).waitFor()
+await p.getByRole('checkbox',{name:'compact',exact:true}).check()
+await stage.locator('.horizontal-card[data-compact]').waitFor()
+await pick('ORCardTrait')
+const borders=new Set()
+for(const domain of ['background','race','trait']){
+  await p.getByRole('combobox',{name:'domain',exact:true}).selectOption(domain)
+  const label=stage.getByText(new RegExp('^'+domain+'$','i'))
+  await label.waitFor()
+  const color=await label.evaluate(el=>getComputedStyle(el).borderTopColor)
+  borders.add(color)
+}
+assert.equal(borders.size,3,'Trait domains require three distinct border colors')
+for(const flag of ['prestige','requirements']){
+  const checkbox=p.getByRole('checkbox',{name:flag,exact:true})
+  await checkbox.check()
+  await stage.getByText(new RegExp('^'+flag+'$','i')).waitFor()
+  assert.ok((await p.locator('code').innerText()).includes('"'+flag+'":true'))
+  await checkbox.uncheck()
+  assert.equal(await stage.getByText(new RegExp('^'+flag+'$','i')).count(),0)
+}
+await pick('ORCardIllustration')
+for(const variant of ['tiny','horizontal','tooltip','card']){
+  await p.getByRole('combobox',{name:'variant',exact:true}).selectOption(variant)
+  const art=stage.locator('orc-card-illustration[data-variant="'+variant+'"]')
+  await art.locator('img[alt="Longsword"]').evaluate(el=>el.decode())
+  const box=await art.boundingBox()
+  const ratio=variant==='tiny'?1:variant==='horizontal'?25/12:variant==='tooltip'?6/1.9:3/4
+  assert.ok(Math.abs(box.width/box.height-ratio)<0.01,JSON.stringify({variant,box,ratio}))
+  assert.equal(await art.locator('orc-tiny-corners').count(),variant==='tiny'?1:0)
+}
 await pick('ORCardCreatureBadges')
 await stage.locator('orc-creature-threat strong[aria-label="Threat 1"]').waitFor()
 await p.getByRole('combobox',{name:'Badge',exact:true}).selectOption('class')

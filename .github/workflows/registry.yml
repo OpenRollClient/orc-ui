@@ -17,6 +17,7 @@ jobs:
       - run: npm ci
       - run: npm --prefix gallery ci
       - run: npx playwright install --with-deps chromium
+      - run: node card-roles.mjs
       - run: npm run check
       - run: npm run build
       - run: npm run verify:release -- --gallery-only

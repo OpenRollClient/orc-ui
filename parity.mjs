@@ -6,7 +6,8 @@ import assert from 'node:assert/strict'
 import {mkdirSync,readFileSync,writeFileSync,cpSync,mkdtempSync,existsSync} from 'node:fs'
 import {resolve,join} from 'node:path'
 import {createHash} from 'node:crypto'
-import {catalog} from './gallery/catalog.js'
+import {gameRoles} from './card-roles.mjs'
+import {catalog,presentation} from './gallery/catalog.js'
 const root=process.env.ORC_FRONT_SRC
 assert.ok(root,'Set ORC_FRONT_SRC to the original game front/src directory')
 const output=resolve(process.env.EVIDENCE_DIR||'../ui-evidence')
@@ -57,6 +58,18 @@ for(const name of mediaNames){
 const creature=catalog.find(c=>c.name==='ORCardCreatureBadges').props.card
 add('ORCardCreatureBadges',{card:creature})
 add('ORCardCreatureBadges',{card:{...creature,showsThreat:false,classes:[{slug:'wizard',label:'Wizard',image:{url:'https://static.openrollclient.com/classes/wizard/portrait-thumb.png'}}]}})
+const faces=['ORCardSmall','ORCardHorizontal','ORCardTooltip','ORCardIllustration','ORCardTrait']
+for(const name of faces){
+ const entry=catalog.find(c=>c.name===name)
+ const variants=name==='ORCardIllustration'?['card','tiny','horizontal','tooltip']:['base','alternate']
+ for(const variant of variants){
+   for(const domain of name==='ORCardTrait'?['trait','race','background']:[undefined]){
+     const alternate=variant==='alternate'
+     const props={...entry.props,variant,...(domain?{domain,prestige:alternate,requirements:alternate}:{})}
+     fixtures.push({...entry,card:presentation(entry,props),props})
+   }
+ }
+}
 const prompts=['steam','steam-2015','xbox','playstation','keyboard']
 for(const device of prompts.keys()){
   const input=device===4?'enter':device===3?'face-cross':'face-a'
@@ -74,7 +87,7 @@ for(const entry of catalog.filter(c=>['UIListItem','UITabButton','UIItemTabButto
   add(entry.name,{...entry.props,selected:entry.name==='UIListItem'?true:entry.props.selected?0:1})
 }
 for(const selected of [false,true])add('UIListItem',{label:'Journal',selected,disabled:false,current:selected})
-const heights=fixtures.map(c=>(instruments.has(c.name)||mediaNames.includes(c.name)||['ORCardThumb','ORCardCreatureBadges'].includes(c.name))?432:c.name==='ORCardGlossary'?288:c.name==='UITreeNode'?288:144)
+const heights=fixtures.map(c=>(faces.includes(c.name)||instruments.has(c.name)||mediaNames.includes(c.name)||['ORCardThumb','ORCardCreatureBadges'].includes(c.name))?432:c.name==='ORCardGlossary'?288:c.name==='UITreeNode'?288:144)
 const offsets=[0]
 for(const height of heights)offsets.push(offsets.at(-1)+height)
 const tags=fixtures.map((c,i)=>{
@@ -89,9 +102,18 @@ if(name==='ORCardCreatureBadges')text='<div style="width:min(100%,280px)"><orc-c
 if(name==='ORCardBrand')text='<div style="position:relative;width:min(100%,420px);height:5em;font-size:clamp(12px,3.5cqw,16px);background:var(--orc-ability-paper-texture) center/cover">'+text+'</div>'
 if(name==='ORCardGlossary')text='<div style="width:min(100%,600px);padding:1em;font-size:clamp(12px,3.5cqw,18px);background:var(--orc-ability-paper-texture) center/cover">'+text+'</div>'
 if(name==='ORCardNotation')text='<div style="font-size:1px;width:280px">'+text+'</div>'
+if(faces.includes(name)){
+ const alternate=props.variant==='alternate'
+ const width=props.variant==='horizontal'?420:c.width
+ const attrs=name==='ORCardTrait'?'domain="'+props.domain+'"':name==='ORCardIllustration'?'kind="item" variant="'+props.variant+'"':'kind="item"'
+ const size=name==='ORCardSmall'&&alternate?'large':name==='ORCardHorizontal'&&alternate?'compact':''
+ const card={...c.card,prestige:alternate,requirements:alternate,view:{...props,artists:alternate?'Studio':''}}
+ const entity=name==='ORCardIllustration'?'':'entity={face.entity}'
+ text='{#each [present('+JSON.stringify(card)+')] as face}<div style="width:min(100%,'+width+'px)"><'+name+' '+entity+' view={face.view} '+attrs+' '+size+' /></div>{/each}'
+}
 if(name==='UIVeil')text='<span>Expedition journal</span>'+text
 if(name.startsWith('UIWindow'))text='<ui-window class="embedded">'+text+'</ui-window>'
-if(instruments.has(name)||extra.includes('props.')){
+if(!faces.includes(name)&&(instruments.has(name)||extra.includes('props.'))){
   text='{#each ['+JSON.stringify(props)+'] as props}<div class="instrument"><'+name+' {...props} '+extra+' /></div>{/each}'
 }
 if(name==='UIListItem'&&props.current!==undefined){
@@ -101,9 +123,9 @@ if(name==='UIListItem'&&props.current!==undefined){
 if(name==='UITreeNode')text='<ui-tree style="height:8rem;width:100%">'+text+'</ui-tree>'
 return '<section style="height:'+heights[i]+'px" data-case="'+i+'">'+text+'</section>'
 })
-const css='.instrument{width:min(100%,320px)}section[data-case]{display:grid;place-items:center;position:relative;isolation:isolate;overflow:hidden;transform:translateZ(0);height:144px;width:100%;background:var(--color-surface);padding:16px;container-type:inline-size}section[data-case]>ui-window{position:relative;width:100%;height:auto}body{margin:0}*{caret-color:transparent!important}'
+const css='.instrument{width:min(100%,320px)}section[data-case]{display:grid;place-items:center;position:relative;isolation:isolate;overflow:hidden;transform:translateZ(0);height:144px;width:100%;background:var(--color-surface);padding:16px;container-type:inline-size}section[data-case]>ui-window{position:relative;width:100%;height:auto}body{margin:0}*,*::before,*::after{caret-color:transparent!important;transition:none!important;animation:none!important}'
 const evidence=[]
-const browser=await chromium.launch(process.platform==='win32'?{channel:'chrome'}:{})
+const browser=await chromium.launch({...(process.platform==='win32'?{channel:'chrome'}:{}),args:['--disable-gpu','--force-color-profile=srgb','--disable-skia-runtime-opts']})
 try{
 for(const base of [true,false]){
  const label=base?'game':'package'
@@ -114,12 +136,22 @@ for(const base of [true,false]){
  if(base)assert.ok(existsSync(join(root,prefix,path)),path)
  return 'import '+name+' from "'+(base?'#'+prefix+path:'@openrollclient/ui/'+name+'.svelte')+'"'
  }).join('\n')
+ const presenter=base?`import {EItemTaxonomyFlags,EItemSlotFlags} from '@openrollclient/core/items/flags'
+ import {EAbilityExtraFlags} from '@openrollclient/core/abilities/flags'
+ function present({kind,view,prestige,requirements}){
+   const entity=kind==='item'?{type:EItemTaxonomyFlags.Weapon,flags_slots:EItemSlotFlags.MainHand,price:15}:
+     {flags_extra:prestige?EAbilityExtraFlags.Prestige:0,criteria_usage:requirements?[{}]:[]}
+   return {entity,view:{name:view.name,flavor:view.flavor,artists:view.artists,nameMasked:false,
+     desc:{text:view.description,obscured:false},image:view.art?{url:view.art}:undefined,has:()=>true}}
+ }`:`import {defineCard} from '@openrollclient/ui'
+ function present(data){const entity=defineCard(data);return {entity,view:entity.view}}`
  const creatureStyle=base?'#lib/orc/components/ui/orcard/creature.css':'../node_modules/@openrollclient/ui/lib/orcard/creature.css'
+ writeFileSync(join(dir,'roles.css'),base?gameRoles(root):readFileSync('gallery/card-roles.css'))
  const containedStyle=base?'#lib/orc/components/ui/orcard/contained.css':'../node_modules/@openrollclient/ui/lib/orcard/contained.css'
  const objectStyle=base?'#lib/orc/components/ui/orcard/object.css':'../node_modules/@openrollclient/ui/lib/orcard/object.css'
  const treeStyle=base?'#lib/orc/components/ui/tree/tree.css':'../node_modules/@openrollclient/ui/lib/tree/tree.css'
  const windowStyle=base?'#lib/orc/components/ui/window/window.css':'@openrollclient/ui/window.css'
- writeFileSync(join(dir,'App.svelte'),'<script>\n'+imports+'\nimport "'+creatureStyle+'"\nimport "'+containedStyle+'"\nimport "'+objectStyle+'"\nimport "'+treeStyle+'"\nimport "'+windowStyle+'"\n</script>\n'+tags.join('\n'))
+ writeFileSync(join(dir,'App.svelte'),'<script>\n'+imports+'\nimport "./roles.css"\n'+presenter+'\nimport "'+creatureStyle+'"\nimport "'+containedStyle+'"\nimport "'+objectStyle+'"\nimport "'+treeStyle+'"\nimport "'+windowStyle+'"\n</script>\n'+tags.join('\n'))
  writeFileSync(join(dir,'index.html'),'<html data-theme="orc-dark"><body><div id="app"></div><script type="module" src="./main.js"></script></body></html>')
  writeFileSync(join(dir,'main.js'),"import '@openrollclient/ui/orc.css';"+"import {mount} from 'svelte';import '@openrollclient/ui/theme.css';import App from './App.svelte';"+(base?'':"import {configureOrcAssets} from '@openrollclient/ui/orc';import {installCardArt} from '../card-assets.js';configureOrcAssets();installCardArt();")+"mount(App,{target:document.querySelector('#app')})")
  cpSync('gallery/public/orc.png',join(dir,'public','orc.png'))
@@ -171,7 +203,7 @@ for(const base of [true,false]){
  await page.setViewportSize({width,height:780})
  await page.evaluate(value=>{document.documentElement.dataset.uiPalette=value},palette)
  await page.evaluate(()=>Promise.all([...document.fonts].filter(f=>f.status==='loading').map(f=>f.loaded)))
- await page.evaluate(async()=>{document.body.getBoundingClientRect();await Promise.all(document.getAnimations().filter(a=>a instanceof CSSTransition).map(a=>a.finished.catch(()=>{})))})
+ await page.evaluate(async()=>{document.body.getBoundingClientRect();await document.fonts.ready})
  await page.evaluate(async()=>{
    const styles=getComputedStyle(document.documentElement)
    await Promise.all(['--orc-ability-paper-texture','--orc-ability-paper-tear'].map(async key=>{
