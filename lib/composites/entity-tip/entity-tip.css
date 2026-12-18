@@ -1,0 +1,11 @@
+orc-entity-tip {
+  display: inline;
+}
+
+/* The card needs a container context: ORCard's tooltip tier sizes in cqw. */
+orc-entity-tip-card {
+  display: block;
+  width: 32.4rem;
+  max-width: 100%;
+  container-type: inline-size;
+}

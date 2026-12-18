@@ -1,0 +1,21 @@
+orc-compare {
+  display: flex;
+  gap: 0.7em;
+}
+
+orc-compare-pane {
+  display: flex;
+  flex-direction: column;
+  width: 8em;
+}
+
+orc-compare-pane::before {
+  content: attr(data-kicker);
+  margin-bottom: 0.35em;
+  font-family: var(--font-display);
+  font-size: 0.7em;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-ink-faint);
+}

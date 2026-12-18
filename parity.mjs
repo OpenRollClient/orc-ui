@@ -14,9 +14,10 @@ mkdirSync(output,{recursive:true})
 const pkg=JSON.parse(readFileSync('gallery/node_modules/@openrollclient/ui/package.json'))
 const canonical='lib/orc/components/ui'
 const sha=b=>createHash('sha256').update(b).digest('hex')
-const skip=new Set('UIDial UIPolarInput UITintWheel UIColorRail UIBranchTree UITreeNode Logo ORCardBrand UISecret UIQuickMenu UIItemShelf UIStepper UIListItem UITabButton UIItemTabButton ORCardFooter UIDeckTile UIIconHolder UIChip UIMicroSubmenu MediaBackground BlurUpImage UIWindowAction UIWindow UIIconButton UIToolButton Icon UIMenu UIContextMenu UIPanel UIPanelSection UIStat UIToast UINotice UIBadge UILockBadge UIInput UINumber UITextarea UISlider UIDropdown UIRadialInput UITalentBubble UIDeckRow UIRequirementChain UITile UITileGroup UIListRow UIPagination UICarousel ORCardPalette ORCardWorldNameplate ORCardIcon ORCardName ORCardDesc ORCardBanner CardTypeIcon UIList UITileGrid UIField ORCardPaperSurface'.split(' '))
-const fixtures=catalog.filter(c=>c.group!=='Selection'&&c.group!=='Composition'&&!c.card&&!['ORCardThumb','ORCardGlossary','ORCardCorner','ORCardNotation','ORCGlossaryTip','ORCardCreatureBadges'].includes(c.name)&&!skip.has(c.name))
+const skip=new Set('UIDial UIPolarInput UITintWheel UIColorRail UIBranchTree UITreeNode Logo ORCardBrand UISecret UIQuickMenu UIItemShelf UIStepper UIListItem UITabButton UIItemTabButton ORCardFooter UIDeckTile UIIconHolder UIMicroSubmenu MediaBackground BlurUpImage UIWindowAction UIWindow UIToolButton Icon UIMenu UIContextMenu UIPanel UIPanelSection UIStat UIToast UINotice UIBadge UILockBadge UIInput UINumber UITextarea UISlider UIDropdown UIRadialInput UITalentBubble UIDeckRow UIRequirementChain UITile UITileGroup UIListRow UIPagination UICarousel ORCardPalette ORCardWorldNameplate ORCardIcon ORCardName ORCardDesc ORCardBanner CardTypeIcon UIList UITileGrid UIField ORCardPaperSurface'.split(' '))
+const fixtures=catalog.filter(c=>(c.group!=='Composites'||['ORCLog','ORCVitals','ORCTurnOrder','ORCMinimap','ORCResourceCounter','ORCRarityFrame'].includes(c.name))&&c.group!=='Selection'&&c.group!=='Composition'&&!c.card&&!['ORCardThumb','ORCardGlossary','ORCardCorner','ORCardNotation','ORCGlossaryTip','ORCardCreatureBadges'].includes(c.name)&&!skip.has(c.name))
 const seen=new Set()
+for(const rarity of [0,1024,2048,8192,16384,32768,17408,40960])add('ORCRarityFrame',{rarity})
 function add(name,props){fixtures.push({...catalog.find(c=>c.name===name),props})}
 for(let appearance=0;appearance<3;appearance++)for(let intent=0;intent<4;intent++)for(let density=0;density<3;density++)add('UIButton',{appearance,intent,density})
 for(let props of [{disabled:true},{disabled:true,focusableWhenDisabled:true},{loading:true},{flags:4}])add('UIButton',props)
@@ -24,7 +25,7 @@ for(let tone=0;tone<6;tone++)for(const segments of [0,8])add('UIMeter',{label:'H
 for(let variant=0;variant<6;variant++)for(let value of [1,2])fixtures.push({name:'UIItemGroup',props:{variant,value},body:'<UIItem data="a" flag={1}>Scout</UIItem><UIItem data="b" flag={2}>Guide</UIItem>',extra:''})
 const tags=fixtures.map((c,i)=>{
 const {name,body,extra,props}=c
-const slot=body||''
+const slot=name==='ORCRarityFrame'?'Moonstone':body||''
 for(const tag of [name,...Array.from(slot.matchAll(/<([A-Z]\w*)/g),m=>m[1])])seen.add(tag)
 let text='<'+name+' {...'+JSON.stringify(props)+'} '+extra+'>'+slot+'</'+name+'>'
 if(name==='UIVeil')text='<span>Expedition journal</span>'+text
@@ -39,8 +40,8 @@ for(const base of [true,false]){
  const label=base?'game':'package'
  const dir=mkdtempSync(resolve('gallery/.parity-'))
  const imports=[...seen].map(name=>{
- const path=pkg.exports['./'+name+'.svelte'].slice(6)
- const prefix=path.startsWith('base/')?'lib/orc/components/':canonical+'/'
+ const path=pkg.exports['./'+name+'.svelte'].slice(6).replace(/^composites\//,'orc/')
+ const prefix=(path.startsWith('base/')||path.startsWith('orc/'))?'lib/orc/components/':canonical+'/'
  if(base)assert.ok(existsSync(join(root,prefix,path)),path)
  return 'import '+name+' from "'+(base?'#'+prefix+path:'@openrollclient/ui/'+name+'.svelte')+'"'
  }).join('\n')
@@ -68,8 +69,10 @@ for(const base of [true,false]){
  await page.setViewportSize({width,height:780})
  await page.evaluate(value=>{document.documentElement.dataset.uiPalette=value},palette)
  await page.evaluate(()=>Promise.all([...document.fonts].filter(f=>f.status==='loading').map(f=>f.loaded)))
+ await page.evaluate(async()=>{document.body.getBoundingClientRect();await Promise.all(document.getAnimations().filter(a=>a instanceof CSSTransition).map(a=>a.finished.catch(()=>{})))})
  const suffix=palette+'-'+width+'.png'
  await page.evaluate(()=>Promise.all([...document.images].map(i=>i.decode().catch(()=>{}))))
+ await page.evaluate(()=>new Promise(done=>requestAnimationFrame(()=>requestAnimationFrame(()=>done()))))
  const image=await page.screenshot({fullPage:true,animations:'disabled'})
  writeFileSync(join(output,label+'-'+suffix),image)
  if(base)continue

@@ -1,0 +1,89 @@
+orc-inventory {
+  display: block;
+}
+
+orc-inventory[data-density='1'] {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+orc-inventory-empty {
+  font-family: var(--font-ui);
+  font-size: 0.625rem;
+  letter-spacing: 0.04em;
+  color: var(--color-ink-faint);
+}
+
+orc-inventory[data-density='0'] {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.4rem;
+  overflow-y: auto;
+  padding: 0.1rem;
+}
+
+orc-inventory[data-density='0'] orc-inventory-row {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  min-width: 0;
+  width: 100%;
+  padding: 0.25rem;
+  border: 1px solid var(--ui-frame-line-soft);
+  border-radius: 0.5rem;
+  background: var(--color-surface-raised);
+  color: var(--color-ink);
+  cursor: pointer;
+  transition:
+    border-color 140ms ease,
+    box-shadow 180ms ease;
+}
+
+orc-inventory[data-density='0'] orc-inventory-row:hover {
+  border-color: var(--color-action);
+  box-shadow: 0 0 0.6em color-mix(in srgb, var(--color-action) 30%, transparent);
+}
+
+orc-inventory[data-density='0'] orc-inventory-row:focus-visible {
+  outline: 2px solid var(--color-focus-ring);
+  outline-offset: 2px;
+}
+
+orc-inventory[data-density='0'] orc-inventory-row[data-disabled='1'] {
+  opacity: 0.5;
+}
+
+orc-inventory[data-density='0'] orc-inventory-row[data-disabled='1'],
+orc-inventory[data-density='0'] orc-inventory-row[data-disabled='1']:hover {
+  cursor: not-allowed;
+  border-color: var(--ui-frame-line-soft);
+  box-shadow: none;
+}
+
+orc-inventory[data-density='0'] orc-inventory-row > span {
+  font-family: var(--font-display);
+  font-size: 0.625rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-align: center;
+  color: var(--color-ink-muted);
+}
+
+orc-inventory[data-density='1'] ui-chip {
+  max-width: 8rem;
+  padding: 0.05rem 0.35rem;
+  font-size: 0.625rem;
+}
+
+orc-inventory[data-density='1'] ui-chip > span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+orc-inventory[data-density='1'] ui-chip > b {
+  color: var(--color-action-text);
+}

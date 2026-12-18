@@ -2980,5 +2980,381 @@ export const catalog=[
     },
     "extra": "bind:value={props.value}",
     "body": "<UIItem data=\"a\" flag={1}>Scout</UIItem><UIItem data=\"b\" flag={2}>Guide</UIItem>"
+  },
+  {
+    "group": "Composites",
+    "name": "ORCComparisonTip",
+    "props": {
+      "name": "Longsword",
+      "description": "A versatile blade with a straight, double-edged point.",
+      "flavor": "From the old watchtower.",
+      "masked": false,
+      "variant": "card",
+      "art": "https://static.openrollclient.com/items/longsword/portrait.png"
+    },
+    "body": "{#snippet children({describedBy})}<UIButton {describedBy}>Inspect longsword</UIButton>{/snippet}",
+    "extra": "{entity} against={defineCard({...entity,view:{...props,name:\"Dagger\",art:\"https://static.openrollclient.com/items/dagger/portrait.png\"}})}",
+    "card": {
+      "kind": "item",
+      "facts": {
+        "notation": [
+          {
+            "text": "1d8",
+            "sides": 0
+          }
+        ],
+        "defense": "",
+        "school": null,
+        "rarity": {
+          "key": "common",
+          "label": "Common"
+        },
+        "effects": [
+          {
+            "key": "slashing",
+            "label": "Slashing"
+          }
+        ],
+        "equipment": null,
+        "shape": null,
+        "range": "",
+        "handling": [],
+        "action": null,
+        "category": "Weapon",
+        "price": "15",
+        "currency": "gp",
+        "weight": "3",
+        "weightUnit": "lb",
+        "counter": null
+      },
+      "theme": {
+        "corner": {
+          "bg": "bg-amber-700",
+          "clip": "",
+          "icon": "",
+          "text": "2",
+          "masked": false
+        },
+        "outline": {
+          "border": "border-amber-500",
+          "text": "text-amber-500"
+        },
+        "banner": {
+          "text": "Scout",
+          "masked": false
+        },
+        "chips": []
+      }
+    }
+  },
+  {
+    "group": "Composites",
+    "name": "ORCEntityTip",
+    "props": {
+      "name": "Longsword",
+      "description": "A versatile blade with a straight, double-edged point.",
+      "flavor": "From the old watchtower.",
+      "masked": false,
+      "variant": "card",
+      "art": "https://static.openrollclient.com/items/longsword/portrait.png"
+    },
+    "body": "{#snippet children({describedBy})}<UIButton {describedBy}>Inspect longsword</UIButton>{/snippet}",
+    "extra": "link=\"[[items/longsword|Longsword]]\" resolve={async () => entity}",
+    "card": {
+      "kind": "item",
+      "facts": {
+        "notation": [
+          {
+            "text": "1d8",
+            "sides": 0
+          }
+        ],
+        "defense": "",
+        "school": null,
+        "rarity": {
+          "key": "common",
+          "label": "Common"
+        },
+        "effects": [
+          {
+            "key": "slashing",
+            "label": "Slashing"
+          }
+        ],
+        "equipment": null,
+        "shape": null,
+        "range": "",
+        "handling": [],
+        "action": null,
+        "category": "Weapon",
+        "price": "15",
+        "currency": "gp",
+        "weight": "3",
+        "weightUnit": "lb",
+        "counter": null
+      },
+      "theme": {
+        "corner": {
+          "bg": "bg-amber-700",
+          "clip": "",
+          "icon": "",
+          "text": "2",
+          "masked": false
+        },
+        "outline": {
+          "border": "border-amber-500",
+          "text": "text-amber-500"
+        },
+        "banner": {
+          "text": "Scout",
+          "masked": false
+        },
+        "chips": []
+      }
+    }
+  },
+  {
+    "group": "Composites",
+    "name": "ORCInventory",
+    "props": {
+      "rows": [
+        {
+          "key": "sword",
+          "label": "Longsword",
+          "quantity": 1,
+          "disabledReason": ""
+        },
+        {
+          "key": "dagger",
+          "label": "Dagger",
+          "quantity": 2,
+          "disabledReason": "Equipped"
+        }
+      ],
+      "density": 0
+    },
+    "body": "",
+    "extra": ""
+  },
+  {
+    "group": "Composites",
+    "name": "ORCLootReveal",
+    "props": {
+      "rows": [
+        {
+          "key": "sword",
+          "label": "Longsword",
+          "quantity": 1,
+          "disabledReason": ""
+        },
+        {
+          "key": "dagger",
+          "label": "Dagger",
+          "quantity": 2,
+          "disabledReason": "Equipped"
+        }
+      ],
+      "open": 1
+    },
+    "body": "",
+    "extra": "bind:open={props.open}"
+  },
+  {
+    "group": "Composites",
+    "name": "ORCLog",
+    "props": {
+      "rows": [
+        {
+          "key": "1",
+          "kind": 0,
+          "text": "A door opens",
+          "at": 3600000
+        },
+        {
+          "key": "2",
+          "kind": 1,
+          "text": "Roll for initiative",
+          "at": 3610000
+        }
+      ],
+      "maxHeight": "16rem"
+    },
+    "body": "",
+    "extra": ""
+  },
+  {
+    "group": "Composites",
+    "name": "ORCMinimap",
+    "props": {
+      "radius": 10,
+      "size": 180,
+      "rows": [
+        {
+          "key": "a",
+          "kind": 1,
+          "x": 3,
+          "z": 2
+        },
+        {
+          "key": "b",
+          "kind": 2,
+          "x": -3,
+          "z": 5
+        },
+        {
+          "key": "c",
+          "kind": 0,
+          "x": 1,
+          "z": -4
+        }
+      ]
+    },
+    "body": "",
+    "extra": ""
+  },
+  {
+    "group": "Composites",
+    "name": "ORCPortrait",
+    "props": {
+      "image": {
+        "url": "https://static.openrollclient.com/classes/wizard/portrait-thumb.png"
+      },
+      "alt": "Wizard",
+      "down": 0
+    },
+    "body": "",
+    "extra": ""
+  },
+  {
+    "group": "Composites",
+    "name": "ORCRarityFrame",
+    "props": {
+      "rarity": 4096
+    },
+    "body": "<UIChip>Moonstone</UIChip>",
+    "extra": ""
+  },
+  {
+    "group": "Composites",
+    "name": "ORCResourceCounter",
+    "props": {
+      "rows": [
+        {
+          "key": "gold",
+          "label": "Gold",
+          "amount": 24,
+          "tone": 0
+        },
+        {
+          "key": "silver",
+          "label": "Silver",
+          "amount": 12,
+          "tone": 1
+        }
+      ]
+    },
+    "body": "",
+    "extra": ""
+  },
+  {
+    "group": "Composites",
+    "name": "ORCRoster",
+    "props": {
+      "expanded": 1,
+      "rows": [
+        {
+          "key": "a",
+          "label": "Wizard",
+          "sub": "Level 4",
+          "selected": 1,
+          "down": 0,
+          "portrait": {
+            "url": "https://static.openrollclient.com/classes/wizard/portrait-thumb.png"
+          }
+        },
+        {
+          "key": "b",
+          "label": "Ghoul",
+          "sub": "Enemy",
+          "selected": 0,
+          "down": 1,
+          "portrait": {
+            "url": "https://static.openrollclient.com/creatures/ghoul/portrait-thumb.png"
+          }
+        }
+      ]
+    },
+    "body": "",
+    "extra": ""
+  },
+  {
+    "group": "Composites",
+    "name": "ORCStatusIcons",
+    "props": {
+      "rows": [
+        {
+          "key": "b",
+          "label": "Blessed",
+          "meaning": "A blessing protects you.",
+          "tone": 1
+        },
+        {
+          "key": "f",
+          "label": "Frozen",
+          "meaning": "Movement is restricted.",
+          "tone": 2
+        }
+      ]
+    },
+    "body": "",
+    "extra": ""
+  },
+  {
+    "group": "Composites",
+    "name": "ORCTimer",
+    "props": {
+      "label": "Your turn"
+    },
+    "body": "",
+    "extra": "deadline={Date.now()+30000}"
+  },
+  {
+    "group": "Composites",
+    "name": "ORCTurnOrder",
+    "props": {
+      "entries": [
+        {
+          "key": "1",
+          "label": "Wizard",
+          "current": 1
+        },
+        {
+          "key": "2",
+          "label": "Ghoul",
+          "current": 0
+        }
+      ]
+    },
+    "body": "",
+    "extra": ""
+  },
+  {
+    "group": "Composites",
+    "name": "ORCVitals",
+    "props": {
+      "hp": 13,
+      "hpMax": 20,
+      "resources": [
+        {
+          "resource": "mana",
+          "label": "Mana",
+          "value": 3,
+          "maximum": 5,
+          "suffix": ""
+        }
+      ]
+    },
+    "body": "",
+    "extra": ""
   }
 ]

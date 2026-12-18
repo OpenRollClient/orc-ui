@@ -1,4 +1,13 @@
 export const labs={
+"roster":{title:"Roster",load:()=>import('./roster.svelte')},
+"vitals":{title:"Vitals",load:()=>import('./vitals.svelte')},
+"turn-order":{title:"Turn Order",load:()=>import('./turn-order.svelte')},
+"timer":{title:"Timer",load:()=>import('./timer.svelte')},
+"status":{title:"Status",load:()=>import('./status.svelte')},
+"resources":{title:"Resources",load:()=>import('./resources.svelte')},
+"rarity":{title:"Rarity",load:()=>import('./rarity.svelte')},
+"loot":{title:"Loot",load:()=>import('./loot.svelte')},
+"inventory":{title:"Inventory",load:()=>import('./inventory.svelte')},
 "deck":{title:"Deck and requirements",load:()=>import('./deck.svelte')},
 "tree":{title:"Branch tree",load:()=>import('./tree.svelte')},
 "radial":{title:"Radial controls",load:()=>import('./radial.svelte')},

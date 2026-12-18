@@ -1,0 +1,62 @@
+orc-loot {
+  position: relative;
+  display: block;
+}
+
+orc-loot[data-open='1'] {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  padding: 1rem 1rem 3.5rem;
+}
+
+orc-loot[data-open='1'] > ui-visual-root {
+  position: absolute;
+  inset: 0;
+}
+
+orc-loot[data-open='1'] > ui-button {
+  position: absolute;
+  bottom: 1.25rem;
+  left: 50%;
+  translate: -50% 0;
+  z-index: 1;
+}
+
+orc-loot-card {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 7.5rem;
+  min-width: 0;
+  padding: 0.4rem;
+  border: 1px solid var(--color-stroke);
+  border-radius: 0.5rem;
+  background: var(--color-surface-raised);
+  color: var(--color-ink);
+  animation: loot-card-in 360ms cubic-bezier(0.34, 1.4, 0.64, 1) backwards;
+  animation-delay: calc(var(--i, 0) * 140ms);
+}
+
+orc-loot-card > span {
+  font-size: 0.625rem;
+  text-align: center;
+  color: var(--color-ink-muted);
+}
+
+@keyframes loot-card-in {
+  from {
+    opacity: 0;
+    translate: 0 14px;
+    scale: 0.9;
+  }
+
+  to {
+    opacity: 1;
+    translate: 0 0;
+    scale: 1;
+  }
+}

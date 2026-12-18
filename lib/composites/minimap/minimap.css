@@ -1,0 +1,33 @@
+orc-minimap {
+  display: block;
+  inline-size: var(--minimap-size, 160px);
+  block-size: var(--minimap-size, 160px);
+}
+
+orc-minimap svg {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+}
+
+orc-minimap [data-part='rim'] {
+  fill: color-mix(in srgb, var(--color-surface) 40%, transparent);
+  stroke: var(--color-stroke);
+  stroke-width: 1.5;
+}
+
+orc-minimap [data-part='dot'] {
+  fill: var(--color-ink-faint);
+}
+
+orc-minimap [data-part='dot'][data-kind='0'] {
+  fill: var(--color-ink-muted);
+}
+
+orc-minimap [data-part='dot'][data-kind='1'] {
+  fill: var(--color-action);
+}
+
+orc-minimap [data-part='dot'][data-kind='2'] {
+  fill: var(--color-rarity-legendary);
+}

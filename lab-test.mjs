@@ -34,6 +34,22 @@ for(id of Object.keys(labs)){
  await details.getByRole('button',{name:labs[id].title,exact:true}).click()
  const lab=p.locator('[data-lab="'+id+'"]')
  await lab.locator('ui-lab-page').waitFor({state:'attached'})
+ if(id==='rarity'){
+   const roles=await lab.locator('orc-rarity').evaluateAll(items=>items.map(el=>el.dataset.rarity))
+   assert.deepEqual(roles,['common','uncommon','rare','veryrare','legendary','artifact','legendary','artifact',''])
+ }
+ if(id==='loot'){
+   await lab.getByRole('button',{name:'Open',exact:true}).click()
+   await lab.locator('orc-loot-card').nth(3).waitFor()
+   await lab.getByRole('button',{name:'Continue',exact:true}).click()
+   await lab.getByText('done echoes: 1').waitFor()
+   await lab.locator('orc-loot-card').first().waitFor({state:'detached'})
+   await lab.getByText('done echoes: 1').waitFor()
+ }
+ if(id==='roster'){
+   await lab.getByRole('button',{name:'Rowan'}).press('Enter')
+   await lab.getByText('picked: a').waitFor()
+ }
  if(id==='radial'){
 
    for(const [name,count] of [['Three',3],['Eight',8],['Six',6]]){

@@ -1,0 +1,42 @@
+orc-rarity {
+  display: block;
+  padding: 0.5em 0.65em;
+  border: 1px solid var(--color-stroke);
+  border-radius: 0.5rem;
+}
+
+orc-rarity[data-rarity='common'] {
+  border-color: color-mix(in srgb, var(--color-rarity-common) 45%, var(--color-stroke));
+  box-shadow: 0 0 0.8em color-mix(in srgb, var(--color-rarity-common) 18%, transparent);
+}
+
+orc-rarity[data-rarity='uncommon'] {
+  border-color: color-mix(in srgb, var(--color-rarity-uncommon) 45%, var(--color-stroke));
+  box-shadow: 0 0 0.8em color-mix(in srgb, var(--color-rarity-uncommon) 18%, transparent);
+}
+
+orc-rarity[data-rarity='rare'] {
+  border-color: color-mix(in srgb, var(--color-rarity-rare) 45%, var(--color-stroke));
+  box-shadow: 0 0 0.8em color-mix(in srgb, var(--color-rarity-rare) 18%, transparent);
+}
+
+orc-rarity[data-rarity='veryrare'] {
+  border-color: color-mix(in srgb, var(--color-rarity-veryrare) 45%, var(--color-stroke));
+  box-shadow: 0 0 0.8em color-mix(in srgb, var(--color-rarity-veryrare) 18%, transparent);
+}
+
+orc-rarity[data-rarity='legendary'] {
+  border-color: color-mix(in srgb, var(--color-rarity-legendary) 45%, var(--color-stroke));
+  box-shadow: 0 0 0.8em color-mix(in srgb, var(--color-rarity-legendary) 18%, transparent);
+}
+
+orc-rarity[data-rarity='artifact'] {
+  border-color: color-mix(in srgb, var(--color-rarity-artifact) 45%, var(--color-stroke));
+  box-shadow: 0 0 0.8em color-mix(in srgb, var(--color-rarity-artifact) 18%, transparent);
+}
+
+orc-rarity {
+  transition:
+    border-color 140ms ease,
+    box-shadow 140ms ease;
+}

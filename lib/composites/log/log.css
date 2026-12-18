@@ -1,0 +1,48 @@
+orc-log {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  overflow-y: auto;
+  padding: 0.35rem;
+  border: 1px solid var(--ui-frame-line-soft);
+  border-radius: 0.35rem;
+  background: var(--ui-plate-veil);
+  color: var(--color-ink);
+  box-shadow: var(--ui-plate-shadow);
+  backdrop-filter: blur(6px);
+}
+
+orc-log-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.2rem 0.4rem;
+  border-left: 2px solid var(--ui-frame-line-soft);
+  border-radius: 0.2rem;
+  background: color-mix(in srgb, var(--color-surface-raised) 55%, transparent);
+  color: var(--color-ink);
+  font-family: var(--font-ui);
+  font-size: 0.6875rem;
+}
+
+orc-log-row[data-kind='0'] {
+  border-left-color: var(--color-danger);
+}
+
+orc-log-row[data-kind='1'] {
+  border-left-color: var(--color-action);
+}
+
+orc-log-row > span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+orc-log-row > time {
+  flex: none;
+  font-size: 0.625rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-ink-faint);
+}

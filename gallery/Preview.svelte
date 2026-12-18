@@ -1,4 +1,5 @@
 <script>
+import {ORCComparisonTip,ORCEntityTip,ORCInventory,ORCLootReveal,ORCLog,ORCMinimap,ORCPortrait,ORCRarityFrame,ORCResourceCounter,ORCRoster,ORCStatusIcons,ORCTimer,ORCTurnOrder,ORCVitals} from '@openrollclient/ui'
 import {UIItemGroup,UIItem,UICardHandSlideshow,EntryORCard,PublicEntryCard,PublicCreatureEntryCard,UICardTalentTree,UIHolder,UIPresetPicker,UIThemeSelect,UIWindowTabHints,UITabWindow,UITabGroup,BackgroundSlideshow,ORCardBlend,UICardActionPopover,UICardActions,UIInputIcon,UIInputButton,defineCard,ORCard,ORCardSmall,ORCardHorizontal,ORCardTooltip,ORCardContained,ORCardGlossary,ORCardCorner,ORCardThumb,ORCardFeel,ORCardCreature,ORCardCreaturePaper,ORCardCreatureBadges,ORCardAbility,ORCardAbilityPaper,ORCardClass,ORCardObject,ORCardSpell,ORCardItem,ORCardNotation,ORCardIllustration,ORCardTrait,ORCardSpellDamage,ORCGlossaryTip,UIDial,UIPolarInput,UITintWheel,UIColorRail,UIBranchTree,UITreeNode,Logo,ORCardBrand,UISecret,UIQuickMenu,UIItemShelf,UIStepper,UIListItem,UITabButton,UIItemTabButton,ORCardFooter,UIDeckTile,UIIconHolder,UIChip,UIMicroSubmenu,MediaBackground,BlurUpImage,UIButton,UIIconButton,UIToolButton,UITooltip,UIMenu,UIContextMenu,Icon,UIKbd,UIWindow,UIWindowHeader,UIWindowFooter,UIWindowContent,UIWindowAction,UIVeil,UIPanel,UIPanelSection,UIInput,UITextarea,UINumber,UISlider,UIDropdown,UICheck,UIToggle,UIField,UIFieldGroup,UISwatch,UISwatchGrid,UIRadialInput,UIMeter,UIProgressRing,UIBadge,UILockBadge,UIStatusBar,UIStat,UIReadout,UIToast,UINotice,UIContentLoading,UIStateMark,UINewMark,UIBudgetMeter,UILevelBanner,UIHeading,UILabel,UIList,UIListRow,UIAccordion,UIDisclosure,UIPresence,UIVisualRoot,UINineSlice,UIToolbar,UIToolbarGroup,UIToolbarSeparator,UIMicroGroup,UIPaletteBrowser,UIBreadcrumb,UITree,UIPagination,UICarousel,ORCardName,ORCardBanner,ORCardDesc,ORCardIcon,ORCardPalette,ORCardWorldNameplate,ORCardArtFrame,ORCardPaperSurface,CardTypeIcon,UIQuickMenuCards,UISlotCard,UISlot,UITile,UITileGrid,UITileGroup,UIDeckRow,UITalentNameplate,UITalentBubble,UIRequirementChain} from '@openrollclient/ui'
 let {item,props=$bindable(),caption}=$props()
 const entity=$derived(item.card?defineCard({...item.card,view:props}):null)
@@ -147,3 +148,17 @@ const entity=$derived(item.card?defineCard({...item.card,view:props}):null)
 {#if item.name==='UICardHandSlideshow'}<UICardHandSlideshow items={[{id:"one",label:props.name,entity},{id:"two",label:"Second",entity:{...entity,view:{...entity.view,name:"Second"}}}]} variant={props.variant}></UICardHandSlideshow>{/if}
 {#if item.name==='UIItem'}<UIItem {...props} onSelect={()=>props.selected=!props.selected}>{props.data}</UIItem>{/if}
 {#if item.name==='UIItemGroup'}<UIItemGroup {...props} bind:value={props.value}><UIItem data="a" flag={1}>Scout</UIItem><UIItem data="b" flag={2}>Guide</UIItem></UIItemGroup>{/if}
+{#if item.name==='ORCComparisonTip'}<ORCComparisonTip  {entity} against={defineCard({...entity,view:{...props,name:"Dagger",art:"https://static.openrollclient.com/items/dagger/portrait.png"}})}>{#snippet children({describedBy})}<UIButton {describedBy}>Inspect longsword</UIButton>{/snippet}</ORCComparisonTip>{/if}
+{#if item.name==='ORCEntityTip'}<ORCEntityTip  link="[[items/longsword|Longsword]]" resolve={async () => entity}>{#snippet children({describedBy})}<UIButton {describedBy}>Inspect longsword</UIButton>{/snippet}</ORCEntityTip>{/if}
+{#if item.name==='ORCInventory'}<ORCInventory {...props} ></ORCInventory>{/if}
+{#if item.name==='ORCLootReveal'}<ORCLootReveal {...props} bind:open={props.open}></ORCLootReveal>{/if}
+{#if item.name==='ORCLog'}<ORCLog {...props} ></ORCLog>{/if}
+{#if item.name==='ORCMinimap'}<ORCMinimap {...props} ></ORCMinimap>{/if}
+{#if item.name==='ORCPortrait'}<ORCPortrait {...props} ></ORCPortrait>{/if}
+{#if item.name==='ORCRarityFrame'}<ORCRarityFrame {...props} ><UIChip>Moonstone</UIChip></ORCRarityFrame>{/if}
+{#if item.name==='ORCResourceCounter'}<ORCResourceCounter {...props} ></ORCResourceCounter>{/if}
+{#if item.name==='ORCRoster'}<ORCRoster {...props} ></ORCRoster>{/if}
+{#if item.name==='ORCStatusIcons'}<ORCStatusIcons {...props} ></ORCStatusIcons>{/if}
+{#if item.name==='ORCTimer'}<ORCTimer {...props} deadline={Date.now()+30000}></ORCTimer>{/if}
+{#if item.name==='ORCTurnOrder'}<ORCTurnOrder {...props} ></ORCTurnOrder>{/if}
+{#if item.name==='ORCVitals'}<ORCVitals {...props} ></ORCVitals>{/if}

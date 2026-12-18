@@ -1,15 +1,15 @@
 <script lang="ts">
-  import type { IUiTreeNode, IUiTreeWords } from '../node_modules/@openrollclient/ui/lib/tree/types.ts'
+  import type { IUiTreeNode, IUiTreeWords } from '@openrollclient/ui'
 
-  import type { IUiRadialAxis, IUiRadialChange } from '../node_modules/@openrollclient/ui/lib/radial/types.ts'
+  import type { IUiRadialAxis, IUiRadialChange } from '@openrollclient/ui'
 
   import { UIButton } from '@openrollclient/ui'
   import { Icon } from '@openrollclient/ui'
   import { EUiIconName } from '@openrollclient/ui'
-  import { EUiTreePresentation, EUiTreeState, UI_TREE_NODE_DEFAULTS } from '../node_modules/@openrollclient/ui/lib/tree/types.ts'
+  import { EUiTreePresentation, EUiTreeState, UI_TREE_NODE_DEFAULTS } from '@openrollclient/ui'
   import { UIBranchTree as UITree } from '@openrollclient/ui'
 
-  import { EUiRadialTone } from '../node_modules/@openrollclient/ui/lib/radial/types.ts'
+  import { EUiRadialTone } from '@openrollclient/ui'
   import { UIRadialInput } from '@openrollclient/ui'
   import './workbench.css'
 

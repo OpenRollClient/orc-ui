@@ -1,10 +1,10 @@
 <script lang="ts">
-  import type { IUiTreeNode, IUiTreeWords } from '../node_modules/@openrollclient/ui/lib/tree/types.ts'
+  import type { IUiTreeNode, IUiTreeWords } from '@openrollclient/ui'
 
   import { UICheck } from '@openrollclient/ui'
   import { Icon } from '@openrollclient/ui'
   import { EUiIconName } from '@openrollclient/ui'
-  import { EUiTreeState, UI_TREE_NODE_DEFAULTS } from '../node_modules/@openrollclient/ui/lib/tree/types.ts'
+  import { EUiTreeState, UI_TREE_NODE_DEFAULTS } from '@openrollclient/ui'
   import { UIBranchTree as UITree } from '@openrollclient/ui'
   import ShowcaseSection from './ShowcaseSection.svelte'
 

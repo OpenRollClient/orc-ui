@@ -1,12 +1,12 @@
 <script lang="ts">
-  import { EUiRequirementActionFlags } from '../node_modules/@openrollclient/ui/lib/deck/types.ts'
+  import { EUiRequirementActionFlags } from '@openrollclient/ui'
   import { UIBudgetMeter } from '@openrollclient/ui'
   import { UIDeckRow } from '@openrollclient/ui'
   import { UIDeckTile } from '@openrollclient/ui'
   import { UILevelBanner } from '@openrollclient/ui'
   import { UIRequirementChain } from '@openrollclient/ui'
   import { EUiIconName } from '@openrollclient/ui'
-  import { EUiTreeState } from '../node_modules/@openrollclient/ui/lib/tree/types.ts'
+  import { EUiTreeState } from '@openrollclient/ui'
   import ShowcaseSection from './ShowcaseSection.svelte'
 
   interface ITile {

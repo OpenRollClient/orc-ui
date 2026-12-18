@@ -1,3 +1,5 @@
+import { configureBadgeRoles } from './badge/domain'
+import { badgeRarityRole, badgeSchoolRole } from './badge/orc-roles'
 import locations from './icon/locations.json'
 import { configureUI } from './host'
 import { registerIconAtlas } from './icon/atlas'
@@ -22,6 +24,7 @@ export function orcPortrait(path:string,thumbnail=false):string{
 }
 /** Install once before mounting. Cross-origin sprites use image decoding and native caching. */
 export function configureOrcAssets(options:Parameters<typeof configureUI>[0]={}):void {
+ configureBadgeRoles({rarity:badgeRarityRole,school:badgeSchoolRole})
  const root=options.assetBase??(()=>app)
  const resolve=(path:string)=>new URL(path.replace(/^\//,''),root()).href
  const placeholder=resolve('game-icons/painted/placeholder.png')

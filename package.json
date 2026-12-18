@@ -164,7 +164,21 @@
     "./orc": "./lib/orc-assets.ts",
     "./orc.css": "./lib/orc.css",
     "./lab.css": "./lib/lab.css",
-    "./skins.css": "./lib/skins.css"
+    "./skins.css": "./lib/skins.css",
+    "./ORCComparisonTip.svelte": "./lib/composites/compare/ORCComparisonTip.svelte",
+    "./ORCEntityTip.svelte": "./lib/composites/entity-tip/ORCEntityTip.svelte",
+    "./ORCInventory.svelte": "./lib/composites/inventory/ORCInventory.svelte",
+    "./ORCLog.svelte": "./lib/composites/log/ORCLog.svelte",
+    "./ORCLootReveal.svelte": "./lib/composites/loot/ORCLootReveal.svelte",
+    "./ORCMinimap.svelte": "./lib/composites/minimap/ORCMinimap.svelte",
+    "./ORCPortrait.svelte": "./lib/composites/portrait/ORCPortrait.svelte",
+    "./ORCRarityFrame.svelte": "./lib/composites/rarity/ORCRarityFrame.svelte",
+    "./ORCResourceCounter.svelte": "./lib/composites/resources/ORCResourceCounter.svelte",
+    "./ORCRoster.svelte": "./lib/composites/roster/ORCRoster.svelte",
+    "./ORCStatusIcons.svelte": "./lib/composites/status/ORCStatusIcons.svelte",
+    "./ORCTimer.svelte": "./lib/composites/timer/ORCTimer.svelte",
+    "./ORCTurnOrder.svelte": "./lib/composites/turn-order/ORCTurnOrder.svelte",
+    "./ORCVitals.svelte": "./lib/composites/vitals/ORCVitals.svelte"
   },
   "peerDependencies": {
     "svelte": "^5.20.0"
