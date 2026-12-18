@@ -24,9 +24,10 @@ try{
  await card.dispatchEvent('pointerenter',{pointerType:'touch'})
  await page.waitForTimeout(100)
  assert.equal(await card.evaluate(node=>node.style.transform),'')
- const report=await measureCard(page)
+ const profile=process.env.CARD_PROFILE ? await (await import('./card-perf.mjs')).profileCard(page) : undefined
+ const report=await measureCard(page,process.env.CARD_EVIDENCE_DIR)
  assert.deepEqual(errors,[])
- console.log(JSON.stringify(report))
+ console.log(JSON.stringify({...report,profile}))
 }finally{
  await browser?.close()
  await server.close()

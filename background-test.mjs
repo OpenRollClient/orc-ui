@@ -14,7 +14,7 @@ export async function verifyBackground(page,stage,pick){
   }))
   assert.deepEqual(await state(),scenes.map((_,i)=>[i?'0':'1','2s',true,'cover']))
   assert.ok(await first.evaluate((v,url)=>getComputedStyle(v.parentElement.parentElement.lastElementChild).backgroundImage.includes(url),stardust))
-  await page.waitForFunction(()=>getComputedStyle(document.querySelectorAll('.stage video')[1].parentElement).opacity==='1',null,{timeout:12000})
+  await page.waitForFunction(()=>[...document.querySelectorAll('.stage video')].every((video,i)=>getComputedStyle(video.parentElement).opacity===(i===1?'1':'0')),null,{timeout:12000})
   assert.deepEqual((await state()).map(s=>s[0]),['0','1','0','0'])
   if(supported)assert.ok(await videos.nth(1).evaluate(v=>v.videoWidth>0&&!v.paused))
 }

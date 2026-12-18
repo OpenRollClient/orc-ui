@@ -6,10 +6,10 @@ import { pathToFileURL } from "node:url";
 import { chromium } from "playwright";
 import assert from "node:assert/strict";
 const dir = mkdtempSync(join(tmpdir(), "orc-svelte-"));
-const name = process.argv[2] || "@openrollclient/ui@0.2.3";
+const name = process.argv[2] || "@openrollclient/ui@0.2.4";
 const spec = name.endsWith(".tgz")
   ? "file:" + resolve(name).replaceAll("\\", "/")
-  : "0.2.3";
+  : "0.2.4";
 const write = (file, data) => writeFileSync(join(dir, file), data);
 write(
   "package.json",

@@ -7,7 +7,7 @@
     "dev": "vite"
   },
   "dependencies": {
-    "@openrollclient/ui": "0.2.3",
+    "@openrollclient/ui": "0.2.4",
     "svelte": "5.57.3",
     "@threlte/core": "8.6.1",
     "@threlte/extras": "9.22.4",

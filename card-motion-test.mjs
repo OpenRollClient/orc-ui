@@ -1,3 +1,4 @@
+import {join} from 'node:path'
 import assert from 'node:assert/strict'
 
 const read = (page, label) => page.evaluate((label) => {
@@ -25,7 +26,13 @@ const frames = (page, on) => page.evaluate((on) => {
   requestAnimationFrame(tick)
 }, on)
 
-export async function measureCard(page) {
+export async function measureCard(page, directory) {
+  const capture = async label => {
+    if (directory) await page.waitForTimeout(400)
+    const state = await read(page, label)
+    if (directory) await page.screenshot({ path: join(directory, label + '.png') })
+    return state
+  }
   const box = await page.locator('#card').boundingBox()
   assert(box && box.width > 0 && box.height > 0, 'card must be visible')
   const vp = page.viewportSize() ?? { width: 1280, height: 720 }
@@ -33,15 +40,15 @@ export async function measureCard(page) {
   const out = [box.x + box.width / 2 < vp.width / 2 ? vp.width - 2 : 2, box.y + box.height / 2 < vp.height / 2 ? vp.height - 2 : 2]
   await frames(page, true)
   await page.mouse.move(...out); await page.mouse.move(...at(0.2, 0.3)); await page.waitForTimeout(260)
-  const hover = await read(page, 'hover')
-  await page.mouse.move(...at(0.82, 0.72), { steps: 4 }); await page.waitForTimeout(260)
-  const retarget = await read(page, 'retarget')
+  const hover = await capture('hover')
+  await page.mouse.move(...at(0.82, 0.72), { steps: directory ? 1 : 4 }); await page.waitForTimeout(260)
+  const retarget = await capture('retarget')
   await page.mouse.move(...out); await page.waitForTimeout(850)
-  const released = await read(page, 'released')
+  const released = await capture('released')
   await page.locator('#card').focus(); await page.waitForTimeout(320)
-  const focus = await read(page, 'focus')
+  const focus = await capture('focus')
   await page.locator('#card').blur(); await page.waitForTimeout(850)
-  const blurred = await read(page, 'blurred')
+  const blurred = await capture('blurred')
   const timing = await frames(page, false)
   assert(hover.transform && hover.rx > 1 && hover.ry < -1 && hover.scale > 1.01 && hover.glare > 0.3, 'hover motion')
   assert(retarget.ry > 1 && retarget.rx < -1 && retarget.ry > hover.ry + 2 && retarget.px > 0.3 && retarget.py > 0.2, 'retarget')
@@ -57,7 +64,7 @@ export async function measureCard(page) {
   })
   assert.deepEqual(destroyed, { transform: '', px: '', py: '', transition: '', sheen: false })
   await page.mouse.move(...at(0.5, 0.5)); await page.waitForTimeout(80)
-  const afterDestroy = await read(page, 'afterDestroy')
+  const afterDestroy = await capture('afterDestroy')
   assert.equal(afterDestroy.transform, ''); assert.equal(afterDestroy.glare, null)
   return { hover, retarget, released, focus, blurred, timing, destroyed, afterDestroy }
 }

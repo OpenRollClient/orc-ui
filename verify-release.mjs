@@ -1,3 +1,4 @@
+import {verifyMotion} from './verify-motion.mjs'
 import assert from 'node:assert/strict'
 import {createHash} from 'node:crypto'
 import {readFileSync,existsSync,realpathSync,mkdtempSync,readdirSync,lstatSync,writeFileSync} from 'node:fs'
@@ -40,6 +41,7 @@ for(const f of matched)assert.ok(readFileSync(join(tmp,'package',f)).equals(read
 console.log(dir,'matches registry')
 }
 check('gallery')
+await verifyMotion('.', 'gallery')
 const lock=json('gallery/package-lock.json').packages['node_modules/'+name]
 assert.equal(lock.resolved,tarball)
 assert.equal(lock.integrity,integrity)

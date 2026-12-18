@@ -1,6 +1,6 @@
 import type { Action } from 'svelte/action'
 
-import { createAnimatable } from 'animejs'
+import { createAnimatable } from '@openrollclient/tweens/browser'
 
 /**
  * Game-card 3D treatment as a reusable Svelte action: pointer-tracking tilt
@@ -11,7 +11,7 @@ import { createAnimatable } from 'animejs'
  * Discipline (design-system motion rules):
  * - transform/opacity only; the rAF loop runs ONLY for the hovered card and
  *   stops after the release settles — idle cards cost nothing.
- * - anime.js animatables smooth the pointer (tilt is eased, never raw), and
+ * - ORC tweens smooth the pointer (tilt is eased, never raw), and
  *   the release snaps back with a small overshoot.
  * - Touch pointers are ignored (tilt is a hover affordance).
  */
@@ -148,6 +148,8 @@ export const card3d: Action<HTMLElement, ICard3dOptions | undefined> = (node, op
 
   return {
     destroy(): void {
+      running = false
+      anim.revert()
       window.clearTimeout(stopTimer)
       cancelAnimationFrame(raf)
       node.removeEventListener('pointerenter', onPointerEnter)

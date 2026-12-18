@@ -146,8 +146,8 @@ const entity=$derived(item.card?defineCard({...presentation(item,props),view:pro
 {#if item.name==='ORCGlossaryTip'}<ORCGlossaryTip {...props} />{/if}
 {#if item.name==='UIInputButton'}<UIInputButton {...props} ></UIInputButton>{/if}
 {#if item.name==='UIInputIcon'}<UIInputIcon {...props} ></UIInputIcon>{/if}
-{#if item.name==='UICardActions'}<UICardActions {...props} onaction={id=>props.label=id}></UICardActions>{/if}
-{#if item.name==='UICardActionPopover'}<button popovertarget={props.id}>{props.label}</button><UICardActionPopover {...props} onaction={id=>props.label=id}></UICardActionPopover>{/if}
+{#if item.name==='UICardActions'}<div style="display:grid;justify-items:center;gap:1rem"><UICardActions {...props} onaction={id=>picked=props.actions.find(action=>action.id===id)?.label??id}/><output aria-live="polite">{picked}</output></div>{/if}
+{#if item.name==='UICardActionPopover'}<div style="display:grid;justify-items:center;gap:1rem"><button type="button" style:anchor-name={"--card-actions-"+props.id} popovertarget={props.id}>{props.label}</button><UICardActionPopover {...props} onaction={id=>picked=props.actions.find(action=>action.id===id)?.label??id}/><output aria-live="polite">{picked}</output></div>{/if}
 {#if item.name==='ORCardBlend'}<ORCardBlend paper={BLEND_PAPERS.find(p => p.id === props.paperId)}>{#snippet card()}<ORCard {entity} flags={EOrcCardDisplayFlags.IllustrationOnly | EOrcCardDisplayFlags.NoHoverVfx} />{/snippet}<p>{props.flavor || props.description}</p></ORCardBlend>{/if}
 {#if item.name==='BackgroundSlideshow'}<BackgroundSlideshow {...props} ></BackgroundSlideshow>{/if}
 {#if item.name==='UITabGroup'}<UITabGroup {...props} onSelect={id=>props.selected=id}></UITabGroup>{/if}

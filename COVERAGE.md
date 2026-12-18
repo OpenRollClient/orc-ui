@@ -10,8 +10,8 @@ Source paths are relative to the game UI directory. Pixel checks cover isolated 
 | BlurUpImage.svelte | BlurUpImage | #BlurUpImage | 66 | — |
 | button/UIButton.svelte | UIButton | #UIButton | 300 | — |
 | button/UIIconButton.svelte | UIIconButton | #UIIconButton | 6 | — |
-| card-actions/UICardActionPopover.svelte | UICardActionPopover | #UICardActionPopover | 0 | — |
-| card-actions/UICardActions.svelte | UICardActions | #UICardActions | 0 | — |
+| card-actions/UICardActionPopover.svelte | UICardActionPopover | #UICardActionPopover | 12 | — |
+| card-actions/UICardActions.svelte | UICardActions | #UICardActions | 36 | — |
 | card-actions/UIQuickMenuCards.svelte | UIQuickMenuCards | #UIQuickMenuCards | 6 | — |
 | card-actions/UISlotCard.svelte | UISlotCard | #UISlotCard | 6 | — |
 | CardTypeIcon.svelte | CardTypeIcon | #CardTypeIcon | 66 | — |
@@ -163,7 +163,7 @@ Source paths are relative to the game UI directory. Pixel checks cover isolated 
 | ../orc/turn-order/ORCTurnOrder.svelte | ORCTurnOrder | #ORCTurnOrder | 6 | — |
 | ../orc/vitals/ORCVitals.svelte | ORCVitals | #ORCVitals | 6 | — |
 
-The local release candidate includes 48 Labs routes and 157 preview examples. The 3D card world uses sample presentation data. Pixel checks compare 464 isolated cases across three palettes and two viewport widths. They cover 125 directly rendered exports. The two renders use the same skin assets. The complete game, remaining studies and actual consumer imports still require verification.
+The local release candidate includes 48 Labs routes and 157 preview examples. The 3D card world uses sample presentation data. Pixel checks compare 472 isolated cases across three palettes and two viewport widths. They cover 127 directly rendered exports. The two renders use the same skin assets. The complete game, remaining studies and actual consumer imports still require verification.
 
 ## Recheck the evidence
 

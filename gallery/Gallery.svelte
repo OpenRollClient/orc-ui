@@ -111,7 +111,7 @@
     const body=iconButton?'<Icon name={EUiIconName.Search}/>':/^[<{]/.test(item.body)?item.body:item.body?'{'+JSON.stringify(caption).replaceAll('<','\\u003c')+'}':''
     const extra=iconButton?' label={'+JSON.stringify(caption||'Search').replaceAll('<','\\u003c')+'}':item.extra?' '+item.extra:''
     let markup=(item.before??'')+'<'+item.name+attrs+extra+'>'+body+'</'+item.name+'>'
-    const menu=['UIMenu','UIContextMenu','UIMicroSubmenu'].includes(item.name)
+    const menu=['UICardActions','UICardActionPopover','UIMenu','UIContextMenu','UIMicroSubmenu'].includes(item.name)
     if(item.name==='UIDeckTile')markup='<div style="display:grid;width:min(100%,18rem);gap:1rem">'+markup+'<output aria-live="polite">{picked}</output></div>'
     if(item.name==='UIBranchTree')markup='<div style="width:min(100%,48rem);--tree-height:24rem">'+markup+'</div>'
     if(item.name==='UICardTalentTree')markup='<div style="width:min(100%,54rem);height:25rem;container-type:inline-size">'+markup+'</div>'
@@ -213,7 +213,17 @@
         <h2>Properties</h2>
         <div class="fields">
           {#each Object.keys(item.props) as k}
-            {#if item.name==='UIDeckTile' && k==='state'}
+            {#if item.name==='UICardActions' && k==='appearance'}
+              <label>Finish<select aria-label="Finish" bind:value={props.appearance}>
+                {#each ['Default','Variant 1','Variant 2'] as title,index}<option value={index}>{title}</option>{/each}
+              </select></label>
+            {:else if item.name==='UICardActions' && k==='shape'}
+              <label>Frame<select aria-label="Frame" bind:value={props.shape}>
+                <option value={0}>Automatic</option><option value={6}>Hexagon</option><option value={8}>Octagon</option>
+              </select></label>
+            {:else if item.name==='UICardActionPopover' && k==='actions'}
+              <label><input type="checkbox" checked={props.actions.length===1} onchange={event=>props.actions=event.currentTarget.checked?item.props.actions.slice(0,1):item.props.actions}/>Single action</label>
+            {:else if item.name==='UIDeckTile' && k==='state'}
               <label>Tile state<select value={props.state} onchange={event=>{
                 props.state=Number(event.currentTarget.value)
                 props.stateLabel=event.currentTarget.selectedOptions[0].text
@@ -347,7 +357,7 @@
           Use Svelte 5 with Vite and the Svelte plugin. Install the package,
           then paste the example into a .svelte file.
         </p>
-        <pre>npm install @openrollclient/ui@0.2.3</pre>
+        <pre>npm install @openrollclient/ui@0.2.4</pre>
         <a href="./CREDITS.md">Input art credits</a> · <a href="./LICENSE.txt">License</a> · <a href="https://www.npmjs.com/package/@openrollclient/ui">
           View on npm ↗
         </a>

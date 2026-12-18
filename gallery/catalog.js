@@ -2381,22 +2381,41 @@ export const catalog=[
     "props": {
       "actions": [
         {
-          "id": "open",
-          "label": "Open"
+          "id": "inspect",
+          "label": "Inspect",
+          "icon": {
+            "name": 25
+          },
+          "showLabel": true
+        },
+        {
+          "id": "pin",
+          "label": "Pin",
+          "icon": {
+            "name": 21
+          },
+          "showLabel": true,
+          "pressed": true
         },
         {
           "id": "move",
-          "label": "Move"
-        },
-        {
-          "id": "close",
-          "label": "Close"
+          "label": "Move",
+          "icon": {
+            "name": 55
+          },
+          "showLabel": true,
+          "disabled": true,
+          "tooltip": {
+            "text": "Requires edit access"
+          }
         }
       ],
-      "label": "Actions"
+      "label": "Actions",
+      "appearance": 0,
+      "shape": 0
     },
     "body": "",
-    "extra": "onaction={id=>props.label=id}",
+    "extra": "onaction={id=>picked=props.actions.find(action=>action.id===id)?.label??id}",
     "before": ""
   },
   {
@@ -2405,16 +2424,33 @@ export const catalog=[
     "props": {
       "actions": [
         {
-          "id": "open",
-          "label": "Open"
+          "id": "inspect",
+          "label": "Inspect",
+          "icon": {
+            "name": 25
+          },
+          "showLabel": true
+        },
+        {
+          "id": "pin",
+          "label": "Pin",
+          "icon": {
+            "name": 21
+          },
+          "showLabel": true,
+          "pressed": true
         },
         {
           "id": "move",
-          "label": "Move"
-        },
-        {
-          "id": "close",
-          "label": "Close"
+          "label": "Move",
+          "icon": {
+            "name": 55
+          },
+          "showLabel": true,
+          "disabled": true,
+          "tooltip": {
+            "text": "Requires edit access"
+          }
         }
       ],
       "label": "Actions",
@@ -2422,8 +2458,8 @@ export const catalog=[
       "cancel": "Cancel"
     },
     "body": "",
-    "extra": "onaction={id=>props.label=id}",
-    "before": "<button popovertarget={props.id}>{props.label}</button>"
+    "extra": "onaction={id=>picked=props.actions.find(action=>action.id===id)?.label??id}",
+    "before": "<button type=\"button\" style:anchor-name={\"--card-actions-\"+props.id} popovertarget={props.id}>{props.label}</button>"
   },
   {
     "group": "Composition",
