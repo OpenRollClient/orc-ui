@@ -94,11 +94,11 @@ Source paths are relative to the game UI directory. Pixel checks cover isolated 
 | parts/UIVeil.svelte | UIVeil | #UIVeil | 6 | — |
 | preset-picker/UIPresetPicker.svelte | UIPresetPicker | #UIPresetPicker | 0 | — |
 | quick-menu/UIQuickMenu.svelte | UIQuickMenu | #UIQuickMenu | 0 | — |
-| radial/UIColorRail.svelte | UIColorRail | #UIColorRail | 0 | — |
-| radial/UIDial.svelte | UIDial | #UIDial | 0 | — |
-| radial/UIPolarInput.svelte | UIPolarInput | #UIPolarInput | 0 | — |
+| radial/UIColorRail.svelte | UIColorRail | #UIColorRail | 6 | — |
+| radial/UIDial.svelte | UIDial | #UIDial | 6 | — |
+| radial/UIPolarInput.svelte | UIPolarInput | #UIPolarInput | 6 | — |
 | radial/UIRadialInput.svelte | UIRadialInput | #UIRadialInput | 12 | — |
-| radial/UITintWheel.svelte | UITintWheel | #UITintWheel | 0 | — |
+| radial/UITintWheel.svelte | UITintWheel | #UITintWheel | 6 | — |
 | readout/UIReadout.svelte | UIReadout | #UIReadout | 6 | — |
 | ring/UIProgressRing.svelte | UIProgressRing | #UIProgressRing | 6 | — |
 | secret/UISecret.svelte | UISecret | #UISecret | 48 | — |
@@ -163,7 +163,7 @@ Source paths are relative to the game UI directory. Pixel checks cover isolated 
 | ../orc/turn-order/ORCTurnOrder.svelte | ORCTurnOrder | #ORCTurnOrder | 6 | — |
 | ../orc/vitals/ORCVitals.svelte | ORCVitals | #ORCVitals | 6 | — |
 
-The local release candidate includes 48 Labs routes and 157 preview examples. The 3D card world uses sample presentation data. Pixel checks compare 450 isolated cases across three palettes and two viewport widths. They cover 115 directly rendered exports. The two renders use the same skin assets. The complete game, remaining studies and actual consumer imports still require verification.
+The local release candidate includes 48 Labs routes and 157 preview examples. The 3D card world uses sample presentation data. Pixel checks compare 454 isolated cases across three palettes and two viewport widths. They cover 119 directly rendered exports. The two renders use the same skin assets. The complete game, remaining studies and actual consumer imports still require verification.
 
 ## Recheck the evidence
 

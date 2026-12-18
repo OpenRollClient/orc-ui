@@ -1,3 +1,4 @@
+import {verifyRadial} from './radial-parity.mjs'
 import {PNG} from 'pngjs'
 import assert from 'node:assert/strict'
 
@@ -5,10 +6,18 @@ import assert from 'node:assert/strict'
 // gesture machine, resolution defaults and secondary action predicate.
 export const gameInputHost = `
 import {InputChannel} from '@openrollclient/core/input/service/channel'
-import {INPUT_RESOLUTION_DEFAULTS} from '@openrollclient/core/input/types'
+import {observeInputDrag} from '@openrollclient/core/input/service/drag-observer'
+import {inputIsPrimaryAction,inputIsInstant,inputDeviceOfPointerType} from '@openrollclient/core/input/resolve'
+import {EInputAxis,INPUT_RESOLUTION_DEFAULTS} from '@openrollclient/core/input/types'
 import {inputIsSecondaryAction} from '@openrollclient/core/input/resolve'
-const listeners=new Set(), channels=new Map()
-if(location.search==='?deck')globalThis.orc={assets:{local:()=>false},input:{
+const axes=new Set(),listeners=new Set(), channels=new Map()
+if(location.search==='?deck')globalThis.orc={assets:{local:()=>false},time:{now:()=>performance.now()},input:{
+  driver:{verticalScrollAxis:()=>EInputAxis.ScrollY},
+  can:{drive:axis=>Number(axis===EInputAxis.ScrollY)},
+  observeDrag(observer){return observeInputDrag(this.onIntent,observer)},
+  isPrimaryAction:inputIsPrimaryAction,isInstant:inputIsInstant,pointerDevice:inputDeviceOfPointerType,
+  onAxis:{subscribe(fn){axes.add(fn);return ()=>axes.delete(fn)}},
+  axis(event){for(const notify of axes)notify(event)},
   openChannel(id){
     if(channels.has(id))throw Error('Duplicate input channel')
     const channel=new InputChannel(id,()=>INPUT_RESOLUTION_DEFAULTS,
@@ -65,7 +74,7 @@ export async function captureDeck(browser,url,css,height){
    assert.deepEqual(errors,[])
    await verifyDeck(page)
    for(const width of [360,880])for(const palette of ['orc-dark','crimson','lagoon']){
-     await page.setViewportSize({width,height:height*8})
+     await page.setViewportSize({width,height})
      await page.evaluate(async value=>{
        document.documentElement.dataset.uiPalette=value
        window.scrollTo(0,0)
@@ -75,6 +84,8 @@ export async function captureDeck(browser,url,css,height){
      await page.waitForFunction(()=>[...document.querySelectorAll('ui-icon[data-atlas]')].every(n=>n.dataset.atlasReady==='1'),null,{timeout:8000})
      frames.set([width,palette].join(),PNG.sync.read(await page.screenshot({animations:'disabled'})))
    }
+   assert.deepEqual(errors,[])
+   await verifyRadial(page)
    assert.deepEqual(errors,[])
    return frames
  }finally{await page.close()}
