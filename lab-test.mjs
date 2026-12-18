@@ -34,6 +34,17 @@ for(id of Object.keys(labs)){
  await details.getByRole('button',{name:labs[id].title,exact:true}).click()
  const lab=p.locator('[data-lab="'+id+'"]')
  await lab.locator('ui-lab-page').waitFor({state:'attached'})
+ if(id==='radial'){
+
+   for(const [name,count] of [['Three',3],['Eight',8],['Six',6]]){
+     await lab.getByRole('button',{name:name+' axes'}).click()
+     await p.waitForFunction(n=>document.querySelectorAll('[data-lab=radial] input[type=range]').length===n,count)
+   }
+   await lab.getByRole('button',{name:'Toggle read only'}).click()
+   await lab.locator('[data-readonly="1"]').first().waitFor({state:'attached'})
+   assert.equal(await lab.locator('input[type=range]:enabled').count(),0)
+   await snap('radial')
+ }
  if(id==='world'){
  await lab.locator('canvas').waitFor()
  await lab.locator('img').first().waitFor({state:'attached'})

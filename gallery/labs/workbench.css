@@ -1,0 +1,38 @@
+ui-radial-workbench {
+  display: block;
+  padding: 1rem;
+}
+ui-radial-toolbar {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  margin-block-end: 1.5rem;
+}
+ui-radial-workspace {
+  display: grid;
+  grid-template-columns: minmax(15rem, 0.8fr) minmax(20rem, 1.2fr);
+  gap: 2rem;
+  align-items: center;
+}
+ui-radial-workspace section {
+  min-width: 0;
+}
+ui-radial-workspace h2 {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  color: var(--color-ink);
+}
+ui-radial-workspace p {
+  color: var(--color-ink-muted);
+  text-align: center;
+  font-size: 0.8rem;
+}
+ui-radial-workspace output {
+  display: none;
+}
+@media (max-width: 42rem) {
+  ui-radial-workspace {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.5rem;
+  }
+}

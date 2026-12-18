@@ -1,4 +1,7 @@
 export const labs={
+"deck":{title:"Deck and requirements",load:()=>import('./deck.svelte')},
+"tree":{title:"Branch tree",load:()=>import('./tree.svelte')},
+"radial":{title:"Radial controls",load:()=>import('./radial.svelte')},
 "world":{title:"3D card world",load:()=>import('./world.svelte')},
 "buttons":{title:"Buttons",load:()=>import('./buttons.svelte')},
 "badges":{title:"Badges",load:()=>import('./badges.svelte')},
